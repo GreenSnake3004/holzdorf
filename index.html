@@ -162,6 +162,44 @@ button:disabled{background:#6d5140;color:#e3d2bd;box-shadow:none;cursor:default}
 button[aria-pressed=true]{background:#fff3dc}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   .preis { white-space: nowrap; display: inline; font: inherit; }
+
+/* --- Bedienung: ruhig und dunkel. Orange nur für das Wichtigste, Rot nur für Gefahr. --- */
+button{background:#4b3626;color:#fff3dc;box-shadow:0 3px 0 #1c100899}
+button:active{box-shadow:0 1px 0 #1c1008}
+button:disabled{background:#33241a;color:#b9a68e}
+button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2a180d}
+.wichtig,#mauerBauen,#starten,#schnell,#weiter,#raumStart,#raumNeu,#raumTeilen,#verstanden,#endeNeu,#de,#pl,#markt button.los,#unten #aufstieg.wichtig{background:#e8a93a;color:#2a180d;box-shadow:0 3px 0 #a06d17}
+#mauerBauen:disabled,#raumStart:disabled,#markt button.los:disabled{background:#33241a;color:#b9a68e;box-shadow:none}
+.gefahr{background:#a8321f!important;color:#fff3dc!important}#abreissen{background:#4b3626;color:#ff9a84}
+#mitFreunden,#tutorial,#allein{background:#4b3626;color:#fff3dc;box-shadow:0 3px 0 #1c100899}#starten{position:sticky;bottom:0;z-index:2}
+#seiteStart button{min-height:60px;font-size:19px}#seiteStart #mehr button{min-height:48px;font-size:16px}#seiteStart small{color:inherit;opacity:.85}
+#oben button{display:grid;place-items:center;padding:0;background:#4b3626}#oben svg{width:22px;height:22px}
+#menueAus{pointer-events:auto;min-height:40px}
+#zeichen{display:grid;gap:7px;justify-items:start}#zeichen button,#gruppen button{pointer-events:auto;position:relative;width:48px;min-height:48px;padding:0;display:grid;place-items:center;border-radius:12px;background:#24150cd9;box-shadow:none;font-size:20px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#zeichen button.wichtig{background:#e8a93a}#zeichen svg{width:27px;height:27px}#gruppen{display:grid;gap:7px}#gruppen button{border:1.5px solid #fff3dc66}
+#zeichen .zahl{top:-5px;right:-6px;background:#fff3dc;color:#2a180d}#z_alarm{animation:puls 1.1s infinite}
+#unten{gap:5px}#unten #reiter{grid-template-columns:repeat(3,minmax(0,1fr))}
+#unten #reiter button{min-height:48px;background:#24150ce6;box-shadow:none;font-size:17px}#unten #reiter button[aria-expanded=true]{background:#fff3dc}
+.lang{position:relative;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}#reiter .lang::after{content:"";position:absolute;right:6px;bottom:6px;border:4px solid;border-color:transparent #f3c15c #f3c15c transparent}
+.schub,.karteien,#wahlLeiste{background:#24150ce6;border-radius:10px;padding:6px}
+.karteien{display:flex;gap:4px;padding:4px;margin-bottom:-3px;pointer-events:auto}.karteien button{flex:1;min-height:36px!important;background:transparent;box-shadow:none;font-size:15px}
+.karteien button[aria-pressed=true]{background:#fff3dc}
+#schubBauen,#schubLeute{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:5px;overflow:visible}
+#unten #schubBauen button,#unten #schubLeute button,#bilden button{min-height:70px;touch-action:none;box-shadow:none;font-size:13px;overflow:hidden}#wunder{grid-column:auto}
+.bild{width:46px;height:36px}
+#unten #schubLeute button{touch-action:manipulation}
+#schubArmee{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#schubArmee button{min-height:42px;box-shadow:none;font-size:15px}
+#schubHaus{display:flex;flex-wrap:wrap;gap:5px;max-height:46vh}#schubHaus>button{flex:1 1 30%;min-height:46px;box-shadow:none;font-size:14.5px}#schubHaus>#aufstieg{flex-basis:100%}#schubHaus>div,#schubHaus>p{flex-basis:100%}
+#schubHaus>#sammelpunkt,#schubHaus>#neueArbeit,#schubHaus>#abreissen{min-height:38px;font-size:14px}
+#schlange{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}#schlange button{min-height:36px;padding:1px 0 4px;display:grid;place-items:center;background:#4b3626}#schlange .bild{width:34px;height:27px}#schlange button::after{font-size:12px;right:2px;line-height:1}
+#bilden{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#bilden button:only-child{grid-column:1/-1;flex-direction:row;justify-content:center;gap:9px;min-height:46px;font-size:15px}#bilden button:only-child small{margin:0}#bilden button:only-child span:first-of-type{max-width:none}#markt button{min-height:38px}
+#wahlLeiste{display:grid;gap:5px;pointer-events:auto}#wahlArten{display:flex;flex-wrap:wrap;gap:5px}#wahlArten button{position:relative;width:54px;min-height:46px;padding:2px 2px 7px;display:grid;place-items:center;box-shadow:none}
+#wahlArten .zahl{background:#24150c}.leben{position:absolute;left:4px;right:4px;bottom:3px;height:4px;border-radius:2px;background:#0009;overflow:hidden}.leben b{display:block;height:100%}
+#wahlTun{display:flex;gap:5px;align-items:stretch}#wahlTun button{min-height:42px;min-width:42px;box-shadow:none;padding:2px 8px;font-size:15px}#wahlTun .arbeit{flex:1}#heim{flex:1}#wahlTun .arbeit i{width:25px;height:25px;margin:0;vertical-align:middle}
+#merken{display:flex;gap:3px;align-items:center;background:#0005;border-radius:8px;padding-left:9px;font-size:14px}#merken button{min-width:36px;padding:0}#wahlTun #aufheben{margin-left:auto;font-size:24px;background:transparent}
+#unten #hinweis{border:0;font-size:15px;padding:5px 11px}#unten #hinweis.springt{min-height:36px;border:0}
+#mauerLeiste{padding-right:0}
 </style>
 </head>
 <body>
@@ -174,7 +212,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <span><em data-t="leute">Leute</em><b id="anzahl"></b></span>
   <span id="zeitFeld"><em data-t="zeit">Zeit</em><b id="zeit">0</b></span>
   <button id="mehrInfo" aria-label="Info" aria-expanded="false">&#9662;</button>
-  <button id="neu" data-t="menue">Menü</button>
+  <button id="neu" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg></button>
 </div>
 <div id="linksoben">
 <div id="lehrgang" hidden><p id="lehrText"></p><div><span id="lehrZahl"></span><button id="lehrWeiter" data-t="lehrWeiter"></button><button id="lehrEnde"></button></div></div>
@@ -182,21 +220,22 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="info" hidden>
   <div id="arbeit"><span><span data-t="holz">Holz</span> <strong id="beiholz"></strong></span><span><span data-t="nahrung">Nahrung</span> <strong id="beinahrung"></strong></span><span><span data-t="stein">Stein</span> <strong id="beistein"></strong></span><span><span data-t="eisen">Eisen</span> <strong id="beieisen"></strong></span><span><span data-t="zeit">Zeit</span> <strong id="zeitInfo"></strong></span><span><span data-t="bau">Bau</span> <strong id="bauer"></strong></span><span><span data-t="frei">Frei</span> <strong id="frei"></strong></span><span><span data-t="soldaten">Armee</span> <strong id="kaempfer"></strong></span><span id="fluchtZeile" hidden><span data-t="versteckt">Versteckt</span> <strong id="flucht"></strong></span></div>
   <div id="rennen"><p id="infoStufe"></p><div id="gegnerliste"></div><template id="gegnervorlage"><div><span></span><div><i></i></div><em></em></div></template></div>
+  <button id="menueAus" data-t="menueAus"></button>
 </div>
+<div id="zeichen"><button id="z_alarm" class="gefahr" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.500 17h-19zM12 10v4.500M12 17.500v.1"/></svg></button><button id="z_aufstieg" class="wichtig" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l7-7 7 7M5 19.500l7-7 7 7"/></svg></button><button id="z_platz" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 10v10h12V10M12 17v-5M9.500 14.500h5"/></svg></button><button id="z_vorrat" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 13h8v7h-8zM12.500 13h8v7h-8zM8 5h8v7H8z"/></svg></button><button id="z_bau" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-3 3-6-6zM12.500 9.500L4 18l2.500 2.500L15 12"/></svg></button><button id="z_kaputt" class="gefahr" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 10v10h12V10M13 9l-3 4h4l-3 4"/></svg></button><button id="freie" class="lang" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3.6"/><path d="M4.500 20.500c0-5 3-8 7.500-8s7.500 3 7.500 8"/></svg><b class="zahl"></b></button><div id="gruppen"><button id="gruppe1" hidden></button><button id="gruppe2" hidden></button><button id="gruppe3" hidden></button></div></div>
 </div>
 <div id="unten">
-  <div id="seiten">
-    <div id="links"><button id="aufheben" data-t="aufheben" hidden></button><div><button id="alleSoldaten" hidden></button><button id="alleNah" hidden></button><button id="alleBogen" hidden></button><button id="alleReiter" hidden></button><button id="alleBelagerung" hidden></button><button id="alleHeiler" hidden></button><button id="alleBoote" hidden></button></div><div id="gruppen"><button id="gruppe1" hidden></button><button id="gruppe2" hidden></button><button id="gruppe3" hidden></button></div><div><button id="freie" hidden></button><button id="alleHolz" hidden></button><button id="alleNahrung" hidden></button><button id="alleStein" hidden></button><button id="alleEisen" hidden></button></div></div>
-    <div id="rechts"><button id="blick" aria-label="Blickwinkel"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M3 20L17 6M17 6h-5M17 6v5M10 20a9 9 0 0 0-1.800-5"/></svg></button><button id="drehen" aria-label="Drehen">&#8635;</button><button id="naeher" aria-label="+">+</button><button id="weiterWeg" aria-label="-">&minus;</button></div>
-  </div>
   <button id="hinweis" aria-live="polite"></button>
+  <div class="schub" id="schubArmee" hidden><button id="alleNah" hidden></button><button id="alleBogen" hidden></button><button id="alleReiter" hidden></button><button id="alleBelagerung" hidden></button><button id="alleHeiler" hidden></button><button id="alleBoote" hidden></button><button id="alleHolz" hidden></button><button id="alleNahrung" hidden></button><button id="alleStein" hidden></button><button id="alleEisen" hidden></button><button id="rahmen" data-t="rahmenLang"></button></div>
+  <div class="karteien" id="karteien" hidden></div>
   <div class="schub" id="schubLeute" hidden><button id="bewohner"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="soldat"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="bogen"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="lanze"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="reiter_"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="ramme"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="buechse"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="kanone"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="waldlaeufer"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="axtmann"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="reitschuetze"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="heiler"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="karren"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="fischer"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="kriegsboot"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button></div>
   <div class="schub" id="schubBauen" hidden><button id="hafen"><span data-t="hafen"></span><small></small></button><button id="haus"><span data-t="haus"></span><small></small></button><button id="lager"><span data-t="lager"></span><small></small></button><button id="muehle"><span data-t="muehle"></span><small></small></button><button id="feld"><span data-t="feld"></span><small></small></button><button id="kaserne"><span data-t="kaserne"></span><small></small></button><button id="turm"><span data-t="turm"></span><small></small></button><button id="steinlager"><span data-t="steinlager"></span><small></small></button><button id="mauer"><span data-t="mauer"></span><small></small></button><button id="stall"><span data-t="stall"></span><small></small></button><button id="schmiede"><span data-t="schmiede"></span><small></small></button><button id="eisenlager"><span data-t="eisenlager"></span><small></small></button><button id="markt_"><span data-t="markt"></span><small></small></button><button id="werkstatt"><span data-t="werkstatt"></span><small></small></button><button id="burg"><span data-t="burg"></span><small></small></button><button id="wunder"><span data-t="wunder"></span><small></small></button></div>
   <div class="schub" id="schubHaus" hidden><p id="hausName"></p><button id="aufstieg"><span></span><small></small></button><div id="schlange"></div><div id="bilden"></div><button id="sammelpunkt"></button><button id="v_soldat"><span data-t="v_soldat"></span><small></small></button><button id="v_bogen"><span data-t="v_bogen"></span><small></small></button><button id="v_reiter"><span data-t="v_reiter"></span><small></small></button><button id="v_belagerung"><span data-t="v_belagerung"></span><small></small></button><button id="v_turm"><span data-t="v_turm"></span><small></small></button><button id="v_nahrung"><span data-t="v_nahrung"></span><small></small></button><button id="v_holz"><span data-t="v_holz"></span><small></small></button><button id="v_stein"><span data-t="v_stein"></span><small></small></button><button id="v_eisen"><span data-t="v_eisen"></span><small></small></button><button id="v_fleiss"><span data-t="v_fleiss"></span><small></small></button><div id="markt" hidden></div><button id="neueArbeit"></button><button id="hinein" data-t="hineinKnopf"></button><button id="reparieren" data-t="reparierenKnopf"></button><button id="heraus" data-t="herausKnopf"></button><button id="zumTor"><span data-t="zumTor"></span><small></small></button><button id="abreissen"></button></div>
   <div id="mauerLeiste" hidden><button id="mauerWeg" data-t="abbrechen"></button><button id="mauerZurueck" data-t="mauerZurueck"></button><button id="mauerBauen"><span></span><small></small></button></div>
-  <div id="reiter"><button id="reiterBauen" data-t="schubBauen" aria-expanded="false">Bauen</button><button id="reiterLeute" data-t="schubLeute" aria-expanded="false">Ausbilden</button><button id="rahmen" data-t="rahmen">Rahmen</button></div>
+  <div id="wahlLeiste" hidden><div id="wahlArten"></div><div id="wahlTun"><button data-schick="holz" class="arbeit"><i class="holz"></i></button><button data-schick="nahrung" class="arbeit"><i class="nahrung"></i></button><button data-schick="stein" class="arbeit"><i class="stein"></i></button><button data-schick="eisen" class="arbeit"><i class="eisen"></i></button><button id="wahlBauen" class="arbeit" data-t="schubBauen"></button><button id="heim" data-t="heim"></button><span id="merken"><span data-t="merken"></span><button data-merk="0">1</button><button data-merk="1">2</button><button data-merk="2">3</button></span><button id="aufheben" aria-label="×">×</button></div></div>
+  <div id="reiter"><button id="reiterBauen" data-t="schubBauen" aria-expanded="false">Bauen</button><button id="reiterLeute" data-t="schubLeute" aria-expanded="false">Ausbilden</button><button id="alleSoldaten" class="lang"><span></span></button></div>
 </div>
-<button id="menueWeg" aria-label="Menü ein- oder ausblenden" aria-pressed="false"><span></span></button>
+<button id="menueWeg" aria-label="Menü" hidden><span></span></button>
 
 <div id="wahl">
   <section id="seiteSprache">
@@ -212,8 +251,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div id="regeln"><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div><div><canvas aria-hidden="true"></canvas><div><strong></strong><p></p></div></div></div>
     <button id="verstanden" data-t="verstanden">Verstanden</button>
   </section>
-  <section id="seiteStufe" hidden>
+  <section id="seiteStart" hidden>
+    <h2 class="gross">Holzdorf</h2>
     <button id="weiter" data-t="weiter" hidden>Weiterspielen</button>
+    <button id="schnell"><span data-t="schnellstart"></span><small id="schnellText"></small></button>
+    <button id="allein"><span data-t="allein"></span><small data-t="alleinInfo"></small></button>
+    <button id="mitFreunden"><span data-t="mitFreunden"></span><small data-t="mitFreundenInfo"></small></button>
+    <button id="tutorial"><span data-t="tutorial"></span><small data-t="tutorialInfo"></small></button>
+    <div id="mehr"><button id="zurAnleitung" data-t="anleitung">Anleitung</button><button id="zurSprache" data-t="sprache">Sprache</button><button id="ton">Ton: an</button><button id="musik">Musik: an</button></div>
+  </section>
+  <section id="seiteStufe" hidden>
     <h2 data-t="neueRunde">Neue Runde</h2>
     <div class="gruppe"><h3 id="lStufe" data-t="frageStufe"></h3><div class="drei" role="group" aria-labelledby="lStufe"><button id="leicht"><span></span></button><button id="mittel"><span></span></button><button id="schwer"><span></span></button></div><p id="stufeText"></p></div>
     <div class="gruppe"><h3 id="lGegner" data-t="frageGegner"></h3><div class="vier" role="group" aria-labelledby="lGegner"><button id="gegner1">1</button><button id="gegner2">2</button><button id="gegner3">3</button><button id="gegner4">4</button></div></div>
@@ -221,9 +268,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div class="gruppe"><h3 id="lLand" data-t="frageLand"></h3><div class="vier" role="group" aria-labelledby="lLand"><button id="land_wiese"></button><button id="land_wald"></button><button id="land_see"></button><button id="land_winter"></button></div></div>
     <div class="gruppe"><h3 id="lVolk" data-t="frageVolk"></h3><div class="drei" role="group" aria-labelledby="lVolk"><button id="volk_wald"></button><button id="volk_berg"></button><button id="volk_steppe"></button></div><p id="volkText"></p></div>
     <button id="starten" data-t="starten">Spiel starten</button>
-    <button id="mitFreunden"><span data-t="mitFreunden"></span><small data-t="mitFreundenInfo"></small></button>
-    <button id="tutorial"><span data-t="tutorial"></span><small data-t="tutorialInfo"></small></button>
-    <div id="mehr"><button id="zurAnleitung" data-t="anleitung">Anleitung</button><button id="zurSprache" data-t="sprache">Sprache</button><button id="ton">Ton: an</button><button id="musik">Musik: an</button></div>
+    <button id="stufeZurueck" class="leise" data-t="zurueck"></button>
   </section>
   <section id="seiteFreunde" hidden>
     <h2 data-t="titelFreunde"></h2>
@@ -448,13 +493,13 @@ const TEXTE = {
     tutorial: "Tutorial", tutorialInfo: "Schritt für Schritt spielen lernen", lehrEnde: "Beenden", lehrFertig: "Los geht’s", lehrWeiter: "Überspringen",
     lehrgang: {
       schieben: "Willkommen! Schieb die Karte mit einem Finger.",
-      zoomen: "Jetzt zoomen: mit zwei Fingern oder mit + und −.",
-      drehen: "Blickwinkel ändern: Schieb zwei Finger gemeinsam hoch, runter oder zur Seite. Die Knöpfe rechts gehen auch.",
+      zoomen: "Jetzt zoomen: Zieh zwei Finger auseinander oder zusammen. Am Computer: Mausrad.",
+      drehen: "Blickwinkel ändern: Schieb zwei Finger gemeinsam hoch, runter oder zur Seite. Am Computer: mit der rechten Maustaste ziehen.",
       waehlen: "Die Leute mit dem Ausrufezeichen haben nichts zu tun. Tippe auf einen Bewohner, um ihn auszuwählen.",
       holz: "Tippe jetzt auf einen Baum. Der Bewohner fällt ihn und bringt das Holz zur nächsten Sammelstelle.",
-      freie: "Der Knopf „Frei“ wählt alle aus, die nichts tun. Tippe darauf und dann auf einen Baum.",
+      freie: "Links zeigt ein Knopf, wie viele Leute nichts tun. Tippe darauf und dann auf einen Baum oder unten auf das Holz.",
       lager: "Ein Holzlager bei den Bäumen spart Wege. Öffne „Bauen“, wähle es aus, zieh es am gelben Griff neben die Bäume und tippe auf „Bauen“.",
-      bauen: "Das ist erst die Baustelle. Wähle Bewohner aus und tippe dann auf die Baustelle. Mehr Leute bauen schneller.",
+      bauen: "Das ist erst die Baustelle. Wähle Bewohner aus und tippe dann auf die Baustelle. In echten Runden kommt jemand von selbst, mehr Leute bauen schneller.",
       warten: "Gleich ist es fertig. Danach suchen sich die Erbauer die nächste Baustelle oder fällen Holz.",
       muehle: "Jetzt Nahrung: Setz eine Mühle neben die Beeren und lass sie bauen. Danach sammeln die Erbauer von selbst.",
       leute: "Mit Nahrung bekommst du mehr Leute. Öffne „Ausbilden“ und bestell neue Bewohner, bis du fünf hast. Jeder braucht etwas Zeit. Du kannst mehrere auf einmal bestellen.",
@@ -487,6 +532,9 @@ const TEXTE = {
     frageLand: "Landschaft", land: { wiese: "Wiesen", wald: "Wald", see: "Seen", winter: "Winter" }, frageVolk: "Dein Volk", volk: { wald: "Waldvolk", berg: "Bergvolk", steppe: "Steppenvolk" },
     volkText: { wald: "Fällt Holz 20 % schneller. Eigene Einheit: Waldläufer, ein schneller Schütze mit großer Reichweite.", berg: "Baut Stein und Eisen 25 % schneller ab, Gebäude halten 15 % mehr aus. Eigene Einheit: Axtkämpfer, zäh und gut gegen Gebäude.", steppe: "Sammelt Nahrung 15 % schneller. Eigene Einheit: berittener Schütze." },
     duLeitest: "Der Gastgeber ist weg. Dein Gerät leitet jetzt die Runde.",
+    menueAus: "Alles ausblenden", heim: "Rückzug", merken: "Merken", rahmenLang: "Rahmen ziehen", schnellstart: "Schnellstart", allein: "Allein spielen", alleinInfo: "Gegen 1 bis 4 Computergegner", gegnerZahl: n => `${n} Gegner`, tippeZiel: "Tippe auf ein Ziel.",
+    karteien: { dorf: "Dorf", rohstoffe: "Rohstoffe", militaer: "Militär", kaempfer: "Kämpfer" }, nichtsBekannt: "Davon kennst du noch keine Stelle. Erkunde die Karte.", schickt: (n, was) => `${n} ${n === 1 ? "Bewohner holt" : "Bewohner holen"} jetzt ${was}.`, kommen: n => `${n} ${n === 1 ? "Bewohner kommt" : "Bewohner kommen"} zum Bauen.`,
+    zeichen: { alarm: "Du wirst angegriffen! Tippe auf die Angreifer.", aufstieg: "Du kannst ins nächste Zeitalter aufsteigen!", platz: "Es fehlt Platz für neue Leute. Bau ein Haus.", vorrat: "Viele Rohstoffe liegen herum. Bilde Leute aus oder bau etwas.", bau: "Hier wartet eine Baustelle.", kaputt: "Dieses Gebäude ist beschädigt." },
     regeln: [
       ["Völker", "Such dir vor der Runde ein Volk aus. Jedes hat einen Vorteil und ab dem 2. Zeitalter eine eigene Einheit."],
       ["Heiler und Händler", "Heiler laufen mit und versorgen Verletzte. Händler vom Markt fahren von selbst zum Handelsplatz und bringen, was dir fehlt. Überfällst du fremde Karren, bekommst du die Ladung."],
@@ -495,12 +543,12 @@ const TEXTE = {
       ["Rohstoffe", "Holz gibt es an Bäumen, Stein ab dem 2., Eisen ab dem 3. Zeitalter. Jeder Rohstoff hat sein eigenes Lager. Das Dorfzentrum nimmt alles."],
       ["Nahrung", "Tippe auf Beeren, Fische am See oder Felder. Eine Mühle daneben spart Wege."],
       ["Mehr Leute", "Jede Ausbildung dauert. Bis zu 15 Leute warten in der Schlange eines Gebäudes. Mehrere Kasernen teilen sich die Arbeit von selbst. Häuser schaffen Platz, höchstens für 100."],
-      ["Bauen", "Zieh das Gebäude am gelben Griff an seinen Platz und tippe auf „Bauen“, so oft du willst. „Abbrechen“ beendet es. Schick dann Bewohner zur Baustelle."],
+      ["Bauen", "Zieh das Gebäude am gelben Griff an seinen Platz und tippe auf „Bauen“, so oft du willst. „Abbrechen“ beendet es. Leute kommen von selbst zur Baustelle, mehr davon schickst du selbst hin."],
       ["Angriff", "Auf Gegner tippen: nur diesen angreifen. Auf die Wiese tippen: unterwegs alles angreifen. Doppelt tippen: Rückzug. Truppen laufen in Formation und lösen sie erst vor dem Kampf auf."],
       ["Schutz", "Turm und Burg schießen. Bewohner darin oder im Dorfzentrum schießen mit. Bewohner wählen, Gebäude antippen. Türme verbesserst du ab dem 2. Zeitalter am Turm."],
       ["Zeitalter", "Am Dorfzentrum steigst du auf. Jedes der 4 Zeitalter bringt neue Gebäude, Einheiten und Verbesserungen."],
-      ["Auswahl", "Links gibt es Knöpfe für Armee, Freie und jede Arbeit. Oder tippe Leute an oder zieh einen Rahmen. „Merken“ speichert eine Truppe als Gruppe."],
-      ["Karte", "Ein Finger schiebt. Zwei Finger: auseinander zoomt, gemeinsam hoch, runter oder seitlich ändert den Blickwinkel."],
+      ["Auswahl", "„Armee“ wählt alle Kämpfer. Tippst du unten auf ein Bild, bleibt nur diese Art. Lange auf „Armee“ drücken zeigt alle Arten und den Rahmen. „Merken“ speichert eine Truppe."],
+      ["Karte", "Ein Finger schiebt. Zwei Finger zoomen, drehen und kippen. Zeichen am linken Rand melden, was zu tun ist: Antippen springt hin."],
       ["Wer schlägt wen?", "Lanzen schlagen Reiter, Reiter schlagen Schützen, Schützen schlagen Nahkämpfer, Nahkämpfer schlagen Lanzen. Rammbock und Kanone zerstören Gebäude."],
       ["Mauern", "Tippe Anfang und Ende an und zieh an den gelben Griffen. Gebaut wird erst mit „Mauer bauen“. Lange Mauern bekommen ein Tor, durch das nur deine Leute gehen."],
       ["Jagd", "Schick Bewohner zu Rehen, das Fleisch ist Nahrung. Wölfe greifen an: Geh nur in Gruppen hin."],
@@ -558,13 +606,13 @@ const TEXTE = {
     tutorial: "Samouczek", tutorialInfo: "Naucz się grać krok po kroku", lehrEnde: "Zakończ", lehrFertig: "Zaczynamy", lehrWeiter: "Pomiń",
     lehrgang: {
       schieben: "Witaj! Przesuń mapę jednym palcem.",
-      zoomen: "Teraz przybliż lub oddal: dwoma palcami albo przyciskami + i −.",
-      drehen: "Zmień kąt widzenia: przesuń dwa palce razem w górę, w dół lub w bok. Możesz też użyć przycisków po prawej.",
+      zoomen: "Teraz przybliż lub oddal: rozsuń albo zsuń dwa palce. Na komputerze: kółkiem myszy.",
+      drehen: "Zmień kąt widzenia: przesuń dwa palce razem w górę, w dół lub w bok. Na komputerze: przeciągnij prawym przyciskiem myszy.",
       waehlen: "Osoby z wykrzyknikiem nie mają zajęcia. Dotknij osadnika, aby go wybrać.",
       holz: "Dotknij teraz drzewa. Osadnik je zetnie i zaniesie drewno do najbliższego punktu zbiórki.",
-      freie: "Przycisk „Wolni” wybiera wszystkich bez zajęcia. Dotknij tego przycisku, a potem drzewa.",
+      freie: "Przycisk po lewej pokazuje, ilu ludzi nie ma zajęcia. Dotknij go, a potem drzewa albo drewna na dole.",
       lager: "Skład drewna przy drzewach skraca drogę. Otwórz „Budowa”, wybierz skład, przeciągnij go żółtym uchwytem obok drzew i wybierz „Buduj”.",
-      bauen: "To dopiero plac budowy. Wybierz osadników i dotknij budowy. Więcej osób buduje szybciej.",
+      bauen: "To dopiero plac budowy. Wybierz osadników i dotknij budowy. W prawdziwej grze ktoś przyjdzie sam, ale więcej osób buduje szybciej.",
       warten: "Zaraz będzie gotowe. Potem budowniczowie sami pójdą na następną budowę albo zaczną ścinać drzewa.",
       muehle: "Teraz żywność: postaw młyn obok jagód i każ go zbudować. Potem budowniczowie sami zaczną zbierać.",
       leute: "Za żywność dostajesz nowych ludzi. Otwórz „Szkolenie” i zamów osadników, aż będzie ich pięciu. Szkolenie trwa chwilę. Możesz zamówić kilku naraz.",
@@ -597,6 +645,9 @@ const TEXTE = {
     frageLand: "Kraina", land: { wiese: "Łąki", wald: "Las", see: "Jeziora", winter: "Zima" }, frageVolk: "Twój lud", volk: { wald: "Lud lasu", berg: "Lud gór", steppe: "Lud stepu" },
     volkText: { wald: "Ścina drewno o 20% szybciej. Własna jednostka: tropiciel, szybki strzelec o dużym zasięgu.", berg: "Wydobywa kamień i żelazo o 25% szybciej, budynki są o 15% trwalsze. Własna jednostka: topornik, wytrzymały i dobry na budynki.", steppe: "Zbiera żywność o 15% szybciej. Własna jednostka: konny łucznik." },
     duLeitest: "Gospodarz zniknął. Teraz twoje urządzenie prowadzi grę.",
+    menueAus: "Ukryj wszystko", heim: "Odwrót", merken: "Zapisz", rahmenLang: "Zaznacz ramką", schnellstart: "Szybki start", allein: "Graj sam", alleinInfo: "Przeciw 1 do 4 wrogom komputerowym", gegnerZahl: n => `Wrogowie: ${n}`, tippeZiel: "Dotknij celu.",
+    karteien: { dorf: "Wioska", rohstoffe: "Surowce", militaer: "Wojsko", kaempfer: "Wojownicy" }, nichtsBekannt: "Nie znasz jeszcze takiego miejsca. Zbadaj mapę.", schickt: (n, was) => `Osadnicy w drodze: ${n}. Surowiec: ${was}.`, kommen: n => `Osadnicy idą budować: ${n}.`,
+    zeichen: { alarm: "Atakują cię! Dotknij napastników.", aufstieg: "Możesz przejść do następnej epoki!", platz: "Brakuje miejsca dla nowych ludzi. Zbuduj dom.", vorrat: "Masz dużo surowców. Szkol ludzi albo buduj.", bau: "Tu czeka budowa.", kaputt: "Ten budynek jest uszkodzony." },
     regeln: [
       ["Ludy", "Przed grą wybierz lud. Każdy ma zaletę i od 2. epoki własną jednostkę."],
       ["Uzdrowiciele i kupcy", "Uzdrowiciele idą z oddziałem i leczą rannych. Kupcy z targu sami jeżdżą na plac handlowy i przywożą to, czego ci brakuje. Za napad na obcy wóz dostajesz jego ładunek."],
@@ -605,12 +656,12 @@ const TEXTE = {
       ["Surowce", "Drewno jest z drzew, kamień od 2. epoki, żelazo od 3. Każdy surowiec ma własny skład. Centrum wioski przyjmuje wszystko."],
       ["Żywność", "Dotknij jagód, ryb w jeziorze lub pola. Młyn obok skraca drogę."],
       ["Więcej ludzi", "Szkolenie trwa. W kolejce budynku mieści się do 15 osób. Kilka koszar samo dzieli się pracą. Domy dają miejsce, najwyżej dla 100 osób."],
-      ["Budowa", "Przesuń budynek żółtym uchwytem i wybierz „Buduj”, ile razy chcesz. „Anuluj” kończy. Potem wyślij osadników na budowę."],
+      ["Budowa", "Przesuń budynek żółtym uchwytem i wybierz „Buduj”, ile razy chcesz. „Anuluj” kończy. Ktoś sam przyjdzie budować, więcej osób wyślij sam."],
       ["Atak", "Dotknij wroga: atakują tylko jego. Dotknij łąki: po drodze atakują wszystko. Podwójne dotknięcie: odwrót. Oddziały idą w szyku i rozpraszają się dopiero przed walką."],
       ["Obrona", "Wieża i zamek strzelają. Osadnicy w nich lub w centrum pomagają. Wybierz osadników i dotknij budynku. Wieże ulepszasz przy wieży od 2. epoki."],
       ["Epoki", "W centrum wioski przechodzisz dalej. Każda z 4 epok daje nowe budynki, jednostki i ulepszenia."],
-      ["Wybór", "Po lewej są przyciski: wojsko, wolni i każda praca. Możesz też dotknąć ludzi lub użyć ramki."],
-      ["Mapa", "Jeden palec przesuwa. Dwa palce: rozsuń, aby przybliżyć, przesuń razem, aby zmienić kąt widzenia."],
+      ["Wybór", "„Wojsko” wybiera wszystkich wojowników. Dotknij obrazka na dole, a zostanie tylko ten rodzaj. Przytrzymaj „Wojsko”, aby zobaczyć rodzaje i ramkę. „Zapisz” zapamiętuje oddział."],
+      ["Mapa", "Jeden palec przesuwa. Dwa palce przybliżają, obracają i pochylają. Znaki po lewej mówią, co trzeba zrobić: dotknij, aby tam przejść."],
       ["Kto kogo bije?", "Włócznicy biją jeźdźców, jeźdźcy strzelców, strzelcy piechotę, a piechota włóczników. Taran i armata niszczą budynki."],
       ["Mury", "Dotknij początku i końca, popraw żółte uchwyty i wybierz „Buduj mur”. Długi mur dostaje bramę, przez którą przechodzą tylko twoi ludzie."],
       ["Polowanie", "Wyślij osadników na sarny, mięso to żywność. Wilki atakują: idź tylko w grupie."],
@@ -2045,14 +2096,14 @@ const text = hat >= v.preis.length ? t.gekauft : spiel.seiten[DU].zeitalter < ab
   const neu = $("neueArbeit"); neu.hidden = g.typ !== "zentrum" || spiel.lehrgang !== null; if (!neu.hidden) setze(neu, t.neueArbeit(ich.neueArbeit ? t[ich.neueArbeit] : t.neuWarten));
   const sp = $("sammelpunkt"); sp.hidden = g.bau > 0 || spiel.lehrgang !== null || !AUSBILDUNG[g.typ]?.some(t => EINHEIT[t].gruppe); setze(sp, ich.sammel ? t.sammelWeg : t.sammelNeu);
   const tor = $("zumTor"); tor.hidden = g.typ !== "mauer" || g.bau > 0; if (!tor.hidden) { zeigeKlein(tor, preisBild(preisVon(DU, "tor"))); tor.disabled = !kannKaufen(DU, "tor"); }
-  $("abreissen").hidden = g.typ === "zentrum" || spiel.lehrgang !== null; setze($("abreissen"), performance.now() < abrissFrage ? t.wirklich : t.abreissen);
+  $("abreissen").hidden = g.typ === "zentrum" || spiel.lehrgang !== null; setze($("abreissen"), performance.now() < abrissFrage ? t.wirklich : t.abreissen); $("abreissen").classList.toggle("gefahr", performance.now() < abrissFrage);
 }
 function zeigeKlein(knopf, text) { const klein = knopf.querySelector("small"); if (klein.dataset.jetzt !== text) { klein.dataset.jetzt = text; klein.innerHTML = text; } }
 const nameVon = (typ, seite = DU) => { const n = T().einheit[typ]; return n[Math.min(n.length - 1, typ === "reiter" ? spiel.seiten[seite].zeitalter - 1 : stufeVon(seite, EINHEIT[typ].linie))]; };
 function zeigeSchlange(g) {   // ein Knopf je Person in der Schlange, Antippen bricht ab
   const feld = $("schlange"), liste = !g.bau && g.schlange || []; feld.hidden = !liste.length;
-  while (feld.children.length < SCHLANGE_MAX) { const i = feld.children.length, k = document.createElement("button"); k.innerHTML = '<span></span><b class="laden"></b>'; k.addEventListener("click", () => { const h = finde(hausId); if (h && i < h.schlange.length) { klang("klick"); befehl("brichAb", h.id, i); } }); feld.append(k); }
-  [...feld.children].forEach((k, i) => { k.hidden = i >= liste.length; if (k.hidden) return; setze(k.querySelector("span"), nameVon(liste[i])); k.querySelector(".laden").style.width = i ? "0" : Math.min(100, g.fort / EINHEIT[liste[0]].zeit * 100) + "%"; });
+  while (feld.children.length < SCHLANGE_MAX) { const i = feld.children.length, k = document.createElement("button"); k.innerHTML = '<b class="laden"></b>'; k.prepend(bildFeld("bewohner")); k.addEventListener("click", () => { const h = finde(hausId); if (h && i < h.schlange.length) { klang("klick"); befehl("brichAb", h.id, i); } }); feld.append(k); }
+  [...feld.children].forEach((k, i) => { k.hidden = i >= liste.length; if (k.hidden) return; k.querySelector(".bild").dataset.typ = liste[i]; k.setAttribute("aria-label", nameVon(liste[i]).replace("\u00ad", "")); k.querySelector(".laden").style.width = i ? "0" : Math.min(100, g.fort / EINHEIT[liste[0]].zeit * 100) + "%"; });
   const bilden = $("bilden"), wer = !g.bau && AUSBILDUNG[g.typ] ? AUSBILDUNG[g.typ].filter(t => spiel.seiten[DU].zeitalter >= EINHEIT[t].ab && (!EINHEIT[t].volk || EINHEIT[t].volk === spiel.seiten[DU].volk)) : []; bilden.hidden = !wer.length;
   const name = wer.join(); if (bilden.dataset.fuer !== name) { bilden.dataset.fuer = name; bilden.replaceChildren(...wer.map(typ => { const k = document.createElement("button"); k.innerHTML = "<span></span><small></small>"; k.dataset.typ = typ; k.prepend(bildFeld(typ)); k.addEventListener("click", () => { const h = finde(hausId); if (h && befehl("bilde", typ, h.id)) klang("klick"); else klang("nein"); }); return k; })); }
   for (const k of bilden.children) { setze(k.querySelector("span"), nameVon(k.dataset.typ)); zeigeKlein(k, preisBild(EINHEIT[k.dataset.typ].preis)); k.disabled = g.schlange.length >= SCHLANGE_MAX || !kannKaufen(DU, k.dataset.typ); }
@@ -2089,8 +2140,8 @@ function griffBei(x, y) { let wahl = -1, weit = GRIFF; mauerPunkte.forEach((p, i
 function zieheGriff(p) { zug.x = p.x; zug.y = p.y; if (zug.griff === "haus") { if (vorschau) setzeVorschau(aufBoden(p.x + zug.dx, p.y + zug.dy)); return; } if (!mauerPunkte[zug.griff]) return; mauerPunkte[zug.griff] = fangeMauer(aufBoden(p.x + zug.dx, p.y + zug.dy), zug.griff); planeVorschau(); }
 function baueMauer() {
   planeVorschau(); if (!mauerPlan?.preis) return fehler(T().keinPlatz); if (spiel.seiten[DU][mauerPlan.stoff] < mauerPlan.preis) return fehler(T().mauerTeuer(mauerPlan.preis, T()[mauerPlan.stoff]));
-  const ort = mauerPunkte[0]; if (!befehl("mauer", mauerPunkte.map(p => ({ x: p.x, y: p.y })))) return fehler(T().keinPlatz);
-  starteBauen(null); melde(T().mauerSteht, ort);
+  const ort = mauerPunkte[0], ab = letzteId(); if (!befehl("mauer", mauerPunkte.map(p => ({ x: p.x, y: p.y })))) return fehler(T().keinPlatz);
+  starteBauen(null); if (spiel.lehrgang === null) rufeBauer("mauer", ort, ab); melde(T().mauerSteht, ort);
 }
 $("mauerBauen").addEventListener("click", () => { if (spiel.bauen === "mauer") baueMauer(); else setzeBaustelle(); });
 $("mauerZurueck").addEventListener("click", () => { klang("klick"); mauerPunkte.pop(); planeVorschau(); });
@@ -2103,7 +2154,7 @@ function zieheVomKnopf(p) { ziehOrt = p; setzeVorschau(aufBoden(p.x, p.y - (p.fi
 const hausOrt = () => projiziere(vorschau.x, vorschau.y, hoehe(vorschau.x, vorschau.y)), hausRadius = () => GROESSE[spiel.bauen] * schirm.b / sicht.weite;
 function hausGriff() { const p = hausOrt(); return { da: p.da, x: p.x, y: p.y + Math.min(110, Math.max(30, hausRadius() * .8) + 22) }; }
 function hausBei(x, y) { const g = hausGriff(), m = hausOrt(); return g.da && (Math.hypot(g.x - x, g.y - y) <= GRIFF || Math.hypot(m.x - x, m.y - y) <= Math.max(26, Math.min(80, hausRadius() * .8))); }
-function starteBauen(was) { sammelWahl = false; spiel.bauen = was; mauerPunkte = []; mauerPlan = null; rahmenAn = false; if (was === "mauer") { vorschau = null; spiel.auswahl = []; return; } ziehOrt = null; if (!was) { vorschau = null; return; } let ort = aufBoden(schirm.b / 2, schirm.h * .45);
+function starteBauen(was) { sammelWahl = false; spiel.bauen = was; mauerPunkte = []; mauerPlan = null; rahmenAn = false; if (was === "mauer") { vorschau = null; return; } ziehOrt = null; if (!was) { vorschau = null; return; } let ort = aufBoden(schirm.b / 2, schirm.h * .45);
   if (was === "hafen") { const u = amUfer(ort, 700); if (u) { ort = u; zeige(u); } }   // gleich ans nächste bekannte Ufer
   setzeVorschau(ort); }
 function amUfer(punkt, weit) {   // freie Stelle für einen Hafen am nächsten bekannten Ufer
@@ -2113,7 +2164,8 @@ function setzeBaustelle() {   // Knopf „Bauen“. Setzt nur die Baustelle, geb
   if (!spiel.bauen || !vorschau) return;
   vorschau.frei = istPlatzFrei(vorschau, spiel.bauen) && warSchonDa(vorschau); const ort = { x: vorschau.x, y: vorschau.y };
   if (vorschau.frei && kannKaufen(DU, spiel.bauen) && befehl("kaufe", spiel.bauen, ort)) {
-    if (spiel.lehrgang !== null || spiel.bauen === "burg" || spiel.bauen === "wunder") { starteBauen(null); return melde(T().baustelleWartet, ort); }
+    rufeBauer(spiel.bauen, ort);
+    if (spiel.lehrgang !== null || spiel.bauen === "burg" || spiel.bauen === "wunder") { starteBauen(null); return melde(spiel.lehrgang !== null ? T().baustelleWartet : T().nochEins, ort); }
     melde(T().nochEins); setzeVorschau({ x: ort.x + (ort.x < BREITE - 150 ? 1 : -1) * (GROESSE[spiel.bauen] * 2 + 8), y: ort.y });   // gleich daneben weiter, bis man abbricht
   }
   else fehler(kannZahlen(DU, spiel.bauen) ? T().keinPlatz : T().keinHolz);
@@ -2152,6 +2204,7 @@ window.addEventListener("touchstart", e => { beruehrt = e.touches.length; }, { c
 window.addEventListener("blur", vergissFinger); document.addEventListener("visibilitychange", vergissFinger);
 karte.addEventListener("lostpointercapture", e => fingerWeg(e, false));
 karte.addEventListener("pointerdown", e => {
+  if (e.button === 2) { vergissFinger(); finger.set(e.pointerId, imSpielbild(e)); zug = { maus: imSpielbild(e) }; try { karte.setPointerCapture(e.pointerId); } catch {} return; }   // am Computer: rechte Taste dreht und kippt
   if (e.isPrimary) vergissFinger();   // der erste Finger auf dem Bild: Alles davor ist vorbei
   zielKipp = null; flug = null;   // wer selbst schiebt, bricht den Flug ab
   try { karte.setPointerCapture(e.pointerId); } catch {}
@@ -2165,6 +2218,7 @@ karte.addEventListener("pointerdown", e => {
 karte.addEventListener("pointermove", e => {
   if (!finger.has(e.pointerId) || !zug) return;
   const p = imSpielbild(e); finger.set(e.pointerId, p);
+  if (zug.maus) { kippe((p.y - zug.maus.y) * .006); sicht.dreh -= (p.x - zug.maus.x) * .006; zielDreh = null; stelleKamera(); zug.maus = p; return; }
   if (zug.griff !== undefined) { if (!zug.los && Math.hypot(p.x - zug.px, p.y - zug.py) < 5) return; zug.los = true; zieheGriff(p); return; }
   if (zug.zoom) {
     if (finger.size !== 2) return;
@@ -2190,7 +2244,7 @@ karte.addEventListener("pointermove", e => {
 });
 function fingerWeg(e, zaehlt) {
   if (!finger.delete(e.pointerId) || !zug) return;
-  if (zug.griff !== undefined) { zug = null; return; }
+  if (zug.griff !== undefined || zug.maus) { zug = null; return; }
   if (!zug.zoom && zaehlt) {
     if (rahmen) {
       const [a, b] = rahmen, ids = einheiten(DU, "bewohner").concat(einheiten(DU, "kampf")).filter(p => { if (p.drin || p.aufgabe === "fliehen") return false; const q = projiziere(p.x, p.y, hoehe(p.x, p.y) + 9); return q.da && q.x > Math.min(a.x, b.x) && q.x < Math.max(a.x, b.x) && q.y > Math.min(a.y, b.y) && q.y < Math.max(a.y, b.y); }).map(p => p.id);
@@ -2202,16 +2256,20 @@ function fingerWeg(e, zaehlt) {
 }
 karte.addEventListener("pointerup", e => fingerWeg(e, true));
 karte.addEventListener("pointercancel", e => fingerWeg(e, false));
+karte.addEventListener("contextmenu", e => e.preventDefault());
 karte.addEventListener("wheel", e => { e.preventDefault(); const p = imSpielbild(e); zoome(sicht.weite * Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .004), p.x, p.y); }, { passive: false });
-$("naeher").addEventListener("click", () => zoome(sicht.weite / 1.35));
-$("weiterWeg").addEventListener("click", () => zoome(sicht.weite * 1.35));
-$("blick").addEventListener("click", () => {   // drei Blickwinkel zum Durchtippen: normal, flach, von oben
-  const jetzt = grundNeigung() + sicht.kippen, g = grundNeigung(); zielKipp = Math.abs(jetzt - g) < .12 ? .3 - g : jetzt < g ? 1.35 - g : 0;
-});
-$("drehen").addEventListener("click", () => { zielDreh = (zielDreh ?? sicht.dreh) + Math.PI / 4; });
-$("rahmen").addEventListener("click", () => { const an = !rahmenAn; starteBauen(null); rahmenAn = an; });
-$("freie").addEventListener("click", () => { spiel.auswahl = einheiten(DU, "bewohner").filter(istFrei).map(p => p.id); klang("waehlen_bewohner"); });
-$("alleSoldaten").addEventListener("click", () => { klang("waehlen_soldat"); spiel.auswahl = einheiten(DU, "kampf").map(p => p.id); });
+$("rahmen").addEventListener("click", () => { zeigeSchub(null); starteBauen(null); rahmenAn = true; });
+// Langes Drücken auf „Armee“ oder „Frei“ zeigt die einzelnen Arten
+function mitLang(knopf, kurz, lang) {
+  let uhr = 0, war = false, ab = 0; const aus = () => clearTimeout(uhr);
+  knopf.addEventListener("pointerdown", e => { war = false; ab = e.timeStamp; aus(); uhr = setTimeout(() => { war = true; lang(); }, 420); });
+  for (const n of ["pointerup", "pointercancel", "pointerleave"]) knopf.addEventListener(n, aus);
+  knopf.addEventListener("contextmenu", e => e.preventDefault()); knopf.addEventListener("click", e => { if (war) { war = false; return; } if (ab && e.timeStamp - ab > 420) { ab = 0; return lang(); } kurz(); });   // Zeitstempel: zählt auch, wenn das Handy gerade ruckelt
+}
+const zeigeArten = () => { klang("klick"); sammelWahl = false; zeigeSchub("Armee"); };
+mitLang($("freie"), () => { const wer = einheiten(DU, "bewohner").filter(istFrei); spiel.auswahl = wer.map(p => p.id); klang("waehlen_bewohner"); if (wer.length && spiel.lehrgang === null && !wer.some(istImBild)) fliege(wer[0]); }, zeigeArten);
+mitLang($("alleSoldaten"), () => { const wer = einheiten(DU, "kampf"); if (!wer.length) return zeigeArten(); klang("waehlen_soldat"); zeigeSchub(null); spiel.auswahl = wer.map(p => p.id); }, zeigeArten);
+const istImBild = o => { const q = projiziere(o.x, o.y, hoehe(o.x, o.y)); return q.da && q.x > 0 && q.x < schirm.b && q.y > 60 && q.y < schirm.h - 60; };
 const GRUPPEN = [["alleNah", "nah", "nahkampf"], ["alleBogen", "fern", "schuetzen"], ["alleReiter", "reiter", "reiterei"], ["alleBelagerung", "belagerung", "belagerung"], ["alleHeiler", "heiler", "heiler"], ["alleBoote", "boot", "boote"]];
 for (const [knopf, name] of GRUPPEN) $(knopf).addEventListener("click", () => { klang(name === "fern" ? "waehlen_bogen" : "waehlen_soldat"); spiel.auswahl = gruppe(DU, name).map(p => p.id); });
 const sammlerVon = stoff => einheiten(DU, "bewohner").filter(p => !istFrei(p) && (p.aufgabe === "jagen" ? stoff === "nahrung" : p.aufgabe !== "bauen" && p.quelle >= 0 && spiel.quellen[p.quelle].art === stoff));
@@ -2232,6 +2290,68 @@ $("abreissen").addEventListener("click", () => {   // zweimal tippen, damit es n
   befehl("abreissen", g.id); zeigeSchub(null); melde(T().abgerissen);
 });
 $("aufheben").addEventListener("click", () => { spiel.auswahl = []; rahmenAn = false; });
+// Leiste für die Auswahl: je Art ein Bild mit Anzahl und Leben. Antippen behält nur diese Art.
+const gewaehlte = () => spiel.leute.filter(p => spiel.auswahl.includes(p.id));
+let wahlVorher = "";
+function zeigeWahl() {
+  const wer = gewaehlte(), jetzt = spiel.auswahl.join(); if (jetzt !== wahlVorher) { wahlVorher = jetzt; if (jetzt && schub && schub !== "Haus") zeigeSchub(null); }
+  const an = wer.length > 0 && !schub && !spiel.bauen && !spiel.ende; $("wahlLeiste").hidden = !an; if (!an) return;
+  const arten = LEUTE.filter(t => wer.some(p => p.typ === t)), feld = $("wahlArten"), bewohner = arten.includes("bewohner"), kampf = wer.some(istKaempfer), ich = spiel.seiten[DU];
+  while (feld.children.length < arten.length) { const k = document.createElement("button"); k.innerHTML = '<b class="zahl"></b><i class="leben"><b></b></i>'; k.prepend(bildFeld("bewohner")); k.addEventListener("click", () => { klang("klick"); spiel.auswahl = gewaehlte().filter(p => p.typ === k.dataset.art).map(p => p.id); }); feld.append(k); }
+  [...feld.children].forEach((k, i) => { k.hidden = i >= arten.length; if (k.hidden) return; const typ = arten[i], die = wer.filter(p => p.typ === typ), anteil = die.reduce((n, p) => n + p.leben / vollesLeben(p), 0) / die.length;
+    k.dataset.art = k.querySelector(".bild").dataset.typ = typ; k.setAttribute("aria-label", `${nameVon(typ).replace("\u00ad", "")} ${die.length}`); setze(k.querySelector(".zahl"), String(die.length)); const b = k.querySelector(".leben b"); b.style.width = Math.min(100, anteil * 100) + "%"; b.style.background = anteil < .35 ? "#e0533d" : anteil < .7 ? "#e8a93a" : "#6fbf4a"; });
+  for (const k of document.querySelectorAll("#wahlTun .arbeit")) k.hidden = !bewohner || kampf || !!k.dataset.schick && ich.zeitalter < STOFF_AB[k.dataset.schick];
+  $("heim").hidden = !kampf; $("merken").hidden = spiel.lehrgang !== null || !kampf;
+}
+// Schickt die gewählten Bewohner zur nächsten bekannten Stelle mit diesem Rohstoff
+for (const k of document.querySelectorAll("[data-schick]")) k.addEventListener("click", () => {
+  const stoff = k.dataset.schick, wer = gewaehlte().filter(p => p.typ === "bewohner"); if (!wer.length) return;
+  let ziel = -1, weit = Infinity; spiel.quellen.forEach((q, i) => { if (q.art !== stoff || !bekannteQuelle(q, i) || q.feld && finde(q.feld)?.seite !== DU || !istNutzbar(q, wer[0])) return; const d = Math.min(abstand(q, wer[0]), abstand(q, ORT[DU])); if (d < weit) { weit = d; ziel = i; } });
+  if (ziel < 0) return fehler(T().nichtsBekannt);
+  befehl("sammeln", wer.map(p => p.id), ziel); spiel.auswahl = []; spiel.laeuft = true; klang("ja_bewohner"); melde(T().schickt(wer.length, T()[stoff]), spiel.quellen[ziel]);
+});
+$("wahlBauen").addEventListener("click", () => zeigeSchub("Bauen"));
+$("heim").addEventListener("click", () => {   // Rückzug nach Hause: laufen, ohne zu kämpfen
+  const ids = gewaehlte().filter(istKaempfer).map(p => p.id), o = ORT[DU], w = Math.atan2(HOEHE / 2 - o.y, BREITE / 2 - o.x); if (!ids.length) return;
+  befehl("gehen", ids, { x: o.x + Math.cos(w) * 90, y: o.y + Math.sin(w) * 90 }); befehl("rueckzug", ids); spiel.auswahl = []; klang("ja_soldat"); melde(T().rueckzug);
+});
+for (const k of document.querySelectorAll("[data-merk]")) k.addEventListener("click", () => { const i = Number(k.dataset.merk), l = meineGruppen(); l[i] = [...spiel.auswahl]; try { localStorage.setItem(gruppenName, JSON.stringify(gruppenMerk)); } catch {} klang("fertig"); melde(T().gruppeGemerkt(i + 1)); });
+// Kleine Zeichen am Rand: nur da, wenn etwas zu tun ist. Antippen springt hin oder öffnet gleich das richtige Menü.
+let zeichenUhr = 0, zeichenOrte = {}, zeichenNr = 0;
+function zeigeZeichen() {
+  if (performance.now() - zeichenUhr < 250) return; zeichenUhr = performance.now();
+  const ich = spiel.seiten[DU], an = !spiel.ende && spiel.lehrgang === null && !ich.raus, mein = spiel.gebaeude.filter(g => g.seite === DU), reich = STOFFE.filter(st => ich.zeitalter >= STOFF_AB[st]).filter(st => ich[st] >= 700 + 500 * ich.zeitalter).length;
+  const o = zeichenOrte = an ? {
+    alarm: spiel.zeit - spiel.alarm < 8 && spiel.alarmOrt ? [spiel.alarmOrt] : [], aufstieg: kannAufsteigen(DU) ? gebaeude(DU, "zentrum") : [],
+    platz: platz(DU) < LEUTE_MAX && belegt(DU) >= platz(DU) && !mein.some(g => g.typ === "haus" && g.bau > 0) ? gebaeude(DU, "zentrum") : [], vorrat: reich > 1 && !kannAufsteigen(DU) && !ich.aufstieg ? gebaeude(DU, "zentrum") : [],
+    bau: mein.filter(g => g.bau > 0 && !spiel.leute.some(p => p.aufgabe === "bauen" && p.baustelle === g.id)), kaputt: mein.filter(g => !g.bau && g.leben < vollesLeben(g) * .75 && !spiel.leute.some(p => p.aufgabe === "bauen" && p.baustelle === g.id)),
+  } : {};
+  for (const k of ["alarm", "aufstieg", "platz", "vorrat", "bau", "kaputt"]) { const e = $("z_" + k); e.hidden = !o[k]?.length || !!schub; e.setAttribute("aria-label", T().zeichen[k]); }
+}
+for (const k of ["alarm", "aufstieg", "platz", "vorrat", "bau", "kaputt"]) $("z_" + k).addEventListener("click", () => {
+  const l = zeichenOrte[k] || [], ort = l[zeichenNr++ % Math.max(1, l.length)]; if (!ort) return; klang("klick"); melde(T().zeichen[k]);
+  if (k === "aufstieg") { spiel.auswahl = []; return oeffneHaus(ort); }
+  if (k === "platz") { spiel.auswahl = []; bauReiter = "dorf"; if (schub !== "Bauen") zeigeSchub("Bauen"); return; }
+  if (k === "vorrat") { if (schub !== "Leute") zeigeSchub("Leute"); return; }
+  fliege(ort);
+  if (k === "bau" || k === "kaputt") { const wer = helferFuer(ort, 2); if (wer.length) { befehl("bauen", wer, [ort.id]); melde(k === "bau" ? T().kommen(wer.length) : T().repariert); } }
+});
+// Nach dem Platzieren kommen von selbst Leute: die ausgewählten, sonst freie, sonst der nächste Sammler (er geht danach zurück an seine Arbeit)
+function helferFuer(ort, zahl) {
+  const alle = einheiten(DU, "bewohner").filter(p => !p.drin && p.aufgabe !== "bauen" && p.aufgabe !== "fliehen").sort((a, b) => abstand(a, ort) - abstand(b, ort)), frei = alle.filter(istFrei);
+  return (frei.length ? frei.slice(0, zahl) : alle.slice(0, 1)).map(p => p.id);
+}
+let bauRufe = [];
+const letzteId = () => spiel.nummer;
+const rufeBauer = (typ, ort, ab = -1) => { if (spiel.lehrgang === null) bauRufe.push({ typ, ort, ab, bis: performance.now() + 6000, wer: gewaehlte().filter(p => p.typ === "bewohner").map(p => p.id) }); };
+function schickeBauer() {
+  if (!bauRufe.length) return;
+  bauRufe = bauRufe.filter(r => {
+    const neu = spiel.gebaeude.filter(g => g.seite === DU && g.bau > 0 && g.id > r.ab && (r.typ === "mauer" ? istWall(g) : g.typ === r.typ && Math.hypot(g.x - r.ort.x, g.y - r.ort.y) < 3)); if (!neu.length) return performance.now() < r.bis;
+    const da = r.wer.filter(id => finde(id)), wer = da.length ? da.filter(id => finde(id).aufgabe !== "bauen") : helferFuer(r.ort, r.typ === "mauer" ? 4 : 2);   // wer schon baut, geht danach von selbst weiter
+    if (wer.length) { befehl("bauen", wer, neu.slice(0, 400).map(g => g.id)); melde(T().kommen(wer.length), r.ort); } return false;
+  });
+}
 $("sammelpunkt").addEventListener("click", () => { klang("klick"); if (spiel.seiten[DU].sammel) return befehl("sammel", null); sammelWahl = true; spiel.auswahl = []; zeigeSchub(null); });
 // Drei eigene Gruppen: Ist jemand ausgewählt, merken sich die Knöpfe die Auswahl. Sonst wählen sie die Gruppe aus.
 let gruppenMerk = { runde: 0, listen: [[], [], []] };
@@ -2241,32 +2361,40 @@ function meineGruppen() {
   return gruppenMerk.listen;
 }
 [1, 2, 3].forEach((nr, i) => $("gruppe" + nr).addEventListener("click", () => {
-  const l = meineGruppen(); if (spiel.auswahl.length) { l[i] = [...spiel.auswahl]; try { localStorage.setItem(gruppenName, JSON.stringify(gruppenMerk)); } catch {} klang("fertig"); spiel.auswahl = []; return melde(T().gruppeGemerkt(nr)); }
+  const l = meineGruppen();
   spiel.auswahl = l[i].filter(id => finde(id)); klang("waehlen_soldat");
 }));
 function zeigeGruppen() {
-  const l = meineGruppen(), wahl = spiel.auswahl.length > 0;
-  l.forEach((ids, i) => { const n = ids.filter(id => finde(id)).length, k = $("gruppe" + (i + 1)); k.hidden = !wahl && !n || !!spiel.ende || !!schub || spiel.lehrgang !== null; setze(k, wahl ? T().merke(i + 1) : T().gruppeNr(i + 1, n)); k.classList.toggle("merken", wahl); });
+  meineGruppen().forEach((ids, i) => { const n = ids.filter(id => finde(id)).length, k = $("gruppe" + (i + 1)), text = `${i + 1}<b class="zahl">${n}</b>`; k.hidden = !n || !!spiel.ende || !!schub || spiel.lehrgang !== null; k.setAttribute("aria-label", T().gruppeNr(i + 1, n)); if (k.dataset.jetzt !== text) { k.dataset.jetzt = text; k.innerHTML = text; } });
 }
 // Aufklappbare Menüs: Es ist immer höchstens eines offen
 let schub = null, menueAn = true;
 function zeigeSchub(name) {
   schub = schub === name ? null : name;
   for (const n of ["Leute", "Bauen"]) { $("schub" + n).hidden = schub !== n; $("reiter" + n).setAttribute("aria-expanded", String(schub === n)); }
-  $("schubHaus").hidden = schub !== "Haus";
+  $("schubHaus").hidden = schub !== "Haus"; $("schubArmee").hidden = schub !== "Armee";
+}
+// Reiter in den Menüs. Solange wenig zur Wahl steht (Steinzeit), gibt es keine: Das spart einen Tipp.
+const REITER = { Bauen: { dorf: ["haus", "markt", "hafen", "wunder"], rohstoffe: ["lager", "muehle", "feld", "steinlager", "eisenlager"], militaer: ["kaserne", "turm", "stall", "schmiede", "mauer", "werkstatt", "burg"] }, Leute: { kaempfer: ["bewohner", "soldat", "bogen", "lanze", "reiter", "waldlaeufer", "axtmann", "reitschuetze", "buechse", "ramme", "kanone"], dorf: ["bewohner", "heiler", "karren", "fischer", "kriegsboot"] } };
+let bauReiter = "dorf", leuteReiter = "kaempfer";
+const mitReitern = () => spiel.seiten[DU].zeitalter > 1, imReiter = was => !mitReitern() || REITER[schub][schub === "Bauen" ? bauReiter : leuteReiter].includes(was);
+function zeigeReiter() {
+  const feld = $("karteien"), an = (schub === "Bauen" || schub === "Leute") && mitReitern() && !zieht; feld.hidden = !an; if (!an) return; const jetzt = schub === "Bauen" ? bauReiter : leuteReiter, name = schub + sprache;
+  if (feld.dataset.fuer !== name) { feld.dataset.fuer = name; feld.replaceChildren(...Object.keys(REITER[schub]).map(r => { const k = document.createElement("button"); k.dataset.r = r; k.textContent = T().karteien[r]; k.addEventListener("click", () => { klang("klick"); if (schub === "Bauen") bauReiter = r; else leuteReiter = r; }); return k; })); }
+  for (const k of feld.children) k.setAttribute("aria-pressed", String(k.dataset.r === jetzt));
 }
 $("reiterLeute").addEventListener("click", () => sammelWahl = false);
 $("reiterLeute").addEventListener("click", () => zeigeSchub("Leute"));
 $("reiterBauen").addEventListener("click", () => zeigeSchub("Bauen"));
 $("mehrInfo").addEventListener("click", () => { $("info").hidden = !$("info").hidden; $("mehrInfo").setAttribute("aria-expanded", String(!$("info").hidden)); });
-$("menueWeg").addEventListener("click", () => { menueAn = !menueAn; document.body.classList.toggle("frei", !menueAn); $("menueWeg").setAttribute("aria-pressed", String(!menueAn)); });
+for (const k of ["menueWeg", "menueAus"]) $(k).addEventListener("click", () => { menueAn = !menueAn; document.body.classList.toggle("frei", !menueAn); $("menueWeg").hidden = menueAn; $("info").hidden = true; $("mehrInfo").setAttribute("aria-expanded", "false"); });
 const knopfFuer = was => $(was === "reiter" || was === "markt" ? was + "_" : was);   // diese zwei Namen sind schon vergeben
 // Jeder Kauf-Knopf bekommt ein kleines Bild vom Modell. Es passt zum eigenen Zeitalter und wird erst gemalt, wenn man es braucht.
 function bildFeld(typ) { const c = document.createElement("canvas"); c.className = "bild"; c.width = 150; c.height = 120; c.dataset.typ = typ; return c; }
 const knopfBilder = new Map();
 function malKnopfbilder() {
-  if (!schub) return; let neu = 0; const z = spiel.seiten[DU].zeitalter;
-  for (const c of $("schub" + schub).querySelectorAll(".bild")) {
+  let neu = 0; const z = spiel.seiten[DU].zeitalter;
+  for (const c of schub ? $("schub" + schub).querySelectorAll(".bild") : $("wahlLeiste").hidden ? [] : $("wahlArten").querySelectorAll(".bild")) {
     if (c.closest("[hidden]")) continue; const typ = c.dataset.typ, name = [typ, Math.max(z, AB_ZEITALTER[typ] || 1), EINHEIT[typ] ? stufeVon(DU, EINHEIT[typ].linie) : 0, DU].join("_"); if (c.dataset.jetzt === name) continue;
     if (!knopfBilder.has(name)) { if (neu++ > 1) continue; knopfBilder.set(name, fotografiere(typ, Math.max(z, AB_ZEITALTER[typ] || 1))); }
     const s = c.getContext("2d"); s.clearRect(0, 0, c.width, c.height); s.drawImage(knopfBilder.get(name), 0, 0, c.width, c.height); c.dataset.jetzt = name;
@@ -2297,8 +2425,8 @@ const baustelleVon = typ => alleGebaeude(DU, typ)[0];
 const naheQuelle = (art, was = () => true) => naechstes(ORT[DU], spiel.quellen.filter(q => q.art === art && q.rest > 0 && was(q)));
 const LEHRGANG = [
   { text: "schieben", fertig: l => Math.hypot(sicht.x - l.x, sicht.y - l.y) > 90 },
-  { text: "zoomen", fertig: l => Math.abs(Math.log(sicht.weite / l.weite)) > .2, knopf: () => "naeher" },
-  { text: "drehen", fertig: l => Math.abs(sicht.dreh - l.dreh) + Math.abs(sicht.kippen - l.kippen) > .15, knopf: () => "drehen" },
+  { text: "zoomen", fertig: l => Math.abs(Math.log(sicht.weite / l.weite)) > .2 },
+  { text: "drehen", fertig: l => Math.abs(sicht.dreh - l.dreh) + Math.abs(sicht.kippen - l.kippen) > .15 },
   { text: "waehlen", fertig: () => spiel.auswahl.length > 0, zeig: () => einheiten(DU, "bewohner")[0] },
   { text: "holz", fertig: () => einheiten(DU, "bewohner").some(p => p.quelle >= 0 && spiel.quellen[p.quelle].art === "holz"), zeig: () => spiel.auswahl.length ? naheQuelle("holz") : einheiten(DU, "bewohner")[0] },
   { text: "freie", fertig: () => einheiten(DU, "bewohner").filter(p => p.quelle >= 0 && spiel.quellen[p.quelle].art === "holz").length >= 2, knopf: () => spiel.auswahl.length ? null : "freie", zeig: () => spiel.auswahl.length ? naheQuelle("holz") : null },
@@ -2320,10 +2448,10 @@ const LEHRGANG = [
 ];
 let lehrStand = null, zeigePfeil = null;   // Merkt sich, wie es am Anfang des Schritts aussah
 function starteLehrgang() { neuesSpiel("leicht"); spiel.sprache = sprache; spiel.lehrgang = 0; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); spiel.laeuft = rundeOffen = true; lehrStand = null; sicht.weite = 360; sicht.dreh = sicht.kippen = 0; zeige(ORT[DU]); zeigeSchub(null); zeigeSeite(null); }
-function beendeLehrgang() { neuesSpiel("leicht"); rundeOffen = false; spiel.sprache = sprache; lehrStand = null; zeigeSeite("seiteStufe"); }
+function beendeLehrgang() { neuesSpiel("leicht"); rundeOffen = false; spiel.sprache = sprache; lehrStand = null; zeigeSeite("seiteStart"); }
 function fuehreLehrgang() {
   const aktiv = spiel.lehrgang !== null;
-  $("lehrgang").hidden = !aktiv; $("hinweis").hidden = aktiv && performance.now() >= meldungBis;
+  $("lehrgang").hidden = !aktiv; $("hinweis").hidden = aktiv && performance.now() >= meldungBis || !hinweis()[0] || !!schub && performance.now() >= meldungBis;
   document.querySelectorAll(".zeig").forEach(k => k.classList.remove("zeig")); zeigePfeil = null;
   if (!aktiv) return;
   let s = LEHRGANG[spiel.lehrgang];
@@ -2348,9 +2476,9 @@ $("lehrWeiter").addEventListener("click", () => { spiel.lehrgang = Math.min(LEHR
 let rundeOffen = false;   // läuft gerade eine Runde, zu der man aus dem Menü zurück kann?
 function zeigeSeite(name) {   // "seiteSprache", "seiteAnleitung", "seiteStufe" oder null
   $("wahl").hidden = !name;
-  for (const seite of ["seiteSprache", "seiteAnleitung", "seiteStufe", "seiteFreunde", "seiteRaum"]) $(seite).hidden = seite !== name;
-  if (name === "seiteStufe" || name === "seiteRaum") $(name).append($("mehr"));
-  $("weiter").hidden = !rundeOffen || !!spiel.ende;
+  for (const seite of ["seiteSprache", "seiteAnleitung", "seiteStart", "seiteStufe", "seiteFreunde", "seiteRaum"]) $(seite).hidden = seite !== name;
+  if (name === "seiteStart" || name === "seiteRaum") $(name).append($("mehr"));
+  $("weiter").hidden = !rundeOffen || !!spiel.ende; $("schnell").hidden = !$("weiter").hidden;   // Schnellstart würde die laufende Runde beenden
   $("wahl").scrollTop = 0;
 }
 function setzeSprache(neu) {
@@ -2367,10 +2495,11 @@ function setzeSprache(neu) {
   });
 }
 for (const neu of Object.keys(TEXTE)) $(neu).addEventListener("click", () => { setzeSprache(neu); try { localStorage.setItem("holzdorf-sprache", neu); } catch {} zeigeSeite("seiteAnleitung"); });
-$("verstanden").addEventListener("click", () => { if (netz) return zeigeSeite("seiteRaum"); if (eingeladen) { eingeladen = false; return zeigeSeite("seiteFreunde"); } zeigeSeite("seiteStufe"); });
+$("verstanden").addEventListener("click", () => { if (netz) return zeigeSeite("seiteRaum"); if (eingeladen) { eingeladen = false; return zeigeSeite("seiteFreunde"); } zeigeSeite("seiteStart"); });
 $("zurAnleitung").addEventListener("click", () => zeigeSeite("seiteAnleitung"));
 $("zurSprache").addEventListener("click", () => zeigeSeite("seiteSprache"));
-$("neu").addEventListener("click", () => zeigeSeite(netz ? "seiteRaum" : "seiteStufe"));
+$("neu").addEventListener("click", () => zeigeSeite(netz ? "seiteRaum" : "seiteStart"));
+$("allein").addEventListener("click", () => zeigeSeite("seiteStufe")); $("stufeZurueck").addEventListener("click", () => zeigeSeite("seiteStart")); $("schnell").addEventListener("click", () => starteAllein());
 $("weiter").addEventListener("click", () => zeigeSeite(null));
 // Rundeneinstellung: Schwierigkeit, Gegner und Karte. Die Karte folgt dem Vorschlag, bis man selbst eine wählt.
 const wunsch = { stufe: "leicht", gegner: 1, karte: "klein", selbst: false, land: "wiese", volk: "wald" };
@@ -2382,7 +2511,7 @@ function zeigeWunsch() {
   for (let n = 1; n <= MAX_GEGNER; n++) $("gegner" + n).setAttribute("aria-pressed", String(wunsch.gegner === n));
   for (const k of Object.keys(KARTEN)) { const b = $("karte_" + k); b.setAttribute("aria-pressed", String(wunsch.karte === k)); b.classList.toggle("tipp", k === vorschlag()); b.querySelector("span").textContent = t.karten[k]; b.querySelector("small").textContent = k === vorschlag() ? t.vorschlag : t.fuerGegner(KARTEN[k].fuer); }
   for (const [was, liste] of [["land", LAND], ["volk", VOLK]]) for (const k of Object.keys(liste)) { const b = $(was + "_" + k); b.setAttribute("aria-pressed", String(wunsch[was] === k)); b.textContent = t[was][k]; }
-  $("volkText").textContent = t.volkText[wunsch.volk];
+  $("volkText").textContent = t.volkText[wunsch.volk]; $("schnellText").textContent = [t.stufen[wunsch.stufe], t.gegnerZahl(wunsch.gegner), t.land[wunsch.land], t.volk[wunsch.volk]].join(" · ");
   $("stufeText").textContent = t.stufeText[wunsch.stufe];
   const d = Object.keys(KARTEN).indexOf(wunsch.karte) + 1 - wunsch.gegner; $("karteText").textContent = d === 0 ? t.passt : d > 0 ? t.weit : t.eng;
 }
@@ -4103,21 +4232,11 @@ function hinweis() {
   if (spiel.bauen) return [vorschau && !warSchonDa(vorschau) ? t.unerforscht : vorschau && !vorschau.frei ? spiel.bauen === "hafen" ? t.nurUfer : t.keinPlatz : t.baue[spiel.bauen], []];
   if (rahmenAn) return [t.zieheRahmen, []];
   if (sammelWahl) return [t.sammelWo, []];
-  const wahl = spiel.leute.filter(p => spiel.auswahl.includes(p.id)), kaempfer = wahl.filter(istKaempfer).length;
-  if (wahl.length) return [t.ausgewaehlt(wahl.length - kaempfer, kaempfer), wahl];
-  if (spiel.zeit - spiel.alarm < 5) return [t.alarm, spiel.alarmOrt ? [spiel.alarmOrt] : []];
+  if (spiel.auswahl.length) return [t.tippeZiel, []];
   const versteckt = meine.filter(p => p.aufgabe === "fliehen" && !p.freiwillig);
   if (versteckt.length) return [t.verstecktHinweis(versteckt.length), versteckt];
-  const leer = spiel.gebaeude.filter(g => g.seite === DU && g.bau > 0 && !spiel.leute.some(p => p.aufgabe === "bauen" && p.baustelle === g.id));
-  if (leer.length) return [t.baustelleWartet, leer];
-  const wartend = platz(DU) < LEUTE_MAX && belegt(DU) >= platz(DU) && spiel.gebaeude.filter(g => g.seite === DU && wartetAufPlatz(g)); if (wartend && wartend.length) return [t.wartetPlatz, wartend];
-  const frei = meine.filter(p => p.aufgabe === "warten");
-  if (frei.length) return [t.warten(frei.length), frei];
-  if (kannAufsteigen(DU)) return [t.aufstiegMoeglich, gebaeude(DU, "zentrum")];
-  const kaputt = spiel.gebaeude.filter(g => g.seite === DU && !g.bau && g.leben < vollesLeben(g) * .75);
-  if (kaputt.length) return [t.kaputt, kaputt];
-  if (!einheiten(DU, "kampf").length) return [t.alleArbeiten, []];
-  const feind = naechstes(ORT[DU], [...spiel.leute.filter(p => !p.drin && sieht(p)), ...bekannteHaeuser()].filter(istFeind)); return feind ? [t.greifAn, [feind]] : [t.erkunde, []];
+  if (spiel.zeit < 240 && spiel.stufe === "leicht" && !spiel.netz) { const frei = meine.filter(p => p.aufgabe === "warten"); if (frei.length) return [t.warten(frei.length), frei]; }   // Starthilfe für Anfänger, danach reichen die Zeichen am Rand
+  return ["", []];
 }
 // Antippen springt hin. Gibt es mehrere Stellen, kommt bei jedem Antippen die nächste.
 let hinweisOrte = [], sprungNr = 0, sprungText = "";
@@ -4222,15 +4341,16 @@ function zeichne() {
   setze($("stein"), String(ich.stein)); $("steinFeld").hidden = ich.zeitalter < STEIN_AB;
   setze($("eisen"), String(ich.eisen)); $("eisenFeld").hidden = ich.zeitalter < EISEN_AB; $("zeitFeld").hidden = ich.zeitalter >= EISEN_AB && schirm.b < 520;
   const dauer = alsUhr(Math.floor(spiel.zeit)); setze($("zeit"), dauer); setze($("zeitInfo"), dauer);
-  $("rahmen").setAttribute("aria-pressed", String(rahmenAn));
   // Auswahlknöpfe mit Anzahl. Nahkämpfer und Schützen einzeln nur, wenn es beide gibt.
-  const zahlen = GRUPPEN.map(([, name]) => gruppe(DU, name).length), alle = zahlen.reduce((a, b) => a + b, 0), arten = zahlen.filter(Boolean).length;
-  for (const [knopf, name, zahl, da] of [["alleSoldaten", "soldaten", alle, true], ...GRUPPEN.map(([knopf, , name], i) => [knopf, name, zahlen[i], arten > 1]),
-    ["freie", "frei", einheiten(DU, "bewohner").filter(istFrei).length, true], ...[["alleHolz", "holz"], ["alleNahrung", "nahrung"], ["alleStein", "stein"], ["alleEisen", "eisen"]].map(([k, s]) => [k, s, sammlerVon(s).length, true])]) {
-    $(knopf).hidden = !zahl || !da || !!spiel.ende || !!schub && knopf !== "alleSoldaten" && knopf !== "freie"; setze($(knopf), `${T()[name]} ${zahl}`);
+  const zahlen = GRUPPEN.map(([, name]) => gruppe(DU, name).length), alle = zahlen.reduce((a, b) => a + b, 0);
+  for (const [knopf, name, zahl, da] of [...GRUPPEN.map(([knopf, , name], i) => [knopf, name, zahlen[i], true]), ...[["alleHolz", "holz"], ["alleNahrung", "nahrung"], ["alleStein", "stein"], ["alleEisen", "eisen"]].map(([k, s]) => [k, s, sammlerVon(s).length, true])]) {
+    $(knopf).hidden = !zahl || !da || !!spiel.ende; if (schub === "Armee") setze($(knopf), `${T()[name]} ${zahl}`);
   }
+  setze($("alleSoldaten").querySelector("span"), alle ? `${T().soldaten} ${alle}` : T().soldaten);
+  const freie = einheiten(DU, "bewohner").filter(istFrei).length; $("freie").hidden = !freie || !!spiel.ende || !!schub; setze($("freie").querySelector(".zahl"), String(freie));
+  schickeBauer(); zeigeWahl(); zeigeZeichen(); zeigeReiter();
   zeigeHaus(); zeigeUhren(); zeigeGruppen(); malKnopfbilder(); zeigeEnde();
-  $("aufheben").hidden = !spiel.auswahl.length; $("mauerLeiste").hidden = !spiel.bauen; $("mauerZurueck").hidden = spiel.bauen !== "mauer"; $("reiter").hidden = !!spiel.bauen && !ziehOrt || !!spiel.seiten[DU].raus;
+  $("mauerLeiste").hidden = !spiel.bauen; $("mauerZurueck").hidden = spiel.bauen !== "mauer"; $("reiter").hidden = !!spiel.bauen && !ziehOrt || !!spiel.seiten[DU].raus || !$("wahlLeiste").hidden; $("aufstieg").classList.toggle("wichtig", !$("aufstieg").disabled);
   if (spiel.bauen) setze($("mauerBauen").querySelector("span"), spiel.bauen === "mauer" ? T().mauerBauen : T().hausBauen);
   if (spiel.bauen && vorschau) { if (performance.now() - mauerGeplant > 400) { mauerGeplant = performance.now(); vorschau.frei = istPlatzFrei(vorschau, spiel.bauen) && warSchonDa(vorschau); } $("mauerBauen").disabled = !vorschau.frei || !kannKaufen(DU, spiel.bauen); zeigeKlein($("mauerBauen"), preisBild(preisVon(DU, spiel.bauen))); }
   if (spiel.bauen === "mauer") { $("mauerZurueck").disabled = !mauerPunkte.length; $("mauerBauen").disabled = !mauerPlan?.preis || ich[mauerPlan.stoff] < mauerPlan.preis; zeigeKlein($("mauerBauen"), mauerPlan?.preis ? preisBild({ [mauerPlan.stoff]: mauerPlan.preis }) : "&nbsp;"); }
@@ -4254,19 +4374,19 @@ const amEnde = er.zeitalter >= LETZTES_ZEITALTER, g = amEnde && alleGebaeude(sei
     setze(zeile.querySelector("em"), er.raus ? T().besiegt : g && !g.bau ? alsUhr(wunderRest(g)) : g ? T().imBau(prozent) : amEnde ? `${T().wunderKurz} ${prozent} %` : T().zeitalterKurz(er.zeitalter));
   });
   setze($("infoStufe"), T().volk[ich.volk] + " · " + T().runde(ich.zeitalter, T().stufen[spiel.stufe], T().karten[spiel.karte]));
-  let sicht_ = 0;   // wie viele Knöpfe zu sehen sind. Ab sechs gibt es zwei Reihen
+  let sicht_ = 0;   // wie viele Knöpfe zu sehen sind, davon hängt die Zahl der Spalten ab
   if (schub === "Leute") for (const was of LEUTE) {
-    const k = knopfFuer(was), e = EINHEIT[was], n = inAusbildung(DU, was); k.hidden = ich.zeitalter + 1 < e.ab || !!e.volk && e.volk !== ich.volk; if (k.hidden) continue; k.style.order = ich.zeitalter < e.ab ? 1 : 0; sicht_++;
+    const k = knopfFuer(was), e = EINHEIT[was], n = inAusbildung(DU, was); k.hidden = !imReiter(was) || ich.zeitalter + (ich.zeitalter > 1 ? 1 : 0) < e.ab || !!e.volk && e.volk !== ich.volk; if (k.hidden) continue; k.style.order = ich.zeitalter < e.ab ? 1 : 0; sicht_++;
     setze(k.querySelector("span"), nameVon(was));
     zeigeKlein(k, ich.zeitalter < e.ab ? T().abZeitalter(e.ab) : !gebaeude(DU, e.ort).length ? T().brauchtBau(T()[e.ort]) : belegt(DU) + inAusbildung(DU) >= LEUTE_MAX ? T().leuteVoll : !freieSchlange(DU, was) ? T().volleSchlange : preisBild(e.preis));
     const z = k.querySelector(".zahl"); z.hidden = !n; setze(z, String(n)); let weit = 0; for (const g of spiel.gebaeude) if (g.seite === DU && g.schlange?.[0] === was) weit = Math.max(weit, g.fort / e.zeit); k.querySelector(".laden").style.width = Math.min(100, weit * 100) + "%"; k.disabled = !kannKaufen(DU, was);
   }
   if (schub === "Bauen") for (const was of BAUBAR) {
-    const k = knopfFuer(was), baut = spiel.bauen === was, ab = AB_ZEITALTER[was] || 1; k.hidden = ich.zeitalter + 1 < ab; if (k.hidden) continue; k.style.order = ich.zeitalter < ab ? 1 : 0; sicht_++;
+    const k = knopfFuer(was), baut = spiel.bauen === was, ab = AB_ZEITALTER[was] || 1; k.hidden = !imReiter(was) || ich.zeitalter + (ich.zeitalter > 1 ? 1 : 0) < ab; if (k.hidden) continue; k.style.order = BAUBAR.indexOf(was) + (ich.zeitalter < ab ? 50 : 0); sicht_++;
     zeigeKlein(k, baut ? T().abbrechen : (was === "burg" || was === "wunder") && alleGebaeude(DU, was).length ? (gebaeude(DU, was).length ? T().steht : T().wirdGebaut) : ich.zeitalter < ab ? T().abZeitalter(ab) : preisBild(preisVon(DU, was)));
     k.setAttribute("aria-pressed", String(baut)); k.disabled = !baut && !kannKaufen(DU, was);
   }
-  if (schub === "Leute" || schub === "Bauen") $("schub" + schub).classList.toggle("hoch", sicht_ > Math.max(4, (schirm.b - 26) / 84 | 0));
+  if (schub === "Leute" || schub === "Bauen") $("schub" + schub).style.setProperty("--n", sicht_ <= 5 ? Math.max(4, sicht_) : sicht_ <= 8 ? 4 : 5);
   const [text, orte] = hinweis();
   setze($("hinweis"), text); hinweisOrte = orte; $("hinweis").classList.toggle("springt", orte.length > 0);
 }
@@ -4820,7 +4940,7 @@ let eingeladen = false, raumFehler = "", verlassenFrage = 0, raumBild = "";
 const imKlaude = () => typeof Peer === "undefined" || !!window.claude;
 $("mitFreunden").addEventListener("click", () => { raumFehler = ""; zeigeSeite("seiteFreunde"); });
 $("raumFort").addEventListener("click", setzeFort);
-$("freundeZurueck").addEventListener("click", () => zeigeSeite("seiteStufe"));
+$("freundeZurueck").addEventListener("click", () => zeigeSeite("seiteStart"));
 $("raumNeu").addEventListener("click", () => { raumFehler = ""; merkeName(); neuerRaum(); teileRaum(); });
 $("raumRein").addEventListener("click", () => { raumFehler = ""; merkeName(); trittBei($("raumCode").value); });
 $("raumCode").addEventListener("keydown", e => { if (e.key === "Enter") $("raumRein").click(); });
@@ -4881,7 +5001,7 @@ function start(alt) {
   setzeSprache(spiel.sprache || "de");
   rundeOffen = spiel.laeuft;
   if ((eingeladen || gemerkterRaum()) && TEXTE[gemerkteSprache]) setzeSprache(gemerkteSprache);
-  zeigeSeite(eingeladen ? (TEXTE[gemerkteSprache] ? "seiteFreunde" : "seiteSprache") : vomGeraet ? "seiteStufe" : spiel.laeuft ? null : "seiteSprache");   // gespeicherte Runde: "Weiterspielen" steht oben
+  zeigeSeite(eingeladen ? (TEXTE[gemerkteSprache] ? "seiteFreunde" : "seiteSprache") : vomGeraet ? "seiteStart" : spiel.laeuft ? null : "seiteSprache");   // gespeicherte Runde: "Weiterspielen" steht oben
   if (!richte3dEin()) { $("lade").textContent = T().kein3d; return; }
   maleBilder();
   $("lade").hidden = true;

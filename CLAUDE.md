@@ -66,6 +66,16 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Jeder Gegner ist pro Runde zufällig Angreifer oder Baumeister. `friede` und `spart` bei `STUFEN` regeln, ab wann er angreift und für Aufstieg und Weltwunder spart.
 - 1 bis 4 Gegner, die auch gegeneinander kämpfen. Jede Kartengröße ist mit jeder Gegnerzahl erlaubt.
 
+## Bedienung
+- Leitsatz: Nur zeigen, was gerade gebraucht wird, und kurze Wege. Vor jedem neuen Knopf prüfen, ob er in eine bestehende Leiste passt.
+- Unten ist immer eine Leiste: nichts gewählt = Bauen, Ausbilden, Armee (`#reiter`); Leute gewählt = `#wahlLeiste` (Bilder mit Anzahl und Leben, Bewohner direkt zu einem Rohstoff schicken, Rückzug, Merken); Gebäude = `#schubHaus`.
+- Links nur Zeichen, wenn etwas zu tun ist (`zeigeZeichen`), dazu freie Bewohner und gemerkte Gruppen. Langes Drücken auf „Armee“ oder „Frei“ zeigt alle Arten und den Rahmen (`#schubArmee`).
+- Ab dem 2. Zeitalter haben Bauen und Ausbilden Reiter (`REITER`), in der Steinzeit nicht. Neue Gebäude und Einheiten dort eintragen, sonst sind sie unsichtbar.
+- Nach dem Platzieren kommen von selbst Bauleute (`rufeBauer`, `schickeBauer`), nicht im Tutorial.
+- Farben: Orange nur für das Wichtigste (`.wichtig`), Rot nur für Gefahr (`.gefahr`), sonst dunkel. Aktiv gewählt = hell.
+- Keine Kameraknöpfe. Handy: zwei Finger. Computer: Mausrad und rechte Maustaste.
+- Startmenü: `seiteStart` (Schnellstart, Allein, Mit Freunden, Tutorial), dann erst die Einstellungen (`seiteStufe`).
+
 ## Bei jeder Änderung
 - Alle Texte auf Deutsch UND Polnisch pflegen (`TEXTE.de`, `TEXTE.pl`).
 - Anleitung und Tutorial anpassen, wenn sich Regeln ändern.

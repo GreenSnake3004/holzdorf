@@ -1,6 +1,6 @@
 # Holzdorf
 
-Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake3004.github.io/holzdorf/ (GitHub Pages, Zweig `main`; jeder Push auf `main` ist kurz danach für alle sichtbar). Es besteht aus vier Dateien, die nebeneinander liegen müssen: `index.html` (das Spiel), `figuren.js` (Körper, Kleidung und Bewegungen der Menschen), `tiere.js` (Pferd, Hirsch, Reh, Wolf) und `peerjs.min.js` (Verbindung zwischen Geräten, MIT-Lizenz, siehe `LIZENZEN.md`).
+Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake3004.github.io/holzdorf/ (GitHub Pages, Zweig `main`; jeder Push auf `main` ist kurz danach für alle sichtbar). Es besteht aus fünf Dateien, die nebeneinander liegen müssen: `index.html` (das Spiel), `figuren.js` (Körper, Kleidung und Bewegungen der Menschen), `tiere.js` (Pferd, Hirsch, Reh, Wolf), `fotos.js` (Oberflächen) und `peerjs.min.js` (Verbindung zwischen Geräten, MIT-Lizenz, siehe `LIZENZEN.md`).
 
 ## Zusammenarbeit
 - Der Besitzer programmiert nicht selbst. Er beschreibt, was er will, Claude setzt es um.
@@ -18,6 +18,9 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Die laufende Runde wird im Browser gespeichert (`holzdorf-spielstand`), das Tutorial nicht.
 - Zielgerät ist ein iPhone 16 Pro Max. Mehrere Dateien sind erlaubt.
 - Abschnitt 9b „Figuren“ zeigt die Menschen. Die Grafikkarte bewegt sie. `KLEIDUNG` und `ausruestung` legen fest, wer was trägt. Körper und Bewegungen stammen von Quaternius (CC0, frei nutzbar), Kleidung und Waffen sind selbst gebaut.
+- `fotos.js` nicht von Hand ändern: Oberflächen aus Fotos von Poly Haven (CC0), erzeugt mit `werkstatt/fotos.py`. Fehlt ein Foto, malt das Spiel die Oberfläche selbst. Der Boden mischt die Fotos in `mitFotoErde`.
+- Einstellung „Grafik: schön/flüssig“ (`stelleGrafik`, `luft.fein`). Teure neue Effekte nur bei „schön“.
+- Farben ruhig und natürlich halten, Unbekanntes ist bläulicher Nebel statt Schwarz.
 - `figuren.js` nicht von Hand ändern, sie wird erzeugt. Die Bauskripte liegen in `werkstatt/` (`figuren.py`, dann `ausgabe.py`), `tiere.py` und `ausgabe2.py` erzeugen `tiere.js`, `pferd.py` macht das Pferd. Die Pfade in den Skripten müssen angepasst werden. Die Ausgangsmodelle der Menschen (UAL1.glb, UAL2.glb, Mannequin_F.glb) liegen nicht dabei.
 - Modelle für die ersten zwei Zeitalter heißen `haus_1`, `haus_2` usw., ohne Zahl gelten sie ab dem dritten, `_4` gilt für das vierte. `tausch` am Baukasten ersetzt Materialien, zum Beispiel Holz durch Stein.
 - Spielregeln und Zeichnen sind getrennt: `schritt(sekunden)` rechnet ohne Bild. So lassen sich ganze Runden schnell simulieren.

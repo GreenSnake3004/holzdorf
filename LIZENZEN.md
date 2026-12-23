@@ -3,6 +3,7 @@
 - `figuren.js`, `tiere.js`: Körper, Bewegungen und Tiere von Quaternius (CC0)
 - `fotos.js`: Fotos von Poly Haven (https://polyhaven.com, CC0): forrest_ground_01, brown_mud_dry, leaves_forest_ground, coast_sand_01, rock_boulder_dry, castle_wall_slates, brown_planks_03, roof_slates_02, roof_09, thatch_roof_angled, bark_brown_02, white_plaster_rough_01
 - `peerjs.min.js`: PeerJS 1.5.5 (https://peerjs.com), MIT-Lizenz:
+Blätter und Zweige (ebenfalls Poly Haven, CC0): island_tree_01, fir_tree_01, fern_02.
 
 Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 

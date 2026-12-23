@@ -1,5 +1,5 @@
 # Macht aus Fotos von Poly Haven (polyhaven.com, CC0) die Datei fotos.js mit den Oberflächen des Spiels.
-# Aufruf: python3 -I fotos.py <Ordner mit den Fotos> <Zieldatei>. Erwartet <name>_d.jpg (Farbe) und <name>_n.jpg (Relief, nor_gl).
+# Aufruf: python3 -I fotos.py <Ordner mit den Fotos> <Zieldatei> <Ordner mit den Bildern aus zweige.py>. Erwartet <name>_d.jpg (Farbe) und <name>_n.jpg (Relief, nor_gl).
 import sys, os, io, json, base64
 import numpy as np
 from PIL import Image, ImageFilter
@@ -32,5 +32,7 @@ for n, (foto, ziel, bunt, kontrast, relief) in L.items():
     aus[n] = kodiere(Image.fromarray(np.clip(b, 0, 255).astype('uint8')), 76)
     if relief: aus[n + '_r'] = kodiere(Image.open(os.path.join(Q, foto + '_n.jpg')).convert('RGB').resize((512, 512), Image.LANCZOS), 74)
     print(n, len(aus[n]) // 1024, len(aus.get(n + '_r', '')) // 1024)
+for n in ('laub', 'birke', 'tanne', 'farn'):   # dichte Zweige mit durchsichtigem Rand, siehe zweige.py
+    b = io.BytesIO(); Image.open(os.path.join(sys.argv[3], n + '.png')).save(b, 'WEBP', quality=80, method=6, exact=True, alpha_quality=80); aus['blatt_' + n] = 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
 open(ZIEL, 'w').write('// Oberflächen aus Fotos von Poly Haven (CC0). Erzeugt mit werkstatt/fotos.py, nicht von Hand ändern.\nwindow.FOTOS = ' + json.dumps(aus) + ';\n')
 print('gesamt', os.path.getsize(ZIEL) // 1024, 'KB')

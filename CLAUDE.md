@@ -13,7 +13,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Namen und Kommentare im Code sind deutsch.
 - Der Code ist nummeriert: 1 Einstellungen, 1b Texte, danach Regeln, Gegner, Eingabe, Zeichnen, Töne.
 - Zahlen zum Ändern (Preise, Leben, Bauzeiten, Schwierigkeit) stehen ganz oben im Skript.
-- Der Spielstand `spiel` enthält nur einfache Daten. Ändert sich sein Aufbau, `version` erhöhen (jetzt 14). Zwischen zwei Versionen dürfen Spielstände verloren gehen, innerhalb einer Version nie.
+- Der Spielstand `spiel` enthält nur einfache Daten. Ändert sich sein Aufbau, `version` erhöhen (jetzt 15). Zwischen zwei Versionen dürfen Spielstände verloren gehen, innerhalb einer Version nie.
 - Abschnitt 9a „Stimmung“ enthält Himmel, Sonne, Wolkenschatten, Boden, Gras, Wasser und Bildfilter. Farben und Stärken stehen dort oben in `STIMMUNG`.
 - Die laufende Runde wird im Browser gespeichert (`holzdorf-spielstand`), das Tutorial nicht.
 - Zielgerät ist ein iPhone 16 Pro Max. Mehrere Dateien sind erlaubt.
@@ -41,7 +41,11 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Einheiten stehen in `EINHEIT`, Stärken und Schwächen in `VORTEIL`: Lanzen schlagen Reiter, Reiter schlagen Schützen, Schützen schlagen Nahkämpfer, Nahkämpfer schlagen Lanzen. Rammbock und Kanone sind für Gebäude.
 - Dorfbewohner greifen mit 50 % eines Nahkämpfers an und jagen mit 50 % eines Bogenschützen. Sie kämpfen nur auf Befehl, sonst fliehen sie.
 - Gebäude ab dem 2.: Steinlager, Stall, Schmiede (alle Waffen und Rüstungen), Mauer und Tor. Ab dem 3.: Eisenlager, Markt, Werkstatt, Burg.
-- Gebäude platzieren: Ein Finger schiebt immer die Karte, der gelbe Griff verschiebt das Gebäude, erst „Bauen“ setzt es.
+- Gebäude platzieren: Ein Finger schiebt immer die Karte, der gelbe Griff verschiebt das Gebäude, erst „Bauen“ setzt es. Danach bleibt die Vorschau offen, bis man „Abbrechen“ tippt (nicht bei Burg, Weltwunder und im Tutorial).
+- Ausbildung verteilt sich von selbst auf alle gleichen Gebäude, nach der kürzesten Restzeit. Ein leeres Gebäude hilft bei der längsten Schlange aus.
+- Türme kosten nur Holz. Ab dem 2. Zeitalter gibt es je Zeitalter eine Verbesserung für alle Türme (Leben, Schaden, Reichweite). Vom Zeitalter allein werden sie nicht stärker.
+- Kämpfer von Menschen laufen in Formation (`spiel.trupps`): Nahkampf vorn, Schützen dahinter, Reiter außen, Belagerung hinten, Tempo wie der Langsamste. Sie löst sich vor dem Kampf auf und stellt sich danach neu. Rückzug: jeder für sich. Computergegner laufen ohne Formation.
+- Sicht: schwarz = unbekannt, grau = war schon jemand da (Gebäude wie zuletzt gesehen), farbig = Einheit oder Gebäude in der Nähe. Verbündete teilen die Sicht, ein fertiges Weltwunder sehen alle. Nicht im Tutorial. Das ist nur Anzeige (`nebel`, nicht in `spiel`), jedes Gerät merkt es sich selbst. Computergegner kennen die ganze Karte. Alles, was Feinde zeigt oder hörbar macht, muss über `sieht`, `siehtHaus`, `siehtOrt` oder `bekannteHaeuser` gehen.
 - Mauern: Anfang und Ende antippen, gelbe Griffe verschieben, erst „Mauer bauen“ baut. Ein Finger schiebt dabei immer die Karte. Lange Mauern bekommen von selbst ein Tor. Ab dem 3. Zeitalter sind sie aus Stein.
 - Karte: Rehe und Hirsche zum Jagen, Wolfsrudel, alte Steinkreise (geben laufend Rohstoffe, wenn nur eigene Kämpfer darin stehen).
 - Verbesserungen (`VERBESSERUNG`) haben Stufen je Zeitalter. Kämpfer bekommen damit alle auf einmal neue Ausrüstung.
@@ -61,5 +65,6 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Vor dem Abschluss: Spiel starten, Fehlermeldungen prüfen, Tutorial einmal durchspielen.
 
 ## Später geplant
-- Boote, Nebel über der Karte.
+- Boote.
+- Computergegner, die die Karte selbst erkunden müssen.
 - Fällt der Gastgeber ganz weg, soll ein anderes Gerät die Runde übernehmen.

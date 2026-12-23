@@ -24,6 +24,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Laubkronen und Büsche: `laubwolke` setzt viele kleine Blattbüschel, die Grafikkarte dreht sie zur Kamera (`LAUBDREHUNG`, auch für den Schatten). Keine festen flachen Karten verwenden, die sieht man von der Seite.
 - Gras, Schilf, Blumen und Farn sind echte Halme (`halme`, nah feiner als fern), keine gekreuzten Bilder.
 - `kiste` rundet Kanten von selbst (`RUNDUNG` je Material, `rund: 0` schaltet es aus).
+- Wiese: `wuchs(x, y)` legt fest, wo goldenes Gras, trockener Boden, Klee und Blumen wachsen. `malWiesenkarte` färbt danach den Boden, `saeeGras` setzt die Pflanzen. Nur Anzeige, nie für Regeln nutzen.
 - Bäume: Zweigbilder aus Fotos (`blatt_…` in `fotos.js`, gebaut mit `werkstatt/zweige.py`), Formen in `karten` und `tannenaeste`.
 - Dorfleben (`DEKO`, Hühner, Laternen), Einstürze und Kamerafahrt sind nur Anzeige: nie in `spiel` speichern, nie in den Regeln benutzen.
 - Hinter dem Startmenü läuft ein Schaudorf (`baueKulisse`, `spiel.kulisse`). Es wird nie gespeichert.

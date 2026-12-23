@@ -45,7 +45,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Gebäude platzieren: Ein Finger schiebt immer die Karte, der gelbe Griff verschiebt das Gebäude, erst „Bauen“ setzt es. Danach bleibt die Vorschau offen, bis man „Abbrechen“ tippt (nicht bei Burg, Weltwunder und im Tutorial).
 - Ausbildung verteilt sich von selbst auf alle gleichen Gebäude, nach der kürzesten Restzeit. Ein leeres Gebäude hilft bei der längsten Schlange aus.
 - Türme kosten nur Holz. Ab dem 2. Zeitalter gibt es je Zeitalter eine Verbesserung für alle Türme (Leben, Schaden, Reichweite). Vom Zeitalter allein werden sie nicht stärker.
-- Kämpfer von Menschen laufen in Formation (`spiel.trupps`): Nahkampf vorn, Schützen dahinter, Reiter außen, Belagerung hinten, Tempo wie der Langsamste. Sie löst sich vor dem Kampf auf und stellt sich danach neu. Rückzug: jeder für sich. Computergegner laufen ohne Formation.
+- Kämpfer von Menschen laufen in Formation (`spiel.trupps`): Nahkampf vorn, Schützen dahinter, Reiter außen, Belagerung hinten, Tempo wie der Langsamste. Alle folgen der Spur eines gedachten Anführers (`marschPlatz`, `aufSpur`). An Seen und Toren wird die Truppe schmal, sie bleibt nie für Nachzügler stehen. Sie löst sich vor dem Kampf auf und stellt sich danach neu. Rückzug: jeder für sich. Computergegner laufen ohne Formation.
 - Sicht: schwarz = unbekannt, grau = war schon jemand da (Gebäude wie zuletzt gesehen), farbig = Einheit oder Gebäude in der Nähe. Verbündete teilen die Sicht, ein fertiges Weltwunder sehen alle. Nicht im Tutorial. Das ist nur Anzeige (`nebel`, nicht in `spiel`), jedes Gerät merkt es sich selbst. Alles, was Feinde zeigt oder hörbar macht, muss über `sieht`, `siehtHaus`, `siehtOrt` oder `bekannteHaeuser` gehen.
 - Computergegner erkunden selbst: Was sie kennen, steht in `spiel.seiten[i]` (`karte`, `dorf`, `sah`) und gehört zum Spielstand. Sie schicken Späher und greifen nur entdeckte Dörfer an (`schaueKi`, `kennt`, `erkunde`).
 - Drei Völker (`VOLK`): Waldvolk (Holz, Waldläufer), Bergvolk (Stein, Eisen, Gebäude, Axtkämpfer), Steppenvolk (Nahrung, berittener Schütze). Computergegner bekommen ein zufälliges.
@@ -68,10 +68,10 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 
 ## Bedienung
 - Leitsatz: Nur zeigen, was gerade gebraucht wird, und kurze Wege. Vor jedem neuen Knopf prüfen, ob er in eine bestehende Leiste passt.
-- Unten ist immer eine Leiste: nichts gewählt = Bauen, Ausbilden, Armee (`#reiter`); Leute gewählt = `#wahlLeiste` (Bilder mit Anzahl und Leben, Bewohner direkt zu einem Rohstoff schicken, Rückzug, Merken); Gebäude = `#schubHaus`.
-- Links nur Zeichen, wenn etwas zu tun ist (`zeigeZeichen`), dazu freie Bewohner und gemerkte Gruppen. Langes Drücken auf „Armee“ oder „Frei“ zeigt alle Arten und den Rahmen (`#schubArmee`).
+- Unten ist immer eine Leiste: nichts gewählt = Bauen, Ausbilden, Bewohner, Armee (`#reiter`); Leute gewählt = `#wahlLeiste` (Bilder mit Anzahl und Leben, Bewohner direkt zu einem Rohstoff schicken, Rückzug, Merken); Gebäude = `#schubHaus`.
+- Links nur Zeichen, wenn etwas zu tun ist (`zeigeZeichen`), dazu freie Bewohner und gemerkte Gruppen. „Bewohner“ zeigt Freie, jede Arbeit und den Rahmen (`#schubArmee`). Eine gemerkte Gruppe löst man auf, während sie gewählt ist.
 - Ab dem 2. Zeitalter haben Bauen und Ausbilden Reiter (`REITER`), in der Steinzeit nicht. Neue Gebäude und Einheiten dort eintragen, sonst sind sie unsichtbar.
-- Nach dem Platzieren kommen von selbst Bauleute (`rufeBauer`, `schickeBauer`), nicht im Tutorial.
+- Nach dem Platzieren kommen von selbst Bauleute (`rufeBauer`, `schickeBauer`), nicht im Tutorial. Lager, Mühle und Feld (`BAUSTOFF`) bauen nur Leute, die diesen Rohstoff schon sammeln, oder Freie, sonst niemand. Alles andere bauen die Nächsten. Danach geht jeder zurück an seine Arbeit.
 - Farben: Orange nur für das Wichtigste (`.wichtig`), Rot nur für Gefahr (`.gefahr`), sonst dunkel. Aktiv gewählt = hell.
 - Keine Kameraknöpfe. Handy: zwei Finger. Computer: Mausrad und rechte Maustaste.
 - Startmenü: `seiteStart` (Schnellstart, Allein, Mit Freunden, Tutorial), dann erst die Einstellungen (`seiteStufe`).

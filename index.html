@@ -297,9 +297,9 @@ const EINHEIT = {
   buechse:  { ort: "kaserne",   ab: 4, preis: { nahrung: 40, eisen: 25 },  zeit: 28, leben: 55,  schuss: 34, pause: 2.3, haus: 6, weit: 150, tempo: 1, gruppe: "fern", linie: "bogen" },
   kanone:   { ort: "werkstatt", ab: 4, preis: { holz: 120, eisen: 80 },    zeit: 40, leben: 130, schuss: 24, pause: 5, haus: 125, weit: 215, flaeche: 26, tempo: .5, gruppe: "belagerung", linie: "belagerung" },
   // Jedes Volk hat eine eigene Einheit, die nur es selbst ausbilden kann
-  waldlaeufer:  { ort: "kaserne", ab: 2, volk: "wald",   preis: { nahrung: 30, holz: 30 }, zeit: 20, leben: 42, schuss: 11, pause: 1.3, haus: 2, weit: 152, tempo: 1.25, gruppe: "fern", linie: "bogen" },
-  axtmann:      { ort: "kaserne", ab: 2, volk: "berg",   preis: { nahrung: 35, holz: 25 }, zeit: 20, leben: 78, schaden: 11, haus: 12, tempo: .95, gruppe: "nah", linie: "soldat" },
-  reitschuetze: { ort: "stall",   ab: 2, volk: "steppe", preis: { nahrung: 50, holz: 45 }, zeit: 26, leben: 66, schuss: 11, pause: 1.5, haus: 2, weit: 122, tempo: 1.6, gruppe: "reiter", linie: "reiter" },
+  waldlaeufer:  { ort: "kaserne", ab: 2, volk: "wald",   preis: { nahrung: 25, holz: 25 }, zeit: 20, leben: 48, schuss: 13, pause: 1.3, haus: 2, weit: 152, tempo: 1.25, gruppe: "fern", linie: "bogen" },
+  axtmann:      { ort: "kaserne", ab: 2, volk: "berg",   preis: { nahrung: 30, holz: 20 }, zeit: 20, leben: 90, schaden: 14, haus: 12, tempo: .95, gruppe: "nah", linie: "soldat" },
+  reitschuetze: { ort: "stall",   ab: 2, volk: "steppe", preis: { nahrung: 45, holz: 30 }, zeit: 26, leben: 80, schuss: 16, pause: 1.4, haus: 2, weit: 122, tempo: 1.6, gruppe: "reiter", linie: "reiter" },
   heiler:       { ort: "kaserne", ab: 2, preis: { nahrung: 45, holz: 10 }, zeit: 20, leben: 40, schaden: 0, haus: 0, tempo: 1, gruppe: "heiler", linie: "fleiss" },
   // Händler und Fischer arbeiten von selbst. Boote bleiben auf ihrem See.
   karren:       { ort: "markt", ab: 3, preis: { holz: 90, nahrung: 40 }, zeit: 25, leben: 60, schaden: 0, haus: 0, tempo: .85, linie: "fleiss" },
@@ -473,7 +473,8 @@ const TEXTE = {
     freie: "Freie wählen", schubLeute: "Ausbilden", schubBauen: "Bauen", kein3d: "Dieses Gerät kann die 3D-Grafik leider nicht anzeigen.",
     repariert: "Wird repariert. 10 Leben kosten 1 Holz.", kaputt: "Ein Gebäude ist beschädigt. Schick Bewohner hin, um es zu reparieren.",
     wirdGebaut: "im Bau", imBau: p => `im Bau: ${p} %`, gegnerBaut: wer => `${wer} baut ein Weltwunder! Finde und zerstöre es.`,
-     keinPlatz: "Hier ist kein Platz. Tippe auf eine freie Stelle.", keinHolz: "Dafür reichen die Rohstoffe nicht mehr.",
+     nurUfer: "Ein Hafen muss am Ufer eines Sees stehen.",
+    keinPlatz: "Hier ist kein Platz. Tippe auf eine freie Stelle.", keinHolz: "Dafür reichen die Rohstoffe nicht mehr.",
     ohneSoldaten: "Zum Angreifen brauchst du Soldaten.", angriff: "Angriff!", angriffFrueh: "Angriff! In der Steinzeit richten Kämpfer am Dorfzentrum wenig aus.", ohneMuehle: n => `Für Nahrung brauchst du zuerst eine Mühle (${n} Holz).`,
     feldVoll: "Auf diesem Feld arbeitet schon jemand.", niemand: "Niemand wartet. Tippe erst auf einen Bewohner, dann auf das Ziel.",
     titelAnleitung: "So wird gespielt",
@@ -582,7 +583,8 @@ const TEXTE = {
     freie: "Wybierz wolnych", schubLeute: "Szkolenie", schubBauen: "Budowa", kein3d: "To urządzenie nie obsługuje grafiki 3D.",
     repariert: "Trwa naprawa. 10 punktów życia kosztuje 1 drewno.", kaputt: "Budynek jest uszkodzony. Wyślij osadników, aby go naprawili.",
     wirdGebaut: "w budowie", imBau: p => `w budowie: ${p}%`, gegnerBaut: wer => `${wer} buduje cud świata! Znajdź go i zniszcz.`,
-     keinPlatz: "Tu nie ma miejsca. Dotknij wolnego miejsca.", keinHolz: "Masz za mało surowców.",
+     nurUfer: "Przystań musi stać na brzegu jeziora.",
+    keinPlatz: "Tu nie ma miejsca. Dotknij wolnego miejsca.", keinHolz: "Masz za mało surowców.",
     ohneSoldaten: "Do ataku potrzebujesz żołnierzy.", angriff: "Do ataku!", angriffFrueh: "Do ataku! W epoce kamienia wojownicy słabo niszczą centrum wioski.", ohneMuehle: n => `Aby zbierać żywność, zbuduj najpierw młyn (${n} drewna).`,
     feldVoll: "Na tym polu ktoś już pracuje.", niemand: "Nikt nie jest wolny. Dotknij najpierw osadnika, a potem celu.",
     titelAnleitung: "Jak grać",
@@ -2094,13 +2096,19 @@ $("mauerBauen").addEventListener("click", () => { if (spiel.bauen === "mauer") b
 $("mauerZurueck").addEventListener("click", () => { klang("klick"); mauerPunkte.pop(); planeVorschau(); });
 $("mauerWeg").addEventListener("click", () => starteBauen(null));
 // Gebäude: Ein Finger schiebt die Karte, der gelbe Griff verschiebt das Gebäude, erst der Knopf „Bauen“ setzt es.
-function setzeVorschau(punkt) { const ort = rueckeZurecht(punkt, spiel.bauen); vorschau = { x: ort.x, y: ort.y, frei: istPlatzFrei(ort, spiel.bauen) && warSchonDa(ort) }; }
+function setzeVorschau(punkt) { let ort = rueckeZurecht(punkt, spiel.bauen); if (spiel.bauen === "hafen" && !istPlatzFrei(ort, "hafen")) ort = amUfer(ort, 90) || ort;   // rastet am Ufer ein
+  vorschau = { x: ort.x, y: ort.y, frei: istPlatzFrei(ort, spiel.bauen) && warSchonDa(ort) }; }
 let ziehOrt = null;                      // Finger, der ein Gebäude direkt vom Knopf auf die Karte zieht
 function zieheVomKnopf(p) { ziehOrt = p; setzeVorschau(aufBoden(p.x, p.y - (p.finger ? 55 : 0))); }   // etwas höher, damit der Finger es nicht verdeckt
 const hausOrt = () => projiziere(vorschau.x, vorschau.y, hoehe(vorschau.x, vorschau.y)), hausRadius = () => GROESSE[spiel.bauen] * schirm.b / sicht.weite;
 function hausGriff() { const p = hausOrt(); return { da: p.da, x: p.x, y: p.y + Math.min(110, Math.max(30, hausRadius() * .8) + 22) }; }
 function hausBei(x, y) { const g = hausGriff(), m = hausOrt(); return g.da && (Math.hypot(g.x - x, g.y - y) <= GRIFF || Math.hypot(m.x - x, m.y - y) <= Math.max(26, Math.min(80, hausRadius() * .8))); }
-function starteBauen(was) { sammelWahl = false; spiel.bauen = was; mauerPunkte = []; mauerPlan = null; rahmenAn = false; if (was === "mauer") { vorschau = null; spiel.auswahl = []; return; } ziehOrt = null; if (was) setzeVorschau(aufBoden(schirm.b / 2, schirm.h * .45)); else vorschau = null; }
+function starteBauen(was) { sammelWahl = false; spiel.bauen = was; mauerPunkte = []; mauerPlan = null; rahmenAn = false; if (was === "mauer") { vorschau = null; spiel.auswahl = []; return; } ziehOrt = null; if (!was) { vorschau = null; return; } let ort = aufBoden(schirm.b / 2, schirm.h * .45);
+  if (was === "hafen") { const u = amUfer(ort, 700); if (u) { ort = u; zeige(u); } }   // gleich ans nächste bekannte Ufer
+  setzeVorschau(ort); }
+function amUfer(punkt, weit) {   // freie Stelle für einen Hafen am nächsten bekannten Ufer
+  const u = spiel.seen.map((_, i) => imSee(i, punkt, 0)).filter(o => abstand(o, punkt) < weit && warSchonDa(o)).sort((a, b) => abstand(a, punkt) - abstand(b, punkt)); for (const o of u) { const f = freieStelle(o, "hafen", 0, 170); if (f && warSchonDa(f)) return f; } return null;
+}
 function setzeBaustelle() {   // Knopf „Bauen“. Setzt nur die Baustelle, gebaut wird erst, wenn man Bewohner hinschickt.
   if (!spiel.bauen || !vorschau) return;
   vorschau.frei = istPlatzFrei(vorschau, spiel.bauen) && warSchonDa(vorschau); const ort = { x: vorschau.x, y: vorschau.y };
@@ -3279,7 +3287,7 @@ float f1=texture2D(rauschen,vec2(vOrt.x+vOrt.z,vOrt.y*2.2)/310.).r;vec3 fe=mix(v
 float ze=(r3-.5)*.42+(r2-.5)*.34+(r4-.5)*.16;
 gr=mix(gr,wa,smoothstep(.30,.95,bk.g+ze*.9)*.8);
 gr=mix(gr,sa,smoothstep(.30,.62,bk.b+ze*.7));
-if(schnee>.5)gr=mix(gr,vec3(.44,.53,.68)*(.86+.22*r3),smoothstep(.04,.34,.44+(r2-.5)*.34+(r3-.5)*.34-bk.r*.35)*.98);
+if(schnee>.5)gr=mix(gr,vec3(.45,.52,.72)*(.86+.22*r3),smoothstep(.04,.34,.44+(r2-.5)*.34+(r3-.5)*.34-bk.r*.35)*.98);
 gr=mix(gr,er,smoothstep(.36,.60,bk.r+ze-schnee*.07));
 gr=mix(gr,fe,smoothstep(.90,.80,vHang+ze*.06));
 diffuseColor.rgb*=gr;`);
@@ -3602,7 +3610,7 @@ function hoehe(x, y) {
 function hoeheVon(d) { return d.h3 !== undefined && d.hx === d.x && d.hy === d.y ? d.h3 : (d.hx = d.x, d.hy = d.y, d.h3 = hoehe(d.x, d.y)); }
 function baueBoden() {
   const { szene, stoffe } = welt3d;
-  const winter = spiel.land === "winter"; luft.schnee.value = winter ? 1 : 0; if (welt3d.wasser) { welt3d.wasser.uniforms.flach.value.set(winter ? "#b4cfd6" : "#6fae9c"); welt3d.wasser.uniforms.tief.value.set(winter ? "#2c5468" : "#123f50"); }
+  const winter = spiel.land === "winter"; luft.schnee.value = winter ? 1 : 0; if (winter) welt3d.stoffe.rasen.color.setRGB(2.1, 1.35, 2.3); else welt3d.stoffe.rasen.color.setRGB(1.8, 1.8, 1.55); if (welt3d.wasser) { welt3d.wasser.uniforms.flach.value.set(winter ? "#b4cfd6" : "#6fae9c"); welt3d.wasser.uniforms.tief.value.set(winter ? "#2c5468" : "#123f50"); }
   for (const m of [welt3d.boden, ...(welt3d.gewaesser || [])]) if (m) { szene.remove(m); m.geometry.dispose(); }
   welt3d.gewaesser = []; welt3d.seen = spiel.seen;
   const G = BREITE + 1500, N = Math.round(G / 22), g = new THREE.PlaneGeometry(G, G, N, N); g.rotateX(-Math.PI / 2); g.translate(BREITE / 2, 0, HOEHE / 2);
@@ -3983,7 +3991,8 @@ function zeichneWelt() {
   }
   if (vorschau && spiel.bauen) {
     const h = hoehe(vorschau.x, vorschau.y), k = vorschau.frei ? 0 : 1;
-    stelleGeist(modell(spiel.bauen, DU), k, lage(vorschau.x, h + .6, vorschau.y));
+    let w = 0; if (spiel.bauen === "hafen") { const u = imSee(seeBei(vorschau), vorschau, 0); w = Math.atan2(u.x - vorschau.x, u.y - vorschau.y); }
+    stelleGeist(modell(spiel.bauen, DU), k, lage(vorschau.x, h + .6, vorschau.y, w));
     stelleAuf("welle", lage(vorschau.x, h + 1.6, vorschau.y, 0, GROESSE[spiel.bauen] + 6));
     if (FEUERKRAFT[spiel.bauen]) stelleAuf("welle", lage(vorschau.x, h + 2, vorschau.y, 0, reichweite(spiel.bauen, DU)));   // so weit schießt er
   }
@@ -4091,7 +4100,7 @@ function hinweis() {
   if (performance.now() < meldungBis) return [meldung, meldungOrt ? [meldungOrt] : []];
   if (spiel.bauen === "mauer") return [!mauerPunkte.length ? t.mauerStart : mauerPunkte.length < 2 ? t.mauerEnde : !mauerPlan?.preis ? t.keinPlatz : spiel.seiten[DU][mauerPlan.stoff] < mauerPlan.preis ? t.mauerTeuer(mauerPlan.preis, t[mauerPlan.stoff]) : t.mauerWeiter, []];
   if (spiel.seiten[DU].raus) return [t.zuschauen, []];
-  if (spiel.bauen) return [vorschau && !warSchonDa(vorschau) ? t.unerforscht : vorschau && !vorschau.frei ? t.keinPlatz : t.baue[spiel.bauen], []];
+  if (spiel.bauen) return [vorschau && !warSchonDa(vorschau) ? t.unerforscht : vorschau && !vorschau.frei ? spiel.bauen === "hafen" ? t.nurUfer : t.keinPlatz : t.baue[spiel.bauen], []];
   if (rahmenAn) return [t.zieheRahmen, []];
   if (sammelWahl) return [t.sammelWo, []];
   const wahl = spiel.leute.filter(p => spiel.auswahl.includes(p.id)), kaempfer = wahl.filter(istKaempfer).length;
@@ -4647,7 +4656,7 @@ function verbinde() {
 }
 function rufeAn(n, peer) {
   n.letzterVersuch = jetztMs(); n.anlaeufe = n.anlaeufe.filter(l => l.open || jetztMs() - l.seit < 20000 || (l.close(), false)); if (n.anlaeufe.length >= 12) return;
-  for (let gen = n.gen; gen < n.gen + 3; gen++) rufeRaum(n, peer, gen);   // vielleicht hat inzwischen ein anderes Gerät übernommen
+  for (let gen = n.gen + (n.uebergabe ? 1 : 0); gen < n.gen + 3; gen++) rufeRaum(n, peer, gen);   // vielleicht hat inzwischen ein anderes Gerät übernommen
 }
 function rufeRaum(n, peer, gen) {
   const l = peer.connect(raumName(n.code, gen), { reliable: true, serialization: "raw" }); if (!l) return; l.seit = jetztMs(); n.anlaeufe.push(l);

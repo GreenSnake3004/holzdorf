@@ -13,7 +13,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Namen und Kommentare im Code sind deutsch.
 - Der Code ist nummeriert: 1 Einstellungen, 1b Texte, danach Regeln, Gegner, Eingabe, Zeichnen, Töne.
 - Zahlen zum Ändern (Preise, Leben, Bauzeiten, Schwierigkeit) stehen ganz oben im Skript.
-- Der Spielstand `spiel` enthält nur einfache Daten. Ändert sich sein Aufbau, `version` erhöhen (jetzt 15). Zwischen zwei Versionen dürfen Spielstände verloren gehen, innerhalb einer Version nie.
+- Der Spielstand `spiel` enthält nur einfache Daten. Ändert sich sein Aufbau, `version` erhöhen (jetzt 16). Zwischen zwei Versionen dürfen Spielstände verloren gehen, innerhalb einer Version nie.
 - Abschnitt 9a „Stimmung“ enthält Himmel, Sonne, Wolkenschatten, Boden, Gras, Wasser und Bildfilter. Farben und Stärken stehen dort oben in `STIMMUNG`.
 - Die laufende Runde wird im Browser gespeichert (`holzdorf-spielstand`), das Tutorial nicht.
 - Zielgerät ist ein iPhone 16 Pro Max. Mehrere Dateien sind erlaubt.
@@ -29,6 +29,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Die Bedienung ändert nie direkt etwas am Spiel, sondern ruft `befehl("name", …)`. Neue Knöpfe brauchen einen Eintrag in `BEFEHLE`, der alles prüft, denn er kann von einem fremden Gerät kommen.
 - Freund und Feind unterscheidet nur `gegner(a, b)`. `mensch` sagt, ob ein Mensch oder der Computer ein Dorf führt.
 - Fehlt jemand, wartet die Runde 60 Sekunden, dann übernimmt der Computer. Der Gastgeber kann das mit „Nicht länger warten“ abkürzen. Wer später zurückkommt, bekommt sein Dorf wieder, auch über den Einladungslink oder einen anderen Browser (dann den gerade leeren Platz).
+- Schweigt der Gastgeber 30 Sekunden (oder tippt er auf „Verlassen“), übernimmt ein anderes Gerät (`uebernimm`). Es öffnet denselben Raum unter der nächsten Nummer (`gen`), der Vermittler vergibt jeden Namen nur einmal. Der alte Gastgeber sucht nach seiner Rückkehr zuerst dort (`sucheErben`, `setzeFort`) und spielt als Gast weiter. Sein eigener Platz heißt `netz.ich`, er ist nicht immer 0.
 - Nach einem Neuladen geht es ohne Menü zurück in die Runde (`holzdorf-raum`, bis 15 Minuten).
 - `FASSUNG` erhöhen, sobald sich Regeln oder Nachrichten ändern, damit alte und neue Seiten nicht zusammen spielen.
 - Zum Testen auf dem eigenen Rechner: `?vermittler=127.0.0.1:PORT` mit einem lokalen PeerJS-Server.
@@ -45,7 +46,14 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Ausbildung verteilt sich von selbst auf alle gleichen Gebäude, nach der kürzesten Restzeit. Ein leeres Gebäude hilft bei der längsten Schlange aus.
 - Türme kosten nur Holz. Ab dem 2. Zeitalter gibt es je Zeitalter eine Verbesserung für alle Türme (Leben, Schaden, Reichweite). Vom Zeitalter allein werden sie nicht stärker.
 - Kämpfer von Menschen laufen in Formation (`spiel.trupps`): Nahkampf vorn, Schützen dahinter, Reiter außen, Belagerung hinten, Tempo wie der Langsamste. Sie löst sich vor dem Kampf auf und stellt sich danach neu. Rückzug: jeder für sich. Computergegner laufen ohne Formation.
-- Sicht: schwarz = unbekannt, grau = war schon jemand da (Gebäude wie zuletzt gesehen), farbig = Einheit oder Gebäude in der Nähe. Verbündete teilen die Sicht, ein fertiges Weltwunder sehen alle. Nicht im Tutorial. Das ist nur Anzeige (`nebel`, nicht in `spiel`), jedes Gerät merkt es sich selbst. Computergegner kennen die ganze Karte. Alles, was Feinde zeigt oder hörbar macht, muss über `sieht`, `siehtHaus`, `siehtOrt` oder `bekannteHaeuser` gehen.
+- Sicht: schwarz = unbekannt, grau = war schon jemand da (Gebäude wie zuletzt gesehen), farbig = Einheit oder Gebäude in der Nähe. Verbündete teilen die Sicht, ein fertiges Weltwunder sehen alle. Nicht im Tutorial. Das ist nur Anzeige (`nebel`, nicht in `spiel`), jedes Gerät merkt es sich selbst. Alles, was Feinde zeigt oder hörbar macht, muss über `sieht`, `siehtHaus`, `siehtOrt` oder `bekannteHaeuser` gehen.
+- Computergegner erkunden selbst: Was sie kennen, steht in `spiel.seiten[i]` (`karte`, `dorf`, `sah`) und gehört zum Spielstand. Sie schicken Späher und greifen nur entdeckte Dörfer an (`schaueKi`, `kennt`, `erkunde`).
+- Drei Völker (`VOLK`): Waldvolk (Holz, Waldläufer), Bergvolk (Stein, Eisen, Gebäude, Axtkämpfer), Steppenvolk (Nahrung, berittener Schütze). Computergegner bekommen ein zufälliges.
+- Heiler versorgen Verletzte und laufen in der Truppe mit. Händlerkarren (Markt, ab dem 3. Zeitalter) fahren von selbst zum Handelsplatz (`spiel.posten`); wer einen Karren zerstört, bekommt die Ladung.
+- Hafen am Ufer, Fischerboote (von selbst) ab dem 2., Kriegsboote ab dem 3. Zeitalter. Boote bleiben auf ihrem See (`p.see`).
+- Landschaften (`LAND`): Wiesen, Wald, Seen, Winter.
+- Dorffarbe nur als Akzent (Fahnen, Tücher, Balken: `AKZENT`) und als Ring am Boden, nicht auf Dächern.
+- Sammelpunkt für neue Kämpfer, drei eigene Gruppen, Auswertung am Ende mit „Noch eine Runde“.
 - Mauern: Anfang und Ende antippen, gelbe Griffe verschieben, erst „Mauer bauen“ baut. Ein Finger schiebt dabei immer die Karte. Lange Mauern bekommen von selbst ein Tor. Ab dem 3. Zeitalter sind sie aus Stein.
 - Karte: Rehe und Hirsche zum Jagen, Wolfsrudel, alte Steinkreise (geben laufend Rohstoffe, wenn nur eigene Kämpfer darin stehen).
 - Verbesserungen (`VERBESSERUNG`) haben Stufen je Zeitalter. Kämpfer bekommen damit alle auf einmal neue Ausrüstung.
@@ -63,8 +71,3 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Anleitung und Tutorial anpassen, wenn sich Regeln ändern.
 - Muss auf dem Handy gut bedienbar sein, ab 360 Pixel Breite.
 - Vor dem Abschluss: Spiel starten, Fehlermeldungen prüfen, Tutorial einmal durchspielen.
-
-## Später geplant
-- Boote.
-- Computergegner, die die Karte selbst erkunden müssen.
-- Fällt der Gastgeber ganz weg, soll ein anderes Gerät die Runde übernehmen.

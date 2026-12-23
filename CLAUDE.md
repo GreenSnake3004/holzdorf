@@ -21,6 +21,9 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - `fotos.js` nicht von Hand ändern: Oberflächen aus Fotos von Poly Haven (CC0), erzeugt mit `werkstatt/fotos.py`. Fehlt ein Foto, malt das Spiel die Oberfläche selbst. Der Boden mischt die Fotos in `mitFotoErde`.
 - Einstellung „Grafik: schön/flüssig“ (`stelleGrafik`, `luft.fein`). Teure neue Effekte nur bei „schön“.
 - Unbekanntes ist ein helles Wolkenmeer (`WOLKENMEER`, Ballen in `stelleLuft`), die Farben folgen der Tageszeit. Der Bildfilter macht Tiefenunschärfe, Lichtstrahlen und Filmfarben.
+- Laubkronen und Büsche: `laubwolke` setzt viele kleine Blattbüschel, die Grafikkarte dreht sie zur Kamera (`LAUBDREHUNG`, auch für den Schatten). Keine festen flachen Karten verwenden, die sieht man von der Seite.
+- Gras, Schilf, Blumen und Farn sind echte Halme (`halme`, nah feiner als fern), keine gekreuzten Bilder.
+- `kiste` rundet Kanten von selbst (`RUNDUNG` je Material, `rund: 0` schaltet es aus).
 - Bäume: Zweigbilder aus Fotos (`blatt_…` in `fotos.js`, gebaut mit `werkstatt/zweige.py`), Formen in `karten` und `tannenaeste`.
 - Dorfleben (`DEKO`, Hühner, Laternen), Einstürze und Kamerafahrt sind nur Anzeige: nie in `spiel` speichern, nie in den Regeln benutzen.
 - Hinter dem Startmenü läuft ein Schaudorf (`baueKulisse`, `spiel.kulisse`). Es wird nie gespeichert.

@@ -28,7 +28,8 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Deshalb in den Regeln (Abschnitt 2 bis 7) nie `Math.random`, `Math.sin`, `Math.hypot` usw. benutzen, sondern `losen`, `sin`, `cos`, `atan2`, `asin`, `hypot`. Regeln dürfen nicht davon abhängen, wer `DU` ist.
 - Die Bedienung ändert nie direkt etwas am Spiel, sondern ruft `befehl("name", …)`. Neue Knöpfe brauchen einen Eintrag in `BEFEHLE`, der alles prüft, denn er kann von einem fremden Gerät kommen.
 - Freund und Feind unterscheidet nur `gegner(a, b)`. `mensch` sagt, ob ein Mensch oder der Computer ein Dorf führt.
-- Fehlt jemand, wartet die Runde 60 Sekunden, dann übernimmt der Computer. Wer später zurückkommt, bekommt sein Dorf wieder.
+- Fehlt jemand, wartet die Runde 60 Sekunden, dann übernimmt der Computer. Der Gastgeber kann das mit „Nicht länger warten“ abkürzen. Wer später zurückkommt, bekommt sein Dorf wieder, auch über den Einladungslink oder einen anderen Browser (dann den gerade leeren Platz).
+- Nach einem Neuladen geht es ohne Menü zurück in die Runde (`holzdorf-raum`, bis 15 Minuten).
 - `FASSUNG` erhöhen, sobald sich Regeln oder Nachrichten ändern, damit alte und neue Seiten nicht zusammen spielen.
 - Zum Testen auf dem eigenen Rechner: `?vermittler=127.0.0.1:PORT` mit einem lokalen PeerJS-Server.
 
@@ -40,6 +41,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Einheiten stehen in `EINHEIT`, Stärken und Schwächen in `VORTEIL`: Lanzen schlagen Reiter, Reiter schlagen Schützen, Schützen schlagen Nahkämpfer, Nahkämpfer schlagen Lanzen. Rammbock und Kanone sind für Gebäude.
 - Dorfbewohner greifen mit 50 % eines Nahkämpfers an und jagen mit 50 % eines Bogenschützen. Sie kämpfen nur auf Befehl, sonst fliehen sie.
 - Gebäude ab dem 2.: Steinlager, Stall, Schmiede (alle Waffen und Rüstungen), Mauer und Tor. Ab dem 3.: Eisenlager, Markt, Werkstatt, Burg.
+- Gebäude platzieren: Ein Finger schiebt immer die Karte, der gelbe Griff verschiebt das Gebäude, erst „Bauen“ setzt es.
 - Mauern: Anfang und Ende antippen, gelbe Griffe verschieben, erst „Mauer bauen“ baut. Ein Finger schiebt dabei immer die Karte. Lange Mauern bekommen von selbst ein Tor. Ab dem 3. Zeitalter sind sie aus Stein.
 - Karte: Rehe und Hirsche zum Jagen, Wolfsrudel, alte Steinkreise (geben laufend Rohstoffe, wenn nur eigene Kämpfer darin stehen).
 - Verbesserungen (`VERBESSERUNG`) haben Stufen je Zeitalter. Kämpfer bekommen damit alle auf einmal neue Ausrüstung.
@@ -60,3 +62,4 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 
 ## Später geplant
 - Boote, Nebel über der Karte.
+- Fällt der Gastgeber ganz weg, soll ein anderes Gerät die Runde übernehmen.

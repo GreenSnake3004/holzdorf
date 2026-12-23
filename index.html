@@ -138,8 +138,8 @@ i.nahrung{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
 .zwei,.fuenf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fuenf{grid-template-columns:repeat(5,minmax(0,1fr))}
 #wahl .gruppe button:disabled{opacity:.45;box-shadow:none}
 #raumStart{font-size:21px;min-height:60px}
-#netzBand{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 32px);background:#24150cee;border:2px solid #f3c15c;border-radius:10px;padding:12px 18px;font-size:19px;text-align:center;pointer-events:none}
-#mauerLeiste{display:grid;grid-template-columns:1fr 1fr 1.5fr 46px;gap:6px}#mauerWeg,#mauerZurueck{background:#6d5140;color:#fff3dc;box-shadow:none}#mauerLeiste button:disabled{opacity:.6}
+#netzBand{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 32px);background:#24150cee;border:2px solid #f3c15c;border-radius:10px;padding:12px 18px;font-size:19px;text-align:center;pointer-events:none;display:grid;gap:10px}#netzBand button{pointer-events:auto;padding:4px 16px}
+#mauerLeiste{display:flex;gap:6px;padding-right:52px}#mauerLeiste button{flex:1}#unten #mauerBauen{flex:1.5}.zieht #mauerLeiste{opacity:0}#mauerWeg,#mauerZurueck{background:#6d5140;color:#fff3dc;box-shadow:none}#mauerLeiste button:disabled{opacity:.6}
 .schub button{padding:4px 3px;hyphens:manual}
 [hidden]{display:none!important}
 h2{font-size:26px;line-height:1.1;margin:0;text-align:center}
@@ -177,14 +177,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </div>
 <div id="unten">
   <div id="seiten">
-    <div id="links"><button id="bauAbbrechen" data-t="abbrechen" hidden></button><button id="aufheben" data-t="aufheben" hidden></button><div><button id="alleSoldaten" hidden></button><button id="alleNah" hidden></button><button id="alleBogen" hidden></button><button id="alleReiter" hidden></button><button id="alleBelagerung" hidden></button></div><div><button id="freie" hidden></button><button id="alleHolz" hidden></button><button id="alleNahrung" hidden></button><button id="alleStein" hidden></button><button id="alleEisen" hidden></button></div></div>
+    <div id="links"><button id="aufheben" data-t="aufheben" hidden></button><div><button id="alleSoldaten" hidden></button><button id="alleNah" hidden></button><button id="alleBogen" hidden></button><button id="alleReiter" hidden></button><button id="alleBelagerung" hidden></button></div><div><button id="freie" hidden></button><button id="alleHolz" hidden></button><button id="alleNahrung" hidden></button><button id="alleStein" hidden></button><button id="alleEisen" hidden></button></div></div>
     <div id="rechts"><button id="blick" aria-label="Blickwinkel"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M3 20L17 6M17 6h-5M17 6v5M10 20a9 9 0 0 0-1.800-5"/></svg></button><button id="drehen" aria-label="Drehen">&#8635;</button><button id="naeher" aria-label="+">+</button><button id="weiterWeg" aria-label="-">&minus;</button></div>
   </div>
   <button id="hinweis" aria-live="polite"></button>
   <div class="schub" id="schubLeute" hidden><button id="bewohner"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="soldat"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="bogen"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="lanze"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="reiter_"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="ramme"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="buechse"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="kanone"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button></div>
   <div class="schub" id="schubBauen" hidden><button id="haus"><span data-t="haus"></span><small></small></button><button id="lager"><span data-t="lager"></span><small></small></button><button id="muehle"><span data-t="muehle"></span><small></small></button><button id="feld"><span data-t="feld"></span><small></small></button><button id="kaserne"><span data-t="kaserne"></span><small></small></button><button id="turm"><span data-t="turm"></span><small></small></button><button id="steinlager"><span data-t="steinlager"></span><small></small></button><button id="mauer"><span data-t="mauer"></span><small></small></button><button id="stall"><span data-t="stall"></span><small></small></button><button id="schmiede"><span data-t="schmiede"></span><small></small></button><button id="eisenlager"><span data-t="eisenlager"></span><small></small></button><button id="markt_"><span data-t="markt"></span><small></small></button><button id="werkstatt"><span data-t="werkstatt"></span><small></small></button><button id="burg"><span data-t="burg"></span><small></small></button><button id="wunder"><span data-t="wunder"></span><small></small></button></div>
   <div class="schub" id="schubHaus" hidden><p id="hausName"></p><button id="aufstieg"><span></span><small></small></button><div id="schlange"></div><div id="bilden"></div><button id="v_soldat"><span data-t="v_soldat"></span><small></small></button><button id="v_bogen"><span data-t="v_bogen"></span><small></small></button><button id="v_reiter"><span data-t="v_reiter"></span><small></small></button><button id="v_belagerung"><span data-t="v_belagerung"></span><small></small></button><button id="v_nahrung"><span data-t="v_nahrung"></span><small></small></button><button id="v_holz"><span data-t="v_holz"></span><small></small></button><button id="v_stein"><span data-t="v_stein"></span><small></small></button><button id="v_eisen"><span data-t="v_eisen"></span><small></small></button><button id="v_fleiss"><span data-t="v_fleiss"></span><small></small></button><div id="markt" hidden></div><button id="neueArbeit"></button><button id="hinein" data-t="hineinKnopf"></button><button id="reparieren" data-t="reparierenKnopf"></button><button id="heraus" data-t="herausKnopf"></button><button id="zumTor"><span data-t="zumTor"></span><small></small></button><button id="abreissen"></button></div>
-  <div id="mauerLeiste" hidden><button id="mauerWeg" data-t="abbrechen"></button><button id="mauerZurueck" data-t="mauerZurueck"></button><button id="mauerBauen"><span data-t="mauerBauen"></span><small></small></button></div>
+  <div id="mauerLeiste" hidden><button id="mauerWeg" data-t="abbrechen"></button><button id="mauerZurueck" data-t="mauerZurueck"></button><button id="mauerBauen"><span></span><small></small></button></div>
   <div id="reiter"><button id="reiterBauen" data-t="schubBauen" aria-expanded="false">Bauen</button><button id="reiterLeute" data-t="schubLeute" aria-expanded="false">Ausbilden</button><button id="rahmen" data-t="rahmen">Rahmen</button></div>
 </div>
 <button id="menueWeg" aria-label="Menü ein- oder ausblenden" aria-pressed="false"><span></span></button>
@@ -241,7 +241,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <button id="raumVerlassen" class="leise"></button>
   </section>
 </div>
-<div id="netzBand" role="status" hidden></div>
+<div id="netzBand" role="status" hidden><span id="netzText"></span><button id="nichtWarten" data-t="nichtWarten" hidden></button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="figuren.js"></script>
@@ -379,7 +379,7 @@ const TEXTE = {
     raumWirdGeoeffnet: "Der Raum wird geöffnet …", verbindet: "Verbinde …", keinNetz: "Keine Verbindung. Ich versuche es weiter.", codeFalsch: "Der Code hat 5 Zeichen.", raumWeg: "Diesen Raum gibt es nicht, oder die Verbindung klappt in diesem Netz nicht. Versuch es mit einem anderen WLAN oder mit mobilen Daten.", raumVoll: "Der Raum ist schon voll.", rundeLaeuft: "Dort läuft schon eine Runde.", seiteAlt: "Ihr habt verschiedene Fassungen. Ladet beide die Seite neu.", gastgeberWeg: "Der Gastgeber hat die Runde beendet.",
     frageModus: "Wer gegen wen?", modusAlle: "Jeder gegen jeden", modusTeam: "Zusammen gegen Computer", frageRechner: "Computergegner", rechner: "Computer", gastgeber: "Gastgeber", dasBistDu: "du", istWeg: "nicht verbunden", warteAufStart: "Der Gastgeber startet gleich.", nochmal: "Noch eine Runde", verlassen: "Raum verlassen", verlassenWirklich: "Wirklich verlassen?",
     nurImNetz: "Mit Freunden geht es nur auf der eigenen Internetseite des Spiels:", duSpielst: f => `Du spielst ${f}. Viel Erfolg!`, farbeDu: ["Blau", "Rot", "Gelb", "Lila", "Schwarz"], gastgeberStumm: "Keine Verbindung zum Gastgeber. Bitte warten …", warteAuf: (name, s) => `Warte auf ${name}: noch ${s} Sekunden`, zuschauen: "Dein Dorf ist gefallen. Du kannst weiter zuschauen.",
-    siegTeam: "Ihr habt gewonnen!", dauerNetz: z => `Die Runde dauerte ${z} Minuten.`, siegWunderTeam: "Das Weltwunder deines Teams hat gehalten!", siegVon: n => `${n} hat gewonnen.`, blau: "Blau", mauerZurueck: "Zurück", mauerBauen: "Mauer bauen",
+    siegTeam: "Ihr habt gewonnen!", dauerNetz: z => `Die Runde dauerte ${z} Minuten.`, siegWunderTeam: "Das Weltwunder deines Teams hat gehalten!", siegVon: n => `${n} hat gewonnen.`, blau: "Blau", mauerZurueck: "Zurück", mauerBauen: "Mauer bauen", hausBauen: "Bauen", nichtWarten: "Nicht länger warten", raumStumm: "Der Raum antwortet noch nicht. Stimmt der Code? Ich versuche es weiter.", kommeZurueck: "Du kommst zurück in die Runde …",
     mauerStart: "Tippe an, wo die Mauer anfängt. Ein Finger schiebt die Karte.", mauerEnde: "Tippe an, wo sie aufhört.", mauerWeiter: "Zieh an den gelben Griffen oder tippe weiter, dann „Mauer bauen“.", mauerTeuer: (n, stoff) => `Zu teuer: Du brauchst ${n} ${stoff}.`, mauerSteht: "Schick Bewohner hin, sie bauen die ganze Mauer.",
     jagd: "Auf zur Jagd! Danach holen sie das Fleisch.", wolfAchtung: "Wölfe sind gefährlich. Geh nur in Gruppen hin.", bewohnerKampf: "Bewohner greifen an. Sie sind nur halb so stark wie Nahkämpfer.",
     kreisDu: "Der Steinkreis gehört dir. Solange deine Kämpfer dort stehen, bekommst du laufend Rohstoffe.", kreisVon: wer => `${wer} hält einen Steinkreis und bekommt dort Rohstoffe.`,
@@ -401,9 +401,9 @@ const TEXTE = {
     siegWunder: "Dein Weltwunder hat gehalten!", siegZentrum: "Alle feindlichen Dorfzentren sind zerstört!",
     zeiten: (t, stufe, beste) => `${t} Minuten. Bestzeit mit diesen Einstellungen: ${beste}.`,
     pechWunder: t => `Das Weltwunder eines Gegners hat gehalten. Verloren nach ${t} Minuten.`, pechZentrum: t => `Dein Dorfzentrum wurde nach ${t} Minuten zerstört.`,
-    baue: { muehle: "Zieh die Mühle neben Beeren oder an einen See und lass los.", lager: "Zieh das Holzlager neben Bäume und lass los.", steinlager: "Zieh das Steinlager neben Felsen und lass los.", eisenlager: "Zieh das Eisenlager neben eine Eisenader und lass los.",
-      stall: "Zieh den Stall an eine freie Stelle. Dort bildest du Reiter aus.", schmiede: "Zieh die Schmiede an eine freie Stelle. Dort verbesserst du Waffen und Rüstung.", markt: "Zieh den Markt an eine freie Stelle. Dort tauschst du Rohstoffe.", werkstatt: "Zieh die Werkstatt an eine freie Stelle. Dort baust du Rammböcke und Kanonen.", feld: "Zieh das Feld neben deine Mühle oder das Dorfzentrum und lass los.",
-      haus: "Zieh das Haus an eine freie Stelle und lass los.", turm: "Zieh den Turm an seinen Platz. Der Kreis zeigt, wie weit er schießt.", burg: "Zieh die Burg an ihren Platz. Sie schießt weit und bietet 10 Bewohnern Schutz.", wunder: "Zieh das Weltwunder an seinen Platz. Danach musst du es 3 Minuten beschützen!", kaserne: "Zieh die Kaserne an eine freie Stelle und lass los." },
+    baue: { muehle: "Zieh die Mühle neben Beeren oder an einen See, dann „Bauen“.", lager: "Zieh das Holzlager neben Bäume, dann „Bauen“.", steinlager: "Zieh das Steinlager neben Felsen, dann „Bauen“.", eisenlager: "Zieh das Eisenlager neben eine Eisenader, dann „Bauen“.",
+      stall: "Zieh den Stall an eine freie Stelle. Dort bildest du Reiter aus.", schmiede: "Zieh die Schmiede an eine freie Stelle. Dort verbesserst du Waffen und Rüstung.", markt: "Zieh den Markt an eine freie Stelle. Dort tauschst du Rohstoffe.", werkstatt: "Zieh die Werkstatt an eine freie Stelle. Dort baust du Rammböcke und Kanonen.", feld: "Zieh das Feld neben deine Mühle oder das Dorfzentrum, dann „Bauen“.",
+      haus: "Zieh das Haus an eine freie Stelle, dann „Bauen“.", turm: "Zieh den Turm an seinen Platz. Der Kreis zeigt, wie weit er schießt.", burg: "Zieh die Burg an ihren Platz. Sie schießt weit und bietet 10 Bewohnern Schutz.", wunder: "Zieh das Weltwunder an seinen Platz. Danach musst du es 3 Minuten beschützen!", kaserne: "Zieh die Kaserne an eine freie Stelle, dann „Bauen“." },
     ausgewaehlt: (b, s) => `Ausgewählt: ${[b && b + " Bewohner", s && s + " Kämpfer"].filter(Boolean).join(" und ")}. Tippe auf ein Ziel.`,
     zieheRahmen: "Zieh mit dem Finger einen Rahmen um deine Leute.", rahmen: "Rahmen", alleSoldaten: "Alle Kämpfer", aufheben: "Abwählen",
     alarm: "Du wirst angegriffen! Tippe auf die Angreifer, um deine Soldaten zu schicken.",
@@ -419,7 +419,7 @@ const TEXTE = {
       waehlen: "Die Leute mit dem Ausrufezeichen haben nichts zu tun. Tippe auf einen Bewohner, um ihn auszuwählen.",
       holz: "Tippe jetzt auf einen Baum. Der Bewohner fällt ihn und bringt das Holz zur nächsten Sammelstelle.",
       freie: "Der Knopf „Frei“ wählt alle aus, die nichts tun. Tippe darauf und dann auf einen Baum.",
-      lager: "Ein Holzlager bei den Bäumen spart Wege. Öffne „Bauen“, wähle es aus, zieh es neben die Bäume und lass los.",
+      lager: "Ein Holzlager bei den Bäumen spart Wege. Öffne „Bauen“, wähle es aus, zieh es am gelben Griff neben die Bäume und tippe auf „Bauen“.",
       bauen: "Das ist erst die Baustelle. Wähle Bewohner aus und tippe dann auf die Baustelle. Mehr Leute bauen schneller.",
       warten: "Gleich ist es fertig. Danach suchen sich die Erbauer die nächste Baustelle oder fällen Holz.",
       muehle: "Jetzt Nahrung: Setz eine Mühle neben die Beeren und lass sie bauen. Danach sammeln die Erbauer von selbst.",
@@ -449,7 +449,7 @@ const TEXTE = {
       ["Rohstoffe", "Holz gibt es an Bäumen, Stein ab dem 2., Eisen ab dem 3. Zeitalter. Jeder Rohstoff hat sein eigenes Lager. Das Dorfzentrum nimmt alles."],
       ["Nahrung", "Tippe auf Beeren, Fische am See oder Felder. Eine Mühle daneben spart Wege."],
       ["Mehr Leute", "Jede Ausbildung dauert. Bis zu 15 Leute warten in der Schlange eines Gebäudes. Mehrere Kasernen bilden gleichzeitig aus. Häuser schaffen Platz, höchstens für 100."],
-      ["Bauen", "Zieh das Gebäude auf die Karte. Wähle Bewohner aus und tippe auf die Baustelle."],
+      ["Bauen", "Zieh das Gebäude am gelben Griff an seinen Platz und tippe auf „Bauen“. Schick dann Bewohner zur Baustelle."],
       ["Angriff", "Auf Gegner tippen: nur diesen angreifen. Auf die Wiese tippen: unterwegs alles angreifen. Doppelt tippen: Rückzug."],
       ["Schutz", "Turm und Burg schießen. Bewohner darin oder im Dorfzentrum schießen mit. Bewohner wählen, Gebäude antippen."],
       ["Zeitalter", "Am Dorfzentrum steigst du auf. Jedes der 4 Zeitalter bringt neue Gebäude, Einheiten und Verbesserungen."],
@@ -475,7 +475,7 @@ const TEXTE = {
     raumWirdGeoeffnet: "Otwieranie pokoju …", verbindet: "Łączenie …", keinNetz: "Brak połączenia. Próbuję dalej.", codeFalsch: "Kod ma 5 znaków.", raumWeg: "Nie ma takiego pokoju albo w tej sieci nie da się połączyć. Spróbuj przez inne Wi-Fi lub dane komórkowe.", raumVoll: "Pokój jest już pełny.", rundeLaeuft: "Tam trwa już gra.", seiteAlt: "Macie różne wersje gry. Odświeżcie stronę na obu urządzeniach.", gastgeberWeg: "Gospodarz zakończył grę.",
     frageModus: "Kto przeciw komu?", modusAlle: "Każdy na każdego", modusTeam: "Razem na komputer", frageRechner: "Wrogowie komputerowi", rechner: "Komputer", gastgeber: "gospodarz", dasBistDu: "ty", istWeg: "brak połączenia", warteAufStart: "Gospodarz zaraz zacznie.", nochmal: "Jeszcze jedna gra", verlassen: "Opuść pokój", verlassenWirklich: "Na pewno opuścić?",
     nurImNetz: "Ze znajomymi można grać tylko na osobnej stronie gry:", duSpielst: f => `Twój kolor: ${f}. Powodzenia!`, farbeDu: ["niebieski", "czerwony", "żółty", "fioletowy", "czarny"], gastgeberStumm: "Brak połączenia z gospodarzem. Proszę czekać …", warteAuf: (name, s) => `Czekamy na: ${name}, jeszcze ${s} s`, zuschauen: "Twoja wioska upadła. Możesz dalej oglądać.",
-    siegTeam: "Wygraliście!", dauerNetz: z => `Gra trwała ${z} min.`, siegWunderTeam: "Cud świata twojej drużyny przetrwał!", siegVon: n => `Zwycięstwo: ${n}.`, blau: "Niebieski", mauerZurueck: "Cofnij", mauerBauen: "Buduj mur",
+    siegTeam: "Wygraliście!", dauerNetz: z => `Gra trwała ${z} min.`, siegWunderTeam: "Cud świata twojej drużyny przetrwał!", siegVon: n => `Zwycięstwo: ${n}.`, blau: "Niebieski", mauerZurueck: "Cofnij", mauerBauen: "Buduj mur", hausBauen: "Buduj", nichtWarten: "Nie czekaj dłużej", raumStumm: "Pokój jeszcze nie odpowiada. Czy kod jest dobry? Próbuję dalej.", kommeZurueck: "Wracasz do gry …",
     mauerStart: "Dotknij miejsca, gdzie mur się zaczyna. Jednym palcem przesuwasz mapę.", mauerEnde: "Dotknij miejsca, gdzie się kończy.", mauerWeiter: "Przeciągnij żółte uchwyty albo dotykaj dalej, potem „Buduj mur”.", mauerTeuer: (n, stoff) => `Za drogo. Potrzeba: ${n} (${stoff}).`, mauerSteht: "Wyślij osadników, zbudują cały mur.",
     jagd: "Na polowanie! Potem przyniosą mięso.", wolfAchtung: "Wilki są groźne. Idź tylko w grupie.", bewohnerKampf: "Osadnicy atakują. Są o połowę słabsi od piechoty.",
     kreisDu: "Kamienny krąg jest twój. Dopóki stoją tam twoi wojownicy, dostajesz surowce.", kreisVon: wer => `${wer} zajmuje kamienny krąg i dostaje tam surowce.`,
@@ -497,9 +497,9 @@ const TEXTE = {
     siegWunder: "Twój cud świata przetrwał!", siegZentrum: "Wszystkie wrogie centra wiosek zniszczone!",
     zeiten: (t, stufe, beste) => `Czas: ${t} min. Rekord przy tych ustawieniach: ${beste} min.`,
     pechWunder: t => `Cud świata wroga przetrwał. Porażka po ${t} min.`, pechZentrum: t => `Centrum twojej wioski zostało zniszczone po ${t} min.`,
-    baue: { muehle: "Przeciągnij młyn obok jagód lub nad jezioro i puść.", lager: "Przeciągnij skład drewna obok drzew i puść.", steinlager: "Przeciągnij skład kamienia obok skał i puść.", eisenlager: "Przeciągnij skład żelaza obok złoża żelaza i puść.",
-      stall: "Przeciągnij stajnię na wolne miejsce. Tam szkolisz jeźdźców.", schmiede: "Przeciągnij kuźnię na wolne miejsce. Tam ulepszasz broń i zbroje.", markt: "Przeciągnij targ na wolne miejsce. Tam wymieniasz surowce.", werkstatt: "Przeciągnij warsztat na wolne miejsce. Tam budujesz tarany i armaty.", feld: "Przeciągnij pole obok młyna lub centrum wioski i puść.",
-      haus: "Przeciągnij dom na wolne miejsce i puść.", turm: "Przeciągnij wieżę na miejsce. Okrąg pokazuje jej zasięg.", burg: "Przeciągnij zamek na miejsce. Strzela daleko i chroni 10 osadników.", wunder: "Przeciągnij cud świata na miejsce. Potem broń go przez 3 minuty!", kaserne: "Przeciągnij koszary na wolne miejsce i puść." },
+    baue: { muehle: "Przeciągnij młyn obok jagód lub nad jezioro, potem „Buduj”.", lager: "Przeciągnij skład drewna obok drzew, potem „Buduj”.", steinlager: "Przeciągnij skład kamienia obok skał, potem „Buduj”.", eisenlager: "Przeciągnij skład żelaza obok złoża żelaza, potem „Buduj”.",
+      stall: "Przeciągnij stajnię na wolne miejsce. Tam szkolisz jeźdźców.", schmiede: "Przeciągnij kuźnię na wolne miejsce. Tam ulepszasz broń i zbroje.", markt: "Przeciągnij targ na wolne miejsce. Tam wymieniasz surowce.", werkstatt: "Przeciągnij warsztat na wolne miejsce. Tam budujesz tarany i armaty.", feld: "Przeciągnij pole obok młyna lub centrum wioski, potem „Buduj”.",
+      haus: "Przeciągnij dom na wolne miejsce, potem „Buduj”.", turm: "Przeciągnij wieżę na miejsce. Okrąg pokazuje jej zasięg.", burg: "Przeciągnij zamek na miejsce. Strzela daleko i chroni 10 osadników.", wunder: "Przeciągnij cud świata na miejsce. Potem broń go przez 3 minuty!", kaserne: "Przeciągnij koszary na wolne miejsce, potem „Buduj”." },
     ausgewaehlt: (b, s) => `Wybrano: ${[b && "osadnicy " + b, s && "żołnierze " + s].filter(Boolean).join(", ")}. Dotknij celu.`,
     zieheRahmen: "Przeciągnij palcem ramkę wokół swoich ludzi.", rahmen: "Ramka", alleSoldaten: "Wszyscy żołnierze", aufheben: "Odznacz",
     alarm: "Atakują cię! Dotknij napastników, aby wysłać na nich żołnierzy.",
@@ -515,7 +515,7 @@ const TEXTE = {
       waehlen: "Osoby z wykrzyknikiem nie mają zajęcia. Dotknij osadnika, aby go wybrać.",
       holz: "Dotknij teraz drzewa. Osadnik je zetnie i zaniesie drewno do najbliższego punktu zbiórki.",
       freie: "Przycisk „Wolni” wybiera wszystkich bez zajęcia. Dotknij tego przycisku, a potem drzewa.",
-      lager: "Skład drewna przy drzewach skraca drogę. Otwórz „Budowa”, wybierz skład, przeciągnij go obok drzew i puść.",
+      lager: "Skład drewna przy drzewach skraca drogę. Otwórz „Budowa”, wybierz skład, przeciągnij go żółtym uchwytem obok drzew i wybierz „Buduj”.",
       bauen: "To dopiero plac budowy. Wybierz osadników i dotknij budowy. Więcej osób buduje szybciej.",
       warten: "Zaraz będzie gotowe. Potem budowniczowie sami pójdą na następną budowę albo zaczną ścinać drzewa.",
       muehle: "Teraz żywność: postaw młyn obok jagód i każ go zbudować. Potem budowniczowie sami zaczną zbierać.",
@@ -545,7 +545,7 @@ const TEXTE = {
       ["Surowce", "Drewno jest z drzew, kamień od 2. epoki, żelazo od 3. Każdy surowiec ma własny skład. Centrum wioski przyjmuje wszystko."],
       ["Żywność", "Dotknij jagód, ryb w jeziorze lub pola. Młyn obok skraca drogę."],
       ["Więcej ludzi", "Szkolenie trwa. W kolejce budynku mieści się do 15 osób. Kilka koszar szkoli jednocześnie. Domy dają miejsce, najwyżej dla 100 osób."],
-      ["Budowa", "Przeciągnij budynek na mapę. Wybierz osadników i dotknij budowy."],
+      ["Budowa", "Przesuń budynek żółtym uchwytem i wybierz „Buduj”. Potem wyślij osadników na budowę."],
       ["Atak", "Dotknij wroga: atakują tylko jego. Dotknij łąki: po drodze atakują wszystko. Podwójne dotknięcie: odwrót."],
       ["Obrona", "Wieża i zamek strzelają. Osadnicy w nich lub w centrum pomagają. Wybierz osadników i dotknij budynku."],
       ["Epoki", "W centrum wioski przechodzisz dalej. Każda z 4 epok daje nowe budynki, jednostki i ulepszenia."],
@@ -1639,6 +1639,7 @@ function tippen(px, py) {
   if (schub === "Haus") zeigeSchub(null);
   const punkt = aufBoden(px, py);
   if (spiel.bauen === "mauer") return tippeMauer(punkt);
+  if (spiel.bauen) { klang("klick"); return setzeVorschau(punkt); }
   if (spiel.seiten[DU].raus) return;
   // Zweimal schnell auf dieselbe Stelle: Rückzug, die Soldaten laufen dorthin, ohne zu kämpfen
   const m = letzterMarsch; letzterMarsch = null;
@@ -1789,35 +1790,37 @@ function tippeMauer(ort) {
 }
 const griffOrt = p => projiziere(p.x, p.y, hoehe(p.x, p.y) + 3);
 function griffBei(x, y) { let wahl = -1, weit = GRIFF; mauerPunkte.forEach((p, i) => { const g = griffOrt(p), d = Math.hypot(g.x - x, g.y - y); if (g.da && d <= weit) { weit = d; wahl = i; } }); return wahl; }
-function zieheGriff(p) { zug.x = p.x; zug.y = p.y; mauerPunkte[zug.griff] = fangeMauer(aufBoden(p.x + zug.dx, p.y + zug.dy), zug.griff); planeVorschau(); }
+function zieheGriff(p) { zug.x = p.x; zug.y = p.y; if (zug.griff === "haus") { if (vorschau) setzeVorschau(aufBoden(p.x + zug.dx, p.y + zug.dy)); return; } if (!mauerPunkte[zug.griff]) return; mauerPunkte[zug.griff] = fangeMauer(aufBoden(p.x + zug.dx, p.y + zug.dy), zug.griff); planeVorschau(); }
 function baueMauer() {
   planeVorschau(); if (!mauerPlan?.preis) return fehler(T().keinPlatz); if (spiel.seiten[DU][mauerPlan.stoff] < mauerPlan.preis) return fehler(T().mauerTeuer(mauerPlan.preis, T()[mauerPlan.stoff]));
   const ort = mauerPunkte[0]; if (!befehl("mauer", mauerPunkte.map(p => ({ x: p.x, y: p.y })))) return fehler(T().keinPlatz);
   starteBauen(null); melde(T().mauerSteht, ort);
 }
-$("mauerBauen").addEventListener("click", baueMauer);
+$("mauerBauen").addEventListener("click", () => { if (spiel.bauen === "mauer") baueMauer(); else setzeBaustelle(); });
 $("mauerZurueck").addEventListener("click", () => { klang("klick"); mauerPunkte.pop(); planeVorschau(); });
 $("mauerWeg").addEventListener("click", () => starteBauen(null));
-function setzeVorschau(p, finger) {
-  // Beim Tippen mit dem Finger etwas höher, damit der Finger das Gebäude nicht verdeckt
-  const ort = rueckeZurecht(aufBoden(p.x, p.y - (finger ? 55 : 0)), spiel.bauen);
-  vorschau = { x: ort.x, y: ort.y, frei: istPlatzFrei(ort, spiel.bauen), px: p.x, py: p.y, finger };
-}
-function starteBauen(was) { spiel.bauen = was; mauerPunkte = []; mauerPlan = null; rahmenAn = false; if (was === "mauer") { vorschau = null; spiel.auswahl = []; return; } if (was) setzeVorschau({ x: schirm.b / 2, y: schirm.h * .45 }, false); else vorschau = null; }
-function setzeBaustelle() {   // Finger losgelassen. Setzt nur die Baustelle, gebaut wird erst, wenn man Bewohner hinschickt.
+// Gebäude: Ein Finger schiebt die Karte, der gelbe Griff verschiebt das Gebäude, erst der Knopf „Bauen“ setzt es.
+function setzeVorschau(punkt) { const ort = rueckeZurecht(punkt, spiel.bauen); vorschau = { x: ort.x, y: ort.y, frei: istPlatzFrei(ort, spiel.bauen) }; }
+let ziehOrt = null;                      // Finger, der ein Gebäude direkt vom Knopf auf die Karte zieht
+function zieheVomKnopf(p) { ziehOrt = p; setzeVorschau(aufBoden(p.x, p.y - (p.finger ? 55 : 0))); }   // etwas höher, damit der Finger es nicht verdeckt
+const hausOrt = () => projiziere(vorschau.x, vorschau.y, hoehe(vorschau.x, vorschau.y)), hausRadius = () => GROESSE[spiel.bauen] * schirm.b / sicht.weite;
+function hausGriff() { const p = hausOrt(); return { da: p.da, x: p.x, y: p.y + Math.min(110, Math.max(30, hausRadius() * .8) + 22) }; }
+function hausBei(x, y) { const g = hausGriff(), m = hausOrt(); return g.da && (Math.hypot(g.x - x, g.y - y) <= GRIFF || Math.hypot(m.x - x, m.y - y) <= Math.max(26, Math.min(80, hausRadius() * .8))); }
+function starteBauen(was) { spiel.bauen = was; mauerPunkte = []; mauerPlan = null; rahmenAn = false; if (was === "mauer") { vorschau = null; spiel.auswahl = []; return; } ziehOrt = null; if (was) setzeVorschau(aufBoden(schirm.b / 2, schirm.h * .45)); else vorschau = null; }
+function setzeBaustelle() {   // Knopf „Bauen“. Setzt nur die Baustelle, gebaut wird erst, wenn man Bewohner hinschickt.
   if (!spiel.bauen || !vorschau) return;
-  const ort = { x: vorschau.x, y: vorschau.y };
+  vorschau.frei = istPlatzFrei(vorschau, spiel.bauen); const ort = { x: vorschau.x, y: vorschau.y };
   if (vorschau.frei && kannKaufen(DU, spiel.bauen) && befehl("kaufe", spiel.bauen, ort)) { starteBauen(null); melde(T().baustelleWartet, ort); }
   else fehler(kannZahlen(DU, spiel.bauen) ? T().keinPlatz : T().keinHolz);
 }
 // Hält man die Vorschau an den Bildrand, wandert die Karte mit
 function schiebeAmRand(sekunden) {
-  const griff = zug?.griff !== undefined; if (!griff && (!zieht || !vorschau)) return; const an = griff ? { px: zug.x, py: zug.y } : vorschau;
+  const griff = zug?.griff !== undefined && zug.los; if (!griff && (!zieht || !ziehOrt)) return; const an = griff ? { px: zug.x, py: zug.y } : { px: ziehOrt.x, py: ziehOrt.y };
   const rand = 44, dx = an.px < rand ? -1 : an.px > schirm.b - rand ? 1 : 0, dy = an.py < rand + 40 ? -1 : an.py > schirm.h - rand - (griff ? 40 : 0) ? 1 : 0;
   if (!dx && !dy) return;
   const w = sicht.weite * .8 * sekunden, c = Math.cos(sicht.dreh), s = Math.sin(sicht.dreh);
   zeige({ x: sicht.x + (dx * c + dy * s) * w, y: sicht.y + (dy * c - dx * s) * w }); stelleKamera();
-  if (griff) zieheGriff({ x: zug.x, y: zug.y }); else setzeVorschau({ x: vorschau.px, y: vorschau.py }, vorschau.finger);
+  if (griff) zieheGriff({ x: zug.x, y: zug.y }); else zieheVomKnopf(ziehOrt);
 }
 let zieht = false;
 
@@ -1827,7 +1830,7 @@ function waehle(ids) {
   spiel.auswahl = alle ? spiel.auswahl.filter(id => !ids.includes(id)) : [...new Set([...spiel.auswahl, ...ids])];
 }
 // Ein Finger: kaum bewegt = Tippen, sonst = Karte schieben oder Rahmen ziehen. Zwei Finger = Zoomen und Drehen.
-const finger = new Map();
+const finger = new Map(); let beruehrt = 0;
 let zug = null, rahmenAn = false, rahmen = null, zielDreh = null, zielKipp = null;
 const miniOrt = () => ({ x: schirm.b - BREITE * MINI - 10, y: 60 });
 const imSpielbild = e => { const r = karte.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -1837,20 +1840,26 @@ function beruehre(p) {
   else tippen(p.x, p.y);
 }
 function zweiFinger() { const [a, b] = [...finger.values()]; return { weite: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, winkel: Math.atan2(b.y - a.y, b.x - a.x) }; }
+// Kommt ein Loslassen nicht an, darf der alte Finger nicht weiter mitzählen. Sonst zoomt und dreht man mit einem Finger.
+function vergissFinger() { finger.clear(); zug = null; rahmen = null; zieht = false; }
+for (const art of ["touchend", "touchcancel"]) window.addEventListener(art, e => { if (!e.touches.length) setTimeout(() => { if (finger.size && !beruehrt) vergissFinger(); }, 0); beruehrt = e.touches.length; }, { capture: true, passive: true });
+window.addEventListener("touchstart", e => { beruehrt = e.touches.length; }, { capture: true, passive: true });
+window.addEventListener("blur", vergissFinger); document.addEventListener("visibilitychange", vergissFinger);
+karte.addEventListener("lostpointercapture", e => fingerWeg(e, false));
 karte.addEventListener("pointerdown", e => {
+  if (e.isPrimary) vergissFinger();   // der erste Finger auf dem Bild: Alles davor ist vorbei
   zielKipp = null; flug = null;   // wer selbst schiebt, bricht den Flug ab
   try { karte.setPointerCapture(e.pointerId); } catch {}
   const p = imSpielbild(e); finger.set(e.pointerId, p);
   const mini = miniOrt(), aufMini = menueAn && p.x >= mini.x && p.y >= mini.y && p.y <= mini.y + HOEHE * MINI;
   if (finger.size === 1 && spiel.bauen === "mauer" && !aufMini) { const griff = griffBei(p.x, p.y); if (griff >= 0) { const g = griffOrt(mauerPunkte[griff]); zug = { griff, dx: g.x - p.x, dy: g.y - p.y, px: p.x, py: p.y, x: p.x, y: p.y }; return; } }
-  if (finger.size === 1 && spiel.bauen && spiel.bauen !== "mauer" && !aufMini) { zug = { baut: true }; zieht = true; setzeVorschau(p, e.pointerType === "touch"); return; }
+  if (finger.size === 1 && vorschau && spiel.bauen !== "mauer" && !aufMini && hausBei(p.x, p.y)) { const m = hausOrt(); zug = { griff: "haus", dx: m.x - p.x, dy: m.y - p.y, px: p.x, py: p.y, x: p.x, y: p.y }; return; }
   if (finger.size === 1) zug = { px: p.x, py: p.y, boden: aufBoden(p.x, p.y), geschoben: false };
   if (finger.size === 2) { rahmen = null; zieht = false; const z = zweiFinger(); zug = { zoom: z, start: z.winkel, dreht: false }; }
 });
 karte.addEventListener("pointermove", e => {
   if (!finger.has(e.pointerId) || !zug) return;
   const p = imSpielbild(e); finger.set(e.pointerId, p);
-  if (zug.baut) { if (spiel.bauen) setzeVorschau(p, e.pointerType === "touch"); return; }
   if (zug.griff !== undefined) { if (!zug.los && Math.hypot(p.x - zug.px, p.y - zug.py) < 5) return; zug.los = true; zieheGriff(p); return; }
   if (zug.zoom) {
     if (finger.size !== 2) return;
@@ -1876,7 +1885,6 @@ karte.addEventListener("pointermove", e => {
 });
 function fingerWeg(e, zaehlt) {
   if (!finger.delete(e.pointerId) || !zug) return;
-  if (zug.baut) { zieht = false; if (zaehlt) setzeBaustelle(); zug = finger.size ? zug : null; return; }
   if (zug.griff !== undefined) { zug = null; return; }
   if (!zug.zoom && zaehlt) {
     if (rahmen) {
@@ -1941,17 +1949,16 @@ for (const was of BAUBAR) {
   knopfFuer(was).addEventListener("pointermove", e => {
     if (!von) return;
     if (!gezogen && Math.hypot(e.clientX - von.x, e.clientY - von.y) > 14 && was !== "mauer") { gezogen = zieht = true; starteBauen(was); $("unten").classList.add("zieht"); }
-    if (gezogen) setzeVorschau(imSpielbild(e), e.pointerType === "touch");
+    if (gezogen) zieheVomKnopf({ ...imSpielbild(e), finger: e.pointerType === "touch" });
   });
-  const ende = (e, zaehlt) => { if (von && gezogen) { zieht = false; $("unten").classList.remove("zieht"); if (zaehlt) setzeBaustelle(); zeigeSchub(null); setTimeout(() => { gezogen = false; }, 60); } von = null; };
+  const ende = (e, zaehlt) => { if (von && gezogen) { zieht = false; $("unten").classList.remove("zieht"); ziehOrt = null; if (!zaehlt) starteBauen(null); zeigeSchub(null); setTimeout(() => { gezogen = false; }, 60); } von = null; };
   knopfFuer(was).addEventListener("pointerup", e => ende(e, true)); knopfFuer(was).addEventListener("pointercancel", e => ende(e, false));
 }
-$("bauAbbrechen").addEventListener("click", () => starteBauen(null));
 
 // --- Tutorial: Schritt für Schritt mitspielen. Der Gegner tut dabei nichts. ---
 // gib: so viel hat man mindestens. fertig: Wann geht es weiter? zeig: Worauf zeigt der Pfeil? knopf: Was leuchtet?
 const fertigGebaut = typ => gebaeude(DU, typ).length > 0, wirdGebaut = typ => spiel.leute.some(p => p.aufgabe === "bauen" && finde(p.baustelle)?.typ === typ);
-const bauKnopf = was => spiel.bauen ? null : schub === "Bauen" ? was : "reiterBauen", leuteKnopf = was => schub === "Leute" ? was : "reiterLeute";
+const bauKnopf = was => spiel.bauen ? "mauerBauen" : schub === "Bauen" ? was : "reiterBauen", leuteKnopf = was => schub === "Leute" ? was : "reiterLeute";
 const baustelleVon = typ => alleGebaeude(DU, typ)[0];
 const naheQuelle = (art, was = () => true) => naechstes(ORT[DU], spiel.quellen.filter(q => q.art === art && q.rest > 0 && was(q)));
 const LEHRGANG = [
@@ -3571,7 +3578,7 @@ function hinweis() {
   if (performance.now() < meldungBis) return [meldung, meldungOrt ? [meldungOrt] : []];
   if (spiel.bauen === "mauer") return [!mauerPunkte.length ? t.mauerStart : mauerPunkte.length < 2 ? t.mauerEnde : !mauerPlan?.preis ? t.keinPlatz : spiel.seiten[DU][mauerPlan.stoff] < mauerPlan.preis ? t.mauerTeuer(mauerPlan.preis, t[mauerPlan.stoff]) : t.mauerWeiter, []];
   if (spiel.seiten[DU].raus) return [t.zuschauen, []];
-  if (spiel.bauen) return [t.baue[spiel.bauen], []];
+  if (spiel.bauen) return [vorschau && !vorschau.frei ? t.keinPlatz : t.baue[spiel.bauen], []];
   if (rahmenAn) return [t.zieheRahmen, []];
   const wahl = spiel.leute.filter(p => spiel.auswahl.includes(p.id)), kaempfer = wahl.filter(istKaempfer).length;
   if (wahl.length) return [t.ausgewaehlt(wahl.length - kaempfer, kaempfer), wahl];
@@ -3631,6 +3638,10 @@ function zeigeUhren() {
   [...feld.children].forEach((k, i) => { const u = uhren[i]; k.hidden = !u; if (!u) return; k.dataset.id = u[0].id; k.style.borderColor = FARBE[u[0].seite].hell; setze(k, u[1]); });
 }
 
+function maleGriff(p, r) {   // gelber Griff mit vier Pfeilen
+  kreis("rgba(28,16,8,.85)", p.x, p.y, r + 3); kreis("#ffd23e", p.x, p.y, r); stift.strokeStyle = "#2a180d"; stift.lineWidth = 2.5; const l = r * .55, k = l * .45; stift.beginPath();
+  for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = p.x + x * l, Y = p.y + y * l; stift.moveTo(p.x, p.y); stift.lineTo(X, Y); stift.moveTo(X - x * k + y * k, Y - y * k + x * k); stift.lineTo(X, Y); stift.lineTo(X - x * k - y * k, Y - y * k - x * k); } stift.stroke();
+}
 function zeichne() {
   if (zielKipp !== null) { const d = zielKipp - sicht.kippen; sicht.kippen += d * Math.min(1, bildDauer * 6); if (Math.abs(d) < .005) zielKipp = null; }
   if (zielDreh !== null) { const d = zielDreh - sicht.dreh; sicht.dreh += d * Math.min(1, bildDauer * 7); if (Math.abs(d) < .004) { sicht.dreh = zielDreh; zielDreh = null; } }
@@ -3674,9 +3685,9 @@ function zeichne() {
   }
   if (spiel.bauen === "mauer") mauerPunkte.forEach((m, i) => {   // Griffe der Mauer
     const p = griffOrt(m), ende = !i || i === mauerPunkte.length - 1, r = zug?.griff === i ? 21 : ende ? 17 : 12; if (!p.da) return;
-    kreis("rgba(28,16,8,.85)", p.x, p.y, r + 3); kreis("#ffd23e", p.x, p.y, r); stift.strokeStyle = "#2a180d"; stift.lineWidth = 2.5; const l = r * .55, k = l * .45; stift.beginPath();
-    for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = p.x + x * l, Y = p.y + y * l; stift.moveTo(p.x, p.y); stift.lineTo(X, Y); stift.moveTo(X - x * k + y * k, Y - y * k + x * k); stift.lineTo(X, Y); stift.lineTo(X - x * k - y * k, Y - y * k - x * k); } stift.stroke();
+    maleGriff(p, r);
   });
+  if (vorschau && spiel.bauen && !ziehOrt) { const p = hausGriff(); if (p.da) maleGriff(p, zug?.griff === "haus" ? 21 : 17); }
   if (rahmen) { const [a, b] = rahmen; kasten("rgba(255,255,255,.16)", a.x, a.y, b.x - a.x, b.y - a.y); stift.strokeStyle = "#fff"; stift.lineWidth = 2; stift.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y); }
   if (menueAn) zeichneUebersicht();
   if (spiel.ende) {
@@ -3700,7 +3711,9 @@ function zeichne() {
     $(knopf).hidden = !zahl || !da || !!spiel.ende || !!schub && knopf !== "alleSoldaten" && knopf !== "freie"; setze($(knopf), `${T()[name]} ${zahl}`);
   }
   zeigeHaus(); zeigeUhren();
-  $("aufheben").hidden = !spiel.auswahl.length; $("bauAbbrechen").hidden = !spiel.bauen || spiel.bauen === "mauer"; $("mauerLeiste").hidden = spiel.bauen !== "mauer"; $("reiter").hidden = spiel.bauen === "mauer" || !!spiel.seiten[DU].raus;
+  $("aufheben").hidden = !spiel.auswahl.length; $("mauerLeiste").hidden = !spiel.bauen; $("mauerZurueck").hidden = spiel.bauen !== "mauer"; $("reiter").hidden = !!spiel.bauen && !ziehOrt || !!spiel.seiten[DU].raus;
+  if (spiel.bauen) setze($("mauerBauen").querySelector("span"), spiel.bauen === "mauer" ? T().mauerBauen : T().hausBauen);
+  if (spiel.bauen && vorschau) { if (performance.now() - mauerGeplant > 400) { mauerGeplant = performance.now(); vorschau.frei = istPlatzFrei(vorschau, spiel.bauen); } $("mauerBauen").disabled = !vorschau.frei || !kannKaufen(DU, spiel.bauen); zeigeKlein($("mauerBauen"), preisBild(preisVon(DU, spiel.bauen))); }
   if (spiel.bauen === "mauer") { $("mauerZurueck").disabled = !mauerPunkte.length; $("mauerBauen").disabled = !mauerPlan?.preis || ich[mauerPlan.stoff] < mauerPlan.preis; zeigeKlein($("mauerBauen"), mauerPlan?.preis ? preisBild({ [mauerPlan.stoff]: mauerPlan.preis }) : "&nbsp;"); }
   fuehreLehrgang(); zeigeNetz();
   // Wer macht was?
@@ -3733,7 +3746,6 @@ const amEnde = er.zeitalter >= LETZTES_ZEITALTER, g = amEnde && alleGebaeude(sei
     zeigeKlein(k, baut ? T().abbrechen : (was === "burg" || was === "wunder") && alleGebaeude(DU, was).length ? (gebaeude(DU, was).length ? T().steht : T().wirdGebaut) : ich.zeitalter < ab ? T().abZeitalter(ab) : preisBild(preisVon(DU, was)));
     k.setAttribute("aria-pressed", String(baut)); k.disabled = !baut && !kannKaufen(DU, was);
   }
-  setze($("bauAbbrechen"), T().abbrechen);
   const [text, orte] = hinweis();
   setze($("hinweis"), text); hinweisOrte = orte; $("hinweis").classList.toggle("springt", orte.length > 0);
 }
@@ -4000,7 +4012,7 @@ window.addEventListener("pagehide", speichere);
 // ===== 11. MIT FREUNDEN: Mehrere Geräte spielen dieselbe Runde =====
 // Einer ist der Gastgeber. Jedes Gerät rechnet die ganze Runde mit, übertragen werden nur die Befehle.
 // Der Gastgeber sagt an, welcher Befehl in welchem Takt gilt. Weicht ein Gerät ab, bekommt es den ganzen Stand neu.
-const FASSUNG = 1;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
+const FASSUNG = 2;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
 const TAKT = .05;                        // So viele Sekunden dauert ein Rechenschritt
 const WARTEN_AUF = 60;                   // So lange wartet die Runde auf jemanden, der weg ist. Dann übernimmt der Computer.
 const SEITE_IM_NETZ = "https://greensnake3004.github.io/holzdorf/";
@@ -4022,8 +4034,9 @@ function empfange(leitung, tu, hoechstens) {
     let d; try { d = JSON.parse(teile); } catch { d = null; } teile = ""; if (d && typeof d === "object") tu(d);
   });
 }
-function neuerPeer(name) {
-  const o = { debug: 0 }, test = new URLSearchParams(location.search).get("vermittler");
+function neuerPeer(name, ausweis) {
+  const o = { debug: 0 }; if (ausweis) o.token = ausweis;   // Mit demselben Ausweis gibt der Vermittler den Namen nach einem Neuladen sofort zurück
+  const test = new URLSearchParams(location.search).get("vermittler");
   if (test && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const [host, port] = test.split(":"); Object.assign(o, { host, port: Number(port), path: "/", secure: false, config: { iceServers: [] } }); }   // nur zum Testen auf dem eigenen Rechner
   return name ? new Peer(name, o) : new Peer(o);
 }
@@ -4036,19 +4049,19 @@ async function halteWach() { try { if (netz && !document.hidden && navigator.wak
 // --- Raum eröffnen (Gastgeber) ---
 const PLAETZE = 5;
 function neuerRaum(alt = null) {
-  netz = { gastgeber: true, code: alt?.code || zeichenfolge(5), plaetze: alt?.plaetze || [{ marke: "ich", name: meinName() }], wahl: alt?.wahl || { modus: "alle", rechner: 0, stufe: wunsch.stufe, karte: null },
+  netz = { gastgeber: true, ausweis: alt?.ausweis || zeichenfolge(20), code: alt?.code || zeichenfolge(5), plaetze: alt?.plaetze || [{ marke: "ich", name: meinName() }], wahl: alt?.wahl || { modus: "alle", rechner: 0, stufe: wunsch.stufe, karte: null },
            laeuft: false, takt: 0, rest: 0, befehle: [], neu: [], status: T().raumWirdGeoeffnet, bereit: false, pruefsumme: null };
   speichere(); oeffnePeer(); halteWach(); zeigeSeite("seiteRaum");
 }
 function oeffnePeer() {
-  const n = netz, peer = n.peer = neuerPeer(raumName(n.code)); n.versuch = (n.versuch || 0) + 1;
-  peer.on("open", () => { n.bereit = true; n.versuch = 0; n.status = ""; });
+  const n = netz, peer = n.peer = neuerPeer(raumName(n.code), n.ausweis); n.versuch = (n.versuch || 0) + 1;
+  peer.on("open", () => { n.bereit = true; n.offen = peer; n.versuch = 0; n.status = ""; });
   peer.on("connection", leitung => { empfange(leitung, d => vomGast(leitung, d), 60000); leitung.on("close", () => gastWeg(leitung)); leitung.on("error", () => gastWeg(leitung)); });
   peer.on("disconnected", () => { n.bereit = false; setTimeout(() => { if (netz === n && n.peer === peer && !peer.destroyed && peer.disconnected) try { peer.reconnect(); } catch {} }, 2000); });
   peer.on("error", e => {
-    if (netz !== n || n.peer !== peer) return; if (e.type === "peer-unavailable" || e.type === "webrtc") return;
+    if (netz !== n || n.peer !== peer) return; if (e.type === "peer-unavailable" || e.type === "webrtc" || n.offen === peer && !peer.destroyed) return;   // Vermittler kurz weg: Die Spieler sind direkt verbunden und bleiben es
     if (e.type === "unavailable-id" && !n.laeuft && !n.fortgesetzt && n.versuch < 3) n.code = zeichenfolge(5);
-    n.bereit = false; n.status = T().keinNetz; peer.destroy(); setTimeout(() => { if (netz === n && n.peer === peer) oeffnePeer(); }, 3000);
+    n.bereit = false; n.status = T().keinNetz; peer.destroy(); setTimeout(() => { if (netz === n && n.peer === peer) oeffnePeer(); }, 1200);
   });
 }
 const platzVon = leitung => netz?.plaetze?.find(p => p.leitung === leitung);
@@ -4058,6 +4071,10 @@ function vomGast(leitung, d) {
     if (d.fassung !== FASSUNG) { sende(leitung, { nein: "fassung" }); return; }
     const marke = String(d.marke || "").slice(0, 40); if (marke.length < 8) return;
     p = netz.plaetze.find(q => q.marke === marke);
+    if (!p && netz.laeuft) {   // Kommt von einem anderen Browser oder über den Link zurück: Er bekommt den Platz, der gerade leer ist, zuerst den mit seinem Namen
+      const jetzt = jetztMs(), name = saubererName(d.name).toLowerCase(), leer = netz.plaetze.filter((q, i) => i && spiel.seiten[i] && !spiel.seiten[i].raus && (!q.leitung || jetzt - q.zuletzt > 2500));
+      p = leer.find(q => q.name.toLowerCase() === name) || leer[0]; if (p) p.marke = marke;
+    }
     if (!p) {
       if (netz.laeuft) return sende(leitung, { nein: "laeuft" }); if (netz.plaetze.length >= PLAETZE) return sende(leitung, { nein: "voll" });
       netz.plaetze.push(p = { marke }); netz.wahl.rechner = Math.min(netz.wahl.rechner, PLAETZE - netz.plaetze.length);
@@ -4097,23 +4114,34 @@ function starteRunde() {
 // --- Beitreten (Gast) ---
 function trittBei(code, marke = null) {
   code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); if (code.length < 5) { raumFehler = T().codeFalsch; return zeigeRaum(); }
-  netz = { gastgeber: false, code, marke: marke || zeichenfolge(20), name: meinName(), laeuft: false, takt: 0, rest: 0, schlange: [], summen: new Map(), status: T().verbindet, zuletzt: 0, du: 0, beginn: jetztMs() };
+  const alt = !marke && gemerkterRaum(); if (alt && alt.code === code) { if (alt.gastgeber) return setzeFort(); marke = alt.marke; }   // war schon einmal hier
+  netz = { gastgeber: false, zurueck: !!marke, anlaeufe: [], code, marke: marke || zeichenfolge(20), name: meinName(), laeuft: false, takt: 0, rest: 0, schlange: [], summen: new Map(), status: marke ? T().kommeZurueck : T().verbindet, zuletzt: 0, du: 0, beginn: jetztMs() };
   speichere(); verbinde(); halteWach(); zeigeSeite("seiteRaum");
 }
+// Der Gast probiert es alle paar Sekunden neu. Ein langsamer Anlauf wird dabei nicht abgebrochen, der erste, der klappt, gewinnt.
 function verbinde() {
-  const n = netz; n.letzterVersuch = jetztMs(); try { n.peer?.destroy(); } catch {} n.leitung = null;
-  const peer = n.peer = neuerPeer();
-  peer.on("open", () => {
-    if (netz !== n || n.peer !== peer) return peer.destroy();
-    const l = peer.connect(raumName(n.code), { reliable: true, serialization: "raw" });
-    l.on("open", () => { n.leitung = l; n.zuletzt = jetztMs(); sende(l, { hallo: 1, fassung: FASSUNG, name: n.name, marke: n.marke }); });
-    empfange(l, d => { if (netz === n && n.peer === peer) vomGastgeber(d); }, 2e7); l.on("close", () => { if (n.leitung === l) n.leitung = null; });
+  const n = netz; n.letzterVersuch = jetztMs();
+  if (n.peer && !n.peer.destroyed && (n.peer.open || jetztMs() - n.peerSeit < 8000)) { if (n.peer.open) rufeAn(n, n.peer); return; }
+  try { n.peer?.destroy(); } catch {} n.anlaeufe = []; n.leitung = null; n.peerSeit = jetztMs(); const peer = n.peer = neuerPeer();
+  peer.on("open", () => { if (netz !== n || n.peer !== peer) return peer.destroy(); rufeAn(n, peer); });
+  peer.on("disconnected", () => { if (netz === n && n.peer === peer && !n.leitung?.open) try { peer.destroy(); } catch {} });
+  peer.on("error", e => { if (netz !== n || n.peer !== peer) return; if (e.type === "peer-unavailable") { if (!n.warDrin) n.status = n.zurueck ? T().kommeZurueck : T().raumStumm; } else if (!n.warDrin && e.type !== "webrtc") n.status = T().keinNetz; });
+}
+function rufeAn(n, peer) {
+  n.letzterVersuch = jetztMs(); n.anlaeufe = n.anlaeufe.filter(l => l.open || jetztMs() - l.seit < 20000 || (l.close(), false)); if (n.anlaeufe.length >= 6) return;
+  const l = peer.connect(raumName(n.code), { reliable: true, serialization: "raw" }); if (!l) return; l.seit = jetztMs(); n.anlaeufe.push(l);
+  l.on("open", () => {
+    if (netz !== n || n.peer !== peer || n.leitung?.open && jetztMs() - n.zuletzt < 2500) return l.close();
+    n.leitung = l; n.zuletzt = jetztMs(); sende(l, { hallo: 1, fassung: FASSUNG, name: n.name, marke: n.marke }); for (const a of n.anlaeufe) if (a !== l) try { a.close(); } catch {} n.anlaeufe = [l];
   });
-  peer.on("error", e => { if (netz !== n || n.peer !== peer) return; if (e.type === "peer-unavailable" && !n.warDrin) return verlasseRaum(T().raumWeg); if (!n.warDrin) n.status = T().keinNetz; });
+  empfange(l, d => { if (netz === n && n.leitung === l) vomGastgeber(d); }, 2e7);
+  l.on("close", () => { n.anlaeufe = n.anlaeufe.filter(a => a !== l); if (n.leitung === l) { n.leitung = null; n.zuletzt = Math.min(n.zuletzt, jetztMs() - 4500); } });
 }
 function vomGastgeber(d) {
   const n = netz; n.zuletzt = jetztMs();
-  if (d.nein) return verlasseRaum({ fassung: T().seiteAlt, laeuft: T().rundeLaeuft, voll: T().raumVoll }[d.nein] || T().raumWeg);
+  if (d.neustart) { const l = n.leitung; n.leitung = null; n.zuletzt = jetztMs() - 4500; n.letzterVersuch = jetztMs(); try { l?.close(); } catch {} return; }   // Gastgeber lädt gerade neu
+  if (d.nein === "laeuft" && (n.absagen = (n.absagen || 0) + 1) < 5) { const l = n.leitung; n.leitung = null; try { l?.close(); } catch {} return; }   // vielleicht ist der alte Platz gleich frei
+  if (d.nein) return verlasseRaum({ fassung: T().seiteAlt, laeuft: T().rundeLaeuft, voll: T().raumVoll }[d.nein] || T().raumWeg, d.nein !== "laeuft");
   if (d.ende) return verlasseRaum(T().gastgeberWeg);
   if (d.raum && Array.isArray(d.raum.namen)) { n.warDrin = true; n.status = ""; n.raum = d.raum; n.du = d.raum.du; if (!d.raum.laeuft && n.laeuft) { n.laeuft = false; zeigeSeite("seiteRaum"); } merkeRaum(); }
   if (d.stand) {
@@ -4187,12 +4215,15 @@ function pulsNetz() {   // läuft auch, wenn gerade nicht gezeichnet wird
   if (n.gastgeber) { anGaeste({ puls: 1 }); }
   else {
     if (n.leitung) sende(n.leitung, { p: n.takt });
-    if (jetzt - Math.max(n.zuletzt, n.letzterVersuch) > (n.zuletzt && jetzt - n.zuletzt < 8000 ? 6000 : 9000)) { if (!n.warDrin && jetzt - n.beginn > 40000) return verlasseRaum(T().raumWeg); verbinde(); }
+    if (!n.warDrin && !n.zurueck && jetzt - n.beginn > 40000) return verlasseRaum(T().raumWeg, false);
+    if (jetzt - n.zuletzt > 4000 && jetzt - n.letzterVersuch > 2500) verbinde();
   }
 }
 setInterval(pulsNetz, 500);
-document.addEventListener("visibilitychange", () => { if (document.hidden || !netz) return; halteWach(); if (netz.gastgeber) { netz.plaetze.forEach(p => { p.zuletzt = jetztMs(); }); if (netz.peer?.disconnected && !netz.peer.destroyed) try { netz.peer.reconnect(); } catch {} } else if (jetztMs() - netz.zuletzt > 4000) verbinde(); });
-window.addEventListener("pagehide", () => { if (netz) merkeRaum(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden || !netz) return; halteWach(); if (netz.gastgeber) { netz.plaetze.forEach(p => { p.zuletzt = jetztMs(); }); if (netz.peer?.disconnected && !netz.peer.destroyed) try { netz.peer.reconnect(); } catch {} } else if (jetztMs() - netz.zuletzt > 2500) verbinde(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && netz) merkeRaum(); });
+window.addEventListener("pagehide", () => { if (!netz) return; merkeRaum(); if (netz.gastgeber) anGaeste({ neustart: 1 }); try { netz.peer?.destroy(); } catch {} });   // sofort abmelden, dann geht die Rückkehr schneller
+window.addEventListener("pageshow", e => { if (e.persisted && netz) location.reload(); });
 // Zeichnen zwischen zwei Takten: Alles steht für das Bild kurz auf der Zwischenstelle
 function mitZwischenbild(tu) {
   if (!netz?.laeuft || netzBruch >= 1) return tu(); const f = netzBruch, alt = [];
@@ -4202,7 +4233,7 @@ function mitZwischenbild(tu) {
 // --- Merken, damit man nach einem Neuladen zurückkommt ---
 function merkeRaum() {
   const n = netz; if (!n) return; try {
-    if (n.gastgeber) { if (n.laeuft && !spiel.ende) localStorage.setItem(MERKER, JSON.stringify({ gastgeber: true, wann: Date.now(), fassung: FASSUNG, code: n.code, wahl: n.wahl, plaetze: n.plaetze.map(({ marke, name }) => ({ marke, name })), takt: n.takt, spiel: packeStand() })); else localStorage.removeItem(MERKER); }
+    if (n.gastgeber) { const laeuft = n.laeuft && !spiel.ende; localStorage.setItem(MERKER, JSON.stringify({ gastgeber: true, laeuft, wann: Date.now(), fassung: FASSUNG, code: n.code, ausweis: n.ausweis, wahl: n.wahl, plaetze: n.plaetze.slice(0, laeuft ? 9 : 1).map(({ marke, name }) => ({ marke, name })), takt: n.takt, spiel: laeuft ? packeStand() : null })); }
     else if (n.warDrin) localStorage.setItem(MERKER, JSON.stringify({ wann: Date.now(), fassung: FASSUNG, code: n.code, marke: n.marke, name: n.name }));
   } catch {}
 }
@@ -4210,12 +4241,13 @@ function gemerkterRaum() { try { const m = JSON.parse(localStorage.getItem(MERKE
 function setzeFort() {
   const m = gemerkterRaum(); if (!m) return;
   if (!m.gastgeber) { $("meinName").value = m.name || ""; return trittBei(m.code, m.marke); }
+  if (!m.laeuft) { neuerRaum(m); return teileRaum(); }
   spiel = JSON.parse(m.spiel); spiel.auswahl = []; spiel.nachrichten = []; spiel.sprache = sprache; richteKarteEin(KARTEN[spiel.karte].kante, spiel.gegner + 1, spiel.orte); gitterNeu = true; verzeichnisVon = null;
   neuerRaum(m); Object.assign(netz, { laeuft: true, takt: m.takt, fortgesetzt: true }); netz.plaetze.forEach(p => { p.takt = m.takt; p.zuletzt = jetztMs(); }); beginneAnsicht(0);
 }
-function verlasseRaum(grund = "") {
+function verlasseRaum(grund = "", vergessen = true) {   // vergessen: danach gibt es keinen Rückweg mehr
   const n = netz; if (!n) return; if (n.gastgeber) anGaeste({ ende: 1 }); else sende(n.leitung, { tschuess: 1 });
-  netz = null; netzBruch = 1; try { localStorage.removeItem(MERKER); } catch {} setTimeout(() => { try { n.peer?.destroy(); } catch {} }, 400); try { wachhalter?.release(); } catch {}
+  netz = null; netzBruch = 1; if (vergessen) try { localStorage.removeItem(MERKER); } catch {} setTimeout(() => { try { n.peer?.destroy(); } catch {} }, 400); try { wachhalter?.release(); } catch {}
   raumFehler = typeof grund === "string" ? grund : ""; if (spiel.netz) { DU = 0; const alt = ladeSpielstand(); if (alt) { spiel = alt; richteKarteEin(KARTEN[alt.karte].kante, alt.gegner + 1, alt.orte); } else neuesSpiel("leicht"); spiel.sprache = sprache; rundeOffen = !!alt; gitterNeu = true; warEnde = false; zeige(ORT[0]); } starteBauen(null); zeigeSeite("seiteFreunde");
 }
 function beginneAnsicht(du) {
@@ -4267,12 +4299,13 @@ function zeigeRaum() {   // wird laufend aufgerufen, solange eine der beiden Sei
   const passt = Object.keys(KARTEN).find(k => KARTEN[k].fuer === Math.max(1, zahl + w.rechner - 1)); wahlKnoepfe($("raumKarte"), Object.keys(KARTEN).map(k => [k, t.karten[k]]), w.karte || passt, x => { w.karte = x === passt ? null : x; });
   $("raumStart").disabled = !n.bereit && zahl < 2;
 }
+$("nichtWarten").addEventListener("click", () => { klang("klick"); for (const p of netz?.plaetze || []) if (p.wegSeit) p.wegSeit = -1e9; });
 $("raumWeiter").addEventListener("click", () => zeigeSeite(null));
 // Meldung oben im Bild, wenn die Runde gerade wartet
 function zeigeNetz() {
   zeigeRaum(); const f = $("netzBand"); let text = "";
   if (netz?.laeuft && !spiel.ende) { const t = T(), stumm = !netz.gastgeber && jetztMs() - netz.zuletzt > 4000; text = stumm ? t.gastgeberStumm : netz.pause ? t.warteAuf(netz.pause[0], netz.pause[1]) : spiel.seiten[DU].raus ? t.zuschauen : ""; }
-  f.hidden = !text; setze(f, text);
+  f.hidden = !text; setze($("netzText"), text); $("nichtWarten").hidden = !(netz?.gastgeber && netz.pause);
 }
 
 // ===== 12. START =====
@@ -4281,9 +4314,10 @@ function start(alt) {
   if (vomGeraet) alt = vomGeraet;
   const einlade = (new URLSearchParams(location.search).get("raum") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); if (einlade.length === 5) { $("raumCode").value = einlade; eingeladen = true; }
   if (alt && alt.version === 14) { spiel = alt; richteKarteEin(KARTEN[spiel.karte].kante, spiel.gegner + 1, spiel.orte); } else neuesSpiel("leicht");
+  let gemerkteSprache = null; try { gemerkteSprache = localStorage.getItem("holzdorf-sprache"); } catch {}
   setzeSprache(spiel.sprache || "de");
   rundeOffen = spiel.laeuft;
-  let gemerkteSprache = null; try { gemerkteSprache = localStorage.getItem("holzdorf-sprache"); } catch {} if (eingeladen && TEXTE[gemerkteSprache]) setzeSprache(gemerkteSprache);
+  if ((eingeladen || gemerkterRaum()) && TEXTE[gemerkteSprache]) setzeSprache(gemerkteSprache);
   zeigeSeite(eingeladen ? (TEXTE[gemerkteSprache] ? "seiteFreunde" : "seiteSprache") : vomGeraet ? "seiteStufe" : spiel.laeuft ? null : "seiteSprache");   // gespeicherte Runde: "Weiterspielen" steht oben
   if (!richte3dEin()) { $("lade").textContent = T().kein3d; return; }
   maleBilder();
@@ -4291,6 +4325,7 @@ function start(alt) {
   zeige(ORT[DU]);
   passeAn();
   new ResizeObserver(passeAn).observe($("feldrahmen"));
+  const m = !imKlaude() && gemerkterRaum(); if (m && Date.now() - m.wann < 15 * 60e3 && (einlade.length !== 5 || einlade === m.code)) { eingeladen = false; setzeFort(); }   // war gerade in einer Runde: ohne Menü zurück
   requestAnimationFrame(t => { letzteZeit = t; schleife(t); });
 }
 const hot = window.claude?.hot;

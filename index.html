@@ -173,11 +173,11 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
 .gefahr{background:#a8321f!important;color:#fff3dc!important}#abreissen{background:#4b3626;color:#ff9a84}
 #mitFreunden,#tutorial,#allein{background:#4b3626;color:#fff3dc;box-shadow:0 3px 0 #1c100899}#starten{position:sticky;bottom:0;z-index:2}
 #seiteStart button{min-height:60px;font-size:19px}#seiteStart #mehr button{min-height:48px;font-size:16px}#seiteStart small{color:inherit;opacity:.85}
-#oben button{display:grid;place-items:center;padding:0;background:#4b3626}#oben svg{width:22px;height:22px}
+#oben i{position:relative}#oben i small{position:absolute;right:-5px;bottom:-4px;min-width:14px;padding:0 3px;box-sizing:border-box;border-radius:7px;background:#1a0f08;color:#ffe3a8;font:700 10px/14px system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}#oben button{display:grid;place-items:center;padding:0;background:#4b3626}#oben svg{width:22px;height:22px}
 #menueAus{pointer-events:auto;min-height:40px}
 #zeichen{display:grid;gap:7px;justify-items:start}#zeichen button,#gruppen button{pointer-events:auto;position:relative;width:48px;min-height:48px;padding:0;display:grid;place-items:center;border-radius:12px;background:#24150cd9;box-shadow:none;font-size:20px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 #zeichen button.wichtig{background:#e8a93a}#zeichen svg{width:27px;height:27px}#gruppen{display:grid;gap:7px}#gruppen button{border:1.5px solid #fff3dc66}
-#zeichen .zahl{top:-5px;right:-6px;background:#fff3dc;color:#2a180d}#z_alarm{animation:puls 1.1s infinite}
+.da{position:absolute;top:3px;left:3px;min-width:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#1a0f08;color:#ffe3a8;font:700 11px/16px system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}#bilden button{position:relative}#zeichen .zahl{top:-5px;right:-6px;background:#fff3dc;color:#2a180d}#z_alarm{animation:puls 1.1s infinite}
 #unten{gap:5px}#unten #reiter{grid-template-columns:repeat(4,minmax(0,1fr))}#merken .belegt{color:#ffd23e}#gruppeWeg{flex:1}
 #unten #reiter button{min-height:48px;background:#24150ce6;box-shadow:none;font-size:15.5px;padding:2px}#unten #reiter button[aria-expanded=true]{background:#fff3dc}
 .schub,.karteien,#wahlLeiste{background:#24150ce6;border-radius:10px;padding:6px}
@@ -204,10 +204,10 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
 <body>
 <div id="feldrahmen"><canvas id="welt"></canvas><canvas id="karte" role="img" aria-label="Holzdorf"></canvas></div>
 <div id="oben">
-  <span><i class="holz"></i><b id="holz">0</b></span>
-  <span><i class="nahrung"></i><b id="nahrung">0</b></span>
-  <span id="steinFeld" hidden><i class="stein"></i><b id="stein">0</b></span>
-  <span id="eisenFeld" hidden><i class="eisen"></i><b id="eisen">0</b></span>
+  <span><i class="holz"><small id="amholz">0</small></i><b id="holz">0</b></span>
+  <span><i class="nahrung"><small id="amnahrung">0</small></i><b id="nahrung">0</b></span>
+  <span id="steinFeld" hidden><i class="stein"><small id="amstein">0</small></i><b id="stein">0</b></span>
+  <span id="eisenFeld" hidden><i class="eisen"><small id="ameisen">0</small></i><b id="eisen">0</b></span>
   <span><em data-t="leute">Leute</em><b id="anzahl"></b></span>
   <span id="zeitFeld"><em data-t="zeit">Zeit</em><b id="zeit">0</b></span>
   <button id="mehrInfo" aria-label="Info" aria-expanded="false">&#9662;</button>
@@ -515,6 +515,7 @@ const TEXTE = {
     },
     versteckt: "Versteckt", verstecktHinweis: n => `${n} ${n === 1 ? "Bewohner bringt" : "Bewohner bringen"} sich in Sicherheit. Vertreibe die Angreifer.`, herausgerufen: "Alle kommen heraus.",
     freie: "Freie wählen", schubLeute: "Ausbilden", schubBauen: "Bauen", kein3d: "Dieses Gerät kann die 3D-Grafik leider nicht anzeigen.",
+    heilen: "Bewohner reparieren die Schäden.", schonDa: n => `${n} vorhanden`,
     repariert: "Wird repariert. 10 Leben kosten 1 Holz.", kaputt: "Ein Gebäude ist beschädigt. Schick Bewohner hin, um es zu reparieren.",
     wirdGebaut: "im Bau", imBau: p => `im Bau: ${p} %`, gegnerBaut: wer => `${wer} baut ein Weltwunder! Finde und zerstöre es.`,
      nurUfer: "Ein Hafen muss am Ufer eines Sees stehen.",
@@ -529,7 +530,7 @@ const TEXTE = {
     hafen: "Hafen", heiler: "Heiler", boote: "Boote", arbeitetSelbst: "Händler und Fischer arbeiten von selbst.", bootSchuetzen: "Boote erreichst du nur mit Schützen, Türmen oder eigenen Booten.",
     beuteDu: (n, was) => `Karren überfallen: +${n} ${was}!`, beuteWeg: wer => `${wer} hat einen deiner Karren überfallen!`,
     frageLand: "Landschaft", land: { wiese: "Wiesen", wald: "Wald", see: "Seen", winter: "Winter" }, frageVolk: "Dein Volk", volk: { wald: "Waldvolk", berg: "Bergvolk", steppe: "Steppenvolk" },
-    volkText: { wald: "Fällt Holz 20 % schneller. Eigene Einheit: Waldläufer, ein schneller Schütze mit großer Reichweite.", berg: "Baut Stein und Eisen 25 % schneller ab, Gebäude halten 15 % mehr aus. Eigene Einheit: Axtkämpfer, zäh und gut gegen Gebäude.", steppe: "Sammelt Nahrung 15 % schneller. Eigene Einheit: berittener Schütze." },
+    volkText: { wald: "Holzhütten und spitze Dächer, grüne Umhänge. Fällt Holz 20 % schneller. Eigene Einheit: Waldläufer, ein schneller Schütze mit großer Reichweite.", berg: "Dicke Steinmauern, Mäntel aus Fell. Baut Stein und Eisen 25 % schneller ab, Gebäude halten 15 % mehr aus. Eigene Einheit: Axtkämpfer, zäh und gut gegen Gebäude.", steppe: "Runde Zelte und Kuppeln, lange Mäntel. Sammelt Nahrung 15 % schneller. Eigene Einheit: berittener Schütze." },
     duLeitest: "Der Gastgeber ist weg. Dein Gerät leitet jetzt die Runde.",
     menueAus: "Alles ausblenden", heim: "Rückzug", merken: "Merken", rahmenLang: "Rahmen ziehen", schnellstart: "Schnellstart", allein: "Allein spielen", alleinInfo: "Gegen 1 bis 4 Computergegner", gegnerZahl: n => `${n} Gegner`, tippeZiel: "Tippe auf ein Ziel.",
     karteien: { dorf: "Dorf", rohstoffe: "Rohstoffe", militaer: "Militär", kaempfer: "Kämpfer" }, nichtsBekannt: "Davon kennst du noch keine Stelle. Erkunde die Karte.", schickt: (n, was) => `${n} ${n === 1 ? "Bewohner holt" : "Bewohner holen"} jetzt ${was}.`, kommen: n => `${n} ${n === 1 ? "Bewohner kommt" : "Bewohner kommen"} zum Bauen.`,
@@ -550,8 +551,8 @@ const TEXTE = {
       ["Auswahl", "„Armee“ wählt alle Kämpfer. Tippst du unten auf ein Bild, bleibt nur diese Art. „Bewohner“ zeigt, wer was sammelt, und den Rahmen. „Merken“ speichert eine Gruppe. Wählst du sie wieder aus, kannst du sie auflösen."],
       ["Karte", "Ein Finger schiebt. Zwei Finger zoomen, drehen und kippen. Zeichen am linken Rand melden, was zu tun ist: Antippen springt hin."],
       ["Wer schlägt wen?", "Lanzen schlagen Reiter, Reiter schlagen Schützen, Schützen schlagen Nahkämpfer, Nahkämpfer schlagen Lanzen. Rammbock und Kanone zerstören Gebäude."],
-      ["Mauern", "Tippe Anfang und Ende an und zieh an den gelben Griffen. Gebaut wird erst mit „Mauer bauen“. Lange Mauern bekommen ein Tor, durch das nur deine Leute gehen."],
-      ["Jagd", "Schick Bewohner zu Rehen, das Fleisch ist Nahrung. Wölfe greifen an: Geh nur in Gruppen hin."],
+      ["Mauern", "Tippe Anfang und Ende an und zieh an den gelben Griffen. Bäume und Felsen bleiben stehen, die Mauer schließt sie dicht mit ein. Lange Mauern bekommen ein Tor, durch das nur deine Leute gehen."],
+      ["Jagd", "Schick Bewohner zu Rehen, das Fleisch ist Nahrung. Wölfe greifen an: Ab drei Bewohnern wehren sie sich gemeinsam."],
       ["Steinkreis", "Stehen nur deine Kämpfer in einem alten Steinkreis, bekommst du laufend Rohstoffe."],
       ["Sicht", "Schwarz: Dort war noch niemand von dir. Grau: Du kennst die Gegend, siehst aber nicht, was dort gerade passiert. Farbig: Deine Leute oder Gebäude sind in der Nähe. Ein fertiges Weltwunder sehen alle."]],
   },
@@ -629,6 +630,7 @@ const TEXTE = {
     },
     versteckt: "Ukryci", verstecktHinweis: n => `Osadnicy w ukryciu: ${n}. Przepędź napastników.`, herausgerufen: "Wszyscy wychodzą.",
     freie: "Wybierz wolnych", schubLeute: "Szkolenie", schubBauen: "Budowa", kein3d: "To urządzenie nie obsługuje grafiki 3D.",
+    heilen: "Osadnicy naprawiają szkody.", schonDa: n => `Masz: ${n}`,
     repariert: "Trwa naprawa. 10 punktów życia kosztuje 1 drewno.", kaputt: "Budynek jest uszkodzony. Wyślij osadników, aby go naprawili.",
     wirdGebaut: "w budowie", imBau: p => `w budowie: ${p}%`, gegnerBaut: wer => `${wer} buduje cud świata! Znajdź go i zniszcz.`,
      nurUfer: "Przystań musi stać na brzegu jeziora.",
@@ -643,7 +645,7 @@ const TEXTE = {
     hafen: "Przystań", heiler: "Uzdrowiciele", boote: "Łodzie", arbeitetSelbst: "Kupcy i rybacy pracują sami.", bootSchuetzen: "Łodzie dosięgniesz tylko łucznikami, wieżami lub własnymi okrętami.",
     beuteDu: (n, was) => `Wóz złupiony: +${n} ${was}!`, beuteWeg: wer => `${wer} napada na twój wóz!`,
     frageLand: "Kraina", land: { wiese: "Łąki", wald: "Las", see: "Jeziora", winter: "Zima" }, frageVolk: "Twój lud", volk: { wald: "Lud lasu", berg: "Lud gór", steppe: "Lud stepu" },
-    volkText: { wald: "Ścina drewno o 20% szybciej. Własna jednostka: tropiciel, szybki strzelec o dużym zasięgu.", berg: "Wydobywa kamień i żelazo o 25% szybciej, budynki są o 15% trwalsze. Własna jednostka: topornik, wytrzymały i dobry na budynki.", steppe: "Zbiera żywność o 15% szybciej. Własna jednostka: konny łucznik." },
+    volkText: { wald: "Drewniane domy i strome dachy, zielone peleryny. Ścina drewno o 20% szybciej. Własna jednostka: tropiciel, szybki strzelec o dużym zasięgu.", berg: "Grube kamienne mury, futrzane płaszcze. Wydobywa kamień i żelazo o 25% szybciej, budynki są o 15% trwalsze. Własna jednostka: topornik, wytrzymały i dobry na budynki.", steppe: "Okrągłe namioty i kopuły, długie płaszcze. Zbiera żywność o 15% szybciej. Własna jednostka: konny łucznik." },
     duLeitest: "Gospodarz zniknął. Teraz twoje urządzenie prowadzi grę.",
     menueAus: "Ukryj wszystko", heim: "Odwrót", merken: "Zapisz", rahmenLang: "Zaznacz ramką", schnellstart: "Szybki start", allein: "Graj sam", alleinInfo: "Przeciw 1 do 4 wrogom komputerowym", gegnerZahl: n => `Wrogowie: ${n}`, tippeZiel: "Dotknij celu.",
     karteien: { dorf: "Wioska", rohstoffe: "Surowce", militaer: "Wojsko", kaempfer: "Wojownicy" }, nichtsBekannt: "Nie znasz jeszcze takiego miejsca. Zbadaj mapę.", schickt: (n, was) => `Osadnicy w drodze: ${n}. Surowiec: ${was}.`, kommen: n => `Osadnicy idą budować: ${n}.`,
@@ -664,8 +666,8 @@ const TEXTE = {
       ["Wybór", "„Wojsko” wybiera wszystkich wojowników. Dotknij obrazka na dole, a zostanie tylko ten rodzaj. „Osadnicy” pokazuje, kto co zbiera, i ramkę. „Zapisz” zapamiętuje grupę. Gdy ją znów wybierzesz, możesz ją rozwiązać."],
       ["Mapa", "Jeden palec przesuwa. Dwa palce przybliżają, obracają i pochylają. Znaki po lewej mówią, co trzeba zrobić: dotknij, aby tam przejść."],
       ["Kto kogo bije?", "Włócznicy biją jeźdźców, jeźdźcy strzelców, strzelcy piechotę, a piechota włóczników. Taran i armata niszczą budynki."],
-      ["Mury", "Dotknij początku i końca, popraw żółte uchwyty i wybierz „Buduj mur”. Długi mur dostaje bramę, przez którą przechodzą tylko twoi ludzie."],
-      ["Polowanie", "Wyślij osadników na sarny, mięso to żywność. Wilki atakują: idź tylko w grupie."],
+      ["Mury", "Dotknij początku i końca, popraw żółte uchwyty i wybierz „Buduj mur”. Drzewa i skały zostają, mur szczelnie je obejmuje. Długi mur dostaje bramę, przez którą przechodzą tylko twoi ludzie."],
+      ["Polowanie", "Wyślij osadników na sarny, mięso to żywność. Wilki atakują: od trzech osadników bronią się razem."],
       ["Kamienny krąg", "Gdy w starym kręgu stoją tylko twoi wojownicy, dostajesz surowce."],
       ["Widoczność", "Czarne: nikogo tu jeszcze nie było. Szare: znasz okolicę, ale nie widzisz, co się tam teraz dzieje. Kolorowe: w pobliżu są twoi ludzie lub budynki. Gotowy cud świata widzą wszyscy."]],
   },
@@ -850,7 +852,7 @@ function stelleFertig(g) {
   g.bau = 0;
   // Ein Feld ist auch eine Nahrungsquelle, die nie leer wird
   if (g.typ === "feld") spiel.quellen.push({ x: g.x, y: g.y, art: "nahrung", rest: 1e9, feld: g.id, seite: g.seite });
-  if (istWall(g)) gitterNeu = true; else { passiert("fertig", g); zaehle(g.seite, "gebaut"); }
+  if (istWall(g)) gitterNeu = true; else { if (wallZahl) gitterNeu = true; passiert("fertig", g); zaehle(g.seite, "gebaut"); }
   if (g.typ === "wunder") { g.fertigSeit = spiel.zeit; spiel.nachrichten.push({ art: "wunder", seite: g.seite, ort: g }); }
 }
 // So viele Sekunden muss dieses Weltwunder noch stehen
@@ -917,7 +919,14 @@ function kannKaufen(seite, was) {
   if (EINHEIT[was]) return belegt(seite) + inAusbildung(seite) < LEUTE_MAX && !!freieSchlange(seite, was);
   return true;
 }
+// Mauern laufen durch Bäume, Felsen, Beeren, Felder und Steinkreise hindurch und bis an die Wand eines Hauses oder ans Wasser
+const WAND = .6;   // so nah (Anteil der Größe) kommt eine Mauer an die Mitte eines Hauses heran
+function istMauerPlatz(punkt) {
+  return punkt.x > 12 && punkt.x < BREITE - 12 && punkt.y > 16 && punkt.y < HOEHE - 12 && !imWasser(punkt, -8)
+    && spiel.gebaeude.every(g => abstand(punkt, g) > (istWall(g) ? 5 : g.typ === "feld" ? 0 : GROESSE[g.typ] * WAND));
+}
 function istPlatzFrei(punkt, typ) {
+  if (typ === "mauer") return istMauerPlatz(punkt);
   const wall = typ === "mauer" || typ === "tor", r = GROESSE[typ];
   return punkt.x > 28 && punkt.x < BREITE - 28 && punkt.y > 40 && punkt.y < HOEHE - 28
     && (typ === "hafen" ? !imWasser(punkt, r - 14) && !!imWasser(punkt, r + 2) : !imWasser(punkt, r + 4))   // Ein Hafen steht direkt am Ufer
@@ -977,7 +986,7 @@ function bildeAus(haus, sekunden) {
   haus.schlange.shift(); haus.fort = 0;
   const p = neueEinheit(haus.seite, typ, haus); if (haus.seite === DU) passiert(typ === "bewohner" ? "bewohner" : "soldat", p); zaehle(haus.seite, "ausgebildet");
   const treff = spiel.seiten[haus.seite].sammel; if (treff && zuLand(p)) { const n = treff.nr = (treff.nr || 0) % 25 + 1; p.ort = ansUfer({ x: treff.x + ((n - 1) % 5 - 2) * 19, y: treff.y + ((n - 1) / 5 | 0) * 19 }, 9); }
-  if (typ === "bewohner" && spiel.seiten[haus.seite].neueArbeit) { const n = naechsteQuelle(p, spiel.seiten[haus.seite].neueArbeit, p); if (n >= 0 && abstand(spiel.quellen[n], p) < 700) schicke(p, n); }
+  if (typ === "bewohner" && spiel.seiten[haus.seite].neueArbeit) { const art = spiel.seiten[haus.seite].neueArbeit; let n = art === "nahrung" ? naechsteQuelle(p, art, p, true) : -1; if (n < 0 || abstand(spiel.quellen[n], p) >= 700) n = naechsteQuelle(p, art, p); if (n >= 0 && abstand(spiel.quellen[n], p) < 700) schicke(p, n); }
 }
 
 // Verbesserungen kaufen: jede Stufe braucht ihr Zeitalter und das passende Gebäude
@@ -1036,7 +1045,9 @@ function beende(sieger, grund, ort) {
 // ===== 3b. REGELN: Mauern und Wege drumherum =====
 // Plant eine Mauer von a nach b: Liste der Stücke mit ihrer Richtung. In der Mitte ist ein Tor, wenn sie lang genug ist.
 function planeMauer(seite, a, b, mitTor = true) {
-  const weit = abstand(a, b), n = Math.max(1, Math.round(weit / MAUER_LANG)), dreh = -atan2(b.y - a.y, b.x - a.x), an = i => ({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n, dreh }), teile = [], tor = mitTor && n >= 6 ? n >> 1 : -1;
+  const weit = abstand(a, b), n = Math.max(1, Math.round(weit / MAUER_LANG)), dreh = -atan2(b.y - a.y, b.x - a.x), an = i => ({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n, dreh }), teile = []; let tor = -1;
+  // Das Tor kommt möglichst in die Mitte, aber nicht dorthin, wo ein Baum, Fels oder Haus im Weg steht
+  if (mitTor && n >= 6) { const gut = (i, streng) => { const p = an(i); return istMauerPlatz(p) && !imWasser(p, 12) && (!streng || spiel.quellen.every(q => q.rest <= 0 || abstand(q, p) > 20)) && spiel.gebaeude.every(g => istWall(g) || abstand(g, p) > GROESSE[g.typ] + 14); }; for (const streng of [true, false]) for (let k = 0; k < n - 2 && tor < 0; k++) { const i = (n >> 1) + (k % 2 ? -1 : 1) * ((k + 1) >> 1); if (i > 1 && i < n - 1 && gut(i, streng)) tor = i; } }
   for (let i = 0; i < n; i++) { if (i === tor - 1) continue; const p = i === tor ? an(i) : an(i + .5); p.typ = i === tor ? "tor" : "mauer"; p.frei = istPlatzFrei(p, "mauer"); teile.push(p); }
   let preis = 0; for (const p of teile) if (p.frei) preis += Object.values(preisVon(seite, p.typ))[0];
   return { teile, preis, stoff: Object.keys(preisVon(seite, "mauer"))[0] };
@@ -1045,14 +1056,13 @@ function planeMauer(seite, a, b, mitTor = true) {
 function planeZug(seite, punkte) {
   let lang = 0; for (let i = 1; i < punkte.length; i++) if (abstand(punkte[i - 1], punkte[i]) > abstand(punkte[lang], punkte[lang + 1])) lang = i - 1;
   const teile = []; let preis = 0;
-  for (let i = 1; i < punkte.length; i++) for (const p of planeMauer(seite, punkte[i - 1], punkte[i], lang === i - 1).teile) { if (p.frei && teile.some(t => abstand(t, p) <= 9)) p.frei = false; teile.push(p); if (p.frei) preis += Object.values(preisVon(seite, p.typ))[0]; }
+  for (let i = 1; i < punkte.length; i++) for (const p of planeMauer(seite, punkte[i - 1], punkte[i], lang === i - 1).teile) { if (p.frei && teile.some(t => t.frei && abstand(t, p) <= 5)) p.frei = false; teile.push(p); if (p.frei) preis += Object.values(preisVon(seite, p.typ))[0]; }
   return { teile, preis, stoff: Object.keys(preisVon(seite, "mauer"))[0], lang };
 }
 function legeMauer(seite, a, b, mitTor) {
   let zahl = 0;
   for (const p of planeMauer(seite, a, b, mitTor).teile) {
     if (!p.frei || !istPlatzFrei(p, "mauer") || !kannKaufen(seite, p.typ)) continue;
-    for (const q of spiel.quellen) if (q.art === "holz" && q.rest > 0 && abstand(q, p) < 15) { q.rest = 0; q.leer = spiel.zeit; }   // Bäume im Weg werden gefällt
     bezahle(seite, preisVon(seite, p.typ)); neuesGebaeude(seite, p.typ, p); zahl++;
   }
   if (zahl) passiert("bauen", a);
@@ -1072,6 +1082,12 @@ function baueGitter() {
   gitterB = Math.ceil(BREITE / FELD) + 1; gitter = new Uint8Array(gitterB * gitterB); gitterId = new Int32Array(gitterB * gitterB);
   for (const s of spiel.seen) for (let y = (s.y - s.r) / FELD | 0; y <= (s.y + s.r) / FELD; y++) for (let x = (s.x - s.r) / FELD | 0; x <= (s.x + s.r) / FELD; x++) if (x >= 0 && y >= 0 && x < gitterB && y < gitterB && hypot(((x + .5) * FELD - s.x) / (s.r + 4), ((y + .5) * FELD - s.y) / (s.r * SEE_Q + 4)) < 1) gitter[y * gitterB + x] = 99;
   for (const typ of ["mauer", "tor"]) for (const g of waelle) if (g.typ === typ) { const c = cos(g.dreh || 0), s = -sin(g.dreh || 0), l = typ === "tor" ? 11 : 9; for (let d = -l; d <= l; d += 2) { const i = ((g.y + s * d) / FELD | 0) * gitterB + ((g.x + c * d) / FELD | 0); gitter[i] = g.seite + (typ === "tor" ? 11 : 1); gitterId[i] = g.id; } }
+  // Endet eine Mauer an einem Haus, gehört das Haus zur Mauer: Zwischen Mauer und Haus kommt niemand durch
+  const haeuser = spiel.gebaeude.filter(g => !istWall(g) && !g.bau && g.typ !== "feld");
+  for (const w of waelle) for (const g of haeuser) {
+    const l = abstand(w, g); if (l > GROESSE[g.typ] * WAND + (w.typ === "tor" ? 25 : 17)) continue;
+    for (let d = 0; d <= l; d += 4) { const i = ((w.y + (g.y - w.y) * d / l) / FELD | 0) * gitterB + ((w.x + (g.x - w.x) * d / l) / FELD | 0); if (!gitter[i]) { gitter[i] = g.seite + 1; gitterId[i] = g.id; } }
+  }
 }
 const offen = (i, seite) => { const v = gitter[i]; return !v || v > 10 && v < 99 && !gegner(v - 11, seite); };
 // Ist der gerade Weg frei? Antwort: 0 oder die Nummer der Mauer, die im Weg steht (Wasser wird umlaufen)
@@ -1160,10 +1176,10 @@ function istNutzbar(quelle, person) {
   return quelle.seite === person.seite && !spiel.leute.some(p => p !== person && p.quelle === nummer && !istFrei(p));
 }
 // Sucht die nächste Quelle derselben Art (Baum zu Baum, Beeren zu Beeren oder Feld)
-function naechsteQuelle(von, art, person) {
+function naechsteQuelle(von, art, person, nurFeld) {
   // Erst nach Abstand sortieren, dann prüfen: Das spart viel Rechnen
   let beste = -1, weit = Infinity;
-  spiel.quellen.forEach((q, i) => { if (q.art !== art || q.rest <= 0) return; const d = (von.x - q.x) ** 2 + (von.y - q.y) ** 2; if (d < weit && istNutzbar(q, person)) { weit = d; beste = i; } });
+  spiel.quellen.forEach((q, i) => { if (q.art !== art || q.rest <= 0 || nurFeld && !q.feld) return; const d = (von.x - q.x) ** 2 + (von.y - q.y) ** 2; if (d < weit && istNutzbar(q, person)) { weit = d; beste = i; } });
   return beste;
 }
 
@@ -1201,6 +1217,25 @@ function arbeiteAm(person, sekunden) {
     g.leben = Math.min(vollesLeben(g), g.leben + 10);
   }
 }
+// Nach einem Angriff reparieren Bewohner aus der Nähe von selbst: erst Freie, dann Sammler, höchstens drei je Gebäude
+const AUSBESSERN = { ruhe: 6, weit: 320, feind: 260, je: 3, alle: 9, pause: 20 };
+function repariereVonSelbst(seite) {
+  const kaputt = spiel.gebaeude.filter(g => g.seite === seite && !g.bau && g.leben > 0);
+  for (const g of kaputt) { if (g.leben < (g.vorhin ?? vollesLeben(g)) - .01) g.treffer = spiel.zeit; g.vorhin = g.leben; if (g.leben >= vollesLeben(g)) g.treffer = undefined; }
+  if (spiel.seiten[seite].holz < 5) return;
+  const leute = spiel.leute.filter(p => p.seite === seite && p.typ === "bewohner" && !p.drin); let amWerk = leute.filter(p => p.aufgabe === "bauen" && finde(p.baustelle)?.treffer !== undefined).length;
+  for (const g of kaputt) {
+    if (amWerk >= AUSBESSERN.alle) return;
+    if (g.treffer === undefined || spiel.zeit - g.treffer < AUSBESSERN.ruhe || spiel.zeit < (g.heilAb || 0) || feindNahe(g, seite, AUSBESSERN.feind)) continue;
+    let fehlt = Math.min(AUSBESSERN.je, AUSBESSERN.alle - amWerk) - leute.filter(p => p.aufgabe === "bauen" && p.baustelle === g.id).length; if (fehlt <= 0) continue;
+    g.heilAb = spiel.zeit + AUSBESSERN.pause; let kommt = false;
+    for (const nurFreie of [true, false]) for (; fehlt > 0; fehlt--) {
+      const p = naechstes(g, leute.filter(p => (nurFreie ? p.aufgabe === "warten" : p.aufgabe === "sammeln" || p.aufgabe === "hingehen" || p.aufgabe === "zurueck") && abstand(p, g) < AUSBESSERN.weit)); if (!p) break;
+      schickeBauen(p, g); amWerk++; kommt = true;
+    }
+    if (kommt && spiel.zeit > (spiel.seiten[seite].heilMeld || 0)) spiel.seiten[seite].heilMeld = spiel.zeit + 60, spiel.nachrichten.push({ art: "heilen", seite, ort: { x: g.x, y: g.y } });
+  }
+}
 function nachDemBauen(person, g) {
   person.amBau = false;
   // Erst Baustellen gleich nebenan fertig machen, höchstens drei Häuser weit weg
@@ -1222,10 +1257,20 @@ const insassen = g => spiel.leute.filter(p => p.drin === g.id).length;
 const feindNahe = (ort, seite, weit) => { let bester = null, d = weit * weit; for (const p of spiel.leute) if (istKaempfer(p) && gegner(p.seite, seite)) { const w = (p.x - ort.x) ** 2 + (p.y - ort.y) ** 2; if (w < d) { d = w; bester = p; } } return bester; };
 const wolfNahe = (ort, weit) => spiel.tiere.find(t => t.typ === "wolf" && t.opfer && abstand(t, ort) < weit);
 function merkeArbeit(person) { person.davor = { aufgabe: person.aufgabe, tier: person.tier, quelle: person.quelle, baustelle: person.baustelle, vorher: person.vorher, ort: person.ort }; }
+// Ab drei Bewohnern wehrt sich die Gruppe gemeinsam gegen einen Wolf, statt zu fliehen
+const RUDEL = { ab: 3, weit: 120 };
+function wehreWolf(person, wolf) {
+  const helfer = spiel.leute.filter(p => p.seite === person.seite && p.typ === "bewohner" && !p.drin && !p.freiwillig && (p === person || abstand(p, person) < RUDEL.weit)); if (helfer.length < RUDEL.ab) return false;
+  for (const p of helfer) { if (p.aufgabe === "kampf") continue; const davor = p.aufgabe === "fliehen" ? p.davor : null; schickeKaempfen(p, wolf); if (davor) p.davor = davor; p.gegenWolf = true; p.schutz = null; }
+  return true;
+}
 function pruefeFlucht(person) {
+  if (person.aufgabe === "kampf" && person.gegenWolf && feindNahe(person, person.seite, FLUCHT_ABSTAND)) { person.gegenWolf = false; person.aufgabe = "fliehen"; person.befehl = null; person.kaempft = false; person.freiwillig = false; person.schutz = null; person.ruhe = 0; return; }   // Soldaten kommen: Der Wolf ist jetzt egal
   if (person.aufgabe === "fliehen" || person.aufgabe === "kampf" || spiel.zeit < (person.mutig || 0) || spiel.zeit < (person.schaut || 0)) return;
   person.schaut = spiel.zeit + .25;
-  if (!feindNahe(person, person.seite, FLUCHT_ABSTAND) && !(person.aufgabe !== "jagen" && wolfNahe(person, 60))) return;
+  const feind = feindNahe(person, person.seite, FLUCHT_ABSTAND), wolf = !feind && wolfNahe(person, 60);
+  if (wolf && wehreWolf(person, wolf)) return;
+  if (!feind && !(person.aufgabe !== "jagen" && wolf)) return;
   merkeArbeit(person);
   person.aufgabe = "fliehen"; person.freiwillig = false; person.quelle = -1; person.amBau = false; person.schutz = null; person.ruhe = 0;
   spiel.auswahl = spiel.auswahl.filter(id => id !== person.id);
@@ -1295,7 +1340,7 @@ function jageWeiter(person) {
 function wehre(person, sekunden) {
   person.kaempft = false; let ziel = finde(person.befehl);
   if (!ziel || ziel.drin) ziel = feindNahe(person, person.seite, 100) || naechstes(person, spiel.tiere.filter(t => t.typ === "wolf" && abstand(t, person) < 100));
-  if (!ziel) { person.befehl = null; return verlasse(person); }
+  if (!ziel) { person.befehl = null; person.gegenWolf = false; return verlasse(person); }
   person.befehl = ziel.id; greifeAn(person, ziel, sekunden);
 }
 
@@ -1843,6 +1888,7 @@ function schritt(sekunden) {
   rueckeAuseinander();
   for (const t of spiel.tiere) bewegeTier(t, sekunden);
   for (const k of spiel.kreise) pruefeKreis(k, sekunden);
+  if (spiel.lehrgang === null && (spiel.heilUhr = (spiel.heilUhr || 0) + sekunden) >= 1) { spiel.heilUhr = 0; spiel.seiten.forEach((s, i) => { if (s.mensch && !s.raus) repariereVonSelbst(i); }); }
   // Gefällte Bäume wachsen nach, außer es steht inzwischen ein Gebäude dort
   for (const q of spiel.quellen) if (q.art === "holz" && q.rest <= 0 && spiel.zeit - q.leer > BAUM_RUHE + BAUM_WACHSEN) {
     if (spiel.gebaeude.some(g => abstand(g, q) < GROESSE[g.typ] + 10)) q.leer = spiel.zeit; else q.rest = HOLZ_PRO_BAUM;
@@ -1858,7 +1904,7 @@ function schritt(sekunden) {
   if (spiel.zeit >= spiel.verlauf.length * 20) spiel.verlauf.push(spiel.seiten.map((s, i) => s.raus ? 0 : Math.round(staerke(spiel.leute.filter(p => p.seite === i)) * 10)));
   for (const g of spiel.gebaeude) if (g.typ === "zentrum" && spiel.lehrgang === null) pruefeAufgeben(g, sekunden);
   if (spiel.gebaeude.some(g => g.leben <= 0 || g.ergibt >= AUFGEBEN.zeit)) {
-    for (const g of spiel.gebaeude) if (g.leben <= 0) { if (!g.umbau) passiert("einsturz", g); if (g.von !== undefined && gegner(g.von, g.seite)) zaehle(g.von, "zerstoert"); if (istWall(g)) gitterNeu = true; }
+    for (const g of spiel.gebaeude) if (g.leben <= 0) { if (!g.umbau) passiert("einsturz", g); if (g.von !== undefined && gegner(g.von, g.seite)) zaehle(g.von, "zerstoert"); if (istWall(g) || wallZahl) gitterNeu = true; }
     for (const g of spiel.gebaeude.filter(g => (g.leben <= 0 || g.ergibt >= AUFGEBEN.zeit) && g.typ === "zentrum")) scheideAus(g.seite, g);
     spiel.gebaeude = spiel.gebaeude.filter(g => g.leben > 0); erneuereVerzeichnis();
     for (const q of spiel.quellen) if (q.feld && q.rest > 0 && !finde(q.feld)) q.rest = 0;   // Feld zerstört
@@ -2137,7 +2183,7 @@ function zeigeSchlange(g) {   // ein Knopf je Person in der Schlange, Antippen b
   [...feld.children].forEach((k, i) => { k.hidden = i >= liste.length; if (k.hidden) return; k.querySelector(".bild").dataset.typ = liste[i]; k.setAttribute("aria-label", nameVon(liste[i]).replace("\u00ad", "")); k.querySelector(".laden").style.width = i ? "0" : Math.min(100, g.fort / EINHEIT[liste[0]].zeit * 100) + "%"; });
   const bilden = $("bilden"), wer = !g.bau && AUSBILDUNG[g.typ] ? AUSBILDUNG[g.typ].filter(t => spiel.seiten[DU].zeitalter >= EINHEIT[t].ab && (!EINHEIT[t].volk || EINHEIT[t].volk === spiel.seiten[DU].volk)) : []; bilden.hidden = !wer.length;
   const name = wer.join(); if (bilden.dataset.fuer !== name) { bilden.dataset.fuer = name; bilden.replaceChildren(...wer.map(typ => { const k = document.createElement("button"); k.innerHTML = "<span></span><small></small>"; k.dataset.typ = typ; k.prepend(bildFeld(typ)); k.addEventListener("click", () => { const h = finde(hausId); if (h && befehl("bilde", typ, h.id)) klang("klick"); else klang("nein"); }); return k; })); }
-  for (const k of bilden.children) { setze(k.querySelector("span"), nameVon(k.dataset.typ)); zeigeKlein(k, preisBild(EINHEIT[k.dataset.typ].preis)); k.disabled = g.schlange.length >= SCHLANGE_MAX || !kannKaufen(DU, k.dataset.typ); }
+  for (const k of bilden.children) { setze(k.querySelector("span"), nameVon(k.dataset.typ)); zeigeBestand(k, k.dataset.typ); zeigeKlein(k, preisBild(EINHEIT[k.dataset.typ].preis)); k.disabled = g.schlange.length >= SCHLANGE_MAX || !kannKaufen(DU, k.dataset.typ); }
 }
 function zeigeMarkt(g) {
   const feld = $("markt"), t = T(), ich = spiel.seiten[DU]; feld.hidden = g.typ !== "markt" || g.bau > 0; if (feld.hidden) return;
@@ -2417,12 +2463,14 @@ $("mehrInfo").addEventListener("click", () => { $("info").hidden = !$("info").hi
 for (const k of ["menueWeg", "menueAus"]) $(k).addEventListener("click", () => { menueAn = !menueAn; document.body.classList.toggle("frei", !menueAn); $("menueWeg").hidden = menueAn; $("info").hidden = true; $("mehrInfo").setAttribute("aria-expanded", "false"); });
 const knopfFuer = was => $(was === "reiter" || was === "markt" ? was + "_" : was);   // diese zwei Namen sind schon vergeben
 // Jeder Kauf-Knopf bekommt ein kleines Bild vom Modell. Es passt zum eigenen Zeitalter und wird erst gemalt, wenn man es braucht.
+// Kleine Zahl links oben im Knopf: So viele hast du schon davon
+function zeigeBestand(knopf, typ) { let z = knopf.querySelector(".da"); if (!z) { z = document.createElement("b"); z.className = "da"; knopf.append(z); } const n = spiel.leute.filter(p => p.seite === DU && p.typ === typ).length; setze(z, String(n)); if (z.dataset.n !== String(n)) { z.dataset.n = n; z.setAttribute("aria-label", T().schonDa(n)); } }
 function bildFeld(typ) { const c = document.createElement("canvas"); c.className = "bild"; c.width = 150; c.height = 120; c.dataset.typ = typ; return c; }
 const knopfBilder = new Map();
 function malKnopfbilder() {
   let neu = 0; const z = spiel.seiten[DU].zeitalter;
   for (const c of schub ? $("schub" + schub).querySelectorAll(".bild") : $("wahlLeiste").hidden ? [] : $("wahlArten").querySelectorAll(".bild")) {
-    if (c.closest("[hidden]")) continue; const typ = c.dataset.typ, name = [typ, Math.max(z, AB_ZEITALTER[typ] || 1), EINHEIT[typ] ? stufeVon(DU, EINHEIT[typ].linie) : 0, DU].join("_"); if (c.dataset.jetzt === name) continue;
+    if (c.closest("[hidden]")) continue; const typ = c.dataset.typ, name = [typ, Math.max(z, AB_ZEITALTER[typ] || 1), EINHEIT[typ] ? stufeVon(DU, EINHEIT[typ].linie) : 0, DU, volkVon(DU)].join("_"); if (c.dataset.jetzt === name) continue;
     if (!knopfBilder.has(name)) { if (neu++ > 1) continue; knopfBilder.set(name, fotografiere(typ, Math.max(z, AB_ZEITALTER[typ] || 1))); }
     const s = c.getContext("2d"); s.clearRect(0, 0, c.width, c.height); s.drawImage(knopfBilder.get(name), 0, 0, c.width, c.height); c.dataset.jetzt = name;
   }
@@ -2769,13 +2817,13 @@ function baukasten() {
   const teile = {}, m = new THREE.Matrix4(), n = new THREE.Matrix3(), v = new THREE.Vector3(), lage = new THREE.Euler(), q = new THREE.Quaternion();
   function nimm(stoff, geo, x, y, z, { rx = 0, ry = 0, rz = 0, farbe = WEISS, mx = 1, my = 1, mz = 1 } = {}) {
     stoff = b.tausch?.[stoff] || stoff;   // andere Zeitalter: gleiche Form, anderes Material
-    const t = teile[stoff] ||= { ort: [], normal: [], uv: [], farbe: [] }, g = geo.index ? geo.toNonIndexed() : geo, c = linear(farbe);
+    const t = teile[stoff] ||= { ort: [], normal: [], uv: [], farbe: [] }, g = geo.index ? geo.toNonIndexed() : geo, c = linear(farbe), hell = b.heller?.[stoff] || 1;
     m.compose(new THREE.Vector3(x, y, z), q.setFromEuler(lage.set(rx, ry, rz, "YXZ")), new THREE.Vector3(mx, my, mz)); n.getNormalMatrix(m);
     const o = g.attributes.position, no = g.attributes.normal, uv = g.attributes.uv;
     for (let i = 0; i < o.count; i++) {
       v.fromBufferAttribute(o, i).applyMatrix4(m); t.ort.push(v.x, v.y, v.z);
       v.fromBufferAttribute(no, i).applyMatrix3(n).normalize(); t.normal.push(v.x, v.y, v.z);
-      t.uv.push(uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0); t.farbe.push(c.r, c.g, c.b);
+      t.uv.push(uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0); t.farbe.push(c.r * hell, c.g * hell, c.b * hell);
     }
     return b;
   }
@@ -2844,6 +2892,19 @@ function baukasten() {
     // Rundes Strohdach in Stufen
     strohkegel(r, hoch, x, y, z, stufen = 3) { const zu = wuerfel(Math.round(r * 7 + hoch)); for (let k = 0; k < stufen; k++) { const u = r * (1 - k / stufen), o = r * (1 - (k + 1) / stufen) + (k < stufen - 1 ? 1 : .2); b.rolle("stroh", o, u + .8, hoch / stufen + 1.2, x, y + k * hoch / stufen, z, { ecken: 14, ry: k * .4, farbe: abstufenHex("#fff6e0", .84 + zu() * .16) }); } for (let i = 0; i < r * 2.6; i++) { const a = i / (r * 2.6) * 6.28; b.kiste("stroh", 2, 2 + zu() * 2, 1, x + Math.cos(a) * r, y - 1.6, z + Math.sin(a) * r, { ry: 1.57 - a, farbe: "#e8d3a0" }); } b.rolle("rinde", .8, 1.6, 3.4, x, y + hoch - .6, z, { ecken: 6 }); return b; },
     // Zelt aus Häuten über gekreuzten Stangen, Eingang nach vorne
+    // Waldvolk in der Steinzeit: Hütte aus Ästen und Laub
+    laubhuette(r, hoch, x, z) {
+      const w = Math.atan(r / hoch), l = Math.hypot(r, hoch) + 2, lang = r * 1.75, gruen = ["#8fae4a", "#728f3a", "#a3b552", "#5f7d35", "#94873f"];
+      for (const s of [1, -1]) {
+        b.kiste("stroh", 1.6, l, lang, x + s * r / 2, hoch / 2 - .6, z, { rz: s * w, mitte: true, farbe: "#6d6a34" });
+        for (let k = 0; k < 5; k++) for (let i = 0; i < 6; i++) { const m = (k + .55) / 5, px = x + s * (r * m + 1), py = hoch * (1 - m); b.kugel("bunt", r * .24, px, py, z - lang / 2 + (i + .5 + k % 2 * .3 - .15) * lang / 6, { mx: .5, my: .8, mz: .95, rz: s * w, ry: i, farbe: gruen[(i * 2 + k * 3 + (s > 0 ? 1 : 0)) % 5], ecken: 6, ringe: 4 }); }
+        for (const q of [-1, 1]) b.balken("rinde", [x + s * (r + 1), -1, z + q * lang / 2], [x - s * r * .22, hoch * 1.2, z + q * lang / 2], .9, { ecken: 6 });
+      }
+      b.balken("rinde", [x, hoch * .99, z - lang / 2 - 3], [x, hoch * .99, z + lang / 2 + 4], .9, { ecken: 6 });
+      for (let i = 0; i < 5; i++) b.kugel("bunt", r * .2, x, hoch * 1.02, z - lang * .4 + i * lang * .2, { my: .6, farbe: gruen[i], ecken: 6, ringe: 4 });
+      const g = new THREE.Shape(); g.moveTo(-r * .86, 0); g.lineTo(r * .86, 0); g.lineTo(0, hoch * .88); nimm("bunt", new THREE.ShapeGeometry(g), x, 0, z + lang / 2 - 2, { farbe: "#1d140d" }); nimm("bunt", new THREE.ShapeGeometry(g), x, 0, z - lang / 2 + 2, { ry: Math.PI, farbe: "#3a2a1a" });
+      b.kiste("fell", r * .5, hoch * .6, .6, x - r * .34, 0, z + lang / 2 - 1.4); return b.kiste("tuch", r * .5, 3.4, .6, x, hoch * .56, z + lang / 2 - .8);
+    },
     zelt(r, hoch, x, z, dreh = 0) {
       const n = 11, p = [], uv = [], no = []; const ecke = (i, k) => { const a = i / n * 6.2832 + dreh + Math.PI / 2, q = r * (1 - k * .93) * (1 - .1 * Math.sin(k * 3.14)) * (1 + (i % 2 ? .05 : -.03)); return [Math.cos(a) * q, k * hoch, Math.sin(a) * q]; };
       for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const a = ecke(i, k / 4), c = ecke(i + 1, k / 4), d = ecke(i, (k + 1) / 4), e = ecke(i + 1, (k + 1) / 4); for (const [v, u, h] of [[a, i, k], [d, i, k + 1], [c, i + 1, k], [c, i + 1, k], [d, i, k + 1], [e, i + 1, k + 1]]) { p.push(...v); uv.push(u * r * .57 / 26, h * hoch / 4 / 26); } }
@@ -2892,7 +2953,7 @@ function rumpf(b, lang, breit, tief, bug, farbe) {
 const MODELLE = {
   // --- Steinzeit: Häute, Äste, Stroh ---
   haus_1(b) {
-    b.zelt(17, 30, 0, -2); b.steinkreis(0, -2, 18.5, 17, 1.5);
+    b.laubhuette(16, 27, 0, -2); b.steinkreis(0, -2, 18.5, 17, 1.5);
     b.steinkreis(14, 19, 4, 8, 1.2); for (let i = 0; i < 4; i++) b.balken("bunt", [14 + Math.cos(i * 1.6) * 3, .4, 19 + Math.sin(i * 1.6) * 3], [14, 2.2, 19], .7, { farbe: "#33261c" });
     b.gestell(-21, 8, 13, 11, 1.2); b.stapel(19, -10, .5, 2); b.kiste("fell", 9, .7, 7, -7, 0, 18, { ry: .4, farbe: "#d8b48a" });
   },
@@ -2900,7 +2961,7 @@ const MODELLE = {
     b.rolle("fell", 27, 29, 15, -4, -1, -4, { ecken: 16 }); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.28 + .2; b.balken("rinde", [-4 + Math.cos(a) * 29.4, -2, -4 + Math.sin(a) * 29.4], [-4 + Math.cos(a) * 28, 17, -4 + Math.sin(a) * 28], 1.1, { ecken: 6 }); }
     b.rolle("tuch", 28.4, 28.7, 3, -4, 9.4, -4, { ecken: 16, offen: true }); b.strohkegel(37, 36, -4, 13, -4, 5);
     b.kiste("bunt", 12, 14, 3, -4, 0, 23.4, { farbe: "#1d130c" }); b.kiste("fell", 7, 13, 1, -12, 1, 25.4, { ry: -.5 }); b.stosszahn(-15, 28, 1, 30); b.stosszahn(7, 28, -1, 30);
-    b.zelt(13, 23, 42, 4, .5); b.gestell(-46, 12, 18, 13, 1.1);
+    b.laubhuette(12, 20, 42, 4); b.gestell(-46, 12, 18, 13, 1.1);
     b.steinkreis(24, 34, 6.5, 11, 1.8); for (let i = 0; i < 6; i++) b.balken("bunt", [24 + Math.cos(i) * 5, .5, 34 + Math.sin(i) * 5], [24, 4.4, 34], .9, { farbe: "#33261c" }); for (const [x, z, a] of [[36, 38, .3], [18, 46, 1.5], [12, 33, .1]]) b.rolle("rinde", 1.8, 1.8, 10, x, 1.6, z, { rx: Math.PI / 2, ry: a, mitte: true, ecken: 8 });
     // Totempfahl
     b.rolle("rinde", 2.6, 3, 27, -32, -1, 34, { ecken: 9 }); for (const [y, f] of [[8, "#b6442f"], [16, "#e9dfc8"], [23, "#b6442f"]]) { b.rolle("bunt", 3.1, 3.2, 2, -32, y, 34, { ecken: 9, farbe: f }); for (const s of [-1.2, 1.2]) b.kugel("bunt", .8, -32 + s, y + 4, 36.6, { farbe: "#efe6d0", ecken: 6, ringe: 5 }); } for (const s of [-1, 1]) b.balken("bunt", [-32, 25, 34], [-32 + s * 9, 31, 34], .9, { farbe: "#e9e0c8" });
@@ -3265,6 +3326,225 @@ function kreuz(b, h, n = 2) {
   return geometrie(ort, normal, uv, farbe);
 }
 
+// ===== 9a-2. BAUWEISE DER VÖLKER: Waldvolk baut aus Holz (Modelle oben), Bergvolk aus schwerem Stein, Steppenvolk rund mit Filz, Lehm und Kuppeln =====
+// Jedes Gebäude ist eine Funktion (b, z). z ist das Zeitalter 1 bis 4. b.zier merkt sich Rauch, Feuer, Fahnen und Mühlenflügel.
+function volksKasten(b) {
+  b.zier = { rauch: [], feuer: [], fahne: [] };
+  Object.assign(b, {
+    rauch(x, h, y) { b.zier.rauch.push([x, h, y]); return b; }, feuer(x, h, y, g = .5) { b.zier.feuer.push([x, h, y, g]); return b; }, fahne(x, h, y, g = .9) { b.zier.fahne.push([x, h, y, g]); return b; },
+    // Block, der nach oben schmaler wird
+    schraeg(stoff, br, h, t, x, y, z, eng = .88, o = {}) {
+      const g = new THREE.BoxGeometry(br, h, t), p = g.attributes.position, uv = g.attributes.uv, [ku, kv] = KACHELMASS[stoff] || [1, 1], mass = [[t, h], [t, h], [br, t], [br, t], [br, h], [br, h]];
+      for (let i = 0; i < 24; i++) { const [a, c] = mass[i >> 2]; uv.setXY(i, uv.getX(i) * a / ku, uv.getY(i) * c / kv); if (p.getY(i) > 0) { p.setX(i, p.getX(i) * eng); p.setZ(i, p.getZ(i) * eng); } } g.computeVertexNormals();
+      return b.nimm(stoff, g, x, y + h / 2, z, o);
+    },
+    // Runde Form aus einem Umriss: [Radius, Höhe]
+    dreh(stoff, punkte, x, y, z, o = {}) {
+      const g = new THREE.LatheGeometry(punkte.map(([r, h]) => new THREE.Vector2(r, h)), o.ecken || 18), uv = g.attributes.uv, [ku, kv] = KACHELMASS[stoff] || [1, 1], r = Math.max(...punkte.map(p => p[0])), h = punkte[punkte.length - 1][1] - punkte[0][1];
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * Math.max(1, Math.round(6.28 * r / ku)), uv.getY(i) * h * 1.3 / kv); return b.nimm(stoff, g, x, y, z, o);
+    },
+    ring(n, r, tu, x = 0, z = 0) { for (let i = 0; i < n; i++) { const a = i / n * 6.283; tu(x + Math.cos(a) * r, z + Math.sin(a) * r, a, i); } return b; },
+    schild(x, y, z, r = 3) { b.rolle("tuch", r, r, .9, x, y, z, { rx: Math.PI / 2, mitte: true, ecken: 14 }); return b.rolle("bunt", r * .34, r * .34, 1.5, x, y, z, { rx: Math.PI / 2, mitte: true, ecken: 8, farbe: "#c9a24a" }); },
+    speere(x, z, n = 4) { for (let i = 0; i < n; i++) { b.balken("bunt", [x + i * 3, 0, z], [x + .4 + i * 3, 21, z - 3], .4, { farbe: "#8a6a45" }); b.rolle("bunt", .1, .9, 3, x + .4 + i * 3, 21, z - 3, { farbe: "#aab2b8", ecken: 5 }); } return b.balken("bunt", [x - 2, 10, z - 1.6], [x + n * 3, 10, z - 1.6], .7, { farbe: "#5d3a20" }); },
+    puppe(x, z) { b.balken("bunt", [x, 0, z], [x, 13, z], .9, { farbe: "#7b5936" }); b.balken("bunt", [x - 6, 11, z], [x + 6, 11, z], .7, { farbe: "#7b5936" }); b.kugel("stroh", 3.4, x, 9, z, { my: 1.5 }); return b.kugel("stroh", 2.3, x, 16, z); },
+    amboss(x, z) { b.rolle("rinde", 3, 3.4, 5, x, 0, z, { ecken: 9 }); b.kiste("bunt", 7.4, 2, 2.8, x, 6.6, z, { farbe: "#4a5057" }); b.kiste("bunt", 3, 2, 2, x, 5, z, { farbe: "#3b4046" }); b.nimm("bunt", new THREE.ConeGeometry(1.2, 4, 6), x + 5.4, 7.6, z, { rz: -Math.PI / 2, farbe: "#4a5057" }); return b.kiste("licht", .8, .7, 6, x + 1, 8.7, z, { farbe: "#ffb14a" }); },
+    barren(x, z) { for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) b.kiste("bunt", 5.6, 2, 2.6, x + r * 1.6 + i * 4, .4 + r * 2.1, z, { ry: r % 2 * .1, farbe: ["#8fa3b3", "#a5b7c4", "#7a8d9c"][(i + r) % 3] }); return b; },
+    steine(x, z, n = 9, farbe) { for (let i = 0; i < n; i++) b.felsblock(x + i % 3 * 4, 1.8 + (i > 5 ? 3 : 0), z + (i / 3 | 0) % 2 * 5, 2.7, i + 2, farbe || (i % 2 ? "#a39d91" : "#8f8c86")); return b; },
+    quaderstapel(x, z, n = 4) { for (let r = 0; r < 3; r++) for (let i = 0; i < n - r; i++) for (let k = 0; k < 2; k++) b.kiste("mauer", 6.4, 4.4, 5.4, x + r * 3.4 + i * 6.8, r * 4.5, z + k * 6, { ry: (i + k) % 2 * .04 }); return b; },
+    stand(x, z, waren, dach = "tuch") { for (const [u, v] of [[-8, -5], [8, -5], [-8, 5], [8, 5]]) b.balken("bunt", [x + u, 0, z + v], [x + u, v > 0 ? 14 : 18, z + v], .7, { farbe: "#7b5936" }); b.kiste("brett", 17, 6, 6, x, 0, z + 3); for (let k = 0; k < 6; k++) b.kiste(k % 2 ? dach : "bunt", 3, .5, 14, x - 7.5 + k * 3, 17, z, { rx: .3, mitte: true, farbe: k % 2 ? "#ffffff" : "#efe6d0" }); for (let k = 0; k < 10; k++) b.kugel("bunt", 1.4, x - 7 + k % 5 * 3.5, 6.8, z + 1.6 + (k / 5 | 0) * 2.8, { farbe: waren[k % waren.length], ecken: 7, ringe: 5 }); return b; },
+    wagen(x, z) { b.kiste("brett", 20, 2, 9, x, 6, z); for (const u of [-7, 7]) for (const s of [-1, 1]) b.rolle("bunt", 4.4, 4.4, 1.2, x + u, 4.4, z + s * 5.4, { rx: Math.PI / 2, mitte: true, ecken: 12, farbe: "#6b4a2e" }); return b; },
+    steg(z = 4) { for (let i = 0; i < 14; i++) b.kiste("brett", 13, 1.2, 3.5, i % 3 * .3, 4, z + i * 4); for (let i = 0; i < 4; i++) for (const x of [-6.4, 6.4]) b.balken("rinde", [x, -8, z + 2 + i * 16], [x, 8.5, z + 2 + i * 16], .95, { ecken: 7 }); for (const x of [-7, 7]) b.kiste("bunt", 1, 1, 50, x, 2.8, z + 26, { farbe: "#5d3a20" }); return b; },
+  });
+  return b;
+}
+
+// --- Bergvolk ---
+const FELS = z => ["#a6a49e", "#a6a49e", "#aeb3b8", "#c3c9ce"][z - 1], GRAS_DACH = "#a4bd66", GOLD = "#d2a540", DUNKEL = "#17120e";
+function steinkuppel(b, r, h, x, z, tuer = 1) {   // Steinzeit: aufgeschichtete Steine mit Grasnarbe
+  const n = 6; for (let i = 0; i < n; i++) { const a = i / n, c = (i + 1) / n, w = t => r * Math.sqrt(1 - t * t * .93); b.rolle("mauer", w(c) + .5, w(a), h / n + .5, x, i * h / n - 1, z, { ecken: 13, ry: i * .7, farbe: abstufenHex("#a6a49e", .84 + i % 3 * .1) }); }
+  b.dreh("stroh", [[r * .74, h * .60], [r * .66, h * .80], [r * .40, h * .99], [.1, h * 1.08]], x, 0, z, { ecken: 13, farbe: GRAS_DACH });
+  b.ring(Math.round(r * .62), r + .8, (px, pz, a, i) => { if (Math.sin(a) < .8) b.felsblock(px, .6, pz, 2.8 + i % 3 * .7, i + 5, "#8f8d88"); }, x, z);
+  if (tuer) { const t = Math.min(9, r * .5); b.kiste("bunt", t, h * .42, 3, x, 0, z + r * .93, { farbe: DUNKEL }); for (const s of [-1, 1]) b.felsblock(x + s * t * .72, h * .18, z + r * .98, t * .36, 9 + s, "#99968f"); b.kiste("mauer", t * 2.1, 3, 5, x, h * .42, z + r * .92, { farbe: "#8f8d88" }); }
+  return b;
+}
+// Steinhaus: 2 mit Grasdach, 3 mit Schiefer und Treppengiebel, 4 größer mit hellen Ecken und Gold
+function berghaus(b, z, br, h, t, x = 0, zz = 0, o = {}) {
+  const f = FELS(z), hoch = t * (z === 2 ? .36 : .46); b.schraeg("mauer", br + 5, h * .4, t + 5, x, -2, zz, .93, { farbe: abstufenHex(f, .8) }); b.schraeg("mauer", br + 1.5, h, t + 1.5, x, 0, zz, .95, { farbe: f });
+  if (z === 2) {
+    const w = Math.atan(hoch / (t / 2)), l = Math.hypot(hoch, t / 2) + 3.4; for (const s of [1, -1]) { b.kiste("stroh", br + 5, 3.6, l, x, h + hoch / 2 + .6, zz + s * t / 4, { rx: s * w, mitte: true, farbe: s > 0 ? GRAS_DACH : "#93ad5a" }); for (let i = 0; i < 6; i++) b.felsblock(x - br / 2 + 1 + i * (br - 2) / 5, h + .6, zz + s * (t / 2 + 1.6), 1.5, i + 3, "#8f8d88"); }
+    for (const s of [-1, 1]) b.giebel("mauer", t, hoch, x + s * br / 2 * .95, h, zz, s);
+  } else {
+    b.satteldach(br - 1, t + 5, hoch, x, h - .6, zz, 2); const n = z === 3 ? 4 : 5; for (const s of [-1, 1]) for (let i = 0; i < n; i++) { const w = (t + 6) * (1 - i / n) + 1.6; b.kiste("mauer", 3.6, (hoch + 4) / n + .4, w, x + s * (br / 2 - .4), h - 1 + i * (hoch + 4) / n, zz, { farbe: f }); b.kiste("bunt", 4.4, .9, w + .8, x + s * (br / 2 - .4), h - 1 + (i + 1) * (hoch + 4) / n, zz, { farbe: "#6e757b" }); }
+    if (z === 4) { b.kiste("bunt", br + 2, 1.4, t + 2, x, h * .62, zz, { farbe: "#7a8188" }); for (const s of [-1, 1]) for (const q of [-1, 1]) for (let i = 0; i < 4; i++) b.kiste("bunt", i % 2 ? 4 : 2.6, h / 4 - .5, i % 2 ? 2.6 : 4, x + s * br * .485, i * h / 4, zz + q * t * .485, { farbe: "#dadfe2" }); }
+  }
+  if (!o.ohneTuer) { b.kiste("bunt", 11, 13.4, 2, x + (o.tuer || 0), 0, zz + t / 2 + .9, { farbe: "#6e757b" }); b.tuer(x + (o.tuer || 0), 0, zz + t / 2 + 1.6, 7, 11); }
+  return b;
+}
+const bergTurm = (b, z, r, h, x, zz) => { const f = FELS(z); b.schraeg("mauer", r * 2.5, h, r * 2.5, x, -2, zz, .78, { farbe: f }); b.kiste("mauer", r * 2.4, 3, r * 2.4, x, h - 2, zz, { farbe: abstufenHex(f, .85) }); for (const s of [-1, 1]) for (const q of [-1, 1]) b.kiste("mauer", r * .8, 5, r * .8, x + s * r * .82, h + 1, zz + q * r * .82, { farbe: f }); return b; };
+const bergSchlot = (b, x, y, zz, h, g = 1) => { b.schraeg("mauer", 7 * g, h, 7 * g, x, y, zz, .7, { farbe: "#8d9297" }); b.kiste("mauer", 6.4 * g, 1.6, 6.4 * g, x, y + h, zz, { farbe: "#6e757b" }); return b.rauch(x, y + h + 3, zz); };
+const BERG = {
+  haus(b, z) {
+    if (z === 1) { steinkuppel(b, 15.5, 23, 0, -2); b.gestell(-21, 9, 12, 11, 1.2); b.felsblock(18, 1, -9, 4, 5); b.steinkreis(14, 19, 4, 8, 1.2); b.kiste("tuch", 5, 5, .5, 0, 12.6, 15.5); return b.feuer(14, 2, 19, .45).rauch(0, 27, -2); }
+    berghaus(b, z, 30, z === 4 ? 21 : z === 3 ? 15 : 12, 22, 0, 0, { tuer: -6 }); const v = 12.6; b.fenster(7, z === 4 ? 4 : 5, v, 4.4, 4.8, 0, false); if (z === 4) for (const x of [-8, 1, 10]) b.fenster(x, 14, v - .3, 4, 5, 0, false);
+    bergSchlot(b, 9, z === 2 ? 10 : 16, -5, z === 4 ? 24 : 14, .9); b.kiste("tuch", 28, 1.8, .8, 0, z === 2 ? 10 : z === 3 ? 13 : 11.6, 12.4); b.fass(20, 8); b.felsblock(-20, 1.4, 5, 4, 3); b.felsblock(-22, 1, -3, 3, 7);
+    if (z > 2) b.kiste("licht", 1.8, 2.6, 1.8, .6, 9, 13.4, { farbe: "#ffd98a" }); if (z === 2) b.stapel(20, -6, .2, 2);
+  },
+  zentrum(b, z) {
+    b.steinkreis(34, 36, 6, 11, 2.2); b.rolle("bunt", 5, 5, .3, 34, 2.4, 36, { farbe: "#274a59", ecken: 10 }); b.fass(-42, 21); b.sack(-37, 26); b.sack(-41, 29, .85);
+    if (z === 1) {
+      steinkuppel(b, 29, 34, -4, -4); steinkuppel(b, 13, 19, 40, 2); b.gestell(-46, 12, 16, 13, 1.1);
+      for (const [x, h] of [[-32, 25], [24, 20]]) { b.schraeg("mauer", 7, h, 5, x, -2, 34, .8, { farbe: "#8f8d88" }); b.kiste("tuch", 6.6, 2.6, 5, x, h * .55, 34); for (const s of [-1.3, 1.3]) b.kugel("bunt", .8, x + s, h * .8, 36.4, { farbe: "#efe6d0", ecken: 6, ringe: 5 }); }
+      b.kiste("tuch", 13, 5, .6, -4, 18.4, 24.4); return b.feuer(12, 2, 33, .6).rauch(-4, 39, -4).fahne(-32, 23, 34, 1);
+    }
+    const h = [0, 0, 18, 24, 30][z]; berghaus(b, z, 58, h, 36, -6, 0, { ohneTuer: 1 }); berghaus(b, z, 23, h * .62, 23, 36, 3, { ohneTuer: 1 });
+    // Portal mit schweren Pfeilern
+    for (const s of [-1, 1]) { b.schraeg("mauer", 7, h * .95, 9, -6 + s * 11, -2, 21, .8, { farbe: FELS(z) }); b.kiste("tuch", 4.4, h * .5, .6, -6 + s * 11, h * .28, 25.4); } b.kiste("mauer", 31, 5, 10, -6, h * .9, 20.6, { farbe: abstufenHex(FELS(z), .85) }); b.tuer(-6, 0, 19.6, 12, 14); b.schild(-6, h * .9 + 2.6, 26.2, 3.2);
+    for (const x of [-28, 15]) { b.fenster(x, h * .42, 19, 5, 6.4, 0, false); if (z === 4) b.fenster(x, h * .72, 18.6, 4.4, 5, 0, false); } b.fenster(36, h * .24, 15.4, 5, 5, 0, false); bergSchlot(b, 12, h, -8, z === 4 ? 30 : z === 3 ? 24 : 17, 1.1);
+    if (z > 2) { bergTurm(b, z, 9, z === 4 ? 68 : 46, -40, -9); b.fahne(-40, z === 4 ? 69 : 47, -9); for (const y of z === 4 ? [22, 42] : [24]) b.fenster(-40, y, 1.6, 3.4, 7, 0, false); } else b.fahne(-6, 25, 0);
+    if (z === 4) { bergTurm(b, z, 7, 46, 25, -12); b.fahne(25, 47, -12, .7); for (const s of [-1, 1]) b.kugel("bunt", 2, -6 + s * 11, h + 4, 21, { farbe: GOLD }); }
+    for (let i = 0; i < 8; i++) b.felsblock(-44 + i * 13 % 90, .8, 26 + i * 7 % 16, 1.6 + i % 3, i + 30);
+  },
+  muehle(b, z) {
+    const korn = () => { b.sack(-18, 14); b.sack(-23, 10, .9); b.rolle("bunt", 5, 5, 2.2, 22, 0, 12, { farbe: "#a59d90", ecken: 14 }); b.rolle("bunt", 3.6, 3.6, 2, 22, 2.2, 12, { farbe: "#c6c0b4", ecken: 14 }); };
+    if (z === 1) { steinkuppel(b, 14, 20, 0, -6); b.felsblock(0, 1.6, 16, 5.4, 4, "#b3ada2"); b.rolle("bunt", 3.8, 4.2, 1.4, 0, 4.6, 16, { ecken: 10, farbe: "#c6c0b4" }); b.kiste("tuch", 8, 3, .6, 0, 11, 9); b.gestell(22, -3, 16, 13, 1.45); return b.sack(-17, 8).sack(-19, 2, .85); }
+    b.rolle("mauer", 11.5, 16, 34, 0, -2, 0, { ecken: 10, farbe: FELS(z) }); b.rolle("mauer", 13, 12, 3, 0, 32, 0, { ecken: 10, farbe: abstufenHex(FELS(z), .8) }); if (z === 2) b.dreh("stroh", [[14, 0], [12, 5], [7, 10], [.2, 13]], 0, 35, 0, { ecken: 10, farbe: GRAS_DACH }); else b.rolle("dach", 3, 14, z === 4 ? 14 : 10, 0, 35, 0, { ecken: 10 });
+    if (z === 4) { b.kugel("bunt", 2.2, 0, 50, 0, { farbe: GOLD }); b.ring(10, 15.4, (x, zz, a) => b.kiste("mauer", 3.4, 4, 2, x, 12, zz, { ry: Math.PI / 2 - a, farbe: "#c3c9ce" })); }
+    b.rolle("tuch", 13.5, 13.8, 2, 0, 28, 0, { ecken: 10 }); b.tuer(0, 0, 15, 7.5, 11); b.fenster(0, 19, 13.4, 4, 5, 0, false); b.balken("bunt", [0, 33, 6], [0, 33, 16.5], 1.5, { farbe: "#4b3020" }); b.zier.fluegel = [0, 33, 17.5]; korn();
+  },
+  lager(b, z) {
+    const f = FELS(z); for (const s of [-1, 1]) b.schraeg("mauer", 5, 21, 24, s * 18, -2, -1, .84, { farbe: f }); b.schraeg("mauer", 38, 19, 4, 0, -2, -12, .96, { farbe: f });
+    if (z < 3) { b.kiste("stroh", 42, 3, 27, 0, 20, -1, { rx: -.14, mitte: true, farbe: GRAS_DACH }); b.kiste("rinde", 42, 1.4, 1.6, 0, 16.6, 10); } else { b.kiste("dach", 43, 2.2, 28, 0, 20.6, -1, { rx: -.16, mitte: true }); if (z === 4) for (const s of [-1, 1]) b.kiste("mauer", 6, 4, 6, s * 18, 19, 9, { farbe: f }); }
+    b.stapel(-8, -2, 0, 4); b.stapel(6, -3, 0, 3); b.rolle("rinde", 3.4, 3.8, 5, -6, 0, 19, { ecken: 9 }); b.balken("bunt", [-6, 5, 19], [-1, 13, 21], .45, { farbe: "#8a6a45" }); b.kiste("bunt", 1, 3.6, 2.4, -5.8, 5, 19, { farbe: z < 2 ? "#77726a" : "#cfd6db", rz: -.5 }); b.stapel(14, 19, 1.4, 2); b.kiste("tuch", 7, 6, .5, 0, 13, 11.4);
+  },
+  steinlager(b, z) { const f = FELS(z); b.schraeg("mauer", 40, 4, 30, 0, -3, -1, .95, { farbe: f }); b.schraeg("mauer", 36, 17, 5, 0, 0, -12, .95, { farbe: f }); for (const s of [-1, 1]) b.schraeg("mauer", 5, 12, 20, s * 17, 0, -4, .85, { farbe: f }); if (z === 4) b.kiste("dach", 40, 2, 14, 0, 18, -8, { rx: -.2, mitte: true }); b.quaderstapel(-11, -6, 4); b.steine(9, 14); b.kiste("mauer", 8, 5, 6, -8, 0, 18); b.balken("rinde", [20, -1, 12], [12, 30, 4], 1.2); b.balken("bunt", [12, 30, 4], [12, 14, 4], .3, { farbe: "#d9c49b" }); b.kiste("mauer", 5, 5, 5, 12, 10, 4); b.kiste("tuch", 7, 7, .5, -8, 7, -8.6); },
+  eisenlager(b, z) { berghaus(b, z, 33, 13, 22, -2, -4, { tuer: -8 }); b.kiste("tuch", 28, 1.8, .8, -2, 11.4, 8.2); b.barren(2, 13); b.steine(-23, 5, 7, "#6d4b3a"); b.schraeg("mauer", 12, 22, 12, 21, -2, 13, .55, { farbe: "#8d9297" }); b.kiste("licht", 4.4, 4.6, 1.4, 21, .6, 19, { farbe: "#ff9a3a" }); b.rauch(21, 24, 13); },
+  kaserne(b, z) {
+    b.speere(20, 25, 4); b.puppe(-30, 24);
+    if (z === 1) { steinkuppel(b, 19, 25, -8, -5); steinkuppel(b, 10, 14, 22, -4); b.ring(20, 35, (x, zz, a, i) => { if (Math.sin(a) < .5) b.schraeg("mauer", 5, 11 + i % 3 * 3, 3.4, x, -2, zz * .8, .7, { ry: Math.PI / 2 - a, farbe: "#8f8d88" }); }); b.kiste("tuch", 10, 5, .6, -8, 13.6, 14); return b.fahne(31, 0, 24, 1); }
+    berghaus(b, z, 48, z === 4 ? 23 : 17, 30, 0, -4, { tuer: 0 }); for (const x of [-17, 17]) b.fenster(x, 7, 12, 4, 6, 0, false); for (const s of [-1, 1]) { bergTurm(b, z, z === 4 ? 7.4 : 6.2, z === 4 ? 44 : z === 3 ? 31 : 24, s * 27, 9); b.kiste("tuch", 5, 11, .5, s * 27, 7, 17.4); } b.schild(0, 16.8, 12.6, 3.6); b.fahne(27, z === 4 ? 45 : z === 3 ? 32 : 25, 9, .9); for (const s of [-1, 1]) b.kiste("bunt", 1, 12, .5, 0, 16.8, 12.2, { rz: s * .8, mitte: true, farbe: "#cfd6db" });
+  },
+  stall(b, z) { berghaus(b, z, 54, 15, 25, 0, -8, { ohneTuer: 1 }); for (const x of [-19, -7, 5]) { b.kiste("bunt", 9, 12, 1, x, 0, 5.4, { farbe: "#1d1510" }); b.kiste("brett", 9, 6, 1.4, x, 0, 6.4, { farbe: "#d6bb9c" }); } b.tuer(19, 0, 5.8, 8, 11); b.kiste("tuch", 50, 1.8, .8, 0, 13, 5.6); for (const [a, c, d, e] of [[-34, 12, -34, 33], [-34, 33, 12, 33], [12, 33, 12, 22]]) { const l = Math.hypot(d - a, e - c), n = Math.round(l / 6); for (let i = 0; i <= n; i++) b.felsblock(a + (d - a) * i / n, 1.6, c + (e - c) * i / n, 3.4, i + 9, "#8f8d88"); } b.kugel("stroh", 6, 0, 3, 27, { my: .75, mx: 1.3, farbe: "#fff0c0" }); b.fahne(30, 0, 10, .9); },
+  schmiede(b, z) { berghaus(b, z, 30, 15, 22, -6, -6, { tuer: -6 }); b.fenster(4, 5, 5.8, 5, 6, 0, false); bergSchlot(b, 20, -2, -7, 36, 2); b.kiste("licht", 7, 6, 1.6, 20, 2, .4, { farbe: "#ff8a2a" }); b.feuer(20, 5, 1, .4); b.amboss(19, 10); b.fass(29, 12); b.schild(-6, 17, 6.4, 3); b.steine(-28, 4, 6, "#59606a"); },
+  markt(b, z) { for (let i = 0; i < 24; i++) b.kiste("mauer", 11, 1, 11, -25 + i % 6 * 10, -.5, -16 + (i / 6 | 0) * 11, { ry: i % 2 * .05, farbe: "#9aa0a5" }); for (const s of [-1, 1]) b.schraeg("mauer", 7, 22, 7, s * 24, 0, -15, .8, { farbe: FELS(z) }); b.schraeg("mauer", 48, 14, 4, 0, 0, -17, .97, { farbe: FELS(z) }); b.kiste("dach", 54, 2, 17, 0, 21, -13, { rx: .16, mitte: true }); b.stand(-17, 8, ["#8fa5af", "#a9b9c0", "#d2a540"]); b.stand(16, 11, ["#b8203f", "#d98a2b", "#7d9446"]); b.barren(-14, -10); b.steine(8, -10, 5, "#5d8fa8"); b.fass(-31, 14); b.sack(30, 4); b.fahne(-24, 22, -15, .9); },
+  werkstatt(b, z) { berghaus(b, z, 54, 21, 28, 0, -10, { ohneTuer: 1 }); for (const x of [-13, 13]) { b.kiste("bunt", 21, 16, 1.4, x, 0, 4.4, { farbe: "#1d1510" }); b.kiste("mauer", 24, 3, 3, x, 16, 5, { farbe: "#6e757b" }); } b.kiste("tuch", 50, 2, .8, 0, 19.6, 5.4); b.wagen(-14, 14); b.balken("rinde", [22, -1, 20], [22, 32, 20], 1.6); b.balken("rinde", [22, 31, 20], [7, 27, 26], 1.1); b.balken("bunt", [7, 27, 26], [7, 12, 26], .3, { farbe: "#d9c49b" }); b.kiste("mauer", 7, 6, 7, 7, 7, 26); b.barren(24, 8); b.stapel(-30, 22, 0, 3); bergSchlot(b, 20, 24, -14, 20); b.fahne(33, 0, 8, 1); },
+  hafen(b, z) { berghaus(b, z, 33, 13, 21, 0, -11, { tuer: 0 }); b.kiste("tuch", 28, 1.8, .8, 0, 11.6, .4); b.steg(); b.fass(-12, 6); b.fass(-16, 9, .85); b.sack(12, 6); for (const s of [-1, 1]) b.steine(s * 17 - 4, 2, 5); b.schraeg("mauer", 7, 24, 7, 14, -2, 2, .7, { farbe: FELS(z) }); b.kiste("licht", 4.4, 4.4, 4.4, 14, 22, 2); b.rolle("dach", .3, 5, 5, 14, 27, 2, { ecken: 4, ry: .78 }); b.fahne(-12, 18, -11, .8); },
+  turm(b, z) {
+    if (z === 1) { for (let i = 0; i < 9; i++) b.rolle("mauer", 15 - i * .55, 15.8 - i * .55, 6, 0, -3 + i * 5.6, 0, { ecken: 11, ry: i * .8, farbe: abstufenHex("#a6a49e", .82 + i % 3 * .1) }); b.rolle("mauer", 16.6, 12, 6, 0, 46, 0, { ecken: 11, farbe: "#8f8d88" }); b.ring(8, 14.6, (x, zz, a, i) => b.felsblock(x, 54, zz, 3.4, i + 3, "#99968f")); b.kiste("tuch", 7, 14, .6, 0, 30, 12.4); b.leiter(0, 14, 50, .1); return b.fahne(-9, 54, -8, .7); }
+    const f = FELS(z); b.schraeg("mauer", 35, 9, 35, 0, -3, 0, .9, { farbe: abstufenHex(f, .8) }); b.schraeg("mauer", 30, 46, 30, 0, 3, 0, .8, { farbe: f }); b.schraeg("mauer", 25, 5, 25, 0, 46.6, 0, 1.36, { farbe: abstufenHex(f, .85) }); b.kiste("brett", 33, 1.4, 33, 0, 51, 0);
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const d = -14 + i * 9.4, hh = i % 3 ? 6 : 10; b.kiste("mauer", 6, hh, 3, d, 52, s * 15.6, { farbe: f }); b.kiste("mauer", 3, hh, 6, s * 15.6, 52, d, { farbe: f }); } b.tuer(0, 0, 15.4, 7, 11); for (const y of [20, 34]) b.kiste("bunt", 1.8, 8, 1.4, 0, y, 14.6 - y * .05, { farbe: DUNKEL }); b.kiste("tuch", 6, 16, .6, 8, 22, 13.9); b.kiste("tuch", 28, 2, 28, 0, 44, 0);
+    if (z === 4) { for (const s of [-1, 1]) for (const q of [-1, 1]) { b.schraeg("mauer", 7, 40, 7, s * 14, -2, q * 14, .7, { farbe: "#aeb3b8" }); b.rolle("dach", .2, 4.6, 7, s * 15.6, 61.6, q * 15.6, { ecken: 4, ry: .78 }); } } b.fahne(-15.6, 61, -15.6, .8);
+  },
+  burg(b, z) {
+    const f = FELS(z), w = 50; b.schraeg("mauer", 60, 44, 46, 0, -3, -14, .86, { farbe: f }); b.schraeg("mauer", 44, 28, 34, 0, 40, -14, .84, { farbe: f }); b.kiste("mauer", 54, 4, 42, 0, 39, -14, { farbe: abstufenHex(f, .8) }); berghaus(b, z, 31, 7, 24, 0, -14 + .01, { ohneTuer: 1 }); b.satteldach(38, 32, 15, 0, 67, -14, 2.4); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) b.kiste("mauer", 4, 4.6, 32 * (1 - i / 4), s * 18, 66 + i * 4.6, -14, { farbe: f });
+    for (const x of [-16, 0, 16]) { b.fenster(x, 24, 7.4, 5, 10, 0, false); b.fenster(x * .7, 52, 2, 4, 8, 0, false); } b.tuer(0, 0, 10, 11, 14); for (const s of [-1, 1]) b.kiste("tuch", 6, 22, .6, s * 9, 14, 8.6);
+    const mauer = (x1, z1, x2, z2) => { const l = Math.hypot(x2 - x1, z2 - z1), ry = -Math.atan2(z2 - z1, x2 - x1), n = Math.round(l / 10); b.schraeg("mauer", l, 26, 11, (x1 + x2) / 2, -3, (z1 + z2) / 2, .98, { ry, farbe: f }); for (let i = 0; i < n; i++) b.kiste("mauer", 6, 6, 3, x1 + (x2 - x1) * (i + .5) / n, 23, z1 + (z2 - z1) * (i + .5) / n, { ry, farbe: f }); }; mauer(-w, 44, -14, 44); mauer(14, 44, w, 44); mauer(-w, 44, -w, -48); mauer(w, 44, w, -48); mauer(-w, -48, w, -48);
+    for (const [x, zz] of [[-w, 44], [w, 44], [-w, -48], [w, -48]]) { bergTurm(b, z, 11, z === 4 ? 54 : 44, x, zz); b.fahne(x, z === 4 ? 56 : 46, zz, 1); if (zz > 0) b.kiste("tuch", 7, 14, .6, x, 14, zz + 12.8); }
+    for (const s of [-1, 1]) bergTurm(b, z, 7.5, 36, s * 14, 47); b.kiste("mauer", 22, 11, 13, 0, 20, 45, { farbe: f }); b.kiste("bunt", 17, 20, 1, 0, 0, 44, { farbe: "#0f0b08" }); for (let i = 0; i < 6; i++) b.kiste("bunt", .9, 19, .9, -7 + i * 2.8, 2, 50, { farbe: "#33363a" }); if (z === 4) for (const s of [-1, 1]) b.kugel("bunt", 2.6, s * 14, 41, 47, { farbe: GOLD }); bergSchlot(b, 12, 66, -24, 18);
+  },
+  // Weltwunder: ein Berg aus Stein mit einem riesigen Tor und goldenem Gipfel
+  wunder(b) {
+    const f = "#b9bfc4"; for (const [br, y, h] of [[106, -3, 14], [84, 11, 22], [64, 33, 22], [46, 55, 22], [30, 77, 20]]) { b.schraeg("mauer", br, h, br, 0, y, 0, .9, { farbe: f }); b.kiste("bunt", br * .92, 1.8, br * .92, 0, y + h - .6, 0, { farbe: "#7a8188" }); for (const s of [-1, 1]) for (const q of [-1, 1]) if (br < 100) { b.schraeg("mauer", 8, h + 5, 8, s * br * .44, y, q * br * .44, .7, { farbe: "#d6dbde" }); b.nimm("bunt", new THREE.OctahedronGeometry(2.6), s * br * .44, y + h + 7, q * br * .44, { farbe: GOLD }); } }
+    b.rolle("bunt", .3, 14, 26, 0, 97, 0, { ecken: 4, ry: .78, farbe: GOLD }); b.nimm("licht", new THREE.OctahedronGeometry(3.6), 0, 127, 0, { my: 1.6, farbe: "#9fd8ff" });
+    for (let i = 0; i < 6; i++) b.kiste("mauer", 26, 3, 4, 0, -2 + i * 2.4, 58 - i * 3, { farbe: "#d6dbde" }); b.kiste("bunt", 20, 27, 2, 0, 11, 42, { farbe: "#0f0b08" }); b.kiste("licht", 11, 18, 1, 0, 11, 43, { farbe: "#ffb45a" }); b.kiste("mauer", 34, 6, 8, 0, 37, 41, { farbe: "#d6dbde" });
+    // Zwei steinerne Wächter
+    for (const s of [-1, 1]) { b.schraeg("mauer", 12, 24, 10, s * 20, 11, 45, .8, { farbe: "#d6dbde" }); b.kugel("bunt", 5, s * 20, 39, 45, { farbe: "#c3c9ce", ecken: 9 }); b.rolle("bunt", .4, 5.6, 6, s * 20, 41, 45, { ecken: 8, farbe: GOLD }); b.rolle("bunt", 3.4, 4.6, 7, s * 20, 30, 48.6, { ecken: 7, farbe: "#e4e8ea" }); b.kiste("tuch", 7, 14, .6, s * 20, 13, 50.4); b.balken("bunt", [s * 28, 8, 48], [s * 28, 46, 48], .9, { farbe: "#7a8188" }); b.kiste("bunt", 9, 6, 1.6, s * 28, 42, 48, { farbe: "#7a8188" }); b.kiste("tuch", 7, 17, .6, s * 11, 57, 23.4); }
+    for (const [x, zz] of [[-46, 46], [46, 46], [-46, -46], [46, -46]]) { b.fahne(x, 14, zz, 1); b.feuer(x * .7, 13, zz * .98, .7); }
+  },
+  mauer(b, z) { const f = FELS(z); b.schraeg("mauer", 17.4, 19, 11, 0, -3, 0, .97, { farbe: f }); if (z < 3) { for (let i = 0; i < 4; i++) b.felsblock(-6 + i * 4, 17, i % 2 * 2 - 1, 2.6, i + 4, "#8f8d88"); return; } b.kiste("mauer", 17, 1.8, 11.4, 0, 14, 0, { farbe: abstufenHex(f, .8) }); for (const x of [-4.2, 4.2]) b.schraeg("mauer", 5.6, 5.4, 3.4, x, 15.6, 3.6, .8, { farbe: f }); },
+  tor(b, z) { const f = FELS(z); for (const s of [-1, 1]) { b.schraeg("mauer", 11, 31, 16, s * 11.6, -3, 0, .82, { farbe: f }); b.kiste("mauer", 10, 3, 14, s * 11.6, 27, 0, { farbe: abstufenHex(f, .8) }); b.kiste("brett", .9, 15, 7.4, s * 7, 0, 9, { ry: s * .2 }); b.kiste("tuch", 4.4, 10, .5, s * 12, 9, 8); } b.kiste("mauer", 16, 7, 11, 0, 18, 0, { farbe: f }); b.kiste("tuch", 13, 1.8, .6, 0, 20, 5.8); },
+};
+
+// --- Steppenvolk ---
+const FILZ = "#efe5cf", LEHM = "#e2bd82", TUERKIS = "#2c93a0", KUPPEL = [[1, 0], [1.07, .16], [1.03, .34], [.84, .56], [.5, .77], [.18, .93], [.03, 1.12]];
+function jurte(b, r, h, x = 0, zz = 0, tuer = 1) {   // rundes Filzzelt mit Zierband
+  b.rolle("putz", r, r * 1.02, h, x, -.5, zz, { ecken: 18, farbe: FILZ }); b.rolle("tuch", r * 1.02, r * 1.02, h * .22, x, h * .72, zz, { ecken: 18, offen: true }); for (const y of [.12, .6]) b.rolle("bunt", r * 1.035, r * 1.035, .7, x, h * y, zz, { ecken: 18, offen: true, farbe: "#a8542c" });
+  const n = Math.round(r * 1.1); b.ring(n, r * 1.025, (px, pz, a) => b.kiste("bunt", 1.7, 1.7, .5, px, h * .83, pz, { ry: Math.PI / 2 - a, rz: .785, mitte: true, farbe: "#f3d27a" }), x, zz);
+  b.dreh("putz", [[r * 1.1, 0], [r * .82, h * .30], [r * .40, h * .62], [r * .2, h * .72]], x, h - .6, zz, { farbe: "#f4ecd9" }); b.ring(9, 1, (_, __, a) => b.balken("bunt", [x + Math.cos(a) * r * 1.09, h - .2, zz + Math.sin(a) * r * 1.09], [x + Math.cos(a) * r * .24, h * 1.7, zz + Math.sin(a) * r * .24], .3, { farbe: "#b0834e", ecken: 4 })); b.rolle("bunt", r * .22, r * .24, 1.6, x, h * 1.68, zz, { ecken: 12, farbe: "#a8542c" }); b.rolle("bunt", r * .16, r * .16, .4, x, h * 1.68 + 1.4, zz, { ecken: 12, farbe: "#33241a" });
+  if (tuer) { const t = Math.min(7, r * .46), q = zz + r; b.kiste("bunt", t + 3, h * .94, 2, x, 0, q, { farbe: "#a8542c" }); b.kiste("brett", t, h * .84, 2.6, x, 0, q, { farbe: "#e88a4a" }); b.kiste("bunt", .6, h * .8, 3, x, 0, q, { farbe: "#5d2f18" }); b.kiste("bunt", t + 4, 1.2, 3.4, x, h * .94, q, { farbe: "#f3d27a" }); }
+  return b;
+}
+function lehmhaus(b, br, h, t, x = 0, zz = 0, o = {}) {   // Lehmbau mit Zinnen, herausragenden Balken und spitzem Tor
+  const f = o.farbe || LEHM; b.schraeg("putz", br, h, t, x, -1, zz, .93, { farbe: f }); b.kiste("putz", br * .95, 2, t * .95, x, h - 1.6, zz, { farbe: abstufenHex(f, .86) });
+  if (!o.ohneZinnen) for (const [l, dx, dz] of [[br * .92, 1, 0], [t * .92, 0, 1]]) { const n = Math.max(2, Math.round(l / 6.4)); for (let i = 0; i <= n; i++) for (const s of [-1, 1]) b.nimm("putz", new THREE.ConeGeometry(2.1, 5.4, 4), x + (dx ? -l / 2 + i * l / n : s * br * .455), h + 2.6, zz + (dz ? -l / 2 + i * l / n : s * t * .455), { ry: .785, farbe: f }); }
+  const n = Math.round(br / 7); for (let i = 0; i < n; i++) b.balken("rinde", [x - br * .42 + i * br * .84 / (n - 1), h - 3.4, zz + t * .4], [x - br * .42 + i * br * .84 / (n - 1), h - 3.4, zz + t * .5 + 2.6], .7, { ecken: 5 });
+  return b;
+}
+function spitzbogen(b, x, y, zz, br = 8, h = 13, farbe = TUERKIS) {   // Tor mit Spitzbogen und Kachelrahmen
+  b.kiste("bunt", br + 5, h + 4.6, 1.2, x, y, zz, { farbe }); b.kiste("bunt", br + 2.2, h + 2.6, 1.6, x, y, zz, { farbe: "#f0dcae" }); const s = new THREE.Shape(), k = br / 2; s.moveTo(-k, 0); s.lineTo(k, 0); s.lineTo(k, h * .6); s.quadraticCurveTo(k * .9, h * .86, 0, h); s.quadraticCurveTo(-k * .9, h * .86, -k, h * .6); b.nimm("bunt", new THREE.ShapeGeometry(s, 6), x, y, zz + 1, { farbe: "#2b1a12" });
+  b.kiste("brett", br * .84, h * .56, .5, x, y, zz + 1, { farbe: "#d98a4a" }); return b;
+}
+const kuppel = (b, r, x, y, zz, h = r * 1.25) => { b.rolle("bunt", r * .98, r, 3, x, y - 1.6, zz, { ecken: 18, farbe: "#f0dcae" }); b.dreh("ziegel", KUPPEL.map(([a, c]) => [a * r, c * h]), x, y + 1, zz); b.balken("bunt", [x, y + h, zz], [x, y + h * 1.12 + r * .42, zz], .5, { farbe: GOLD }); return b.kugel("bunt", r * .11 + .5, x, y + h * 1.12 + r * .2, zz, { farbe: GOLD }); };
+const schlank = (b, r, h, x, zz) => { b.rolle("putz", r * .74, r, h, x, -2, zz, { ecken: 12, farbe: LEHM }); for (const y of [.35, .62]) b.rolle("bunt", r * .96, r * .96, 1.8, x, h * y, zz, { ecken: 12, farbe: TUERKIS }); b.rolle("putz", r * 1.25, r * .8, 3.4, x, h - 3, zz, { ecken: 12, farbe: "#f0dcae" }); return kuppel(b, r * .92, x, h + 1, zz); };
+const STEPPE = {
+  haus(b, z) {
+    b.fass(19, 9, .8); if (z < 3) b.stapel(-21, 2, .3, 2);
+    if (z === 1) { b.zelt(16, 31, 0, -2); b.steinkreis(0, -2, 17.4, 14, 1.3); b.gestell(20, -6, 13, 11, 1.3); b.steinkreis(14, 19, 4, 8, 1.2); b.kiste("fell", 9, .7, 7, -9, 0, 18, { ry: .4, farbe: "#d8b48a" }); return b.feuer(14, 2, 19, .45).rauch(0, 39, -2); }
+    if (z === 2) { jurte(b, 16, 15, 0, -1); b.balken("rinde", [-19, 0, 12], [-19, 9, 12], .7); b.balken("rinde", [-10, 0, 20], [-10, 9, 20], .7); b.balken("bunt", [-19, 9, 12], [-10, 9, 20], .3, { farbe: "#d9c49b" }); b.kiste("tuch", 7, 5, .4, -14.5, 3.6, 16, { ry: -.72 }); return b.rauch(0, 28, -1); }
+    if (z === 3) { lehmhaus(b, 30, 17, 23, 0, 0); spitzbogen(b, -6, 0, 11.6, 6.6, 10); b.fenster(7, 6, 11.4, 4.4, 5, 0, false); jurte(b, 7.6, 7, 6, -2, 0); b.leiter(13, 12, 17, .2); b.kiste("tuch", 9, .8, 7, 8, 13.6, 14.4, { rx: .3 }); return b.rauch(-9, 22, -6); }
+    lehmhaus(b, 33, 23, 25, 0, 0, { farbe: "#efd6a4" }); spitzbogen(b, -6, 0, 12.7, 7, 12); for (const x of [-10, -1, 8]) b.fenster(x, 15, 11.9, 3.6, 4.6, 0, false); b.fenster(8, 5, 12.4, 4.4, 5, 0, false); kuppel(b, 10, 0, 25, -1); b.kiste("tuch", 30, 1.8, .8, 0, 13, 12.6); return b.rauch(12, 28, -8);
+  },
+  zentrum(b, z) {
+    b.steinkreis(34, 36, 6, 11, 2.2); b.rolle("bunt", 5, 5, .3, 34, 2.4, 36, { farbe: "#274a59", ecken: 10 }); b.sack(-38, 27); b.sack(-42, 24, .85); b.fass(-45, 18);
+    if (z === 1) { b.zelt(27, 48, -5, -4); b.zelt(14, 25, 39, 2, .5); b.zelt(12, 22, -42, -4, -.4); b.gestell(20, 33, 16, 13, .2); for (const [x, s] of [[-19, 1], [9, -1]]) b.stosszahn(x, 27, s, 28); b.steinkreis(-24, 36, 6, 11, 1.6); return b.feuer(-24, 3, 36, .6).rauch(-5, 58, -4).fahne(30, 0, 24, 1.2); }
+    if (z === 2) { b.rolle("mauer", 36, 38, 4, -4, -2, -2, { ecken: 20, farbe: "#c9b48c" }); jurte(b, 28, 21, -4, -3); jurte(b, 12, 12, 42, 0); jurte(b, 10.5, 11, -45, -4); for (const s of [-1, 1]) { b.balken("rinde", [-4 + s * 12, 0, 36], [-4 + s * 12, 24, 36], 1.1); b.kiste("tuch", 5, 13, .5, -4 + s * 12, 8, 37.4); } b.wagen(-30, 38); return b.rauch(-4, 39, -3).fahne(-4, 37, -3, 1); }
+    const h = z === 3 ? 26 : 32, f = z === 3 ? LEHM : "#efd6a4"; lehmhaus(b, 60, h, 38, -5, -2, { farbe: f }); lehmhaus(b, 22, h * .62, 24, 37, 2, { farbe: f }); b.kiste("putz", 24, h + 11, 6, -5, 0, 17, { farbe: "#f0dcae" }); spitzbogen(b, -5, 0, 20.4, 13, h - 1); b.kiste("tuch", 24.6, 2.6, 6.6, -5, h + 5, 17);
+    for (const x of [-28, 18]) { b.fenster(x, 9, 17, 4.6, 7, 0, false); b.fenster(x, h - 11, 16.4, 4, 5, 0, false); } if (z === 3) { jurte(b, 15, 11, -5, -7, 0); jurte(b, 8, 7.4, 37, 2, 0); for (const c of [["tuch", 0]]) b.kiste(c[0], 60, 2, .8, -5, h - 6, 16.8); return b.rauch(18, h + 4, -10).fahne(-5, h + 11, 17, .9); }
+    kuppel(b, 17, -5, h + 1, -7, 23); kuppel(b, 8.4, 37, h * .62 + 1, 2); for (const x of [-37, 27]) schlank(b, 5.4, 56, x, 17); b.kiste("tuch", 58, 2, .8, -5, h - 7, 16.8); b.fahne(-37, 68, 17, .8); b.fahne(27, 68, 17, .8); return b.rauch(18, h + 4, -14);
+  },
+  muehle(b, z) {
+    for (const [x, zz, f] of [[-12, 16, "#d8b86d"], [-18, 11, "#b8203f"]]) { b.rolle("bunt", 3.4, 2.5, 4.4, x, 0, zz, { ecken: 10, farbe: "#a5814f" }); for (let i = 0; i < 7; i++) b.kugel("bunt", 1, x + Math.cos(i * 2.4) * (i % 3), 4.4, zz + Math.sin(i * 2.4) * (i % 3), { farbe: f, ecken: 6, ringe: 4 }); } b.sack(18, 13); b.sack(22, 9, .85);
+    if (z === 1) { b.zelt(14, 24, -2, -7); b.felsblock(3, 1.6, 15, 5, 4, "#b3ada2"); b.rolle("bunt", 3.8, 4.2, 1.4, 3, 4.6, 15, { ecken: 10, farbe: "#c6c0b4" }); return b.gestell(22, -4, 16, 13, 1.45); }
+    // Runder Turm mit Flügeln
+    const f = z === 4 ? "#efd6a4" : z === 3 ? LEHM : FILZ; b.rolle("putz", 11.4, 15.4, 36, 0, -2, 0, { ecken: 16, farbe: f }); b.rolle("tuch", 13, 13.2, 3, 0, 22, 0, { ecken: 16 }); if (z === 2) { b.dreh("putz", [[13, 0], [9, 5], [4, 10], [1, 12]], 0, 33, 0, { farbe: "#f4ecd9" }); for (const y of [10, 29]) b.rolle("bunt", y > 20 ? 12.5 : 14.6, y > 20 ? 12.6 : 14.7, 1, 0, y, 0, { ecken: 16, farbe: "#a8542c" }); } else if (z === 3) { b.ring(9, 10.4, (x, zz) => b.nimm("putz", new THREE.ConeGeometry(2, 5, 4), x, 36, zz, { farbe: f })); b.dreh("putz", [[10, 0], [8, 5], [4, 8], [.2, 9]], 0, 34, 0, { farbe: "#f4ecd9" }); } else { kuppel(b, 11.6, 0, 35, 0, 13); b.rolle("bunt", 14.4, 14.5, 1.8, 0, 12, 0, { ecken: 16, farbe: TUERKIS }); }
+    if (z === 2) b.tuer(0, 0, 15, 7, 11); else spitzbogen(b, 0, 0, 14.8, 6.6, 10.4); b.balken("bunt", [0, 33, 6], [0, 33, 16.5], 1.5, { farbe: "#4b3020" }); b.zier.fluegel = [0, 33, 17.5];
+  },
+  lager(b, z) {
+    b.stapel(-9, -2, 0, 4); b.stapel(6, -3, 0, 3); b.stapel(14, 18, 1.4, 2); b.rolle("rinde", 3.4, 3.8, 5, -8, 0, 18, { ecken: 9 }); b.balken("bunt", [-8, 5, 18], [-3, 13, 20], .45, { farbe: "#8a6a45" });
+    if (z < 3) { for (const x of [-18, 0, 18]) { b.balken("rinde", [x, -1, 11], [x, x ? 17 : 25, 11], 1); b.balken("rinde", [x, -1, -12], [x, x ? 13 : 20, -12], 1); } for (const s of [-1, 1]) b.kiste(z === 1 ? "fell" : "tuch", 21, .8, 27, s * 9.4, z === 1 ? 20.6 : 20.6, -.5, { rz: -s * .4, rx: .18, mitte: true, farbe: "#ffffff" }); if (z === 2) for (const s of [-1, 1]) b.kiste("bunt", 21, .5, 3, s * 9.4, 19, 11.6, { rz: -s * .4, rx: .18, mitte: true, farbe: "#f3d27a" }); return b.kiste("fell", 36, 12, .8, 0, 0, -12); }
+    const f = z === 4 ? "#efd6a4" : LEHM; b.schraeg("putz", 40, 20, 5, 0, -1, -12, .96, { farbe: f }); for (const s of [-1, 0, 1]) { b.schraeg("putz", 5, 20, 22, s * 18, -1, -2, .9, { farbe: f }); b.nimm("putz", new THREE.ConeGeometry(2.6, 6, 4), s * 17, 22, 6.6, { ry: .785, farbe: f }); } b.kiste("tuch", 36, .8, 22, 0, 18.6, 0, { rx: .1, mitte: true }); if (z === 4) for (const s of [-1, 1]) kuppel(b, 5.4, s * 9, 20, -9);
+  },
+  steinlager(b, z) { const f = z === 4 ? "#efd6a4" : z === 3 ? LEHM : "#d9c39a"; b.rolle("putz", 21, 22, 3, 0, -2, -1, { ecken: 18, farbe: f }); for (let i = 0; i < 11; i++) { const a = Math.PI * (1 + i / 10); b.schraeg("putz", 6.6, 13, 4, Math.cos(a) * 19, 0, -1 + Math.sin(a) * 17, .9, { ry: Math.PI / 2 - a, farbe: f }); if (z > 2) b.nimm("putz", new THREE.ConeGeometry(2.2, 5, 4), Math.cos(a) * 19, 15, -1 + Math.sin(a) * 17, { farbe: f }); } b.quaderstapel(-11, -7, 4); b.steine(6, 13); b.kiste("tuch", 19, .7, 15, 7, 17, -5, { rx: .15, rz: -.1, mitte: true }); for (const [x, zz] of [[-1, 2], [15, 2]]) b.balken("rinde", [x, 0, zz], [x, 16, zz], .8); if (z === 4) kuppel(b, 5, -17, 13, 0); },
+  eisenlager(b, z) { const f = z === 4 ? "#efd6a4" : LEHM; lehmhaus(b, 32, 16, 21, -3, -4, { farbe: f }); spitzbogen(b, -10, 0, 6.8, 7, 10.4); b.kiste("tuch", 13, .8, 9, 5, 12, 10, { rx: .25 }); b.barren(1, 14); b.steine(-23, 6, 7, "#6d4b3a"); b.dreh("putz", [[7, 0], [6.4, 7], [4, 14], [2.4, 20]], 21, -1, 12, { farbe: "#c98f5a" }); b.kiste("licht", 4, 4.4, 1.6, 21, .8, 18.4, { farbe: "#ff9a3a" }); if (z === 4) kuppel(b, 7, -3, 17, -5); b.rauch(21, 20, 12); },
+  kaserne(b, z) {
+    b.speere(20, 26, 4); b.puppe(-31, 24); for (const [r, f, d] of [[6, "#e9dfc8", 0], [4, "#b6442f", .3], [1.8, "#e9dfc8", .6]]) b.rolle("bunt", r, r, 1, 36, 10, 6 + d, { rx: 1.35, mitte: true, ecken: 16, farbe: f });
+    if (z === 1) { b.zelt(19, 34, -8, -6); b.zelt(12, 21, 22, -8, .3); b.stosszahn(-19, 17, 1, 22); b.stosszahn(3, 17, -1, 22); for (let i = 0; i < 12; i++) { const a = Math.PI * (1.05 + i / 11 * .9); b.balken("rinde", [Math.cos(a) * 34, -1, Math.sin(a) * 27], [Math.cos(a) * 38, 13, Math.sin(a) * 31], 1.1, { ecken: 6 }); } return b.fahne(31, 0, 20, 1).rauch(-8, 41, -6); }
+    if (z === 2) { jurte(b, 19, 17, -8, -5); jurte(b, 11, 11, 24, -7); b.zaun(-36, 18, -36, -20, 9); b.zaun(-36, -20, -26, -27, 9); b.schild(-8, 21, 15, 3.4); return b.fahne(-8, 30, -5, 1); }
+    const f = z === 4 ? "#efd6a4" : LEHM, h = z === 4 ? 25 : 20; lehmhaus(b, 48, h, 30, 0, -5, { farbe: f }); for (const s of [-1, 1]) { b.rolle("putz", 7, 8.4, h + 10, s * 26, -2, 9, { ecken: 14, farbe: f }); b.rolle("tuch", 7.8, 7.9, 3, s * 26, h * .7, 9, { ecken: 14 }); if (z === 4) kuppel(b, 7.6, s * 26, h + 9, 9); else b.dreh("putz", [[8.4, 0], [6, 4], [2.4, 7], [.2, 8]], s * 26, h + 7, 9, { farbe: "#f4ecd9" }); } spitzbogen(b, 0, 0, 10.4, 11, 15); b.schild(0, h + 1, 10, 3.6); for (const x of [-15, 15]) b.fenster(x, 7, 10, 4, 6, 0, false); if (z === 4) kuppel(b, 10, 0, h + 1, -7); b.fahne(0, h + (z === 4 ? 18 : 2), -7, .9);
+  },
+  stall(b, z) { if (z === 2) { jurte(b, 13, 12, 18, -10); for (const x of [-28, -15, -2]) { b.balken("rinde", [x, -1, 2], [x, 17, 2], 1); b.balken("rinde", [x, -1, -18], [x, 13, -18], 1); } b.kiste("tuch", 32, .8, 25, -15, 16, -8, { rx: .18, mitte: true }); b.kiste("fell", 30, 11, .8, -15, 0, -18); } else { const f = z === 4 ? "#efd6a4" : LEHM; lehmhaus(b, 56, 17, 25, 0, -8, { farbe: f }); for (const x of [-20, -7, 6]) spitzbogen(b, x, 0, 4.8, 8, 11); if (z === 4) { kuppel(b, 8, -14, 18, -9); kuppel(b, 8, 10, 18, -9); } else jurte(b, 9, 8, 18, -9, 0); b.kiste("tuch", 52, 1.8, .8, 0, 14, 4.8); } b.zaun(-34, 12, -34, 34, 9); b.zaun(-34, 34, 12, 34, 9); b.zaun(12, 34, 12, 22, 9); b.kugel("stroh", 7, 0, 3, 27, { my: .75, mx: 1.3, farbe: "#fff0c0" }); b.kiste("brett", 16, 5, 6, -22, 0, 29, { farbe: "#c39a72" }); b.balken("rinde", [24, 8, 25], [24, 8, 31], 1.4); b.kugel("bunt", 2.6, 24, 9, 28, { mz: 1.3, my: .7, farbe: "#6b3a20" }); b.kiste("tuch", 7, .8, 5, 24, 8.4, 28); b.fahne(30, 0, 12, .9); },
+  schmiede(b, z) { if (z === 2) jurte(b, 13, 13, -9, -5); else { lehmhaus(b, 29, 17, 22, -7, -6, { farbe: z === 4 ? "#efd6a4" : LEHM }); spitzbogen(b, -12, 0, 5.2, 7, 11); b.fenster(1, 6, 5, 4.6, 5, 0, false); if (z === 4) kuppel(b, 8, -7, 18, -7); } b.dreh("putz", [[9, 0], [9, 5], [6, 12], [3, 20], [2.6, 32]], 20, -1, -8, { farbe: "#c98f5a" }); b.kiste("licht", 7, 6, 2, 20, 2, .2, { farbe: "#ff8a2a" }); b.kiste("tuch", 20, .8, 16, 20, 16, 6, { rx: .16, mitte: true }); for (const x of [11, 29]) b.balken("rinde", [x, 0, 13], [x, 15, 13], .8); b.amboss(19, 9); b.fass(29, 17, .9); b.stapel(-27, -2, .2, 3); b.feuer(20, 5, 1, .4).rauch(20, 34, -8); },
+  markt(b, z) { b.rolle("putz", 30, 31, 1.6, 0, -1, 0, { ecken: 20, farbe: "#d9c39a" }); b.stand(-19, -8, ["#b8203f", "#d98a2b", "#7d9446"]); b.stand(19, -9, ["#e2c98a", "#c9502f", "#2c93a0"]); b.stand(0, 17, ["#8fa5af", "#d2a873", "#a8542c"]); if (z === 3) jurte(b, 9, 10, 0, -10); else { b.rolle("putz", 8, 9, 13, 0, 0, -9, { ecken: 14, farbe: "#efd6a4" }); spitzbogen(b, 0, 0, 0, 6, 9); kuppel(b, 9, 0, 14, -9); } for (let i = 0; i < 5; i++) b.kiste(i % 2 ? "tuch" : "bunt", 5, .5, 8, -30 + i * 3, .8 + i * .2, 12 + i * 2.4, { ry: i, farbe: ["#c9502f", "#ffffff", "#f3d27a"][i % 3] }); b.sack(31, 8); b.fass(28, 13); b.fahne(-30, 0, -18, 1); },
+  werkstatt(b, z) { const f = z === 4 ? "#efd6a4" : LEHM; lehmhaus(b, 58, 23, 28, 0, -10, { farbe: f }); for (const x of [-14, 14]) spitzbogen(b, x, 0, 4.4, 17, 17); b.kiste("tuch", 54, 2, .8, 0, 19.6, 4.4); if (z === 4) for (const x of [-14, 14]) kuppel(b, 9.4, x, 24, -11); else { jurte(b, 10, 8, -14, -11, 0); jurte(b, 10, 8, 14, -11, 0); } b.wagen(-14, 15); b.balken("rinde", [22, -1, 20], [22, 32, 20], 1.6); b.balken("rinde", [22, 31, 20], [7, 27, 26], 1.1); b.balken("bunt", [7, 27, 26], [7, 12, 26], .3, { farbe: "#d9c49b" }); b.rolle("rinde", 2, 2, 18, 7, 11, 26, { rz: Math.PI / 2, mitte: true, ecken: 8 }); b.stapel(-30, 22, 0, 3); b.fahne(33, 0, 8, 1); },
+  hafen(b, z) { if (z === 2) jurte(b, 14, 13, 0, -13); else { const f = z === 4 ? "#efd6a4" : LEHM; lehmhaus(b, 33, 16, 20, 0, -11, { farbe: f }); spitzbogen(b, 0, 0, -.6, 9, 11); if (z === 4) kuppel(b, 8.6, 0, 17, -12); else jurte(b, 8, 7, 0, -12, 0); } b.steg(); b.fass(-12, 6); b.sack(12, 6); b.sack(15, 9, .8); b.balken("bunt", [18, 0, 8], [18, 12, 8], .6, { farbe: "#7b5936" }); b.balken("bunt", [26, 0, 4], [26, 12, 4], .6, { farbe: "#7b5936" }); b.balken("bunt", [17, 11, 8.4], [27, 11, 3.6], .4, { farbe: "#7b5936" }); for (let i = 0; i < 5; i++) b.kugel("bunt", 1, 18.4 + i * 1.8, 8.8, 7.8 - i * .9, { my: 2.2, farbe: "#8fa5af", ecken: 6, ringe: 5 }); b.fahne(-16, 0, 2, 1); },
+  turm(b, z) {
+    if (z < 3) { const e = [[-11, 11], [11, 11], [11, -11], [-11, -11]]; for (const [x, zz] of e) b.balken("rinde", [x * 1.35, -2, zz * 1.35], [x * .85, 52, zz * .85], 1.6, { ecken: 7 }); for (let i = 0; i < 4; i++) { const [a, c] = e[i], [d, g] = e[(i + 1) % 4]; b.balken("rinde", [a * 1.2, 12, c * 1.2], [d, 34, g], .8, { ecken: 5 }); b.balken("rinde", [a, 34, c], [d, 34, g], .9, { ecken: 5 }); } b.rolle("brett", 16, 16, 1.6, 0, 50.6, 0, { ecken: 14 }); b.rolle(z === 1 ? "fell" : "tuch", 16.4, 16.4, 7, 0, 52, 0, { ecken: 14, offen: true }); b.ring(5, 14.6, (x, zz) => b.balken("rinde", [x, 51, zz], [x * .95, 72, zz * .95], .8, { ecken: 5 })); b.dreh(z === 1 ? "fell" : "putz", [[19, 0], [12, 5], [5, 11], [.6, 17]], 0, 70, 0, { ecken: 14, farbe: z === 1 ? WEISS : "#f4ecd9" }); if (z === 2) b.rolle("tuch", 19.2, 19.4, 2.4, 0, 69, 0, { ecken: 14, offen: true }); b.leiter(0, 15, 51, .1); b.kiste("tuch", 8, 15, .6, 0, 34, 12.6); return b.fahne(0, 84, 0, .7); }
+    const f = z === 4 ? "#efd6a4" : LEHM; b.rolle("putz", 12, 17, 50, 0, -3, 0, { ecken: 16, farbe: f }); for (const y of [16, 34]) b.rolle("bunt", 15.8 - y * .09, 15.9 - y * .09, 2, 0, y, 0, { ecken: 16, farbe: z === 4 ? TUERKIS : "#a8542c" }); b.rolle("putz", 17.4, 12, 6, 0, 45, 0, { ecken: 16, farbe: "#f0dcae" }); b.rolle("brett", 17, 17, 1, 0, 51, 0, { ecken: 16 }); b.ring(10, 16, (x, zz) => b.nimm("putz", new THREE.ConeGeometry(2.8, 8, 4), x, 55.6, zz, { farbe: f })); b.ring(5, 13.6, (x, zz) => b.balken("bunt", [x, 52, zz], [x, 73, zz], .9, { farbe: "#a8542c" })); if (z === 4) { b.rolle("bunt", 16, 16, 2, 0, 71.6, 0, { ecken: 16, farbe: "#f0dcae" }); kuppel(b, 14.6, 0, 73, 0, 16); b.fahne(0, 95, 0, .5); } else { b.dreh("putz", [[18, 0], [11, 5], [4, 10], [.4, 14]], 0, 72, 0, { farbe: "#f4ecd9" }); b.rolle("tuch", 18.2, 18.3, 2, 0, 71, 0, { ecken: 18, offen: true }); b.fahne(0, 85, 0, .7); } spitzbogen(b, 0, 0, 16.2, 6.6, 11); b.kiste("tuch", 7, 14, .6, 7.4, 24, 12.4, { ry: .5 });
+  },
+  burg(b, z) {
+    const f = z === 4 ? "#efd6a4" : LEHM, w = 48; lehmhaus(b, 56, 40, 42, 0, -14, { farbe: f }); lehmhaus(b, 36, 22, 28, 0, -15, { farbe: "#f0dcae", ohneZinnen: 1 }); b.schraeg("putz", 38, 24, 30, 0, 38, -15, .9, { farbe: "#f0dcae" }); if (z === 4) { kuppel(b, 17, 0, 62, -15, 24); for (const s of [-1, 1]) kuppel(b, 7.4, s * 21, 41, 0); } else { jurte(b, 16, 13, 0, -15, 0); b.dreh("putz", [[18, 0], [14, 7], [7, 14], [.6, 19]], 0, 62, -15, { farbe: "#f4ecd9" }); b.rolle("tuch", 18.2, 18.4, 3, 0, 61, -15, { ecken: 18 }); }
+    b.kiste("putz", 26, 36, 5, 0, 0, 7.4, { farbe: "#f0dcae" }); spitzbogen(b, 0, 0, 10, 14, 27); for (const s of [-1, 1]) { b.kiste("tuch", 6, 18, .6, s * 19, 14, 7.6); b.fenster(s * 10, 46, .4, 4, 8, 0, false); }
+    const mauer = (x1, z1, x2, z2) => { const l = Math.hypot(x2 - x1, z2 - z1), ry = -Math.atan2(z2 - z1, x2 - x1), n = Math.round(l / 7); b.kiste("putz", l, 24, 7, (x1 + x2) / 2, -2, (z1 + z2) / 2, { ry, farbe: f }); for (let i = 0; i < n; i++) b.nimm("putz", new THREE.ConeGeometry(2.8, 6.4, 4), x1 + (x2 - x1) * (i + .5) / n, 25, z1 + (z2 - z1) * (i + .5) / n, { ry: ry + .785, farbe: f }); }; mauer(-w, 44, -14, 44); mauer(14, 44, w, 44); mauer(-w, 44, -w, -48); mauer(w, 44, w, -48); mauer(-w, -48, w, -48);
+    for (const [x, zz] of [[-w, 44], [w, 44], [-w, -48], [w, -48]]) { b.rolle("putz", 10, 13, 44, x, -3, zz, { ecken: 16, farbe: f }); b.rolle("putz", 13, 10, 4, x, 40, zz, { ecken: 16, farbe: "#f0dcae" }); b.rolle("tuch", 11.2, 11.4, 3, x, 26, zz, { ecken: 16 }); if (z === 4) kuppel(b, 11.4, x, 45, zz); else { b.dreh("putz", [[13, 0], [8, 5], [3, 10], [.4, 13]], x, 44, zz, { farbe: "#f4ecd9" }); } b.fahne(x, z === 4 ? 63 : 56, zz, .9); } for (const s of [-1, 1]) schlank(b, 6.4, z === 4 ? 48 : 38, s * 15, 46); b.kiste("putz", 26, 12, 8, 0, 18, 45, { farbe: f }); b.kiste("bunt", 17, 19, 1, 0, 0, 44, { farbe: "#0f0b08" }); b.rauch(20, 44, -28);
+  },
+  // Weltwunder: ein Kuppelpalast aus Türkis und Gold mit vier schlanken Türmen
+  wunder(b) {
+    const f = "#f4e2ba"; b.kiste("putz", 106, 10, 106, 0, -3, 0, { farbe: "#e2c48c" }); b.kiste("bunt", 100, 1.4, 100, 0, 6.6, 0, { farbe: TUERKIS }); b.kiste("putz", 97, 1.6, 97, 0, 7.2, 0, { farbe: f }); for (let i = 0; i < 5; i++) b.kiste("putz", 26, 2.6, 3.4, 0, -2 + i * 2.2, 58 - i * 2.6, { farbe: f });
+    b.schraeg("putz", 66, 40, 66, 0, 8, 0, .96, { farbe: f }); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2, s = Math.sin(a), c = Math.cos(a); b.kiste("putz", 32, 48, 6, s * 32, 8, c * 32, { ry: a, farbe: "#fbeecb" }); b.kiste("bunt", 28, 42, 1, s * 35.4, 8, c * 35.4, { ry: a, farbe: TUERKIS }); b.kiste("bunt", 22, 37, 1, s * 35.8, 8, c * 35.8, { ry: a, farbe: "#fbeecb" }); const g = new THREE.Shape(); g.moveTo(-9, 0); g.lineTo(9, 0); g.lineTo(9, 19); g.quadraticCurveTo(8, 27, 0, 33); g.quadraticCurveTo(-8, 27, -9, 19); b.nimm("bunt", new THREE.ShapeGeometry(g, 8), s * 36.6, 8, c * 36.6, { ry: a, farbe: "#23404a" }); b.kiste("licht", 9, 13, .6, s * 36.7, 8, c * 36.7, { ry: a, farbe: "#ffb45a" }); b.kiste("bunt", 34, 2, 7, s * 32, 56, c * 32, { ry: a, farbe: GOLD }); }
+    b.rolle("putz", 24, 25, 18, 0, 47, 0, { ecken: 20, farbe: "#fbeecb" }); b.rolle("tuch", 25, 25.2, 4, 0, 58, 0, { ecken: 20 }); b.ring(12, 24.6, (x, z, a) => b.kiste("licht", 3.4, 7, 1, x, 49, z, { ry: Math.PI / 2 - a })); kuppel(b, 26, 0, 65, 0, 42); for (const s of [-1, 1]) for (const q of [-1, 1]) { kuppel(b, 9.4, s * 23, 49, q * 23); b.rolle("putz", 4.6, 6.4, 74, s * 45, 4, q * 45, { ecken: 14, farbe: f }); for (const y of [28, 50, 68]) { b.rolle("bunt", 6.6, 5.6, 2.4, s * 45, y, q * 45, { ecken: 14, farbe: y === 50 ? GOLD : TUERKIS }); } kuppel(b, 5.6, s * 45, 79, q * 45); b.feuer(s * 31, 11, q * 44, .7); b.fahne(s * 45, 90, q * 45, .8); }
+  },
+  mauer(b, z) { if (z < 3) { for (let i = 0; i < 4; i++) { b.balken("rinde", [-6 + i * 4, -2, .6], [-6 + i * 4, 17 + i % 2 * 2, .6], 1, { ecken: 6 }); } b.kiste("fell", 16.6, 11, 1, 0, 2, 1.8); b.kiste("bunt", 16.4, 1.2, 2.6, 0, 13, 1, { farbe: "#a8542c" }); return; } const f = z === 4 ? "#efd6a4" : LEHM; b.schraeg("putz", 17.4, 18, 9, 0, -3, 0, .97, { farbe: f }); b.kiste("bunt", 17, 1.2, 9, 0, 10.6, 0, { farbe: z === 4 ? TUERKIS : "#a8542c" }); for (const x of [-5.4, 0, 5.4]) b.nimm("putz", new THREE.ConeGeometry(2.8, 6, 4), x, 17.6, 0, { ry: .785, farbe: f }); },
+  tor(b, z) { if (z < 3) { for (const s of [-1, 1]) { b.balken("rinde", [s * 9, -2, 0], [s * 9, 29, 0], 1.7, { ecken: 8 }); b.balken("rinde", [s * 15, -2, 0], [s * 15, 18, 0], 1.1, { ecken: 6 }); b.kiste("fell", 6, 13, 1, s * 12, 2, .8); b.kiste("tuch", 4, 12, .6, s * 9, 8, 2.4); } b.balken("rinde", [-13, 26, 0], [13, 26, 0], 1.4); return b.kiste("tuch", 18, 5, .7, 0, 20, 0); } const f = z === 4 ? "#efd6a4" : LEHM; for (const s of [-1, 1]) { b.rolle("putz", 5.4, 6.6, 28, s * 11.6, -3, 0, { ecken: 14, farbe: f }); b.rolle("tuch", 6.2, 6.3, 2.4, s * 11.6, 15, 0, { ecken: 14 }); if (z === 4) kuppel(b, 5.8, s * 11.6, 25, 0, 7); else b.dreh("putz", [[7, 0], [4, 3.4], [.4, 7]], s * 11.6, 25, 0, { farbe: "#f4ecd9" }); b.kiste("brett", .9, 14, 7.4, s * 6.6, 0, 7, { ry: s * .2 }); } b.kiste("putz", 16, 7, 8, 0, 17, 0, { farbe: f }); b.kiste("bunt", 14, 1.4, 8.6, 0, 19, 0, { farbe: z === 4 ? TUERKIS : "#a8542c" }); },
+};
+const VOLKSBAU = { berg: BERG, steppe: STEPPE }, BAUZIER = {};
+const VOLKSDACH = { wald: ["#66703f", "#7a6440", "#586b45", "#6f5a3a"], berg: ["#59646e", "#6b7178", "#4c5964", "#626a6f"], steppe: ["#2c93a0", "#2a7fa6", "#38a08c", "#2c93a0"] };
+const volkVon = seite => spiel.seiten[seite]?.volk || "wald";
+// Baut ein Gebäude eines Volkes erst, wenn es zum ersten Mal zu sehen ist. Das spart Speicher.
+function volksModell(typ, volk, z) {
+  const n = typ + "_" + volk + "_" + z; if (SCHAR[n]) return n;
+  const b = volksKasten(baukasten()); if (volk === "berg") b.heller = { mauer: 2.1 }; VOLKSBAU[volk][typ](b, z); const teile = b.fertig(); let hoch = 0; for (const [, g] of teile) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > hoch) hoch = p.getY(i); }
+  BAUZIER[n] = { ...b.zier, hoch }; welt3d.lege(n, teile, istWall({ typ }) ? (typ === "mauer" ? 420 : 40) : typ === "haus" ? 90 : 24); return n;
+}
+
 // ===== 9a. STIMMUNG: Himmel, Sonne, Wolkenschatten, Boden, Gras, Wasser und Bildfilter =====
 // Hier kannst du gefahrlos Farben und Stärken ändern.
 const STIMMUNG = {
@@ -3588,7 +3868,8 @@ function packeAus(szene, FIGUREN, voll) {
         float zufallszahl = fract(takt.w * 7.31);
         if (abs(art - 2.) < .5) vColor *= zufallszahl < .3 ? vec3(.105, .048, .018) : zufallszahl < .55 ? vec3(.028, .016, .011) : zufallszahl < .8 ? vec3(.30, .15, .05) : vec3(.18, .06, .02);
         if (abs(art - 3.) < .5) vColor *= mix(vec3(.72, .64, .58), vec3(1.06, 1.02, 1.), fract(takt.w * 3.17));
-        if (abs(art - 9.) < .5) vColor *= fract(takt.w * 5.77) < .5 ? vec3(.25, .165, .085) : vec3(.12, .085, .055);`)
+        if (abs(art - 9.) < .5) vColor *= takt.w >= 2. ? (fract(takt.w * 5.77) < .5 ? vec3(.42, .12, .04) : vec3(.10, .16, .22)) : takt.w >= 1. ? (fract(takt.w * 5.77) < .5 ? vec3(.13, .13, .14) : vec3(.10, .065, .045)) : fract(takt.w * 5.77) < .5 ? vec3(.17, .165, .07) : vec3(.12, .085, .055);
+        if (abs(art - 5.) < .5 && takt.w >= 1.) vColor *= takt.w >= 2. ? vec3(1.35, 1.1, .82) : vec3(.62, .64, .70);`)
       .replace("#include <beginnormal_vertex>", "vec3 objectNormal = mat3(figurLage()) * normal;").replace("#include <begin_vertex>", FORM);
     // Stoffmuster: Gewebe, Kettenringe, Fell. In der Ferne blenden sie aus, damit nichts flimmert.
     s.fragmentShader = "varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.fragmentShader
@@ -3697,6 +3978,7 @@ function baueBuehne() {
     if (["ring", "rauch", "flamme"].includes(stoff)) m.renderOrder = 5;
     szene.add(m); return { m, s, voll: anzahl, dach: stoff === "dach" || stoff === "ziegel" };
   }); };
+  welt3d.lege = lege;
   const baue = (name, anzahl, schatten, tausch, basis = name) => { const b = baukasten(); b.tausch = tausch; MODELLE[basis](b); const [grund, z] = name.split("_"); AKZENT[grund]?.(b, Number(z) || 3); lege(name, b.fertig(), anzahl, schatten); };
   // Gebäude: _1 und _2 für die frühen Zeitalter, ohne Zahl für das dritte, _4 für das vierte
   const stein = { stamm: "mauer" }, spaet = { stamm: "mauer", dach: "ziegel" }, stroh = { dach: "stroh" };
@@ -3737,7 +4019,7 @@ const DACHFARBEN = {
   muehle: [["#a9764a"], ["#b9643f"]], stall: [["#b49a63"], ["#b58a55"]], schmiede: [["#575b61"], ["#4d5157"]], markt: [["#b5573f"], ["#c2553b"]], werkstatt: [["#8d7a4d"], ["#7c7f58"]], lager: [["#a07c50"], ["#a56a45"]], steinlager: [["#8f8c82"], ["#86898a"]], eisenlager: [["#74584d"], ["#7a4e46"]],
   wunder: [["#3f8f7b"], ["#3f8f7b"]], hafen: [["#5f8088"], ["#4f7a86"]], kloster: [["#7d5a86"], ["#6d5590"]], sonst: [["#8a6a48"], ["#8a6a48"]] };
 const _dach = new Map(); let dachTon = null;
-function dachVon(typ, alter, nr = 0) { const l = (DACHFARBEN[typ] || DACHFARBEN.sonst)[alter > 3 ? 1 : 0], f = l[nr % l.length]; if (!_dach.has(f)) _dach.set(f, linear(f)); return _dach.get(f); }
+function dachVon(typ, alter, nr = 0, volk) { const l = VOLKSDACH[volk] || (DACHFARBEN[typ] || DACHFARBEN.sonst)[alter > 3 ? 1 : 0], f = l[(nr + typ.length) % l.length]; if (!_dach.has(f)) _dach.set(f, linear(f)); return _dach.get(f); }
 function stelleAuf(name, lage, farbe, schnitt = 9999) {
   for (const t of SCHAR[name]) {
     const n = t.m.count;
@@ -3875,9 +4157,9 @@ function stelleFische(q, nr) {
 const HOCH = { zentrum: 78, muehle: 54, lager: 27, kaserne: 43, haus: 40, feld: 10, turm: 90, burg: 92, wunder: 136, steinlager: 27, eisenlager: 32, stall: 39, schmiede: 44, markt: 36, werkstatt: 45, hafen: 34, mauer: 21, tor: 34 };
 const HOCH_FRUEH = { zentrum: [50, 56], muehle: [38, 56], lager: [22, 27], kaserne: [38, 37], haus: [38, 32], turm: [86, 90] }, FRUEH = Object.keys(HOCH_FRUEH);   // Gebäude, die im 1. und 2. Zeitalter anders aussehen
 const alterVon = seite => gemerkt?.z || spiel.seiten[seite]?.zeitalter || 1;
-const modell = (typ, seite) => { const a = alterVon(seite), n = typ + "_" + a; return SCHAR[n] ? n : typ; };
+const modell = (typ, seite) => { const a = alterVon(seite), v = volkVon(seite), n = typ + "_" + a; return VOLKSBAU[v]?.[typ] ? volksModell(typ, v, Math.max(a, AB_ZEITALTER[typ] || 1)) : SCHAR[n] ? n : typ; };
 const HOCH_SPAET = { haus: 53, zentrum: 96, burg: 92 };
-const hochVon = g => HOCH_FRUEH[g.typ]?.[alterVon(g.seite) - 1] || alterVon(g.seite) > 3 && HOCH_SPAET[g.typ] || HOCH[g.typ];
+const hochVon = g => BAUZIER[modell(g.typ, g.seite)]?.hoch || HOCH_FRUEH[g.typ]?.[alterVon(g.seite) - 1] || alterVon(g.seite) > 3 && HOCH_SPAET[g.typ] || HOCH[g.typ];
 function stelleRauch(x, h, y) { if (gemerkt) return; for (let i = 0; i < 5; i++) { const t = (uhrzeit * .22 + i / 5) % 1; stelleBild("rauch", x + Math.sin(t * 5 + i) * 2.5 + t * 14, h + t * 34, y, 4 + t * 13); } }
 function stelleBild(name, x, h, y, b, hoch = b) { _m.compose(_p.set(x, h, y), welt3d.kamera.quaternion, _s.set(b, hoch, 1)); stelleAuf(name, _m); }
 function stelleFeuer(x, h, y, g) { if (gemerkt) return; for (let i = 0; i < 4; i++) { const f = 1 + Math.sin(uhrzeit * 11 + i * 2.1) * .22; stelleBild("flamme", x + (i - 1.5) * 5 * g, h + 7 * g * f, y + (i % 2) * 3, 9 * g, 16 * g * f); } stelleRauch(x, h + 14 * g, y); }
@@ -3889,7 +4171,7 @@ function stange(ax, ah, ay, bx, bh, by, dick) { const d = new THREE.Vector3(bx -
 function stelleMauer(g, h, f, tuch) {
   const c = Math.cos(g.dreh || 0), s = -Math.sin(g.dreh || 0), l = g.typ === "tor" ? 14 : 7;
   if (g.bau >= BAUZEIT[g.typ]) { for (const d of [-l, l]) stange(g.x + c * d, h - 1, g.y + s * d, g.x + c * d, h + 9, g.y + s * d, .7); for (const y of [4, 7.5]) stange(g.x - c * l, h + y, g.y - s * l, g.x + c * l, h + y, g.y + s * l, .28); return; }
-  const hoch = hochVon(g), anteil = g.bau > 0 ? 1 - g.bau / BAUZEIT[g.typ] : 1; stelleAuf(modell(g.typ, g.seite), lage(g.x, h - 1, g.y, g.dreh || 0), tuch, g.bau > 0 ? 2 + (hoch + 6) * anteil : 9999);
+  const hoch = hochVon(g), anteil = g.bau > 0 ? 1 - g.bau / BAUZEIT[g.typ] : 1; dachTon = dachVon(g.typ, alterVon(g.seite), 0, volkVon(g.seite)); stelleAuf(modell(g.typ, g.seite), lage(g.x, h - 1, g.y, g.dreh || 0), tuch, g.bau > 0 ? 2 + (hoch + 6) * anteil : 9999);
   if (g.typ === "tor" && !g.bau) for (const d of [-12, 12]) stelleFahne(g.x + c * d, h + (alterVon(g.seite) < 3 ? 17 : 30), g.y + s * d, tuch, .6);
   if (g.leben < vollesLeben(g) * .4 && !g.bau) stelleRauch(g.x, h + 8, g.y);
 }
@@ -3902,7 +4184,7 @@ function stelleGebaeude(g) {
   }
   const anteil = g.bau > 0 ? 1 - g.bau / BAUZEIT[g.typ] : 1, schnitt = g.bau > 0 ? 2 + (hochVon(g) + 6) * anteil : 9999;
   if (g.id) stelleAuf("rand", lage(g.x, h + 1.1, g.y, 0, GROESSE[g.typ] * 1.22 + 4), tuch);
-  dachTon = dachVon(g.typ, alterVon(g.seite), g.id); lage(g.x, h, g.y, g.typ === "haus" ? ((g.id * 37 % 11) - 5) * .022 : g.typ === "hafen" ? g.dreh || 0 : 0); stelleAuf(modell(g.typ, g.seite), _m, tuch, schnitt); dachTon = null;
+  dachTon = dachVon(g.typ, alterVon(g.seite), g.typ === "haus" ? g.id : 0, volkVon(g.seite)); lage(g.x, h, g.y, g.typ === "haus" ? ((g.id * 37 % 11) - 5) * .022 : g.typ === "hafen" ? g.dreh || 0 : 0); stelleAuf(modell(g.typ, g.seite), _m, tuch, schnitt); dachTon = null;
   if (g.typ === "feld") { for (let r = 0; r < 7; r++) for (let i = 0; i < 6; i++) if (r * 6 + i < 42 * anteil) stelleAuf("weizenreihe", lage(g.x - 17 + i * 6.8, h + 1.6, g.y - 15 + r * 5, (r * 7 + i * 3) % 5, .95 + (r * i % 4) * .06)); }
   if (g.bau > 0) {   // Gerüst aus Stangen und Brettern
     if (g.typ === "feld") return;
@@ -3912,7 +4194,13 @@ function stelleGebaeude(g) {
     for (const z of [-t, t]) stange(g.x - b, h, g.y + z, g.x, h + Math.min(oben, 30), g.y + z, .6);
     return;
   }
-  const alt = alterVon(g.seite);
+  const alt = alterVon(g.seite), eigen = BAUZIER[modell(g.typ, g.seite)], pferde = () => { for (const i of [0, 1]) if (window.TIERE) { const d = TIERE.pferd; koerper.compose(_p.set(g.x - 24 + i * 21, h, g.y + 20 + i * 4), _q.setFromAxisAngle(_achse, 1.3 + i * 2.4), _s.setScalar(1)); stelleFigur("pferd", koerper, tuch, taktBei(i ? "friss" : "ruhe", (uhrzeit / 5 + g.id * .3 + i * .4) % 1, d), g.id * .37 % 1); } };
+  if (eigen) {   // Bergvolk und Steppenvolk: Was dazugehört, steht beim Modell
+    for (const [x, y, z] of eigen.rauch) stelleRauch(g.x + x, h + y, g.y + z); for (const [x, y, z, gr] of eigen.feuer) stelleFeuer(g.x + x, h + y, g.y + z, gr); for (const [x, y, z, gr] of eigen.fahne) stelleFahne(g.x + x, h + y, g.y + z, tuch, gr);
+    if (eigen.fluegel) { const [x, y, z] = eigen.fluegel; _m.compose(_p.set(g.x + x, h + y, g.y + z), _q.setFromEuler(_e.set(0, 0, uhrzeit * .8)), _s.set(1, 1, 1)); stelleAuf("fluegel", _m); }
+    if (g.typ === "turm") stelleWaechter(g, h - (alt === 1 ? 2 : 0)); if (g.typ === "stall") pferde(); if (g.typ === "schmiede" && uhrzeit * 1.3 % 1 < .04) streueTeilchen(g.x + 20, g.y + 10, h + 9, "#ffd27a", 5);
+    return stelleSchaden(g, h);
+  }
   if (g.typ === "muehle" && alt > 1) { _m.compose(_p.set(g.x, h + 33, g.y + 17.5), _q.setFromEuler(_e.set(0, 0, uhrzeit * .8)), _s.set(1, 1, 1)); stelleAuf("fluegel", _m); }
   if (g.typ === "haus" && alt > 1 && g.id % 3 === 0) stelleFahne(g.x + (alt === 4 ? 20 : 17), h + (alt === 2 ? 24 : alt === 4 ? 40 : 29), g.y, tuch, .5);
   if (g.typ === "haus") { if (alt === 1) { stelleFeuer(g.x + 14, h + 2, g.y + 19, .45); stelleRauch(g.x, h + 37, g.y - 2); } else if (alt === 4) stelleRauch(g.x + 11, h + 55, g.y - 5); else stelleRauch(g.x + 9, h + (alt === 2 ? 31 : 41), g.y - 4); }
@@ -3922,10 +4210,13 @@ function stelleGebaeude(g) {
   if (g.typ === "schmiede") { stelleFeuer(g.x + 20, h + 6, g.y - 5, .5); stelleRauch(g.x + 20, h + 43, g.y - 8); if (uhrzeit * 1.3 % 1 < .04) streueTeilchen(g.x + 20, g.y + 7, h + 9, "#ffd27a", 5); }
   if (g.typ === "hafen") stelleFahne(g.x, h + 32, g.y, tuch, .8);
   if (g.typ === "eisenlager") stelleRauch(g.x + 22, h + 16, g.y + 14);
-  if (g.typ === "stall") { stelleFahne(g.x + 30, h + 2, g.y + 10, tuch, .9); for (const i of [0, 1]) if (window.TIERE) { const d = TIERE.pferd; koerper.compose(_p.set(g.x - 24 + i * 21, h, g.y + 20 + i * 4), _q.setFromAxisAngle(_achse, 1.3 + i * 2.4), _s.setScalar(1)); stelleFigur("pferd", koerper, tuch, taktBei(i ? "friss" : "ruhe", (uhrzeit / 5 + g.id * .3 + i * .4) % 1, d), g.id * .37 % 1); } }
+  if (g.typ === "stall") { stelleFahne(g.x + 30, h + 2, g.y + 10, tuch, .9); pferde(); }
   if (g.typ === "markt" || g.typ === "werkstatt") stelleFahne(g.x + (g.typ === "markt" ? -30 : 33), h, g.y + (g.typ === "markt" ? -20 : 8), tuch, 1);
   if (g.typ === "burg") for (const [x, z] of [[-50, 44], [50, 44], [-50, -48], [50, -48]]) stelleFahne(g.x + x, h + (alt === 4 ? 75 : 78), g.y + z, tuch, 1);
   if (g.typ === "wunder") { for (const [x, z] of [[-46, 46], [46, 46], [-46, -46], [46, -46]]) { stelleFahne(g.x + x, h + 30, g.y + z, tuch, 1); stelleFeuer(g.x + x * .62, h + 14, g.y + z * .98, .7); } stelleFahne(g.x, h + 128, g.y, tuch, 1.1); }
+  stelleSchaden(g, h);
+}
+function stelleSchaden(g, h) {
   const leben = g.leben / vollesLeben(g);
   if (leben < .6 && !spiel.ende) { stelleFeuer(g.x - GROESSE[g.typ] * .4, h + hochVon(g) * .4, g.y + 8, 1); if (leben < .3) stelleFeuer(g.x + GROESSE[g.typ] * .45, h + hochVon(g) * .3, g.y + 10, 1.4); }
 }
@@ -3935,13 +4226,20 @@ const letzterOrt = new Map(), tote = [], istReiter = p => p.typ === "reiter" || 
 let koerper, letzteRunde = null;
 const KLEIDUNG = {   // je Stufe eine Ausrüstung, Bewohner in mehreren Spielarten
   soldat: ["keule", "krieger", "schwert", "ritter"], bogen: ["speer", "bogner", "langbogner", "langbogner"], lanze: ["krieger", "krieger", "schwert", "ritter"], reiter: ["krieger", "schwert", "ritter", "ritter"], buechse: ["langbogner", "langbogner", "schwert", "schwert"], ramme: ["krieger", "krieger", "krieger", "krieger"], kanone: ["langbogner", "langbogner", "langbogner", "langbogner"],
-  waldlaeufer: ["bogner", "bogner", "langbogner", "langbogner"], axtmann: ["krieger", "schwert", "ritter", "ritter"], reitschuetze: ["bogner", "langbogner", "langbogner", "langbogner"], heiler: ["mann_bart", "mann_bart", "mann_bart", "mann_bart"], karren: ["mann_hut", "mann_hut", "mann_hut", "mann_hut"], fischer: ["mann_hut", "mann_hut", "mann_hut", "mann_hut"], kriegsboot: ["bogner", "langbogner", "langbogner", "langbogner"],
-  mann: [["mann_ur"], ["mann", "mann_hut", "mann_bart"]], frau: [["frau_ur"], ["frau", "frau_tuch"]],
+  waldlaeufer: ["bogner", "bogner", "langbogner", "langbogner"], axtmann: ["krieger", "schwert", "ritter", "ritter"], reitschuetze: ["bogner", "langbogner", "langbogner", "langbogner"], heiler: ["mann_bart", "mann_bart", "mann_bart", "mann_bart"], karren: ["mann", "mann", "mann", "mann"], fischer: ["mann_bart", "mann_bart", "mann_bart", "mann_bart"], kriegsboot: ["bogner", "langbogner", "langbogner", "langbogner"],
+  mann: [["mann_ur"], ["mann", "mann_bart"]], frau: [["frau_ur"], ["frau"]],
 };
+const VOLK_NR = { wald: 0, berg: 1, steppe: 2 };
+// Was das Volk über der Kleidung trägt: Umhang, Fellmantel oder langer Mantel, dazu Hut oder Helm
+const _tracht = {};
+function tracht(p, volk) {
+  const s = ruestung(p), frau = istFrau(p), zivil = p.typ === "bewohner" || p.typ === "heiler" || p.typ === "karren" || p.typ === "fischer", kopf = alterVon(p.seite) === 1 ? "ur" : zivil ? frau && p.id % 4 ? "" : "hut" : s > 0 ? "helm" : "hut", name = volk + frau + kopf;
+  return _tracht[name] ||= ["t_" + volk + (frau ? "_f" : ""), kopf && "t_" + volk + "_" + kopf].filter(n => n && FIGUREN.netze[n]);
+}
 const istFrau = p => (p.typ === "bewohner" || p.typ === "heiler") && p.id % 2 === 0;
 const ruestung = p => p.stufe ?? (p.typ === "bewohner" ? alterVon(p.seite) - 1 : waffenstufe(p));
 function kleidung(p) {
-  const s = ruestung(p); if (p.typ === "heiler" && istFrau(p)) return "frau_tuch"; if (p.typ !== "bewohner") return KLEIDUNG[p.typ][Math.min(3, s)];
+  const s = ruestung(p); if (p.typ === "heiler" && istFrau(p)) return "frau"; if (p.typ !== "bewohner") { const n = KLEIDUNG[p.typ][Math.min(3, s)]; return volkVon(p.seite) === "wald" ? n : n === "bogner" ? "mann" : n === "langbogner" ? "krieger" : n; }   // die grüne Kapuze gehört dem Waldvolk
   const wahl = KLEIDUNG[istFrau(p) ? "frau" : "mann"][Math.min(1, s)]; return wahl[(p.id >> 1) % wahl.length];
 }
 // Was die Person in der Hand oder vor sich trägt
@@ -3962,7 +4260,8 @@ function ausruestung(p) {
 function stelleMensch(p, name, stelle, uebergang) {
   let takt = taktBei((istFrau(p) ? "f_" : "") + name, stelle);
   if (uebergang) { if (uebergang.name !== name) { uebergang.von = uebergang.jetzt; uebergang.seit = uhrzeit; uebergang.name = name; } const t = (uhrzeit - uebergang.seit) / .16, bild = takt.mix < .5 ? takt.a : takt.b; uebergang.jetzt = bild; if (uebergang.von !== undefined && t < 1) takt = { a: uebergang.von, b: bild, mix: t }; }   // weich von einer Bewegung in die nächste
-  const f = TEAM.tuch[p.seite], saat = (p.id * .618) % 1; stelleFigur(kleidung(p), koerper, f, takt, saat);
+  const f = TEAM.tuch[p.seite], saat = (p.id * .618) % 1; const volk = volkVon(p.seite); stelleFigur(kleidung(p), koerper, f, takt, saat + VOLK_NR[volk]);
+  for (const t of tracht(p, volk)) stelleFigur(t, koerper, f, takt, saat);
   for (const w of ausruestung(p)) stelleFigur(w, koerper, f, takt, saat);
   return takt;
 }
@@ -4383,7 +4682,7 @@ function zeichne() {
   // Wer macht was?
   const leute = einheiten(DU, "bewohner"), flucht = leute.filter(p => p.aufgabe === "fliehen").length, bauer = leute.filter(p => p.aufgabe === "bauen").length;
   setze($("anzahl"), `${belegt(DU)}/${platz(DU)}`); let arbeitet = 0;
-  for (const s of STOFFE) { const n = sammlerVon(s).length; arbeitet += n; setze($("bei" + s), String(n)); }
+  for (const s of STOFFE) { const n = sammlerVon(s).length; arbeitet += n; setze($("bei" + s), String(n)); setze($("am" + s), String(n)); }
   setze($("kaempfer"), String(einheiten(DU, "kampf").length));
   setze($("frei"), String(leute.length - arbeitet - bauer - flucht));
   $("fluchtZeile").hidden = !flucht; setze($("flucht"), String(flucht));
@@ -4404,7 +4703,7 @@ const amEnde = er.zeitalter >= LETZTES_ZEITALTER, g = amEnde && alleGebaeude(sei
     const k = knopfFuer(was), e = EINHEIT[was], n = inAusbildung(DU, was); k.hidden = !imReiter(was) || ich.zeitalter + (ich.zeitalter > 1 ? 1 : 0) < e.ab || !!e.volk && e.volk !== ich.volk; if (k.hidden) continue; k.style.order = ich.zeitalter < e.ab ? 1 : 0; sicht_++;
     setze(k.querySelector("span"), nameVon(was));
     zeigeKlein(k, ich.zeitalter < e.ab ? T().abZeitalter(e.ab) : !gebaeude(DU, e.ort).length ? T().brauchtBau(T()[e.ort]) : belegt(DU) + inAusbildung(DU) >= LEUTE_MAX ? T().leuteVoll : !freieSchlange(DU, was) ? T().volleSchlange : preisBild(e.preis));
-    const z = k.querySelector(".zahl"); z.hidden = !n; setze(z, String(n)); let weit = 0; for (const g of spiel.gebaeude) if (g.seite === DU && g.schlange?.[0] === was) weit = Math.max(weit, g.fort / e.zeit); k.querySelector(".laden").style.width = Math.min(100, weit * 100) + "%"; k.disabled = !kannKaufen(DU, was);
+    zeigeBestand(k, was); const z = k.querySelector(".zahl"); z.hidden = !n; setze(z, "+" + n); let weit = 0; for (const g of spiel.gebaeude) if (g.seite === DU && g.schlange?.[0] === was) weit = Math.max(weit, g.fort / e.zeit); k.querySelector(".laden").style.width = Math.min(100, weit * 100) + "%"; k.disabled = !kannKaufen(DU, was);
   }
   if (schub === "Bauen") for (const was of BAUBAR) {
     const k = knopfFuer(was), baut = spiel.bauen === was, ab = AB_ZEITALTER[was] || 1; k.hidden = !imReiter(was) || ich.zeitalter + (ich.zeitalter > 1 ? 1 : 0) < ab; if (k.hidden) continue; k.style.order = BAUBAR.indexOf(was) + (ich.zeitalter < ab ? 50 : 0); sicht_++;
@@ -4584,6 +4883,7 @@ function spieleEreignisse() {
   if (seine && !spiel.ende) { klang("alarm"); melde(T().gegnerBaut(seitenName(seine.seite)), siehtHaus(seine) ? seine : null); meldungBis += 4000; seine.gemeldet = true; }
   const neu = performance.now() > meldungBis - 1500 && spiel.nachrichten.shift();
   if (neu?.art === "beute") { if (!spiel.ende && (neu.seite === DU || neu.opfer === DU)) { klang(neu.seite === DU ? "befehl" : "alarm"); melde(neu.seite === DU ? T().beuteDu(neu.menge, T()[neu.stoff]) : T().beuteWeg(seitenName(neu.seite)), neu.ort); } }
+  else if (neu?.art === "heilen") { if (!spiel.ende && neu.seite === DU) { klang("befehl"); melde(T().heilen, neu.ort); } }
   else if (neu && !spiel.ende) {
     const t = T(), wer = neu.seite === DU ? null : seitenName(neu.seite);
     klang(neu.art === "kreis" ? "befehl" : !wer ? "sieg" : neu.art === "wunder" && gegner(neu.seite, DU) ? "alarm" : "befehl");
@@ -4679,7 +4979,7 @@ window.addEventListener("pagehide", speichere);
 // ===== 11. MIT FREUNDEN: Mehrere Geräte spielen dieselbe Runde =====
 // Einer ist der Gastgeber. Jedes Gerät rechnet die ganze Runde mit, übertragen werden nur die Befehle.
 // Der Gastgeber sagt an, welcher Befehl in welchem Takt gilt. Weicht ein Gerät ab, bekommt es den ganzen Stand neu.
-const FASSUNG = 5;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
+const FASSUNG = 6;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
 const TAKT = .05;                        // So viele Sekunden dauert ein Rechenschritt
 const WARTEN_AUF = 60;                   // So lange wartet die Runde auf jemanden, der weg ist. Dann übernimmt der Computer.
 const SEITE_IM_NETZ = "https://greensnake3004.github.io/holzdorf/";

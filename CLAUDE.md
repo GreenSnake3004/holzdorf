@@ -64,11 +64,13 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Karte: Rehe und Hirsche zum Jagen, Wolfsrudel, alte Steinkreise (geben laufend Rohstoffe, wenn nur eigene Kämpfer darin stehen).
 - Verbesserungen (`VERBESSERUNG`) haben Stufen je Zeitalter. Kämpfer bekommen damit alle auf einmal neue Ausrüstung.
 - Ein Dorf ohne Kaserne und ohne Kämpfer ergibt sich, wenn 4 Kämpfer aus dem 2. Zeitalter oder später 20 Sekunden davorstehen (`AUFGEBEN`).
-- Eine Runde soll 30 bis 40 Minuten dauern. „Mittel“ soll ein guter Spieler etwa jede zweite Runde gewinnen.
+- Eine Runde soll etwa 30 Minuten dauern. „Mittel“ soll ein guter Spieler etwa jede zweite Runde gewinnen.
 - Jeder Bewohner in Dorfzentrum (15), Turm (5) oder Burg (10) gibt 10 % einer Turmstärke dazu, im Dorfzentrum 25 %. Das Dorfzentrum schießt nur mit Bewohnern.
 - Tippen auf die Wiese: unterwegs alles angreifen. Tippen auf ein Ziel: nur dieses. Doppeltippen: Rückzug.
 - „In der Nähe“ heißt etwa drei Häuser weit (`IN_DER_NAEHE`).
 - In der Steinzeit machen Soldaten am Dorfzentrum nur ein Viertel des Schadens.
+- Auf „Mittel“ gelten dieselben Regeln für alle: kein Sammelbonus für Gegner (`tempo: 1`), auch kein Bonus nach verlorenen Schlachten. Nur „Schwer“ und „Sehr schwer“ sammeln schneller. Stärker werden Gegner durch klügeres Spielen.
+- Zweites Dorfzentrum ab dem 3. Zeitalter (`ZENTREN_MAX`), für alle. Besiegt ist, wer kein fertiges mehr hat (`verliereZentrum`). Nach dem Verlust des ersten sehen alle das zweite. Wo ein Dorf zu Hause ist: `heimVon(seite)`, nicht `ORT`.
 - Vier Stufen (`STUFEN`): Leicht, Mittel, Schwer, Sehr schwer. `raub` = Überfälle auf Sammler, `zange` = Angriff von zwei Seiten. Eine neue Stufe braucht auch einen Knopf in `seiteStufe`.
 - Ereignisse (`EREIGNIS`, abschaltbar): reiche Ernte, Frost, Räuber gegen alle, Wildherde. Räuber sind `spiel.tiere` mit Typ `raeuber`.
 - Steht jemand kurz vor dem Sieg, greifen ihn alle Computergegner gemeinsam an (`spiel.bund`).

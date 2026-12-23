@@ -35,7 +35,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Zum Testen auf dem eigenen Rechner: `?vermittler=127.0.0.1:PORT` mit einem lokalen PeerJS-Server.
 
 ## Regeln, die gelten sollen
-- Ziel: Weltwunder (2000 Holz, 2000 Nahrung, 800 Stein, 400 Eisen, ab dem 4. Zeitalter) bauen und 3 Minuten halten, oder alle feindlichen Dorfzentren zerstören.
+- Ziel: Weltwunder (3000 Holz, 3000 Nahrung, 1200 Stein, 700 Eisen, ab dem 4. Zeitalter) bauen und 5 Minuten halten, oder ab dem 3. Zeitalter alle Steinkreise 5 Minuten halten (`KREIS`, abschaltbar), oder alle feindlichen Dorfzentren zerstören.
 - Vier Zeitalter: Steinzeit, Frühes Mittelalter, Hochmittelalter, Spätmittelalter. Aufstieg am Dorfzentrum gegen Bezahlung und Wartezeit (`AUFSTIEG`). Gebäude sehen danach sofort und kostenlos neu aus.
 - Stein gibt es ab dem 2., Eisen ab dem 3. Zeitalter. Kein Gold. Jeder Rohstoff hat sein eigenes Lager (`ANNAHME`), das Dorfzentrum nimmt alles.
 - Alle Einheiten brauchen Ausbildungszeit. Jedes Gebäude hat eine eigene Warteschlange bis 15, Abbrechen gibt das Geld zurück. Höchstens 100 Leute pro Dorf.
@@ -57,6 +57,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Heiler versorgen Verletzte und laufen in der Truppe mit. Händlerkarren (Markt, ab dem 3. Zeitalter) fahren von selbst zum Handelsplatz (`spiel.posten`); wer einen Karren zerstört, bekommt die Ladung.
 - Hafen am Ufer, Fischerboote (von selbst) ab dem 2., Kriegsboote ab dem 3. Zeitalter. Boote bleiben auf ihrem See (`p.see`).
 - Landschaften (`LAND`): Wiesen, Wald, Seen, Winter.
+- Figuren gibt es in drei Stufen: nah, `_fern` und `_weit` (wird beim Laden berechnet), damit große Kämpfe flüssig bleiben.
 - Dorffarbe nur als Akzent (Fahnen, Tücher, Balken: `AKZENT`) und als Ring am Boden, nicht auf Dächern.
 - Sammelpunkt für neue Kämpfer, drei eigene Gruppen, Auswertung am Ende mit „Noch eine Runde“.
 - Mauern: Anfang und Ende antippen, gelbe Griffe verschieben, erst „Mauer bauen“ baut. Ein Finger schiebt dabei immer die Karte. Lange Mauern bekommen von selbst ein Tor. Ab dem 3. Zeitalter sind sie aus Stein.
@@ -68,7 +69,11 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Tippen auf die Wiese: unterwegs alles angreifen. Tippen auf ein Ziel: nur dieses. Doppeltippen: Rückzug.
 - „In der Nähe“ heißt etwa drei Häuser weit (`IN_DER_NAEHE`).
 - In der Steinzeit machen Soldaten am Dorfzentrum nur ein Viertel des Schadens.
-- Jeder Gegner ist pro Runde zufällig Angreifer oder Baumeister. `friede` und `spart` bei `STUFEN` regeln, ab wann er angreift und für Aufstieg und Weltwunder spart.
+- Vier Stufen (`STUFEN`): Leicht, Mittel, Schwer, Sehr schwer. `raub` = Überfälle auf Sammler, `zange` = Angriff von zwei Seiten. Eine neue Stufe braucht auch einen Knopf in `seiteStufe`.
+- Ereignisse (`EREIGNIS`, abschaltbar): reiche Ernte, Frost, Räuber gegen alle, Wildherde. Räuber sind `spiel.tiere` mit Typ `raeuber`.
+- Steht jemand kurz vor dem Sieg, greifen ihn alle Computergegner gemeinsam an (`spiel.bund`).
+- Feldzug: sechs Aufträge (`AUFTRAEGE`, `pruefeAuftrag`). Erfolge, Fortschritt und Bestenliste liegen nur auf dem Gerät (`holzdorf-merker`).
+- Jeder Gegner hat pro Runde zufällig einen Plan: Krieg, Weltwunder oder Steinkreise. `friede` und `spart` bei `STUFEN` regeln, ab wann er angreift und für Aufstieg und Weltwunder spart.
 - 1 bis 4 Gegner, die auch gegeneinander kämpfen. Jede Kartengröße ist mit jeder Gegnerzahl erlaubt.
 
 ## Bedienung
@@ -79,7 +84,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Nach dem Platzieren kommen von selbst Bauleute (`rufeBauer`, `schickeBauer`), nicht im Tutorial. Lager, Mühle und Feld (`BAUSTOFF`) bauen nur Leute, die diesen Rohstoff schon sammeln, oder Freie, sonst niemand. Alles andere bauen die Nächsten. Danach geht jeder zurück an seine Arbeit.
 - Farben: Orange nur für das Wichtigste (`.wichtig`), Rot nur für Gefahr (`.gefahr`), sonst dunkel. Aktiv gewählt = hell.
 - Keine Kameraknöpfe. Handy: zwei Finger. Computer: Mausrad und rechte Maustaste.
-- Startmenü: `seiteStart` (Schnellstart, Allein, Mit Freunden, Tutorial), dann erst die Einstellungen (`seiteStufe`).
+- Startmenü: `seiteStart` (Schnellstart, Allein, Feldzug, Mit Freunden, Tutorial, Erfolge), dann erst die Einstellungen (`seiteStufe`).
 
 ## Bei jeder Änderung
 - Alle Texte auf Deutsch UND Polnisch pflegen (`TEXTE.de`, `TEXTE.pl`).

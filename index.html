@@ -292,12 +292,28 @@ const EINHEIT = {
   ramme:    { ort: "werkstatt", ab: 3, preis: { holz: 140, eisen: 20 },    zeit: 35, leben: 260, schaden: 0,  haus: 45, tempo: .6, gruppe: "belagerung", linie: "belagerung" },
   buechse:  { ort: "kaserne",   ab: 4, preis: { nahrung: 40, eisen: 25 },  zeit: 28, leben: 55,  schuss: 34, pause: 2.3, haus: 6, weit: 150, tempo: 1, gruppe: "fern", linie: "bogen" },
   kanone:   { ort: "werkstatt", ab: 4, preis: { holz: 120, eisen: 80 },    zeit: 40, leben: 130, schuss: 24, pause: 5, haus: 125, weit: 215, flaeche: 26, tempo: .5, gruppe: "belagerung", linie: "belagerung" },
+  // Jedes Volk hat eine eigene Einheit, die nur es selbst ausbilden kann
+  waldlaeufer:  { ort: "kaserne", ab: 2, volk: "wald",   preis: { nahrung: 30, holz: 30 }, zeit: 20, leben: 42, schuss: 11, pause: 1.3, haus: 2, weit: 152, tempo: 1.25, gruppe: "fern", linie: "bogen" },
+  axtmann:      { ort: "kaserne", ab: 2, volk: "berg",   preis: { nahrung: 35, holz: 25 }, zeit: 20, leben: 78, schaden: 11, haus: 12, tempo: .95, gruppe: "nah", linie: "soldat" },
+  reitschuetze: { ort: "stall",   ab: 2, volk: "steppe", preis: { nahrung: 50, holz: 45 }, zeit: 26, leben: 66, schuss: 11, pause: 1.5, haus: 2, weit: 122, tempo: 1.6, gruppe: "reiter", linie: "reiter" },
+  heiler:       { ort: "kaserne", ab: 2, preis: { nahrung: 45, holz: 10 }, zeit: 20, leben: 40, schaden: 0, haus: 0, tempo: 1, gruppe: "heiler", linie: "fleiss" },
+  // Händler und Fischer arbeiten von selbst. Boote bleiben auf ihrem See.
+  karren:       { ort: "markt", ab: 3, preis: { holz: 90, nahrung: 40 }, zeit: 25, leben: 60, schaden: 0, haus: 0, tempo: .85, linie: "fleiss" },
+  fischer:      { ort: "hafen", ab: 2, boot: true, preis: { holz: 60 }, zeit: 18, leben: 60, schaden: 0, haus: 0, tempo: .8, linie: "fleiss" },
+  kriegsboot:   { ort: "hafen", ab: 3, boot: true, preis: { holz: 140, eisen: 30 }, zeit: 32, leben: 220, schuss: 26, pause: 1.8, haus: 22, weit: 185, tempo: 1, gruppe: "boot", linie: "bogen" },
 };
 // Wer ist gegen wen stark? 1.6 = 60 % mehr Schaden. "geruestet" sind Nahkämpfer und Reiter ab der zweiten Waffenstufe.
 const VORTEIL = {
-  soldat: { lanze: 1.6 }, lanze: { reiter: 2.5 }, reiter: { bogen: 1.7, buechse: 1.7, kanone: 1.7, bewohner: 1.3 },
-  bogen: { soldat: 1.5, lanze: 1.2, ramme: .3 }, buechse: { geruestet: 1.7, kanone: 1.5, ramme: .5 }, kanone: { ramme: 1.5 },
+  soldat: { lanze: 1.6 }, lanze: { reiter: 2.5, reitschuetze: 2 }, reiter: { bogen: 1.7, waldlaeufer: 1.7, buechse: 1.7, kanone: 1.7, heiler: 1.5, bewohner: 1.3 }, axtmann: { lanze: 1.4 },
+  bogen: { soldat: 1.5, axtmann: 1.4, lanze: 1.2, reitschuetze: 1.3, ramme: .3 }, waldlaeufer: { soldat: 1.3, axtmann: 1.3, reitschuetze: 1.3, ramme: .3 }, reitschuetze: { soldat: 1.3, axtmann: 1.3, ramme: .3 }, buechse: { geruestet: 1.7, kanone: 1.5, ramme: .5 }, kanone: { ramme: 1.5 },
 };
+// Völker: so viel schneller sammeln sie, haus: so viel mehr halten ihre Gebäude aus
+const VOLK = { wald: { holz: 1.2 }, berg: { stein: 1.25, eisen: 1.25, haus: 1.15 }, steppe: { nahrung: 1.15 } };
+const HEILEN = { weit: 26, sucht: 115, kraft: 6 };   // Leben pro Sekunde
+const HANDEL = { gewinn: .065, min: 18, max: 75, laden: 1.5, wagen: 6 };   // Gewinn je Schritt Weg zum Handelsplatz, höchstens so viele Karren
+const FISCHFANG = { ladung: 14, zeit: 6, boote: 4 };   // je Hafen höchstens so viele Fischerboote
+// Landschaften: baeume und wild = wie viel mehr davon, seen = wie viele Seen dazu, mitte = großer See in der Mitte
+const LAND = { wiese: { baeume: 1, seen: 1, wild: 1 }, wald: { baeume: 2, seen: .7, wild: 1.5 }, see: { baeume: 1, seen: 1.2, wild: 1, mitte: .2 }, winter: { baeume: 1.2, seen: 1, wild: 1.8, beeren: .5 } };
 const LEUTE = Object.keys(EINHEIT);
 const SCHLANGE_MAX = 15;      // so viele Leute passen in die Warteschlange eines Gebäudes
 const LEUTE_MAX = 100;        // mehr Leute kann kein Dorf haben
@@ -316,6 +332,7 @@ const PREIS = {
   werkstatt:  { holz: 180, stein: 80 },
   haus:       { holz: 25 },
   feld:       { holz: 30 },
+  hafen:      { holz: 90 },
   turm:       { holz: 90 },
   mauer:      { holz: 4 },                  // ein Stück Mauer. Ab dem dritten Zeitalter kostet es Stein, siehe preisVon
   tor:        { holz: 20 },
@@ -323,7 +340,7 @@ const PREIS = {
   wunder:     { holz: 2000, nahrung: 2000, stein: 800, eisen: 400 },  // = Sieg, wenn es lange genug steht
 };
 for (const typ of LEUTE) PREIS[typ] = EINHEIT[typ].preis;
-const AB_ZEITALTER = { steinlager: 2, stall: 2, schmiede: 2, mauer: 2, tor: 2, eisenlager: 3, markt: 3, werkstatt: 3, burg: 3, wunder: 4 };   // alles andere gibt es von Anfang an
+const AB_ZEITALTER = { hafen: 2, steinlager: 2, stall: 2, schmiede: 2, mauer: 2, tor: 2, eisenlager: 3, markt: 3, werkstatt: 3, burg: 3, wunder: 4 };   // alles andere gibt es von Anfang an
 for (const typ of LEUTE) AB_ZEITALTER[typ] = EINHEIT[typ].ab;
 const STEIN_AB = 2, EISEN_AB = 3, STOFFE = ["nahrung", "holz", "stein", "eisen"], STOFF_AB = { nahrung: 1, holz: 1, stein: STEIN_AB, eisen: EISEN_AB };
 const ANNAHME = { nahrung: "muehle", holz: "lager", stein: "steinlager", eisen: "eisenlager" };   // Jeder Rohstoff hat sein eigenes Lager. Das Dorfzentrum nimmt alles.
@@ -351,7 +368,7 @@ const VERBESSERUNG = {
 };
 const MEHR = .25;             // So viel bringt jede Stufe: 25 % mehr
 // Bauzeit in Sekunden für EINEN Bewohner. Zwei brauchen halb so lange, vier ein Viertel.
-const BAUZEIT = { haus: 10, feld: 6, muehle: 12, lager: 10, steinlager: 12, eisenlager: 14, kaserne: 22, stall: 26, schmiede: 24, markt: 26, werkstatt: 32, turm: 24, mauer: 3, tor: 8, burg: 120, wunder: 300 };
+const BAUZEIT = { haus: 10, feld: 6, muehle: 12, lager: 10, steinlager: 12, eisenlager: 14, kaserne: 22, stall: 26, schmiede: 24, markt: 26, werkstatt: 32, hafen: 22, turm: 24, mauer: 3, tor: 8, burg: 120, wunder: 300 };
 const MAUER_LANG = 16;        // Länge eines Mauerstücks. In der Mitte jeder Mauer ab sechs Stücken entsteht ein Tor.
 const IN_DER_NAEHE = 110;     // Etwa drei Häuser weit, von Rand zu Rand gemessen: für Bauarbeiter und Soldaten
 const SCHUTZ = { zentrum: 15, turm: 5, burg: 10 };   // So viele Bewohner können sich dort verstecken
@@ -361,7 +378,7 @@ const AUFGEBEN = { feinde: 4, zeit: 20, weit: 175 };
 const FLUCHT_ABSTAND = 135;   // Ab dieser Nähe laufen Bewohner vor Kämpfern weg
 const REPARATUR = 5;          // So viel Leben repariert ein Bewohner pro Sekunde, 10 Leben kosten 1 Holz
 const SPEER_REICHWEITE = 95;  // Speere der Steinzeit fliegen nicht so weit wie Pfeile
-const LEBEN = { wunder: 4000, burg: 3000, zentrum: 2400, muehle: 200, lager: 200, steinlager: 200, eisenlager: 220, kaserne: 400, stall: 350, schmiede: 350, markt: 300, werkstatt: 400, haus: 150, feld: 60, turm: 350, mauer: 220, tor: 300, reh: 22, hirsch: 38, wolf: 45 };
+const LEBEN = { wunder: 4000, burg: 3000, zentrum: 2400, muehle: 200, lager: 200, steinlager: 200, eisenlager: 220, kaserne: 400, stall: 350, schmiede: 350, markt: 300, werkstatt: 400, hafen: 300, haus: 150, feld: 60, turm: 350, mauer: 220, tor: 300, reh: 22, hirsch: 38, wolf: 45 };
 for (const typ of LEUTE) LEBEN[typ] = EINHEIT[typ].leben;
 const STEINMAUER = 2.5;       // so viel mehr halten Mauer und Tor ab dem dritten Zeitalter aus
 const ZENTRUM_ZAEH = { bis: 900, danach: 240, rest: .3 };   // Bis 15 Minuten kommt am Dorfzentrum nur so wenig Schaden an, danach steigt es in 4 Minuten auf den vollen Wert
@@ -588,7 +605,7 @@ const hypot = (x, y) => Math.sqrt(x * x + y * y), sin = w => Math.fround(Math.si
 const losen = () => (spiel.saat = spiel.saat * 16807 % 2147483647) / 2147483647;
 // Kartengrößen. Jede ist ein Vorschlag für so viele Gegner, wählen darf man aber jede Mischung.
 const KARTEN = { klein: { kante: 1800, fuer: 1 }, mittel: { kante: 2300, fuer: 2 }, gross: { kante: 2800, fuer: 3 }, riesig: { kante: 3300, fuer: 4 } };
-const MAX_GEGNER = 4;
+const MAX_GEGNER = 4, RASTER = 20;   // RASTER: in so vielen Feldern merkt sich ein Computergegner, was er kennt
 let BREITE = 1800, HOEHE = 1800, MINI = .05;   // Größe der ganzen Karte und Maßstab der Übersicht
 let netz = null;                                // der gemeinsame Raum, wenn man mit Freunden spielt (Abschnitt 11)
 let DU = 0;                                    // Welche Seite bist du? Allein immer 0, mit Freunden hat jeder eine andere
@@ -597,7 +614,7 @@ let ORT = [{ x: 440, y: 1360 }];               // Wo die Dorfzentren stehen
 const gegner = (a, b) => a !== b && spiel.seiten[a].team !== spiel.seiten[b].team;
 const istFeind = d => d.seite !== undefined && gegner(d.seite, DU);
 const gewonnen = () => !!spiel.ende && !gegner(spiel.ende.sieger, DU);
-const GROESSE = { wunder: 54, burg: 46, zentrum: 38, muehle: 24, lager: 21, steinlager: 21, eisenlager: 21, kaserne: 28, stall: 28, schmiede: 22, markt: 26, werkstatt: 28, haus: 18, feld: 20, turm: 17, mauer: 8, tor: 16, bewohner: 6, soldat: 6, bogen: 6, lanze: 6, buechse: 6, reiter: 9, ramme: 14, kanone: 10, reh: 7, hirsch: 8, wolf: 6 };
+const GROESSE = { wunder: 54, burg: 46, zentrum: 38, muehle: 24, lager: 21, steinlager: 21, eisenlager: 21, kaserne: 28, stall: 28, schmiede: 22, markt: 26, werkstatt: 28, hafen: 25, haus: 18, feld: 20, turm: 17, mauer: 8, tor: 16, bewohner: 6, soldat: 6, bogen: 6, lanze: 6, buechse: 6, reiter: 9, ramme: 14, kanone: 10, waldlaeufer: 6, axtmann: 6, reitschuetze: 9, heiler: 6, karren: 12, fischer: 9, kriegsboot: 15, reh: 7, hirsch: 8, wolf: 6 };
 
 // Abstände vom Dorfzentrum. Der Gegner bekommt alles gespiegelt, damit es fair ist.
 const BAEUME = [[-140,-150],[-98,-167],[-120,-113],[120,-155],[148,-117],[104,-109],[-146,0],[-128,40],[146,10],[132,53],[-135,160],[-92,179],[-102,135],[110,167],[146,145],[0,187],
@@ -635,7 +652,8 @@ function ansUfer(punkt, rand) {   // schiebt einen Punkt aus dem Wasser heraus
 }
 const aufKarte = (x, y, rand) => x > rand && x < BREITE - rand && y > rand + 20 && y < HOEHE - rand;
 function verteileSeen() {
-  const seen = [];
+  const seen = [], land = LAND[spiel.land];
+  if (land.mitte) seen.push({ x: BREITE / 2, y: HOEHE / 2, r: BREITE * land.mitte, form: Math.random() * 6 });   // der große See
   const passt = (x, y, r, dorf) => aufKarte(x, y, r + 12) && ORT.every(o => abstand(o, { x, y }) > dorf + r) && seen.every(s => hypot(s.x - x, s.y - y) > s.r + r + 80);
   // Jedes Dorf bekommt einen See gleich nebenan, der keine Beeren verdeckt
   ORT.forEach((o, seite) => {
@@ -646,12 +664,13 @@ function verteileSeen() {
     }
   });
   // Weitere Seen, je größer die Karte, desto mehr
-  const ziel = seen.length + Math.round(BREITE * HOEHE / 1.15e6);
+  const ziel = seen.length + Math.round(BREITE * HOEHE / 1.15e6 * land.seen);
   for (let v = 0; seen.length < ziel && v < 900; v++) { const r = 85 + Math.random() * 65, x = Math.random() * BREITE, y = Math.random() * HOEHE; if (passt(x, y, r, 345)) seen.push({ x, y, r, form: Math.random() * 6 }); }
   return seen;
 }
 // Bäume und Beeren: ein fester Grundstock an jedem Dorf, dazu Wälder in der Nähe und quer über die Karte
 function verteileNatur() {
+  const land = LAND[spiel.land];
   const neu = (x, y, art, platz) => {
     if (!aufKarte(x, y, 28) || imWasser({ x, y }, 22) || spiel.quellen.some(q => !q.fisch && hypot(q.x - x, q.y - y) < platz)) return false;
     spiel.quellen.push({ x: Math.round(x), y: Math.round(y), art, rest: art === "holz" ? HOLZ_PRO_BAUM : art === "stein" ? STEIN_PRO_FELSEN : art === "eisen" ? EISEN_PRO_ADER : NAHRUNG_PRO_STRAUCH }); return true;
@@ -663,10 +682,10 @@ function verteileNatur() {
   const gruppe = (x, y, art, anzahl) => { for (let n = 0, v = 0; n < anzahl && v < 90; v++) { const w = Math.random() * 6.28, d = Math.sqrt(Math.random()) * (art === "holz" ? 76 : 50); if (neu(x + cos(w) * d, y + sin(w) * d, art, 34)) n++; } };
   const frei = (x, y, dorf) => aufKarte(x, y, 60) && !imWasser({ x, y }, 40) && ORT.every(o => abstand(o, { x, y }) > dorf);
   const nahe = (o, art, zahl, wie) => { for (let n = 0, v = 0; n < zahl && v < 80; v++) { const w = Math.random() * 6.28, d = 420 + Math.random() * 230, x = o.x + cos(w) * d, y = o.y + sin(w) * d; if (frei(x, y, 330)) { gruppe(x, y, art, wie); n++; } } };
-  for (const o of ORT) { nahe(o, "holz", 4, 8); nahe(o, "nahrung", 2, 5); }
+  for (const o of ORT) { nahe(o, "holz", Math.round(4 * land.baeume), 8); nahe(o, "nahrung", land.beeren ? 1 : 2, 5); }
   const flaeche = BREITE * HOEHE;
-  for (let n = 0, v = 0; n < flaeche / 3.6e5 && v < 500; v++) { const x = Math.random() * BREITE, y = Math.random() * HOEHE; if (frei(x, y, 380)) { gruppe(x, y, "holz", 6 + Math.random() * 4 | 0); n++; } }
-  for (let n = 0, v = 0; n < flaeche / 9e5 && v < 300; v++) { const x = Math.random() * BREITE, y = Math.random() * HOEHE; if (frei(x, y, 400)) { gruppe(x, y, "nahrung", 5); n++; } }
+  for (let n = 0, v = 0; n < flaeche / 3.6e5 * land.baeume && v < 900; v++) { const x = Math.random() * BREITE, y = Math.random() * HOEHE; if (frei(x, y, 380)) { gruppe(x, y, "holz", 6 + Math.random() * 4 | 0); n++; } }
+  for (let n = 0, v = 0; n < flaeche / 9e5 * (land.beeren || 1) && v < 300; v++) { const x = Math.random() * BREITE, y = Math.random() * HOEHE; if (frei(x, y, 400)) { gruppe(x, y, "nahrung", 5); n++; } }
 }
 
 // Felsen und Eisenadern: zwei Felsgruppen und eine Ader bei jedem Dorf, dazu welche quer über die Karte
@@ -684,27 +703,27 @@ function verteileWild() {
   const frei = (x, y, dorf, rand = 60) => aufKarte(x, y, rand) && !imWasser({ x, y }, 30) && ORT.every(o => abstand(o, { x, y }) > dorf);
   const suche = (dorf, versuche = 200, test = () => true) => { for (let v = 0; v < versuche; v++) { const p = { x: 60 + Math.random() * (BREITE - 120), y: 80 + Math.random() * (HOEHE - 140) }; if (frei(p.x, p.y, dorf) && test(p)) return p; } return null; };
   // Steinkreise: einer in der Mitte, auf großen Karten mehr. Immer gleich weit weg von allen, so gut es geht.
-  const kreise = Math.max(1, Math.round(BREITE * HOEHE / 3.2e6));
-  for (let n = 0; n < kreise; n++) {
-    let bester = null, wert = 1e9;
-    for (let v = 0; v < 500; v++) { const p = suche(430, 20, p => spiel.kreise.every(k => abstand(k, p) > 520) && !imWasser(p, 90)); if (!p) continue; const d = ORT.map(o => abstand(o, p)).sort((a, b) => a - b), w = d[1] - d[0]; if (w < wert) { wert = w; bester = p; } }
-    if (!bester) break;
-    spiel.kreise.push({ x: Math.round(bester.x), y: Math.round(bester.y), seite: null, uhr: 0, nr: 0 });
-    spiel.quellen = spiel.quellen.filter(q => q.fisch || abstand(q, bester) > KREIS.r + 22);   // Platz schaffen
+  const kreise = Math.max(1, Math.round(BREITE * HOEHE / 3.2e6)), posten = Math.max(1, Math.round(BREITE * HOEHE / 4.5e6));
+  for (let n = 0; n < kreise + posten; n++) {
+    const handel = n >= kreise; let bester = null, wert = 1e9;
+    for (let v = 0; v < 500; v++) { const p = suche(430, 20, p => [...spiel.kreise, ...spiel.posten].every(k => abstand(k, p) > (handel ? 300 : 520)) && !imWasser(p, 90)); if (!p) continue; const d = ORT.map(o => abstand(o, p)).sort((a, b) => a - b), w = d[1] - d[0]; if (w < wert) { wert = w; bester = p; } }
+    if (!bester) continue;
+    if (handel) spiel.posten.push({ x: Math.round(bester.x), y: Math.round(bester.y) }); else spiel.kreise.push({ x: Math.round(bester.x), y: Math.round(bester.y), seite: null, uhr: 0, nr: 0 });
+    spiel.quellen = spiel.quellen.filter(q => q.fisch || abstand(q, bester) > (handel ? 48 : KREIS.r + 22));   // Platz schaffen
   }
   const rudel = (typ, p, n) => { for (let i = 0; i < n; i++) { const w = i * 2.4, q = ansUfer({ x: p.x + cos(w) * (14 + i * 9), y: p.y + sin(w) * (14 + i * 9) }, 9); neuesTier(typ, q.x, q.y); } };
   for (const o of ORT) for (let i = 0; i < 2; i++) { for (let v = 0; v < 80; v++) { const w = Math.random() * 6.28, d = 270 + Math.random() * 170, p = { x: o.x + cos(w) * d, y: o.y + sin(w) * d }; if (!frei(p.x, p.y, 230)) continue; rudel(i ? "hirsch" : "reh", p, i ? 2 : 4); break; } }
-  for (let i = 0; i < BREITE * HOEHE / 9e5; i++) { const p = suche(420); if (p) rudel(i % 2 ? "hirsch" : "reh", p, 3 + i % 3); }
+  for (let i = 0; i < BREITE * HOEHE / 9e5 * LAND[spiel.land].wild; i++) { const p = suche(420); if (p) rudel(i % 2 ? "hirsch" : "reh", p, 3 + i % 3); }
   // Wölfe: an Eisen, Felsen oder Beeren, weit weg von den Dörfern
   const gut = spiel.quellen.filter(q => (q.art === "eisen" || q.art === "nahrung" && !q.fisch || q.art === "stein") && ORT.every(o => abstand(o, q) > 480));
   for (let i = 0, n = 0; i < 40 && n < BREITE * HOEHE / 1.3e6 && gut.length; i++) { const q = gut[Math.random() * gut.length | 0]; if (spiel.tiere.some(t => t.typ === "wolf" && abstand(t, q) < 350)) continue; rudel("wolf", { x: q.x + 26, y: q.y + 26 }, 3); n++; }
 }
 // Startet eine neue Runde. karte: klein, mittel, gross oder riesig
 const AUSBILDUNG = {}; for (const typ of LEUTE) (AUSBILDUNG[EINHEIT[typ].ort] ||= []).push(typ);   // Gebäude -> wen es ausbildet
-function neuesSpiel(stufe, gegner = 1, karte = "klein") {
+function neuesSpiel(stufe, gegner = 1, karte = "klein", land = "wiese", volk = "wald") {
   richteKarteEin(KARTEN[karte].kante, gegner + 1);
-  spiel = { version: 16, runde: 1 + Math.floor(Math.random() * 1e9), stufe, gegner, karte, orte: ORT, zeit: 0, laeuft: false, ende: null, auswahl: [], bauen: null, nummer: 0, saat: 1 + Math.floor(Math.random() * 2e9), alarm: -99, lehrgang: null,
-            nachrichten: [], seen: [], seiten: [], quellen: [], gebaeude: [], leute: [], pfeile: [], tiere: [], kreise: [], trupps: [], verlauf: [] };
+  spiel = { version: 16, runde: 1 + Math.floor(Math.random() * 1e9), stufe, gegner, karte, land, orte: ORT, zeit: 0, laeuft: false, ende: null, auswahl: [], bauen: null, nummer: 0, saat: 1 + Math.floor(Math.random() * 2e9), alarm: -99, lehrgang: null,
+            nachrichten: [], seen: [], seiten: [], quellen: [], gebaeude: [], leute: [], pfeile: [], tiere: [], kreise: [], posten: [], trupps: [], verlauf: [] };
   spiel.seen = verteileSeen();
   // Fischgründe dicht am Ufer. x und y: wo der Angler steht, fx und fy: wo die Fische sind.
   for (const s of spiel.seen) for (const w of [.5, 1.9, 3.3, 4.8]) {
@@ -713,7 +732,7 @@ function neuesSpiel(stufe, gegner = 1, karte = "klein") {
   }
   verteileNatur();
   ORT.forEach((o, seite) => {
-    spiel.seiten.push({ holz: 0, nahrung: 0, stein: 0, eisen: 0, aufstieg: null, uhr: seite * .23, zeitalter: 1, besser: {}, raus: false, neueArbeit: null, feind: null, welle: 0, angriffAb: 0, krieger: Math.random() < .5, mensch: seite === 0, team: seite, name: "", sammel: null, bilanz: { geholt: 0, ausgebildet: 0, besiegt: 0, verloren: 0, gebaut: 0, zerstoert: 0 } });
+    spiel.seiten.push({ holz: 0, nahrung: 0, stein: 0, eisen: 0, aufstieg: null, uhr: seite * .23, zeitalter: 1, besser: {}, raus: false, neueArbeit: null, feind: null, welle: 0, angriffAb: 0, volk: seite ? Object.keys(VOLK)[Math.random() * 3 | 0] : volk, karte: Array(RASTER * RASTER).fill(0), dorf: [], sah: [], krieger: Math.random() < .5, mensch: seite === 0, team: seite, name: "", sammel: null, bilanz: { geholt: 0, ausgebildet: 0, besiegt: 0, verloren: 0, gebaut: 0, zerstoert: 0 } });
     neuesGebaeude(seite, "zentrum", o);
     for (let i = 0; i < START_BEWOHNER; i++) neueEinheit(seite, "bewohner");
   });
@@ -732,11 +751,24 @@ function scheideAus(seite, ort) {
   if (teams.size < 2 || !menschen) beende(menschen ? da.find(i => spiel.seiten[i].mensch) : da[0] ?? 0, "zentrum", ort); else spiel.besiegt = { seite, uebrig: da.filter(i => gegner(i, DU)).length, ort: { x: ort.x, y: ort.y } };
 }
 
+// --- Boote: Jedes gehört zu einem See und verlässt ihn nie ---
+const istBoot = d => !!EINHEIT[d.typ]?.boot;
+function imSee(nr, punkt, rand = 12) {   // der nächste Punkt auf dem See
+  const s = spiel.seen[nr], a = s.r * .93 - rand, b = s.r * .93 * SEE_Q - rand, dx = (punkt.x - s.x) / a, dy = (punkt.y - s.y) / b, d = hypot(dx, dy);
+  return d <= 1 ? { x: punkt.x, y: punkt.y } : { x: s.x + dx / d * a, y: s.y + dy / d * b };
+}
+const seeBei = punkt => { let nr = -1, weit = 1e9; spiel.seen.forEach((s, i) => { const d = abstand(punkt, imSee(i, punkt, 0)); if (d < weit) { weit = d; nr = i; } }); return nr; };
+function fahre(boot, ziel, naehe, sekunden) {
+  if (abstand(boot, ziel) <= naehe + .5) return true;
+  const o = imSee(boot.see, ziel), d = abstand(boot, o); if (d < 1) return false;   // näher kommt es nicht heran
+  const schritt = Math.min(d, TEMPO * EINHEIT[boot.typ].tempo * sekunden); boot.x += (o.x - boot.x) / d * schritt; boot.y += (o.y - boot.y) / d * schritt; return false;
+}
 // bau: so viele Sekunden Arbeit fehlen noch. 0 = fertig.
 function neuesGebaeude(seite, typ, ort) {
   const bau = BAUZEIT[typ] || 0, g = { id: ++spiel.nummer, seite, typ, x: ort.x, y: ort.y, leben: vollesLeben({ typ, seite }) * (bau ? .1 : 1), uhr: 0, bau };
   if (ort.dreh !== undefined) g.dreh = ort.dreh;
   if (AUSBILDUNG[typ]) { g.schlange = []; g.fort = 0; }
+  if (typ === "hafen") { g.see = seeBei(g); const w = imSee(g.see, g, 0); g.dreh = atan2(w.x - g.x, w.y - g.y); }   // der Steg zeigt aufs Wasser
   spiel.gebaeude.push(g); nachNummer.set(g.id, g);
   return g;
 }
@@ -758,6 +790,7 @@ function neueEinheitBei(seite, typ, ort) {
 }
 function neueEinheit(seite, typ, haus = gebaeude(seite, EINHEIT[typ].ort)[0]) {   // vor das Gebäude, in dem sie ausgebildet wurde
   const i = (haus.zaehler = (haus.zaehler || 0) + 1) % 15;
+  if (EINHEIT[typ].boot) { const p = neueEinheitBei(seite, typ, imSee(haus.see, { x: haus.x + (i % 3 - 1) * 26, y: haus.y }, 20)); p.see = haus.see; p.hafen = haus.id; return p; }
   return neueEinheitBei(seite, typ, ansUfer({ x: haus.x - 40 + (i % 5) * 20, y: haus.y + GROESSE[haus.typ] + 16 + Math.floor(i / 5) * 20 }, 9));
 }
 
@@ -767,9 +800,11 @@ const mal = (seite, was) => 1 + MEHR * stufeVon(seite, was);
 const waffenstufe = p => stufeVon(p.seite, EINHEIT[p.typ].linie);
 const wurfweite = p => p.typ === "bogen" && !stufeVon(p.seite, "bogen") && spiel.seiten[p.seite].zeitalter < 2 ? SPEER_REICHWEITE : EINHEIT[p.typ].weit;
 const istWall = g => g.typ === "mauer" || g.typ === "tor";
-const vollesLeben = d => LEBEN[d.typ] * (EINHEIT[d.typ] ? d.typ === "bewohner" ? 1 : mal(d.seite, EINHEIT[d.typ].linie) : d.typ === "turm" ? mal(d.seite, "turm") : istWall(d) && spiel.seiten[d.seite].zeitalter > 2 ? STEINMAUER : 1);
+const vollesLeben = d => LEBEN[d.typ] * (!EINHEIT[d.typ] && d.seite !== undefined && VOLK[spiel.seiten[d.seite].volk]?.haus || 1) * (EINHEIT[d.typ] ? d.typ === "bewohner" ? 1 : mal(d.seite, EINHEIT[d.typ].linie) : d.typ === "turm" ? mal(d.seite, "turm") : istWall(d) && spiel.seiten[d.seite].zeitalter > 2 ? STEINMAUER : 1);
 const istKaempfer = d => !!d.typ && !!EINHEIT[d.typ]?.gruppe;
 const istMensch = d => !!EINHEIT[d.typ];
+const zuLand = p => istKaempfer(p) && !istBoot(p);
+const volkMal = (seite, stoff) => VOLK[spiel.seiten[seite].volk]?.[stoff] || 1;
 const einheiten = (seite, typ) => spiel.leute.filter(p => p.seite === seite && (typ === "kampf" ? istKaempfer(p) : p.typ === typ));
 const gruppe = (seite, name) => spiel.leute.filter(p => p.seite === seite && EINHEIT[p.typ].gruppe === name);
 const alleGebaeude = (seite, typ) => spiel.gebaeude.filter(g => g.seite === seite && g.typ === typ);   // auch Baustellen
@@ -804,13 +839,15 @@ function kannKaufen(seite, was) {
   if (spiel.ende || !kannZahlen(seite, was)) return false;
   if ((was === "burg" || was === "wunder") && alleGebaeude(seite, was).length) return false;   // eins reicht
   if (spiel.seiten[seite].zeitalter < (AB_ZEITALTER[was] || 1)) return false;
+  if (EINHEIT[was]?.volk && EINHEIT[was].volk !== spiel.seiten[seite].volk) return false;
   if (EINHEIT[was]) return belegt(seite) + inAusbildung(seite) < LEUTE_MAX && !!freieSchlange(seite, was);
   return true;
 }
 function istPlatzFrei(punkt, typ) {
   const wall = typ === "mauer" || typ === "tor", r = GROESSE[typ];
   return punkt.x > 28 && punkt.x < BREITE - 28 && punkt.y > 40 && punkt.y < HOEHE - 28
-    && !imWasser(punkt, r + 4)
+    && (typ === "hafen" ? !imWasser(punkt, r - 14) && !!imWasser(punkt, r + 2) : !imWasser(punkt, r + 4))   // Ein Hafen steht direkt am Ufer
+    && spiel.posten.every(k => abstand(punkt, k) > 40 + r)
     && spiel.quellen.every(q => q.feld || q.fisch || q.fleisch || q.rest <= 0 || wall && q.art === "holz" || abstand(punkt, q) > r + (wall ? 4 : 6))
     && spiel.kreise.every(k => abstand(punkt, k) > KREIS.r + r)
     && spiel.gebaeude.every(g => wall && istWall(g) ? abstand(punkt, g) > 9 : abstand(punkt, g) > r + GROESSE[g.typ] + (g.typ === "zentrum" ? 16 : wall ? 0 : 3));
@@ -833,15 +870,20 @@ function kaufe(seite, was, ort) {
 }
 
 // --- Ausbildung: Jedes Gebäude hat seine eigene Warteschlange ---
+// Fischerboote je Hafen und Karren je Dorf sind begrenzt
+function volleFlotte(g, typ) {
+  if (typ === "fischer") return spiel.leute.filter(p => p.typ === typ && p.hafen === g.id).length + g.schlange.filter(t => t === typ).length >= FISCHFANG.boote;
+  return typ === "karren" && einheiten(g.seite, typ).length + inAusbildung(g.seite, typ) >= HANDEL.wagen;
+}
 function freieSchlange(seite, typ) {   // das passende Gebäude mit der kürzesten Schlange
   let bestes = null;
-  for (const g of spiel.gebaeude) if (g.seite === seite && g.typ === EINHEIT[typ].ort && !g.bau && g.schlange.length < SCHLANGE_MAX && (!bestes || g.schlange.length < bestes.schlange.length)) bestes = g;
+  for (const g of spiel.gebaeude) if (g.seite === seite && g.typ === EINHEIT[typ].ort && !g.bau && g.schlange.length < SCHLANGE_MAX && !volleFlotte(g, typ) && (!bestes || g.schlange.length < bestes.schlange.length)) bestes = g;
   return bestes;
 }
 const restZeit = g => g.schlange.reduce((n, t) => n + EINHEIT[t].zeit, 0) - g.fort;
 function bilde(seite, typ, haus = null) {   // haus: Bei Gleichstand kommt die Person in dieses Gebäude, sonst dorthin, wo am schnellsten Platz ist
   if (!kannKaufen(seite, typ)) return false;
-  const frei = freieSchlange(seite, typ); if (!haus || haus.bau || haus.schlange.length >= SCHLANGE_MAX || frei && restZeit(frei) < restZeit(haus)) haus = frei;
+  const frei = freieSchlange(seite, typ); if (!haus || haus.bau || haus.schlange.length >= SCHLANGE_MAX || volleFlotte(haus, typ) || frei && restZeit(frei) < restZeit(haus)) haus = frei;
   if (!haus || haus.bau || haus.schlange.length >= SCHLANGE_MAX) return false;
   bezahle(seite, EINHEIT[typ].preis); haus.schlange.push(typ); return true;
 }
@@ -854,13 +896,13 @@ function bildeAus(haus, sekunden) {
   const typ = haus.schlange[0];
   if (!typ) {   // nichts zu tun: übernimmt den Letzten aus der längsten Schlange gleicher Gebäude
     let voll = null; for (const g of spiel.gebaeude) if (g !== haus && g.seite === haus.seite && g.typ === haus.typ && !g.bau && g.schlange.length > (voll ? voll.schlange.length : 1)) voll = g;
-    if (voll) haus.schlange.push(voll.schlange.pop()); return;
+    if (voll && !volleFlotte(haus, voll.schlange.at(-1) === "fischer" ? "fischer" : "")) haus.schlange.push(voll.schlange.pop()); return;
   }
   haus.fort += sekunden * (spiel.lehrgang !== null ? 4 : 1);   // im Tutorial geht es schneller
   if (haus.fort < EINHEIT[typ].zeit || belegt(haus.seite) >= platz(haus.seite)) return;   // fertig, aber kein Platz: warten
   haus.schlange.shift(); haus.fort = 0;
   const p = neueEinheit(haus.seite, typ, haus); if (haus.seite === DU) passiert(typ === "bewohner" ? "bewohner" : "soldat", p); zaehle(haus.seite, "ausgebildet");
-  const treff = spiel.seiten[haus.seite].sammel; if (treff && istKaempfer(p)) { const n = treff.nr = (treff.nr || 0) % 25 + 1; p.ort = ansUfer({ x: treff.x + ((n - 1) % 5 - 2) * 19, y: treff.y + ((n - 1) / 5 | 0) * 19 }, 9); }
+  const treff = spiel.seiten[haus.seite].sammel; if (treff && zuLand(p)) { const n = treff.nr = (treff.nr || 0) % 25 + 1; p.ort = ansUfer({ x: treff.x + ((n - 1) % 5 - 2) * 19, y: treff.y + ((n - 1) / 5 | 0) * 19 }, 9); }
   if (typ === "bewohner" && spiel.seiten[haus.seite].neueArbeit) { const n = naechsteQuelle(p, spiel.seiten[haus.seite].neueArbeit, p); if (n >= 0 && abstand(spiel.quellen[n], p) < 700) schicke(p, n); }
 }
 
@@ -902,7 +944,7 @@ function pruefeAufstieg(seite) {
 }
 // Wehrloses Dorf: Stehen genug Feinde am Dorfzentrum, läuft die Zeit bis zum Aufgeben
 function pruefeAufgeben(g, sekunden) {
-  const wehrlos = !einheiten(g.seite, "kampf").length && !gebaeude(g.seite, "kaserne").length;
+  const wehrlos = !einheiten(g.seite, "kampf").some(zuLand) && !gebaeude(g.seite, "kaserne").length;
   const belagert = wehrlos && spiel.zeit > ZENTRUM_ZAEH.bis && spiel.leute.filter(p => gegner(p.seite, g.seite) && istKaempfer(p) && spiel.seiten[p.seite].zeitalter > 1 && abstand(p, g) < AUFGEBEN.weit).length >= AUFGEBEN.feinde;
   g.ergibt = belagert ? (g.ergibt || 0) + sekunden : Math.max(0, (g.ergibt || 0) - sekunden * 2);
 }
@@ -1008,6 +1050,7 @@ function naechsterPunkt(person, ziel, naehe) {
 // ===== 4. REGELN: Laufen und sammeln =====
 // Geht ein Stück auf das Ziel zu. Antwort: true, wenn angekommen.
 function geheZu(person, ziel, naehe, sekunden) {
+  if (person.see !== undefined) return fahre(person, ziel, naehe, sekunden);
   const weg = abstand(person, ziel);
   if (weg <= naehe + 0.5) return true;   // kleiner Spielraum gegen Rundungsfehler
   const schritt = Math.min(TEMPO * EINHEIT[person.typ].tempo * (person.typ === "bewohner" ? mal(person.seite, "fleiss") : 1) * sekunden, weg - naehe);
@@ -1217,7 +1260,7 @@ function bewegeBewohner(person, sekunden) {
     if (geheZu(person, quelle, quelle.feld || quelle.fisch ? 3 : quelle.fleisch ? 12 : 17, sekunden)) person.aufgabe = "sammeln";
   } else {
     person.uhr += sekunden;
-    if (person.uhr * mal(person.seite, quelle.art) >= (quelle.feld ? FELDZEIT : quelle.fisch ? FISCHZEIT : quelle.art === "stein" || quelle.art === "eisen" ? STEINZEIT : SAMMELZEIT)) {
+    if (person.uhr * mal(person.seite, quelle.art) * volkMal(person.seite, quelle.art) >= (quelle.feld ? FELDZEIT : quelle.fisch ? FISCHZEIT : quelle.art === "stein" || quelle.art === "eisen" ? STEINZEIT : SAMMELZEIT)) {
       person.uhr = 0;
       person.art = quelle.art; person.fang = !!quelle.fisch; person.wild = !!quelle.fleisch;
       if (quelle.fisch) passiert("platsch", quelle);
@@ -1227,6 +1270,41 @@ function bewegeBewohner(person, sekunden) {
       person.aufgabe = "zurueck";
     }
   }
+}
+
+// --- Händler: Der Karren pendelt zwischen dem Markt und dem Handelsplatz. Je weiter der Weg, desto mehr bringt er. ---
+function liefere(p) { spiel.seiten[p.seite][p.art] += p.traegt; zaehle(p.seite, "geholt", p.traegt); p.traegt = 0; passiert("abliefern", p); }
+function bewegeKarren(p, sekunden) {
+  const markt = naechstes(p, gebaeude(p.seite, "markt")), platz = markt && naechstes(markt, spiel.posten); if (!platz) return;
+  if (p.traegt) { if (geheZu(p, markt, GROESSE.markt + 8, sekunden)) { liefere(p); p.uhr = 0; } return; }
+  if (!geheZu(p, platz, 34, sekunden)) return;
+  p.uhr += sekunden; if (p.uhr < HANDEL.laden) return;
+  const ich = spiel.seiten[p.seite], stoffe = STOFFE.filter(s => ich.zeitalter >= STOFF_AB[s]);   // Er bringt, wovon gerade am wenigsten da ist
+  p.uhr = 0; p.art = stoffe.reduce((a, b) => ich[b] < ich[a] ? b : a); p.traegt = Math.round(Math.max(HANDEL.min, Math.min(HANDEL.max, abstand(markt, platz) * HANDEL.gewinn)));
+}
+function verliereKarren(p) {   // Wer einen Karren überfällt, bekommt die Ladung
+  if (p.typ !== "karren" || p.von === undefined || !gegner(p.von, p.seite)) return;
+  const menge = p.traegt || HANDEL.min, stoff = p.traegt ? p.art : "holz"; spiel.seiten[p.von][stoff] += menge; spiel.nachrichten.push({ art: "beute", seite: p.von, opfer: p.seite, stoff, menge, ort: { x: p.x, y: p.y } });
+}
+// --- Fischerboot: fährt hinaus, fischt und bringt den Fang zum Hafen ---
+function bewegeFischer(p, sekunden) {
+  let hafen = finde(p.hafen); p.fischt = false;
+  if (!hafen || hafen.typ !== "hafen") { hafen = naechstes(p, gebaeude(p.seite, "hafen").filter(g => g.see === p.see)); if (!hafen) return; p.hafen = hafen.id; }
+  if (p.traegt) { if (fahre(p, imSee(p.see, hafen, 14), 4, sekunden)) { liefere(p); p.ort = null; } return; }
+  if (!p.ort) { const w = losen() * 6.28, d = 55 + losen() * 75, steg = imSee(p.see, hafen, 14); p.ort = imSee(p.see, { x: steg.x + cos(w) * d, y: steg.y + sin(w) * d }, 22); p.uhr = 0; }
+  if (!fahre(p, p.ort, 3, sekunden)) return;
+  p.fischt = true; p.uhr += sekunden; if (p.uhr * mal(p.seite, "nahrung") * volkMal(p.seite, "nahrung") >= FISCHFANG.zeit) { p.traegt = FISCHFANG.ladung; p.art = "nahrung"; passiert("platsch", p); }
+}
+// --- Heiler: versorgt den nächsten Verletzten, sonst läuft er mit der Truppe mit ---
+function heile(p, sekunden) {
+  if (!(spiel.zeit < p.blick)) {
+    p.blick = spiel.zeit + .3; let bester = null, wert = p.trupp && !spiel.trupps.find(t => t.id === p.trupp)?.feind ? 45 : HEILEN.sucht;
+    for (const q of spiel.leute) if (q !== p && !q.drin && !gegner(q.seite, p.seite) && !EINHEIT[q.typ].boot && EINHEIT[q.typ].gruppe !== "belagerung" && q.typ !== "karren" && q.leben < vollesLeben(q) - 1) { const d = abstand(p, q); if (d < wert) { wert = d; bester = q; } }
+    p.nah = bester?.id || null;
+  }
+  const q = p.nah && finde(p.nah); if (!q || q.drin) return false;
+  if (geheZu(p, q, HEILEN.weit, sekunden)) { q.leben = Math.min(vollesLeben(q), q.leben + HEILEN.kraft * mal(p.seite, "fleiss") * sekunden); p.kaempft = true; p.zielX = q.x; p.zielY = q.y; }
+  return true;
 }
 
 // ===== 5. REGELN: Kämpfen =====
@@ -1244,6 +1322,7 @@ const schaden = (p, ziel) => {
 function meldeAlarm(ziel) { if (ziel.seite === DU) { spiel.alarm = spiel.zeit; spiel.alarmOrt = { x: ziel.x, y: ziel.y }; } }
 function greifeAn(p, ziel, sekunden, geradeaus) {
   const e = EINHEIT[p.typ], naehe = GROESSE[ziel.typ] + (e.schuss ? wurfweite(p) : p.typ === "reiter" ? 14 : p.typ === "ramme" ? 6 : 12);
+  if (istBoot(ziel) && !istBoot(p)) { if (!e.schuss) return; if (abstand(p, ziel) > naehe + .5) { geheZu(p, ansUfer(ziel, 10), 3, sekunden); return; } }   // Boote erreicht man vom Ufer aus nur mit Schüssen
   if (geradeaus ? abstand(p, ziel) > naehe + .5 && !gehe(p, ziel, Math.min(TEMPO * e.tempo * sekunden, abstand(p, ziel) - naehe)) : !geheZu(p, ziel, naehe, sekunden)) return;
   p.kaempft = true; p.zielX = ziel.x; p.zielY = ziel.y;
   if (e.schuss) {
@@ -1262,7 +1341,7 @@ function umsehen(p, ziel) {
   const e = EINHEIT[p.typ], weit = e.schuss ? wurfweite(p) + 20 : 115; let bester = null, wert = Infinity;
   if (p.typ !== "ramme") {
     for (const f of spiel.leute) {
-      if (f.drin || !gegner(f.seite, p.seite)) continue; const d = abstand(f, p); if (d >= weit) continue;
+      if (f.drin || !gegner(f.seite, p.seite) || !e.schuss && istBoot(f)) continue; const d = abstand(f, p); if (d >= weit) continue;
       const w = d / vorteil(p.typ, f) + (istKaempfer(f) ? 0 : 1000); if (w < wert) { wert = w; bester = f; }
     }
     if (bester && !(p.typ === "kanone" && ziel && !lebt(ziel) && wert >= 1000)) return bester;
@@ -1282,7 +1361,7 @@ function reiheAuf(wer, w) {   // Platz für jeden: [nach vorn, zur Seite]. Nahk�
   const c = cos(w), s = sin(w), quer = p => p.y * c - p.x * s, von = name => wer.filter(p => EINHEIT[p.typ].gruppe === name), plaetze = new Map(); let tief = 0, halb = 0;
   const ordne = liste => liste.sort((a, b) => quer(a) - quer(b) || a.id - b.id);
   const reihen = (liste, breit, weite) => { for (let i = 0; i < liste.length; i += breit) { const reihe = ordne(liste.slice(i, i + breit)); reihe.forEach((p, k) => plaetze.set(p.id, [-tief, (k - (reihe.length - 1) / 2) * weite])); halb = Math.max(halb, (reihe.length - 1) / 2 * weite); tief += weite; } };
-  const nah = von("nah"), fern = von("fern"), reiter = von("reiter"), breite = n => Math.max(3, Math.min(10, Math.ceil(Math.sqrt(n * 2.5))));
+  const nah = von("nah"), fern = [...von("fern"), ...von("heiler")], reiter = von("reiter"), breite = n => Math.max(3, Math.min(10, Math.ceil(Math.sqrt(n * 2.5))));
   if (nah.length + fern.length) {
     reihen(nah, breite(nah.length + fern.length), 19); reihen(fern, breite(nah.length + fern.length), 19); ordne(reiter);
     const links = reiter.length >> 1, je = Math.max(2, Math.ceil(tief / 25)); reiter.forEach((p, i) => { const k = i < links ? i : i - links; plaetze.set(p.id, [-(k % je) * 25, (i < links ? -1 : 1) * (halb + 26 + (k / je | 0) * 25)]); }); if (reiter.length) tief = Math.max(tief, 25 * Math.min(je, reiter.length - links));
@@ -1323,9 +1402,9 @@ function bewegeTrupps(sekunden) {
 function folgeTrupp(p, sekunden) {   // false: kein Trupp mehr, jeder handelt wieder für sich
   const t = spiel.trupps.find(t => t.id === p.trupp); if (!t) { p.trupp = null; return false; }
   if (!t.jagt) {
-    if (!(spiel.zeit < p.blick)) { p.blick = spiel.zeit + .22 + p.id % 5 * .02; p.nah = umsehen(p, null)?.id; }
-    const nah = p.nah && finde(p.nah); if (nah && !nah.drin) { t.feind = { x: nah.x, y: nah.y }; greifeAn(p, nah, sekunden); return true; }
-    if (t.feind && EINHEIT[p.typ].gruppe !== "belagerung") { geheZu(p, t.feind, 45, sekunden); return true; }   // den anderen helfen
+    if (p.typ !== "heiler" && !(spiel.zeit < p.blick)) { p.blick = spiel.zeit + .22 + p.id % 5 * .02; p.nah = umsehen(p, null)?.id; }
+    const nah = p.typ !== "heiler" && p.nah && finde(p.nah); if (nah && !nah.drin) { t.feind = { x: nah.x, y: nah.y }; greifeAn(p, nah, sekunden); return true; }
+    if (t.feind && EINHEIT[p.typ].gruppe !== "belagerung" && p.typ !== "heiler") { geheZu(p, t.feind, 45, sekunden); return true; }   // den anderen helfen
   }
   geheZu(p, truppPlatz(t, p.platz), 0, sekunden); return true;
 }
@@ -1335,9 +1414,13 @@ function bewegeSoldat(p, sekunden) {
   if (e.schuss && p.uhr > 0) p.uhr -= sekunden;
   // Rückzug (Doppeltippen): einfach laufen, ohne zu kämpfen
   if (p.rueckzug && p.ort) { if (geheZu(p, p.ort, 2, sekunden)) { p.ort = null; p.rueckzug = false; } return; }
+  if (p.typ === "heiler") {
+    if (heile(p, sekunden) || p.trupp && folgeTrupp(p, sekunden)) return; if (p.ort) { if (geheZu(p, p.ort, 2, sekunden)) p.ort = null; return; }
+    const z = p.befehl && finde(p.befehl); if (z) geheZu(p, z, 130 + GROESSE[z.typ], sekunden); else p.befehl = null; return;
+  }
   if (p.trupp && !p.mauer && folgeTrupp(p, sekunden)) return;
   let ziel = p.befehl && finde(p.befehl);
-  if (ziel && (ziel.drin || p.typ === "ramme" && lebt(ziel))) ziel = null;   // hat sich versteckt
+  if (ziel && (ziel.drin || p.typ === "ramme" && lebt(ziel) || !e.schuss && istBoot(ziel))) ziel = null;   // hat sich versteckt
   // Steht eine feindliche Mauer im Weg? Dann erst dort durch.
   if (p.mauer) { const m = finde(p.mauer); if (m && spiel.zeit < p.mauerBis) { if (abstand(p, m) < 60) p.mauerBis = spiel.zeit + 5; return greifeAn(p, m, sekunden, true); } p.mauer = null; if (p.weg) p.weg.bis = 0; }
   // Hast du ein bestimmtes Ziel angetippt? Dann zählt nur dieses, bis es besiegt ist.
@@ -1403,7 +1486,7 @@ function rueckeAuseinander() {
       const dx = (d ? (a.x - b.x) / d : 1) * .5, dy = (d ? (a.y - b.y) / d : 0) * .5;
       for (const [p, s] of [[a, 1], [b, -1]]) {
         const nx = p.x + dx * s, ny = p.y + dy * s; if (wallZahl && !offen((ny / FELD | 0) * gitterB + (nx / FELD | 0), p.seite)) continue;   // nicht durch Mauern drücken
-        p.x = nx; p.y = ny; if (imWasser(p, 5)) Object.assign(p, ansUfer(p, 5));
+        p.x = nx; p.y = ny; if (istBoot(p)) Object.assign(p, imSee(p.see, p)); else if (imWasser(p, 5)) Object.assign(p, ansUfer(p, 5));
       }
     }
     const k = kx * 1000 + ky; if (!kasten.has(k)) kasten.set(k, []); kasten.get(k).push(a);
@@ -1422,7 +1505,7 @@ function bewegeTier(t, sekunden) {
     let o = t.opfer && finde(t.opfer); const wild = t.wut > spiel.zeit;
     if (t.uhr <= 0) {   // zweimal pro Sekunde wittern
       t.uhr = .5; const revier = hypot(t.x - t.hx, t.y - t.hy) < WOLF.revier * (wild ? 1.5 : 1); o = null; let weit = wild ? 200 : WOLF.weit;
-      if (revier) for (const p of spiel.leute) { if (p.drin) continue; const d = abstand(p, t); if (d < weit) { weit = d; o = p; } }
+      if (revier) for (const p of spiel.leute) { if (p.drin || istBoot(p)) continue; const d = abstand(p, t); if (d < weit) { weit = d; o = p; } }
       t.opfer = o?.id || null;
     }
     if (o && !o.drin) {
@@ -1444,7 +1527,7 @@ function erlege(t) { spiel.quellen.push({ x: Math.round(t.x), y: Math.round(t.y)
 // Wer als Einziger Kämpfer im Steinkreis hat, bekommt laufend Rohstoffe
 function pruefeKreis(k, sekunden) {
   k.uhr += sekunden; if (k.uhr < 1) return; k.uhr -= 1;
-  const da = new Set(); for (const p of spiel.leute) if (istKaempfer(p) && abstand(p, k) < KREIS.r + 8) da.add(p.seite);
+  const da = new Set(); for (const p of spiel.leute) if (zuLand(p) && abstand(p, k) < KREIS.r + 8) da.add(p.seite);
   const vorher = k.seite; const alle = [...da].sort((a, b) => a - b); k.seite = !alle.length || alle.some(s => gegner(s, alle[0])) ? null : alle.includes(vorher) ? vorher : alle[0];   // auch Verbündete dürfen zusammen dort stehen
   if (k.seite === null) return;
   if (k.seite !== vorher) spiel.nachrichten.push({ art: "kreis", seite: k.seite, ort: { x: k.x, y: k.y } });
@@ -1461,38 +1544,73 @@ function freieStelle(um, typ, von, bis = 330) {
     }
   return null;
 }
-const KRAFT = { bewohner: .2, soldat: 1, bogen: 1, lanze: 1, reiter: 1.8, ramme: .6, buechse: 1.8, kanone: 2.4 };   // grober Wert, um Truppen zu vergleichen
+const KRAFT = { waldlaeufer: 1.2, axtmann: 1.3, reitschuetze: 1.6, heiler: .8, karren: 0, fischer: 0, kriegsboot: 3, bewohner: .2, soldat: 1, bogen: 1, lanze: 1, reiter: 1.8, ramme: .6, buechse: 1.8, kanone: 2.4 };   // grober Wert, um Truppen zu vergleichen
 const staerke = leute => leute.reduce((n, p) => n + KRAFT[p.typ] * (EINHEIT[p.typ].gruppe ? mal(p.seite, EINHEIT[p.typ].linie) ** 2 : 1), 0);
 
 // Welche Kämpfer soll er ausbilden? Kluge Gegner schauen, was die andere Seite hat.
 function waehleKaempfer(seite, gegen, stufe) {
-  const ich = spiel.seiten[seite], hat = t => einheiten(seite, t).length + inAusbildung(seite, t), er = t => einheiten(gegen, t).length, alle = Math.max(1, einheiten(gegen, "kampf").length);
-  const wunsch = { soldat: 3, bogen: 2.6, lanze: 1.2, reiter: 2.2, buechse: 3 };
+  const ich = spiel.seiten[seite], hat = t => einheiten(seite, t).length + inAusbildung(seite, t), er = t => gesehen(ich, gegen, t), alle = Math.max(1, LEUTE.reduce((n, t) => n + (EINHEIT[t].gruppe ? er(t) : 0), 0));
+  const wunsch = { soldat: 3, bogen: 2.6, lanze: 1.2, reiter: 2.2, buechse: 3, waldlaeufer: 2.8, axtmann: 2.6, reitschuetze: 2.2, heiler: stufe.konter ? .9 : .4 };
   if (stufe.konter) {
-    wunsch.lanze += er("reiter") / alle * 8; wunsch.reiter += (er("bogen") + er("buechse")) / alle * 4 + er("kanone") / alle * 6;
-    wunsch.bogen += er("soldat") / alle * 3; wunsch.soldat += er("lanze") / alle * 3; if (stufeVon(gegen, "soldat") > 1) wunsch.buechse += 3;
+    wunsch.lanze += (er("reiter") + er("reitschuetze")) / alle * 8; wunsch.reiter += (er("bogen") + er("waldlaeufer") + er("buechse")) / alle * 4 + er("kanone") / alle * 6;
+    wunsch.bogen += er("soldat") / alle * 3; wunsch.soldat += er("lanze") / alle * 3; if (gegen !== null && stufeVon(gegen, "soldat") > 1) wunsch.buechse += 3;
   }
   if (ich.zeitalter > 3) wunsch.bogen *= .4;
   let bester = null, wert = 0;
-  for (const typ in wunsch) { if (ich.zeitalter < EINHEIT[typ].ab || !gebaeude(seite, EINHEIT[typ].ort).length) continue; const w = wunsch[typ] / (hat(typ) + 1.5); if (w > wert) { wert = w; bester = typ; } }
+  for (const typ in wunsch) { if (ich.zeitalter < EINHEIT[typ].ab || EINHEIT[typ].volk && EINHEIT[typ].volk !== ich.volk || !gebaeude(seite, EINHEIT[typ].ort).length) continue; const w = wunsch[typ] / (hat(typ) + 1.5); if (w > wert) { wert = w; bester = typ; } }
   return bester;
 }
 
+// --- Erkunden: Auch die Computergegner kennen nur, was sie schon gesehen haben ---
+const RASTER_SICHT = 230, feldNr = (x, y) => Math.max(0, Math.min(RASTER - 1, y / HOEHE * RASTER | 0)) * RASTER + Math.max(0, Math.min(RASTER - 1, x / BREITE * RASTER | 0));
+const kennt = (ich, o) => ich.karte[feldNr(o.x, o.y)] === 1;
+function schaueKi(seite, ich) {   // Antwort: Welche Felder sieht er gerade?
+  const jetzt = new Uint8Array(RASTER * RASTER), k = BREITE / RASTER;
+  const auf = (o, weit) => { const r = Math.ceil(weit / k), cx = o.x / k | 0, cy = o.y / k | 0; for (let y = Math.max(0, cy - r); y <= Math.min(RASTER - 1, cy + r); y++) for (let x = Math.max(0, cx - r); x <= Math.min(RASTER - 1, cx + r); x++) if (((x + .5) * k - o.x) ** 2 + ((y + .5) * k - o.y) ** 2 < weit * weit) jetzt[y * RASTER + x] = 1; };
+  for (const p of spiel.leute) if (!p.drin && !gegner(p.seite, seite)) auf(p, RASTER_SICHT); for (const g of spiel.gebaeude) if (!g.bau && !istWall(g) && !gegner(g.seite, seite)) auf(g, g.typ === "zentrum" ? 420 : RASTER_SICHT);
+  for (let i = 0; i < jetzt.length; i++) if (jetzt[i]) ich.karte[i] = 1;
+  for (const g of spiel.gebaeude) if (gegner(g.seite, seite) && !istWall(g) && jetzt[feldNr(g.x, g.y)]) ich.dorf[g.seite] = 1;
+  // Welche Kämpfer hat er gesehen? Alte Beobachtungen verblassen langsam.
+  const zahl = spiel.seiten.map(() => ({})); for (const p of spiel.leute) if (!p.drin && istKaempfer(p) && gegner(p.seite, seite) && jetzt[feldNr(p.x, p.y)]) zahl[p.seite][p.typ] = (zahl[p.seite][p.typ] || 0) + 1;
+  zahl.forEach((z, i) => { const alt = ich.sah[i] ||= {}; for (const typ of LEUTE) { const n = Math.max(z[typ] || 0, (alt[typ] || 0) * .996); if (n > .3) alt[typ] = n; else delete alt[typ]; } });
+  return jetzt;
+}
+const gesehen = (ich, seite, typ) => ich.sah[seite]?.[typ] || 0;
+function geschaetzt(ich, seite) { let n = 0; const s = ich.sah[seite] || {}; for (const typ of LEUTE) if (s[typ]) n += s[typ] * KRAFT[typ] * (EINHEIT[typ].gruppe ? mal(seite, EINHEIT[typ].linie) ** 2 : 1); return n; }
+function erkunde(seite, ich, feinde, bewohner, kaempfer) {   // ein Späher läuft die unbekannten Felder ab, bis alle Dörfer gefunden sind
+  let p = finde(ich.spaeher); if (ich.spaeher && !p) { ich.spaeher = null; ich.spaehAb = spiel.zeit + 45; }
+  const fertig = feinde.every(f => ich.dorf[f]) && ich.karte.reduce((a, b) => a + b, 0) > RASTER * RASTER * .45;
+  if (fertig) { if (p) { p.spaeht = false; ich.spaeher = null; if (istKaempfer(p)) { p.ort = ansUfer(stelle(seite, [70, -110]), 9); p.rueckzug = true; } } return; }
+  if (p && p.aufgabe === "fliehen") return;
+  if (!p) {
+    if (spiel.zeit < (ich.spaehAb || 25)) return; const frei = kaempfer.filter(p => EINHEIT[p.typ].gruppe !== "belagerung" && !p.angriff);
+    p = frei.sort((a, b) => EINHEIT[b.typ].tempo - EINHEIT[a.typ].tempo || a.id - b.id)[0] || (bewohner.length > 6 ? bewohner.find(p => p.aufgabe !== "bauen" && !p.traegt && !p.drin) : null); if (!p) return;
+    p.spaeht = true; ich.spaeher = p.id;
+  }
+  if (p.ort && !kennt(ich, ich.spaehZiel || p.ort) && p.aufgabe !== "warten" || p.ort && istKaempfer(p) && !kennt(ich, ich.spaehZiel || p.ort)) return;
+  const k = BREITE / RASTER; let bestes = null, wert = 1e9; ich.karte.forEach((v, i) => { if (v) return; const o = { x: (i % RASTER + .5) * k, y: ((i / RASTER | 0) + .5) * k }, w = abstand(o, p) + abstand(o, { x: BREITE / 2, y: HOEHE / 2 }) * .35; if (w < wert) { wert = w; bestes = o; } });
+  if (!bestes) return; ich.spaehZiel = bestes; p.ort = ansUfer({ x: Math.max(30, Math.min(BREITE - 30, bestes.x)), y: Math.max(45, Math.min(HOEHE - 30, bestes.y)) }, 9);
+  if (istKaempfer(p)) { p.befehl = null; p.rueckzug = true; p.trupp = null; } else { p.aufgabe = "gehen"; p.quelle = -1; p.uhr = 0; }
+}
+
 function denke(seite, stufe) {
-  const ich = spiel.seiten[seite], heim = ORT[seite], z = ich.zeitalter, feinde = spiel.seiten.map((_, i) => i).filter(i => gegner(i, seite) && !spiel.seiten[i].raus);
+  const ich = spiel.seiten[seite], heim = ORT[seite], z = ich.zeitalter, feinde = spiel.seiten.map((_, i) => i).filter(i => gegner(i, seite) && !spiel.seiten[i].raus), jetzt = schaueKi(seite, ich);
   // Mit wem lege ich mich an? Mit einem der zwei nächsten Dörfer. Nach jedem Angriff wird neu gewählt.
-  if (ich.feind === null || !feinde.includes(ich.feind)) { const nah = [...feinde].sort((a, b) => abstand(ORT[a], heim) - abstand(ORT[b], heim)).slice(0, 2); ich.feind = nah[losen() * nah.length | 0] ?? null; }
-  if (ich.feind === null) return;
-  const andere = ich.feind, meine = spiel.gebaeude.filter(g => g.seite === seite);
-  const bewohner = einheiten(seite, "bewohner"), kaempfer = einheiten(seite, "kampf"), greifbar = bewohner.filter(p => p.aufgabe !== "fliehen" && p.aufgabe !== "kampf");
+  if (ich.feind === null || !feinde.includes(ich.feind)) { ich.feind = null; const nah = feinde.filter(f => ich.dorf[f]).sort((a, b) => abstand(ORT[a], heim) - abstand(ORT[b], heim)).slice(0, 2); ich.feind = nah[losen() * nah.length | 0] ?? null; }
+  if (!feinde.length) return;
+  // Noch kein Dorf gefunden? Dann richtet er sich zur Mitte der Karte aus.
+  const andere = ich.feind, front = andere === null ? { x: BREITE / 2, y: HOEHE / 2 } : ORT[andere], meine = spiel.gebaeude.filter(g => g.seite === seite);
+  const bewohner = einheiten(seite, "bewohner"), kaempfer = einheiten(seite, "kampf").filter(zuLand), greifbar = bewohner.filter(p => p.aufgabe !== "fliehen" && p.aufgabe !== "kampf" && !p.spaeht);
+  erkunde(seite, ich, feinde, bewohner, kaempfer);
+  const wehrInAusbildung = LEUTE.reduce((n, t) => n + (EINHEIT[t].gruppe && !EINHEIT[t].boot ? inAusbildung(seite, t) : 0), 0);
   const gibtEs = typ => meine.reduce((n, g) => n + (g.typ === typ), 0), fertig = typ => meine.some(g => g.typ === typ && !g.bau);   // gibtEs zählt auch Baustellen
-  const leute = bewohner.length + kaempfer.length + inAusbildung(seite), sollBewohner = stufe.bewohner[z - 1], sollArmee = Math.round(stufe.armee[z - 1] * (ich.krieger ? 1.15 : .9));
-  const eindringling = naechstes(heim, spiel.leute.filter(p => istKaempfer(p) && gegner(p.seite, seite) && (abstand(p, heim) < 300 || stufe.konter && meine.some(h => !istWall(h) && abstand(p, h) < 130))));
+  const leute = belegt(seite) + inAusbildung(seite), sollBewohner = stufe.bewohner[z - 1], sollArmee = Math.round(stufe.armee[z - 1] * (ich.krieger ? 1.15 : .9));
+  const eindringling = naechstes(heim, spiel.leute.filter(p => zuLand(p) && gegner(p.seite, seite) && (abstand(p, heim) < 300 || stufe.konter && meine.some(h => !istWall(h) && abstand(p, h) < 130))));
 
   // --- Worauf spare ich? Auf den nächsten Aufstieg, am Ende auf das Weltwunder ---
   const amEnde = z >= LETZTES_ZEITALTER, ziel = amEnde ? (gibtEs("wunder") ? {} : PREIS.wunder) : AUFSTIEG[z + 1].preis;
-  const wunderDort = naechstes(heim, spiel.gebaeude.filter(g => g.typ === "wunder" && gegner(g.seite, seite)));
-  const spart = !ich.aufstieg && !eindringling && !wunderDort && bewohner.length >= sollBewohner * .8 && kaempfer.length + inAusbildung(seite) - inAusbildung(seite, "bewohner") >= sollArmee * .5;
+  const wunderDort = naechstes(heim, spiel.gebaeude.filter(g => g.typ === "wunder" && gegner(g.seite, seite) && (!g.bau || kennt(ich, g))));
+  const spart = !ich.aufstieg && !eindringling && !wunderDort && bewohner.length >= sollBewohner * .8 && kaempfer.length + wehrInAusbildung >= sollArmee * .5;
   const uebrig = (preis, streng = spart) => Object.entries(preis).every(([s, m]) => ich[s] - (streng ? ziel[s] || 0 : 0) >= m);
   if (!ich.aufstieg && bewohner.length >= sollBewohner * .6) steigeAuf(seite);
   if (amEnde && !eindringling && !gibtEs("wunder") && kannZahlen(seite, "wunder")) { const o = freieStelle(heim, "wunder", 125); if (o) kaufe(seite, "wunder", o); }
@@ -1501,7 +1619,7 @@ function denke(seite, stufe) {
   const baue = (typ, um, von = 0, bis) => { if (!uebrig(preisVon(seite, typ)) || !kannKaufen(seite, typ)) return false; const o = freieStelle(um, typ, von, bis); return !!o && kaufe(seite, typ, o); };
   const offeneBaustellen = meine.filter(g => g.bau > 0 && !istWall(g)).length;
   const lagerFuer = stoff => {   // ein Lager dort, wo gerade gesammelt wird
-    const typ = ANNAHME[stoff], q = naechstes(heim, spiel.quellen.filter(q => q.art === stoff && !q.feld && !q.fisch && !q.fleisch && q.rest > 0)); if (!q || abstand(q, heim) > 650) return;
+    const typ = ANNAHME[stoff], q = naechstes(heim, spiel.quellen.filter(q => q.art === stoff && !q.feld && !q.fisch && !q.fleisch && q.rest > 0 && kennt(ich, q))); if (!q || abstand(q, heim) > 650) return;
     if (meine.some(g => (g.typ === typ || g.typ === "zentrum" && stoff !== "holz") && abstand(g, q) < 135)) return;
     if (gibtEs(typ) < (stoff === "holz" ? 4 : 2) && !meine.some(g => g.typ === typ && g.bau)) baue(typ, q, 30, 90);
   };
@@ -1513,14 +1631,16 @@ function denke(seite, stufe) {
     if (z >= STEIN_AB) lagerFuer("stein"); if (z >= EISEN_AB) lagerFuer("eisen");
     if (z > 1 && fertig("kaserne")) {
       if (!gibtEs("stall")) baue("stall", stelle(seite, [150, -20]), 0); if (!gibtEs("schmiede")) baue("schmiede", stelle(seite, [-60, -150]), 0);
-      if (gibtEs("turm") < stufe.tuerme[z - 1]) { const n = gibtEs("turm"), w = atan2(ORT[andere].y - heim.y, ORT[andere].x - heim.x) + [0, .9, -.9, 1.8][n % 4]; baue("turm", { x: heim.x + cos(w) * 175, y: heim.y + sin(w) * 175 }); }
+      if (gibtEs("turm") < stufe.tuerme[z - 1]) { const n = gibtEs("turm"), w = atan2(front.y - heim.y, front.x - heim.x) + [0, .9, -.9, 1.8][n % 4]; baue("turm", { x: heim.x + cos(w) * 175, y: heim.y + sin(w) * 175 }); }
       if (gibtEs("kaserne") < (bewohner.length > 24 ? 2 : 1)) baue("kaserne", heim, 150);
     }
+    // Hafen am See: Fische sind sichere Nahrung, auf großen Seen auch Kriegsboote
+    if (z > 1 && stufe.konter && bewohner.length > 14 && !gibtEs("hafen")) { const nr = seeBei(heim), ufer = nr >= 0 && imSee(nr, heim, 0); if (ufer && abstand(ufer, heim) < 420) baue("hafen", ufer, 0, 110); }
     if (z > 2) { if (!gibtEs("werkstatt")) baue("werkstatt", heim, 150); if (!gibtEs("markt")) baue("markt", heim, 130); if (stufe.konter && uebrig(PREIS.burg, true)) baue("burg", heim, 120); }
   }
   // Mauer in Richtung des Feindes, mit einem Tor in der Mitte
   if (stufe.mauer && z > 1 && !ich.mauer && fertig("schmiede") && uebrig(z > 2 ? { stein: 170 } : { holz: 170 }) && !eindringling) {
-    ich.mauer = true; const w = atan2(ORT[andere].y - heim.y, ORT[andere].x - heim.x), an = i => ({ x: heim.x + cos(w + i * .42) * 268, y: heim.y + sin(w + i * .42) * 268 });
+    ich.mauer = true; const w = atan2(front.y - heim.y, front.x - heim.x), an = i => ({ x: heim.x + cos(w + i * .42) * 268, y: heim.y + sin(w + i * .42) * 268 });
     for (let i = -2; i < 2; i++) legeMauer(seite, an(i + .0), an(i + 1), i === 0);
   }
   // Verbesserungen: erst Sammeln, dann Waffen
@@ -1530,13 +1650,19 @@ function denke(seite, stufe) {
   }
 
   // --- Ausbilden ---
-  const gefahr = !!eindringling, armeeBald = kaempfer.length + inAusbildung(seite) - inAusbildung(seite, "bewohner");
+  const gefahr = !!eindringling, armeeBald = kaempfer.length + wehrInAusbildung;
   if (bewohner.length + inAusbildung(seite, "bewohner") < sollBewohner && inAusbildung(seite, "bewohner") < 2 && !(gefahr && armeeBald < 4)) bilde(seite, "bewohner");
   if (fertig("kaserne") && (armeeBald < sollArmee || gefahr && armeeBald < sollArmee * 1.4) && leute < LEUTE_MAX) {
     const typ = waehleKaempfer(seite, andere, stufe), bau = typ && freieSchlange(seite, typ);
     if (typ && bau.schlange.length < 2 && uebrig(EINHEIT[typ].preis, spart && !gefahr)) bilde(seite, typ);
     const schwer = z > 3 ? "kanone" : "ramme"; if (z > 2 && fertig("werkstatt") && gruppe(seite, "belagerung").length + inAusbildung(seite, schwer) < (z > 3 ? 4 : 2) && kaempfer.length > 6 && uebrig(EINHEIT[schwer].preis)) bilde(seite, schwer);
   }
+  if (fertig("hafen") && !gefahr) {
+    if (inAusbildung(seite, "fischer") < 1 && einheiten(seite, "fischer").length < 3 && uebrig(PREIS.fischer)) bilde(seite, "fischer");
+    const see = spiel.seen[gebaeude(seite, "hafen")[0].see], boote = einheiten(seite, "kriegsboot"); if (z > 2 && see.r > 200 && boote.length + inAusbildung(seite, "kriegsboot") < 3 && uebrig(PREIS.kriegsboot)) bilde(seite, "kriegsboot");
+    for (const b of boote) if (!b.ort && !finde(b.nah) && !finde(b.befehl)) { const da = o => abstand(o, imSee(b.see, o)) < EINHEIT.kriegsboot.weit && kennt(ich, o), o = naechstes(b, [...spiel.leute.filter(p => istBoot(p) && gegner(p.seite, seite)), ...spiel.gebaeude.filter(g => gegner(g.seite, seite) && g.typ !== "feld" && !istWall(g))].filter(da)); if (o) b.befehl = o.id; }
+  }
+  if (fertig("markt") && stufe.konter && !gefahr && einheiten(seite, "karren").length + inAusbildung(seite, "karren") < 3 && spiel.posten.length && uebrig(PREIS.karren)) bilde(seite, "karren");
   // Markt: was im Überfluss da ist, gegen das, was fehlt
   if (fertig("markt")) { const fehlt = STOFFE.find(s => (ziel[s] || 0) > ich[s]), viel = STOFFE.find(s => ich[s] > (ziel[s] || 0) + 250); if (fehlt && viel) tausche(seite, viel, fehlt); }
 
@@ -1555,28 +1681,28 @@ function denke(seite, stufe) {
   for (const p of greifbar) { if (p.aufgabe === "warten") frei.push(p); else if (p.aufgabe === "jagen") tut.nahrung.push(p); else if (p.quelle >= 0 && p.aufgabe !== "gehen") tut[spiel.quellen[p.quelle].art].push(p); }
   const arbeiter = frei.length + STOFFE.reduce((n, s) => n + tut[s].length, 0), bedarf = {};
   const grund = { nahrung: 200, holz: 200, stein: z > 1 ? 70 : 0, eisen: z > 2 ? 90 : 0 }; let summe = 0;
-  for (const s of STOFFE) { bedarf[s] = z < STOFF_AB[s] ? 0 : Math.max(grund[s] * (ich[s] > 700 ? .4 : 1), ((ziel[s] || 0) - ich[s]) * .8 + grund[s] * .5); summe += bedarf[s]; }
+  for (const s of STOFFE) { bedarf[s] = z < STOFF_AB[s] ? 0 : Math.max(grund[s] * (stufe.konter && ich[s] > (ziel[s] || 0) + 120 ? .15 : ich[s] > 700 ? .4 : 1), ((ziel[s] || 0) - ich[s]) * .8 + grund[s] * .5); summe += bedarf[s]; }
   const soll = s => arbeiter < 4 ? (s === "nahrung" ? (muehle ? 2 : 1) : s === "holz" ? 9 : 0) : arbeiter * bedarf[s] / summe;
   const gibArbeit = (p, s) => {
     if (s === "nahrung") {   // Wild in der Nähe jagen, sonst Beeren, Fische und Felder
       const tier = stufe.konter && naechstesTier(heim, 520); if (tier && spiel.leute.filter(q => q.seite === seite && q.aufgabe === "jagen").length < 4) return schickeJagen(p, tier);
     }
-    const q = naechsteQuelle(s === "nahrung" && muehle || p, s, p); if (q >= 0 && abstand(spiel.quellen[q], heim) < 900) { schicke(p, q); return true; }
+    const q = naechsteQuelle(s === "nahrung" && muehle || p, s, p); if (q >= 0 && abstand(spiel.quellen[q], heim) < 900 && kennt(ich, spiel.quellen[q])) { schicke(p, q); return true; }
   };
   const mangel = () => STOFFE.filter(s => bedarf[s] > 0).sort((a, b) => soll(b) - tut[b].length - soll(a) + tut[a].length);
   for (const p of frei) { for (const s of mangel()) if (gibArbeit(p, s) !== undefined || p.aufgabe !== "warten") { tut[s].push(p); break; } }
   for (let n = 0; n < 2 && !frei.length; n++) { const m = mangel(), arm = m[0], reich = m[m.length - 1]; if (soll(arm) - tut[arm].length < 1 || tut[reich].length - soll(reich) < 1) break; const p = tut[reich].find(p => !p.traegt); if (!p) break; tut[reich].splice(tut[reich].indexOf(p), 1); p.kaempft = false; gibArbeit(p, arm); tut[arm].push(p); }
   // Felder: für die Sammler, die sonst weit laufen müssten
-  if (muehle && gibtEs("feld") < Math.min(26, soll("nahrung") - 1) && !meine.some(g => g.typ === "feld" && g.bau) && !spiel.quellen.some(q => q.art === "nahrung" && !q.feld && !q.fisch && q.rest > 0 && abstand(q, muehle) < 120)) { if (!baue("feld", muehle, 46, 130)) baue("feld", heim, 75, 260); }
+  if (muehle && gibtEs("feld") < Math.min(26, soll("nahrung") - 1) && !meine.some(g => g.typ === "feld" && g.bau) && (stufe.konter && ich.nahrung < 60 && ich.holz > 150 && gibtEs("feld") < 5 || !spiel.quellen.some(q => q.art === "nahrung" && !q.feld && !q.fisch && q.rest > 0 && abstand(q, muehle) < 120))) { if (!baue("feld", muehle, 46, 130)) baue("feld", heim, 75, 260); }
 
   // --- Armee: verteidigen geht vor, sonst in Gruppen angreifen ---
-  const daheim = kaempfer.filter(p => !p.angriff), weg = kaempfer.filter(p => p.angriff && !p.rueckzug);
+  const daheim = kaempfer.filter(p => !p.angriff && !p.spaeht), weg = kaempfer.filter(p => p.angriff && !p.rueckzug && !p.spaeht);
   const beute = von => {
     if (wunderDort && stufe.konter) return wunderDort;
-    const leuteDort = stufe.jagt && losen() < .5 ? einheiten(andere, "bewohner").filter(p => !p.drin) : [];
-    return naechstes(von, leuteDort.length ? leuteDort : spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g)));
+    const leuteDort = stufe.jagt && losen() < .5 ? einheiten(andere, "bewohner").filter(p => !p.drin && jetzt[feldNr(p.x, p.y)]) : [];
+    return naechstes(von, leuteDort.length ? leuteDort : spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g) && kennt(ich, g)));
   };
-  const los = trupp => { const o = beute(trupp[0]); if (!o) return; for (const p of trupp) { p.angriff = true; p.rueckzug = false; p.ort = null; p.befehl = p.typ === "ramme" || p.typ === "kanone" ? naechstes(p, spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g)))?.id : o.id; } };
+  const los = trupp => { const o = trupp.length && beute(trupp[0]); if (!o) return; for (const p of trupp) { p.angriff = true; p.rueckzug = false; p.ort = null; p.befehl = p.typ === "ramme" || p.typ === "kanone" ? naechstes(p, spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g)))?.id : o.id; } };
   const heimwaerts = trupp => trupp.forEach((p, i) => { p.befehl = null; p.fest = false; p.rueckzug = true; p.angriff = false; const o = stelle(seite, [70 + i % 6 * 17, -110 - (i / 6 | 0) * 17]); p.ort = ansUfer(o, 9); });
   // Läuft es schlecht? Dann zieht sich der Trupp zurück.
   if (weg.length && stufe.konter) {
@@ -1586,11 +1712,11 @@ function denke(seite, stufe) {
   else if (wunderDort && stufe.konter && kaempfer.length > 3) los(kaempfer.filter(p => p.befehl !== wunderDort.id || !p.angriff).slice(0, 40).length ? kaempfer : [kaempfer[0]]);
   else {
     ich.welle ||= stufe.welle;
-    if (stufe.stich && !ich.gestochen && spiel.zeit > stufe.stich && daheim.length >= 4) { ich.gestochen = true; los(daheim.slice(0, 4)); }   // früher kleiner Überfall
-    else if (spiel.zeit > stufe.friede && spiel.zeit > ich.angriffAb && daheim.length >= Math.min(ich.welle, sollArmee * .85) && (!stufe.konter || staerke(daheim) > staerke(einheiten(andere, "kampf")) * .7)) {
+    if (andere !== null && stufe.stich && !ich.gestochen && spiel.zeit > stufe.stich && daheim.length >= 4) { ich.gestochen = true; los(daheim.slice(0, 4)); }   // früher kleiner Überfall
+    else if (andere !== null && spiel.zeit > stufe.friede && spiel.zeit > ich.angriffAb && daheim.length >= Math.min(ich.welle, sollArmee * .85) && (!stufe.konter || staerke(daheim) > geschaetzt(ich, andere) * .7)) {
       const bleiben = stufe.konter ? Math.floor(daheim.length * .15) : 0; los(daheim.slice(bleiben)); ich.welle += stufe.mehr; ich.angriffAb = spiel.zeit + stufe.ruhe * (ich.krieger ? .8 : 1.2); if (feinde.length > 1) ich.wechsel = true;
-    } else if (stufe.konter && spiel.kreise.length && daheim.length > 6 && spiel.zeit > 200) {   // drei Leute halten den nächsten Steinkreis
-      const k = naechstes(heim, spiel.kreise), wache = kaempfer.filter(p => p.kreis); if (wache.length < 3 && k.seite !== seite) { const p = daheim.find(p => !p.kreis && EINHEIT[p.typ].gruppe !== "belagerung"); if (p) { p.kreis = true; p.angriff = true; p.befehl = null; p.ort = { x: k.x + p.id % 3 * 16 - 16, y: k.y }; } }
+    } else if (stufe.konter && spiel.kreise.some(k => kennt(ich, k)) && daheim.length > 6 && spiel.zeit > 200) {   // drei Leute halten den nächsten Steinkreis
+      const k = naechstes(heim, spiel.kreise.filter(k => kennt(ich, k))), wache = kaempfer.filter(p => p.kreis); if (wache.length < 3 && k.seite !== seite) { const p = daheim.find(p => !p.kreis && EINHEIT[p.typ].gruppe !== "belagerung"); if (p) { p.kreis = true; p.angriff = true; p.befehl = null; p.ort = { x: k.x + p.id % 3 * 16 - 16, y: k.y }; } }
     }
     // Wer unterwegs sein Ziel erledigt hat, sucht sich das nächste
     let suche = 0; for (const p of weg) if (!p.kreis && !p.ort && (!finde(p.befehl) || finde(p.befehl).drin) && suche++ < 12) { const o = p.typ === "ramme" || p.typ === "kanone" ? naechstes(p, spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g))) : beute(p); p.befehl = o ? o.id : null; }
@@ -1607,6 +1733,8 @@ function schritt(sekunden) {
   bewegeTrupps(sekunden);
   for (const p of spiel.leute) {
     if (istKaempfer(p)) bewegeSoldat(p, sekunden);
+    else if (p.typ === "karren") bewegeKarren(p, sekunden);
+    else if (p.typ === "fischer") bewegeFischer(p, sekunden);
     else bewegeBewohner(p, sekunden * (!spiel.seiten[p.seite].mensch && p.aufgabe !== "fliehen" ? stufe.tempo : 1));
   }
   rueckeAuseinander();
@@ -1620,7 +1748,7 @@ function schritt(sekunden) {
   for (const pfeil of spiel.pfeile) bewegePfeil(pfeil, sekunden);
   spiel.pfeile = spiel.pfeile.filter(p => !p.weg);
   // Wer kein Leben mehr hat, verschwindet
-  for (const p of spiel.leute) if (p.leben <= 0) { passiert("gefallen", p); zaehle(p.seite, "verloren"); if (p.von !== undefined && gegner(p.von, p.seite)) zaehle(p.von, "besiegt"); }
+  for (const p of spiel.leute) if (p.leben <= 0) { verliereKarren(p); passiert("gefallen", p); zaehle(p.seite, "verloren"); if (p.von !== undefined && gegner(p.von, p.seite)) zaehle(p.von, "besiegt"); }
   if (spiel.leute.some(p => p.leben <= 0)) spiel.leute = spiel.leute.filter(p => p.leben > 0);
   if (spiel.tiere.some(t => t.leben <= 0)) { spiel.tiere.forEach(t => { if (t.leben <= 0) erlege(t); }); spiel.tiere = spiel.tiere.filter(t => t.leben > 0); }
   spiel.seiten.forEach((_, seite) => pruefeAufstieg(seite));
@@ -1648,18 +1776,19 @@ const meinHaus = (seite, id) => { const g = finde(id); return g && g.seite === s
 const ortOk = o => !!o && Number.isFinite(o.x) && Number.isFinite(o.y);
 const BEFEHLE = {
   jagen(seite, ids, ziel) { const t = finde(ziel); if (t?.tier) meineLeute(seite, ids, "bewohner").forEach(p => { p.mutig = spiel.zeit + 4; schickeJagen(p, t); }); },
-  kaempfen(seite, ids, ziel) { const z = finde(ziel); if (z && (z.tier || gegner(z.seite, seite))) meineLeute(seite, ids, "bewohner").forEach(p => { p.mutig = spiel.zeit + 4; schickeKaempfen(p, z); }); },
-  angriff(seite, ids, ziel) { const z = finde(ziel); if (z && (z.tier || gegner(z.seite, seite))) { const wer = meineLeute(seite, ids, "kampf"); wer.forEach(p => { p.befehl = z.id; p.fest = true; p.ort = null; p.rueckzug = false; }); schickeTrupp(seite, wer, z, z.id); } },
+  kaempfen(seite, ids, ziel) { const z = finde(ziel); if (z && (z.tier || gegner(z.seite, seite))) if (!istBoot(z)) meineLeute(seite, ids, "bewohner").forEach(p => { p.mutig = spiel.zeit + 4; schickeKaempfen(p, z); }); },
+  angriff(seite, ids, ziel) { const z = finde(ziel); if (z && (z.tier || gegner(z.seite, seite))) { const wer = meineLeute(seite, ids, "kampf"); wer.forEach(p => { p.befehl = z.id; p.fest = true; p.ort = null; p.rueckzug = false; }); schickeTrupp(seite, wer.filter(p => !istBoot(p) && (!istBoot(z) || EINHEIT[p.typ].schuss)), z, z.id); } },
   bauen(seite, ids, haeuser) { const g = (Array.isArray(haeuser) ? haeuser.slice(0, 400) : []).map(id => meinHaus(seite, id)).filter(Boolean); if (g.length) meineLeute(seite, ids, "bewohner").forEach((p, i) => { p.mutig = spiel.zeit + 4; schickeBauen(p, g[i % g.length]); }); },
   sammeln(seite, ids, nr) {   // Auf ein Feld passt nur einer, die anderen suchen sich Nahrung in der Nähe
     const q = Number.isInteger(nr) && spiel.quellen[nr]; if (!q) return;
     for (const p of meineLeute(seite, ids, "bewohner")) { p.mutig = spiel.zeit + 4; const n = istNutzbar(q, p) ? nr : naechsteQuelle(q, q.art, p); if (n >= 0) schicke(p, n); }
   },
   gehen(seite, ids, ort) {   // Kämpfer marschieren in Formation, Bewohner stellen sich dort in Reihen auf
-    if (!ortOk(ort)) return; ort = ansUfer({ x: Math.max(12, Math.min(BREITE - 12, ort.x)), y: Math.max(20, Math.min(HOEHE - 12, ort.y)) }, 9);
+    if (!ortOk(ort)) return; const ziel = { x: ort.x, y: ort.y }; ort = ansUfer({ x: Math.max(12, Math.min(BREITE - 12, ort.x)), y: Math.max(20, Math.min(HOEHE - 12, ort.y)) }, 9);
     const alle = meineLeute(seite, ids), kampf = alle.filter(istKaempfer), wer = alle.filter(p => p.typ === "bewohner"), reihe = Math.ceil(Math.sqrt(wer.length));
     for (const p of alle) { p.befehl = null; p.angriff = p.fest = p.rueckzug = false; }
-    schickeTrupp(seite, kampf, ort);
+    schickeTrupp(seite, kampf.filter(p => !istBoot(p)), ort);
+    kampf.filter(istBoot).forEach((p, i) => { p.ort = imSee(p.see, { x: ziel.x + (i % 3 - 1) * 36, y: ziel.y + (i / 3 | 0) * 36 }); });
     wer.forEach((p, i) => {
       p.ort = ansUfer({ x: Math.max(12, Math.min(BREITE - 12, ort.x + (i % reihe - (reihe - 1) / 2) * 19)), y: Math.max(20, Math.min(HOEHE - 12, ort.y + Math.floor(i / reihe) * 19)) }, 9);
       p.mutig = spiel.zeit + 4; p.aufgabe = "gehen"; p.quelle = -1; p.uhr = 0;

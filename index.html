@@ -1767,7 +1767,11 @@ function maleNebel(sekunden) {   // weicher Übergang, dann ab auf die Grafikkar
   if (!luft.sichtkarte.value) { const t = luft.sichtkarte.value = new THREE.DataTexture(new Uint8Array(n * 4), SICHTFELD, SICHTFELD, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; nebelBlatt = document.createElement("canvas"); nebelBlatt.width = nebelBlatt.height = SICHTFELD; neu = true; }
   const d = luft.sichtkarte.value.image.data;
   for (let i = 0; i < n; i++) for (let c = 0; c < 2; c++) { const j = i * 2 + c, soll = ziel[j], ist = weich[j]; if (ist === soll && !neu) continue; weich[j] = Math.abs(soll - ist) < .01 ? soll : ist + (soll - ist) * k; d[i * 4 + c] = weich[j] * 255; nebel.geaendert = true; }
-  if (!nebel.geaendert && !neu) return; nebel.geaendert = false; luft.sichtkarte.value.needsUpdate = true;
+  if (!nebel.geaendert && !neu) return; nebel.geaendert = false;
+  // Breiter Übergang für die Nebelschwaden: zweimal gemittelt, erst quer, dann längs
+  const S = SICHTFELD, R = 6, q = nebel.breit ||= new Float32Array(n), W = 2 * R + 1, an = (i, m) => i < 0 ? 0 : i > m ? m : i;
+  for (let y = 0; y < S; y++) { let m = 0; for (let k = -R; k <= R; k++) m += weich[(y * S + an(k, S - 1)) * 2 + 1]; for (let x = 0; x < S; x++) { q[y * S + x] = m; m += weich[(y * S + an(x + R + 1, S - 1)) * 2 + 1] - weich[(y * S + an(x - R, S - 1)) * 2 + 1]; } }
+  for (let x = 0; x < S; x++) { let m = 0; for (let k = -R; k <= R; k++) m += q[an(k, S - 1) * S + x]; for (let y = 0; y < S; y++) { d[(y * S + x) * 4 + 2] = Math.max(0, Math.min(255, m / W / W * 255)); m += q[an(y + R + 1, S - 1) * S + x] - q[an(y - R, S - 1) * S + x]; } } luft.sichtkarte.value.needsUpdate = true;
   const stiftN = nebelBlatt.getContext("2d"), b = stiftN.createImageData(SICHTFELD, SICHTFELD); for (let i = 0; i < n; i++) b.data[i * 4 + 3] = 255 - weich[i * 2 + 1] * 140 - weich[i * 2] * 115; stiftN.putImageData(b, 0, 0);
 }
 function tippen(px, py) {
@@ -2880,6 +2884,7 @@ const MODELLE = {
   schwinge(b) { b.kiste("bunt", 6, .2, 2, 3, 0, 0, { farbe: "#3b3735" }); },
   krume(b) { b.kiste("bunt", 1, 1, 1, 0, 0, 0, { mitte: true }); },
   ring(b) { b.nimm("ring", new THREE.RingGeometry(8.4, 10, 28), 0, 0, 0, { rx: -Math.PI / 2 }); },
+  rand(b) { b.nimm("teamring", new THREE.RingGeometry(.955, 1, 44), 0, 0, 0, { rx: -Math.PI / 2 }); },
   welle(b) { b.nimm("ring", new THREE.RingGeometry(.86, 1, 26), 0, 0, 0, { rx: -Math.PI / 2 }); },
   // Menschen: jedes Teil hängt an seinem Gelenk (0,0,0)
   tuchbahn(b) { b.kiste("tuch", 5, 8, .3, 2.5, 0, 0); },
@@ -2923,7 +2928,7 @@ const STIMMUNG = {
 };
 const WASSERHOEHE = 2.6;
 // Werte, die sich alle Oberflächen teilen
-const luft = { uhr: { value: 0 }, rauschen: { value: null }, wolken: { value: STIMMUNG.wolkenschatten }, bodenkarte: { value: null }, kartenMass: { value: 1800 }, sichtkarte: { value: null }, sichtAn: { value: 0 }, rasenWeit: { value: 900 }, auge: { value: null } };
+const luft = { schnee: { value: 0 }, uhr: { value: 0 }, rauschen: { value: null }, wolken: { value: STIMMUNG.wolkenschatten }, bodenkarte: { value: null }, kartenMass: { value: 1800 }, sichtkarte: { value: null }, sichtAn: { value: 0 }, rasenWeit: { value: 900 }, auge: { value: null } };
 
 // Weiches, nahtloses Rauschen: Grundlage für Wolken, Erde und Wasser
 function maleRauschen() {
@@ -2943,8 +2948,11 @@ function maleRauschen() {
 }
 
 // Gibt einer Oberfläche Wolkenschatten und Dunst. Mit "extra" kann sie noch mehr eigene Regeln bekommen.
-const LUFT_KOPF = "uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;varying vec3 vOrt;\n";
-const SCHLEIER = f => `if(sichtAn>.5){vec2 sk=texture2D(sichtkarte,vOrt.xz/kartenMass).rg;float gr=dot(${f},vec3(.3,.59,.11));${f}=mix(mix(vec3(gr),${f},.35)*.68,${f},smoothstep(.15,.85,sk.r))*smoothstep(.2,.8,sk.g);}\n`;   // grau, wo gerade niemand ist, schwarz, wo noch niemand war
+const LUFT_KOPF = "uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform float schnee;varying vec3 vOrt;\n";
+const SCHLEIER = f => `if(sichtAn>.5){vec3 sk=texture2D(sichtkarte,vOrt.xz/kartenMass).rgb;float gr=dot(${f},vec3(.3,.59,.11));
+float sw=texture2D(rauschen,vOrt.xz/460.+vec2(uhr*.0052,-uhr*.0036)).r*.6+texture2D(rauschen,vOrt.zx/170.-uhr*.0071).r*.4,da=smoothstep(.2,.8,sk.g);
+vec3 dkl=vec3(.026,.030,.038)+vec3(.46,.51,.58)*smoothstep(.02,.52,sk.b)*smoothstep(.26,.74,sw);
+${f}=mix(mix(vec3(gr),${f},.35)*.68,${f},smoothstep(.15,.85,sk.r));${f}=mix(${f},vec3(.60,.65,.71)*(.35+.65*smoothstep(.2,.8,sw)),(1.-smoothstep(.48,.97,sk.b))*smoothstep(.36,.66,sw)*.8);${f}=mix(dkl,${f},da);}\n`;   // grau, wo gerade niemand ist. Wo noch niemand war, ist es dunkel, am Rand ziehen Nebelschwaden
 const WOLKENSCHATTEN = "float wk1=texture2D(rauschen,vOrt.xz/2900.+vec2(uhr*.0042,uhr*.0019)).r;gl_FragColor.rgb*=mix(vec3(1.),mix(vec3(.62,.70,.88),vec3(1.04,1.02,.98),smoothstep(.36,.60,wk1)),wolken);\n";
 let stoffNr = 0;
 function mitLuft(stoff, extra) {
@@ -2960,10 +2968,12 @@ function mitLuft(stoff, extra) {
 }
 // Unten am Haus ist es dunkler, dadurch stehen Gebäude fester auf dem Boden
 const mitFuss = s => {
-  s.vertexShader = "varying float vFuss;\n" + s.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\nvFuss=transformed.y;");
-  s.fragmentShader = "varying float vFuss;\n" + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=mix(.5,1.,smoothstep(-3.,15.,vFuss));");
+  s.vertexShader = "varying float vFuss;varying float vOben;\n" + s.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\nvFuss=transformed.y;vOben=normal.y;");
+  s.fragmentShader = "varying float vFuss;varying float vOben;\n" + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(schnee>.5)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.95),smoothstep(.3,.6,vOben+(texture2D(rauschen,vOrt.xz/23.).r-.5)*.5)*smoothstep(9.,16.,vFuss)*.92);diffuseColor.rgb*=mix(.5,1.,smoothstep(-3.,15.,vFuss));");
 };
 
+// Schnee auf Bäumen und Büschen
+const mitReif = s => { s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(schnee>.5){float re=texture2D(rauschen,vOrt.xz/17.+vOrt.y*.013).r;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.8,.82,.86),vec3(.74,.80,.88),smoothstep(.34,.60,re)*.9);}"); };
 // --- Himmel ---
 function baueHimmel() {
   const f = n => ({ value: new THREE.Color(n) });
@@ -2979,6 +2989,48 @@ gl_FragColor=vec4(mix(dunst,f,smoothstep(-.02,.1,r.y)),1.);}` });
   m.onBeforeRender = (_, __, kam) => { m.matrixWorld.makeScale(100, 100, 100).setPosition(kam.matrixWorld.elements[12], kam.matrixWorld.elements[13], kam.matrixWorld.elements[14]); m.modelViewMatrix.multiplyMatrices(kam.matrixWorldInverse, m.matrixWorld); };
   welt3d.szene.add(m); welt3d.himmel = m;
 }
+
+// --- Tageszeit und Wetter: nur fürs Auge, auf allen Geräten gleich, weil beides aus Spielzeit und Runde entsteht ---
+const TAG_LANG = 840;   // so viele Sekunden dauert ein Tag
+const TAGESZEITEN = [   // ab wann, Sonne, Kraft, Richtung, Himmelslicht, Bodenlicht, Kraft, Dunst, Himmel oben, Himmel unten, Fensterlicht
+  [0, "#ffe3b8", 1.95, [-.72, .62, .4], "#bcd3f0", "#8a7148", .96, "#e6dcc6", "#5a90c8", "#f3e2c4", .9],
+  [.22, "#fff0d4", 2.1, [-.35, .9, .46], "#c0d6f2", "#8c7a50", 1, "#dfe0d6", "#4a86c8", "#e6e6da", .6],
+  [.45, "#ffd9a3", 2, [.35, .78, .46], "#b9d2f2", "#8a7148", .98, "#e4d3b6", "#4f86c2", "#f1dcb8", .8],
+  [.62, "#ff9f5e", 1.85, [.72, .46, .4], "#b3b9dc", "#8a5f42", .86, "#e8b58c", "#5a6fae", "#f7b27a", 1.7],
+  [.72, "#93b0f5", .95, [.45, .74, .36], "#7f9bd8", "#4c5068", .86, "#4a5a7c", "#16244a", "#465c88", 2.5],
+  [.86, "#93b0f5", .95, [-.3, .8, .4], "#7f9bd8", "#4c5068", .86, "#4a5a7c", "#16244a", "#465c88", 2.5],
+  [.94, "#ffb98a", 1.5, [-.75, .46, .4], "#b4bfe0", "#7d6650", .9, "#dcb8a4", "#5d7fb8", "#f3c3a0", 1.6]];
+let tageslicht = null;
+function wetterBei(zeit) {   // Antwort: [bedeckt, Niederschlag, Nebel] von 0 bis 1
+  const block = 170, art = n => { if (n < 1) return [0, 0, 0]; let h = Math.imul(spiel.runde + n * 7919, 2654435761); h = (h ^ h >>> 15) >>> 0; const w = h % 100; return w < 46 ? [0, 0, 0] : w < 62 ? [.7, 0, 0] : w < 86 ? [1, 1, .15] : [.5, 0, 1]; };
+  const n = zeit / block | 0, t = Math.min(1, (zeit / block - n) * 6), a = art(n - 1), b = art(n); return a.map((w, i) => w + (b[i] - w) * t);
+}
+let wetter = [0, 0, 0];
+function stelleStimmung(neutral = false) {
+  const F = tageslicht ||= TAGESZEITEN.map(z => z.map((w, i) => typeof w === "string" ? i === 7 || i === 8 || i === 9 ? new THREE.Color(w) : linear(w) : Array.isArray(w) ? new THREE.Vector3(...w) : w));
+  const t = neutral || spiel.lehrgang !== null ? .45 : (spiel.zeit / TAG_LANG + .08) % 1; let i = F.length - 1; while (F[i][0] > t) i--; const a = F[i], b = F[(i + 1) % F.length], ende = i + 1 < F.length ? b[0] : 1; let k = (t - a[0]) / (ende - a[0]); k = k * k * (3 - 2 * k);
+  wetter = neutral || spiel.lehrgang !== null ? [0, 0, 0] : wetterBei(spiel.zeit); const [wolkig, , dunstig] = wetter, zahl = n => a[n] + (b[n] - a[n]) * k, { sonne, himmelslicht: h, szene, himmel, wasser, stoffe } = welt3d, grau = stelleStimmung.grau ||= new THREE.Color("#a9b0b8"), hell = Math.min(1, zahl(2) / 1.9);
+  sonne.color.copy(a[1]).lerp(b[1], k); sonne.intensity = zahl(2) * (1 - wolkig * .42 - dunstig * .15); welt3d.sonnenrichtung.copy(a[3]).lerp(b[3], k).normalize();
+  h.color.copy(a[4]).lerp(b[4], k); h.groundColor.copy(a[5]).lerp(b[5], k); h.intensity = zahl(6) * (1 + wolkig * .1);
+  const triste = Math.min(1, wolkig * .55 + dunstig * .3), misch = (ziel, n) => ziel.copy(a[n]).lerp(b[n], k).lerp(_grau.copy(grau).multiplyScalar(.35 + .65 * hell), triste);
+  misch(szene.fog.color, 7); if (szene.background?.isColor) szene.background.copy(szene.fog.color); const u = himmel.material.uniforms; misch(u.dunst.value, 7); misch(u.oben.value, 8); misch(u.unten.value, 9);
+  if (wasser) { wasser.uniforms.dunst.value.copy(u.dunst.value); wasser.uniforms.himmelF.value.copy(u.oben.value).lerp(u.unten.value, .45); wasser.uniforms.licht.value = .42 + .58 * hell; }
+  luft.wolken.value = STIMMUNG.wolkenschatten * (1 - wolkig * .6); stoffe.licht.emissiveIntensity = zahl(10); welt3d.klar = 1 - dunstig * .55 - wetter[1] * .2;
+}
+// Regen oder Schnee: feste Zahl von Tropfen, die um die Bildmitte herum fallen
+function stelleNiederschlag() {
+  if (!welt3d.regen) {
+    const n = 900, ort = new Float32Array(n * 6), ende = new Float32Array(n * 2), w = wuerfel(9); for (let i = 0; i < n; i++) { const p = [w(), w(), w()]; ort.set([...p, ...p], i * 6); ende[i * 2 + 1] = 1; }
+    const uniforms = { uhr: luft.uhr, mitte: { value: new THREE.Vector3() }, mass: { value: 600 }, kraft: { value: 0 } }, kopf = "uniform float uhr;uniform vec3 mitte;uniform float mass;", rest = "vec3 q=vec3(mod(position.x*mass+wx-mitte.x,mass)-mass*.5+mitte.x,mod(position.y*hoch-fall,hoch)+mitte.y-20.,mod(position.z*mass+wz-mitte.z,mass)-mass*.5+mitte.z);";
+    const baue = (Art, o, g) => { const m = new Art(g, new THREE.ShaderMaterial({ uniforms, transparent: true, depthWrite: false, ...o })); m.frustumCulled = false; m.renderOrder = 8; m.visible = false; welt3d.szene.add(m); return m; };
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(ort, 3)); g.setAttribute("ende", new THREE.BufferAttribute(ende, 1)); const g2 = new THREE.BufferGeometry(); g2.setAttribute("position", new THREE.BufferAttribute(ort.filter((_, i) => i % 6 < 3), 3));
+    welt3d.regen = baue(THREE.LineSegments, { vertexShader: kopf + "attribute float ende;varying float vE;void main(){float hoch=mass*.62,fall=uhr*mass*.95,wx=uhr*mass*.12,wz=0.;" + rest + "q.y+=ende*mass*.028;q.x-=ende*mass*.0035;vE=ende;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}", fragmentShader: "uniform float kraft;varying float vE;void main(){gl_FragColor=vec4(.80,.87,.95,(.10+.26*vE)*kraft);}" }, g);
+    welt3d.flocken = baue(THREE.Points, { vertexShader: kopf + "void main(){float hoch=mass*.62,fall=uhr*mass*.10,wx=sin(uhr*.7+position.y*20.)*mass*.03+uhr*mass*.03,wz=cos(uhr*.6+position.x*20.)*mass*.03;" + rest + "gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);gl_PointSize=2.5+position.x*position.z*5.;}", fragmentShader: "uniform float kraft;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.96,.98,1.,smoothstep(.5,.15,d)*.85*kraft);}" }, g2);
+  }
+  const an = wetter[1] > .02 && welt3d.qualitaet > .5, winter = spiel.land === "winter", u = welt3d.regen.material.uniforms; welt3d.regen.visible = an && !winter; welt3d.flocken.visible = an && winter; if (!an) return;
+  u.kraft.value = wetter[1]; u.mass.value = Math.min(1500, sicht.weite * 1.7); u.mitte.value.set(sicht.x, hoehe(sicht.x, sicht.y), sicht.y);
+}
+let _grau;
 
 // --- Bodenkarte: Wo ist Erde, Waldboden oder Sand? Wege entstehen dort, wo viel gelaufen wird. ---
 const FEIN = 512;
@@ -3042,7 +3094,8 @@ float f1=texture2D(rauschen,vec2(vOrt.x+vOrt.z,vOrt.y*2.2)/310.).r;vec3 fe=mix(v
 float ze=(r3-.5)*.42+(r2-.5)*.34+(r4-.5)*.16;
 gr=mix(gr,wa,smoothstep(.30,.95,bk.g+ze*.9)*.8);
 gr=mix(gr,sa,smoothstep(.30,.62,bk.b+ze*.7));
-gr=mix(gr,er,smoothstep(.36,.60,bk.r+ze));
+if(schnee>.5)gr=mix(gr,vec3(.72,.80,.92)*(.82+.26*r3),smoothstep(.10,.42,.40+(r2-.5)*.5+(r3-.5)*.5-bk.r*.35)*.97);
+gr=mix(gr,er,smoothstep(.36,.60,bk.r+ze-schnee*.07));
 gr=mix(gr,fe,smoothstep(.90,.80,vHang+ze*.06));
 diffuseColor.rgb*=gr;`);
 };
@@ -3058,6 +3111,7 @@ function saeeGras() {
     const orte = [];
     for (let i = 0; i < 1150; i++) {
       const x = (a + w()) * RASENFELD, y = (b + w()) * RASENFELD, f = flecken(x, y), g = w(), dreh = w() * 6.28, ton = w();
+      if (spiel.land === "winter" && ton > .2) continue;
       if (g > .25 + f * .95 || x > BREITE || y > HOEHE || imWasser({ x, y }, 7)) continue;
       orte.push([x, y, dreh, .5 + f * .55 + ton * .3, ton, f]);
     }
@@ -3081,20 +3135,20 @@ function baueWasser() {
   welt3d.spiegelKamera = new THREE.PerspectiveCamera();
   const farbe = n => ({ value: new THREE.Color(n) });
   return new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -40,
-    uniforms: { ...luft, wellen: { value: t }, spiegel: { value: welt3d.spiegel.texture }, spiegelMatrix: { value: new THREE.Matrix4() }, spiegelAn: { value: 0 }, sonne: { value: welt3d.sonnenrichtung }, flach: farbe("#6fae9c"), tief: farbe("#123f50"), himmelF: farbe("#a9c6dc"), dunst: farbe(STIMMUNG.dunst), nebel: { value: new THREE.Vector2(1500, 5000) }, glanz: { value: 1 } },
+    uniforms: { ...luft, wellen: { value: t }, spiegel: { value: welt3d.spiegel.texture }, spiegelMatrix: { value: new THREE.Matrix4() }, spiegelAn: { value: 0 }, sonne: { value: welt3d.sonnenrichtung }, flach: farbe("#6fae9c"), tief: farbe("#123f50"), himmelF: farbe("#a9c6dc"), dunst: farbe(STIMMUNG.dunst), nebel: { value: new THREE.Vector2(1500, 5000) }, glanz: { value: 1 }, licht: { value: 1 } },
     vertexShader: "attribute float mitte;uniform mat4 spiegelMatrix;varying float vM;varying vec3 vOrt;varying vec4 vSp;varying float vTiefe;void main(){vM=mitte;vec4 o=modelMatrix*vec4(position,1.);vOrt=o.xyz;vSp=spiegelMatrix*o;vec4 v=viewMatrix*o;vTiefe=-v.z;gl_Position=projectionMatrix*v;}",
-    fragmentShader: `uniform float uhr;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D wellen;uniform sampler2D spiegel;uniform float spiegelAn;uniform vec3 sonne;uniform vec3 flach;uniform vec3 tief;uniform vec3 himmelF;uniform vec3 dunst;uniform vec2 nebel;uniform float glanz;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;
+    fragmentShader: `uniform float uhr;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D wellen;uniform sampler2D spiegel;uniform float spiegelAn;uniform vec3 sonne;uniform vec3 flach;uniform vec3 tief;uniform vec3 himmelF;uniform vec3 dunst;uniform vec2 nebel;uniform float glanz;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform float licht;
 varying float vM;varying vec3 vOrt;varying vec4 vSp;varying float vTiefe;
 void main(){
 vec2 a=texture2D(wellen,vOrt.xz/120.+vec2(uhr*.011,uhr*.007)).rg*2.-1.,b=texture2D(wellen,vOrt.zx/53.+vec2(-uhr*.013,uhr*.017)).rg*2.-1.;vec2 n=(a+b)*.5;
 float r=texture2D(rauschen,vOrt.xz/60.+uhr*.004).r,r2=texture2D(rauschen,vOrt.zx/19.-uhr*.011).r;
 vec3 N=normalize(vec3(n.x*.42,1.,n.y*.42)),V=normalize(cameraPosition-vOrt);
-float t=smoothstep(.02,.62,vM+(r-.5)*.12);vec3 f=mix(flach,tief,t);f+=(r2-.5)*.07*(1.-t);
+float t=smoothstep(.02,.62,vM+(r-.5)*.12);vec3 f=mix(flach,tief,t)*licht;f+=(r2-.5)*.07*(1.-t);
 vec3 sp=mix(himmelF,texture2D(spiegel,clamp(vSp.xy/vSp.w+n*.035,.002,.998)).rgb,spiegelAn);
 float fr=.2+.8*pow(1.-max(dot(N,V),0.),3.);f=mix(f,sp,min(fr,.82));
 f+=vec3(1.,.83,.55)*pow(max(dot(N,normalize(V+sonne)),0.),260.)*1.5*glanz;
 float w=sin(vM*95.+uhr*1.1+r*9.);float s=smoothstep(.13,.0,vM)*smoothstep(.45,.95,w*.5+.5)*smoothstep(.3,.6,r2)*.7+smoothstep(.022+.018*r,.004,vM)*.75;
-f=mix(f,vec3(.97,.96,.90),clamp(s,0.,.85));
+f=mix(f,vec3(.97,.96,.90)*licht,clamp(s,0.,.85));
 float wk1=texture2D(rauschen,vOrt.xz/2900.+vec2(uhr*.0042,uhr*.0019)).r;f*=mix(vec3(1.),mix(vec3(.62,.70,.88),vec3(1.04,1.02,.98),smoothstep(.36,.60,wk1)),wolken);
 f=mix(f,dunst,smoothstep(nebel.x,nebel.y,vTiefe));${SCHLEIER("f")}gl_FragColor=vec4(f,mix(.5,.97,smoothstep(0.,.3,vM)));}` });
 }
@@ -3231,6 +3285,20 @@ function findeSattel() {
 const SATTEL_Z = .02;
 const SCHAR = {};          // Name des Modells -> Liste seiner Teile, jedes Teil malt viele Kopien auf einmal
 const wind = { value: 0 };
+// Dezente Teile in der Dorffarbe, zusätzlich zu Fahnen und Tüchern
+const AKZENT = {
+  haus(b, z) {
+    if (z === 1) return b.kiste("tuch", 5, 6, .5, 9, 3, 15, { rx: -.35 });
+    if (z === 2) { for (const x of [-15, 15]) b.kiste("tuch", 2.1, 11, 2.1, x, 2, 10.9); b.kiste("tuch", 28, 1.5, .7, 0, 12.6, 11.2); return; }
+    if (z === 4) { for (const y of [11.2]) for (const v of [-1, 1]) { b.kiste("tuch", 36, 2, .8, 0, y, v * 13.4); b.kiste("tuch", .8, 2, 26, v * 17.9, y, 0); } b.kiste("tuch", 5, 8, .5, 14.4, 2, 12.4); return; }
+    for (const v of [-1, 1]) { b.kiste("tuch", 31, 1.9, .8, 0, 15, v * 11.5); b.kiste("tuch", .8, 1.9, 22, v * 15.5, 15, 0); } for (const x of [2.4, 10.6]) b.kiste("tuch", 2, 6, .7, x, 6.8, 11.8);
+  },
+  zentrum(b, z) { if (z === 1) return; if (z === 2) return b.kiste("tuch", 7, 11, .6, 9, 8, 19); for (const v of [-1, 1]) b.kiste("tuch", 60, 2.6, 1, -6, 24, v * 18.6); b.kiste("tuch", 1, 2.6, 36, -35.8, 24, 0); for (const x of [-22, 12]) b.kiste("tuch", 6, 13, .6, x, 9, 19); b.kiste("tuch", 25, 2, 1, 36, 16.4, 15.4); },
+  kaserne(b, z) { if (z < 3) return; b.kiste("tuch", 58, 2.6, 1, 0, 16, 17.7); b.kiste("tuch", 58, 2.6, 1, 0, 16, -17.7); for (const x of [-12, 7]) b.kiste("tuch", 5, 12, .6, x, 3, 18); },
+  stall(b) { b.kiste("tuch", 56, 2, 1, 0, 17, 9.2); }, schmiede(b) { b.kiste("tuch", 34, 2, .8, -4, 14, 6.6); }, werkstatt(b) { b.kiste("tuch", 58, 2.4, 1, 0, 20.6, 9.2); },
+  muehle(b, z) { if (z === 1) return; b.rolle("tuch", 13.6, 14, 1.8, 0, 17.5, 0, { ecken: 8 }); }, turm(b, z) { if (z === 1) return; b.rolle("tuch", 14.6, 14.6, 2.4, 0, 40, 0, { ecken: 12 }); },
+  lager(b, z) { if (z > 2) b.kiste("tuch", 40, 1.6, .8, 0, 21.4, 10.2); }, steinlager(b) { b.kiste("tuch", 38, 1.6, .8, 0, 20.4, 10.2); }, eisenlager(b) { b.kiste("tuch", 36, 1.8, .8, 0, 16.6, 11); },
+};
 function baueBuehne() {
   const maler = new THREE.WebGLRenderer({ canvas: $("welt"), antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: false });
   maler.outputEncoding = THREE.sRGBEncoding; maler.toneMapping = THREE.ACESFilmicToneMapping; maler.toneMappingExposure = .95;
@@ -3240,7 +3308,7 @@ function baueBuehne() {
   const himmel = new THREE.HemisphereLight(linear(STIMMUNG.himmelslicht), linear(STIMMUNG.bodenlicht), STIMMUNG.himmelskraft), sonne = new THREE.DirectionalLight(linear(STIMMUNG.sonne), STIMMUNG.sonnenkraft);
   sonne.castShadow = true; sonne.shadow.mapSize.set(2048, 2048); sonne.shadow.bias = -.0006; sonne.shadow.normalBias = 1.1;
   szene.add(himmel, sonne, sonne.target);
-  welt3d = { maler, szene, kamera, sonne, qualitaet: 1, dauer: 0, bilder: 0, boden: null, seen: null, wasser: null };
+  welt3d = { maler, szene, kamera, sonne, himmelslicht: himmel, qualitaet: 1, dauer: 0, bilder: 0, boden: null, seen: null, wasser: null };
 
   luft.rauschen.value = maleRauschen(); baueHimmel(); baueFilter();
   const tex = {}; for (const [n, f] of Object.entries(OBERFLAECHEN)) tex[n] = f();
@@ -3254,32 +3322,33 @@ function baueBuehne() {
     bunt: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 8, specular: 0x1a1712 })), tuch: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 4, specular: 0x0a0a0a, side: THREE.DoubleSide })), faerben: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: 0x16120e }),
     licht: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, emissive: linear("#a5641e"), shininess: 90, specular: 0x667788 })), eisen: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 75, specular: 0x9aa6b0 }),
     ring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
+    teamring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .75, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
     laub: pflanze(tex.laub, .010), nadel: pflanze(tex.nadel, .006, .35), gras: pflanze(tex.gras, .05, .3), weizen: pflanze(tex.weizen, .035, .3), schilf: pflanze(tex.schilf, .03, .3), bluete: pflanze(tex.bluete, .03, .3),
     rauch: new THREE.MeshBasicMaterial({ map: tex.rauch, transparent: true, opacity: .38, depthWrite: false }), flamme: new THREE.MeshBasicMaterial({ map: tex.flamme, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
     rasen: pflanze(tex.gras, .05, .3),
     wiese: new THREE.MeshLambertMaterial({ map: tex.wiese, color: linear("#dfe0c4"), vertexColors: true }),
   };
   const rasenRegel = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 bk=texture2D(bodenkarte,instanceMatrix[3].xz/kartenMass);transformed*=(1.-smoothstep(.26,.46,bk.r))*(1.-.45*bk.g)*(1.-smoothstep(.3,.6,bk.b)*.8)*(1.-smoothstep(rasenWeit*.75,rasenWeit,distance(auge,instanceMatrix[3].xyz)));"); };
-  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : n === "rasen" ? rasenRegel : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell"].includes(n) ? mitFuss : null);
+  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : n === "rasen" ? rasenRegel : n === "laub" || n === "nadel" ? mitReif : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell"].includes(n) ? mitFuss : null);
   welt3d.stoffe.schilf.color.setRGB(1.7, 1.7, 1.5); welt3d.stoffe.laub.color.setRGB(1.12, 1.1, 1.05); welt3d.stoffe.rasen.color.setRGB(1.8, 1.8, 1.55); welt3d.stoffe.bluete.color.setRGB(1.7, 1.7, 1.7);
   welt3d.grasform = kreuz(9, 7.4, 2);
   tex.wiese.repeat.set(1, 1); tex.wiese.anisotropy = 8;
   welt3d.tex = tex;
 
   // Welche Modelle wie oft gleichzeitig vorkommen dürfen
-  const farbig = new Set(["dach", "ziegel", "tuch", "faerben", "laub", "nadel", "bluete"]);
+  const farbig = new Set(["teamring", "dach", "ziegel", "tuch", "faerben", "laub", "nadel", "bluete"]);
   const lege = (name, teile, anzahl, schatten = true) => { SCHAR[name] = teile.map(([stoff, g]) => {
     const m = new THREE.InstancedMesh(g, welt3d.stoffe[stoff], anzahl); m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    m.castShadow = schatten; m.receiveShadow = !["ring", "rauch", "flamme"].includes(stoff);
+    m.castShadow = schatten; m.receiveShadow = !["ring", "teamring", "rauch", "flamme"].includes(stoff);
     if (farbig.has(stoff) || name === "krume") m.setColorAt(0, new THREE.Color(1, 1, 1));
     m.count = 0;
     const s = m.material.onBeforeCompile && ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "rinde", "bunt", "tuch", "licht"].includes(stoff) ? new THREE.InstancedBufferAttribute(new Float32Array(anzahl).fill(9999), 1) : null;
     if (s) { s.setUsage(THREE.DynamicDrawUsage); g.setAttribute("schnitt", s); }
     if (["laub", "nadel"].includes(stoff)) m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: m.material.map, alphaTest: .4 });
     if (["ring", "rauch", "flamme"].includes(stoff)) m.renderOrder = 5;
-    szene.add(m); return { m, s, voll: anzahl };
+    szene.add(m); return { m, s, voll: anzahl, dach: stoff === "dach" || stoff === "ziegel" };
   }); };
-  const baue = (name, anzahl, schatten, tausch, basis = name) => { const b = baukasten(); b.tausch = tausch; MODELLE[basis](b); lege(name, b.fertig(), anzahl, schatten); };
+  const baue = (name, anzahl, schatten, tausch, basis = name) => { const b = baukasten(); b.tausch = tausch; MODELLE[basis](b); const [grund, z] = name.split("_"); AKZENT[grund]?.(b, Number(z) || 3); lege(name, b.fertig(), anzahl, schatten); };
   // Gebäude: _1 und _2 für die frühen Zeitalter, ohne Zahl für das dritte, _4 für das vierte
   const stein = { stamm: "mauer" }, spaet = { stamm: "mauer", dach: "ziegel" }, stroh = { dach: "stroh" };
   for (const n of ["zentrum", "burg", "wunder", "muehle", "lager", "fluegel", "kaserne", "turm"]) baue(n, 24, true, n === "lager" || n === "wunder" ? undefined : stein);
@@ -3292,7 +3361,7 @@ function baueBuehne() {
   baue("speer", 200);
   baue("haus", 90, true, stein); baue("feld", 90); baue("bauplatz", 24);
   baue("stamm", 1000); baue("birkenstamm", 420); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); baue("fisch", 160, false);
-  baue("stange", 700); baue("brettchen", 300); baue("pfeil", 260); baue("vogel", 12, false); baue("schwinge", 24, false); baue("krume", 260, false); baue("ring", 140, false); baue("welle", 60, false);
+  baue("stange", 700); baue("brettchen", 300); baue("pfeil", 260); baue("vogel", 12, false); baue("schwinge", 24, false); baue("krume", 260, false); baue("ring", 140, false); baue("rand", 320, false); baue("welle", 60, false);
   baue("tuchbahn", 160);
   baueFiguren(szene);
   // Durchsichtige Vorschau beim Bauen: grün = passt, rot = kein Platz
@@ -3313,12 +3382,19 @@ function stelleGeist(name, k, lage) {
 }
 // Stellt eine Kopie eines Modells auf. farbe: Teamfarbe oder Tönung, schnitt: Bauhöhe
 const TEAM = { };
+// Dächer haben ihre eigene Farbe je Gebäude. Zu wem ein Haus gehört, zeigen Tücher, bemalte Balken, Fahnen und der Ring am Boden.
+const DACHFARBEN = {
+  haus: [["#a4653f", "#8a6047", "#b87b4c", "#7b675a"], ["#c65f3d", "#b24c34", "#d47a4c", "#a8583f"]], zentrum: [["#8a4a35"], ["#a83f30"]], burg: [["#5e6d7d"], ["#4f6379"]], kaserne: [["#6a5648"], ["#5f656d"]], turm: [["#66747f"], ["#566a7f"]],
+  muehle: [["#a9764a"], ["#b9643f"]], stall: [["#b49a63"], ["#b58a55"]], schmiede: [["#575b61"], ["#4d5157"]], markt: [["#b5573f"], ["#c2553b"]], werkstatt: [["#8d7a4d"], ["#7c7f58"]], lager: [["#a07c50"], ["#a56a45"]], steinlager: [["#8f8c82"], ["#86898a"]], eisenlager: [["#74584d"], ["#7a4e46"]],
+  wunder: [["#3f8f7b"], ["#3f8f7b"]], hafen: [["#5f8088"], ["#4f7a86"]], kloster: [["#7d5a86"], ["#6d5590"]], sonst: [["#8a6a48"], ["#8a6a48"]] };
+const _dach = new Map(); let dachTon = null;
+function dachVon(typ, alter, nr = 0) { const l = (DACHFARBEN[typ] || DACHFARBEN.sonst)[alter > 3 ? 1 : 0], f = l[nr % l.length]; if (!_dach.has(f)) _dach.set(f, linear(f)); return _dach.get(f); }
 function stelleAuf(name, lage, farbe, schnitt = 9999) {
   for (const t of SCHAR[name]) {
     const n = t.m.count;
     if (n >= t.voll) continue;
     t.m.setMatrixAt(n, lage);
-    if (t.m.instanceColor) t.m.setColorAt(n, farbe || TEAM.weiss);
+    if (t.m.instanceColor) t.m.setColorAt(n, t.dach ? dachTon || dachVon("sonst", 1) : farbe || TEAM.weiss);
     if (t.s) t.s.array[n] = schnitt;
     t.m.count = n + 1;
   }
@@ -3341,6 +3417,7 @@ function hoehe(x, y) {
 function hoeheVon(d) { return d.h3 !== undefined && d.hx === d.x && d.hy === d.y ? d.h3 : (d.hx = d.x, d.hy = d.y, d.h3 = hoehe(d.x, d.y)); }
 function baueBoden() {
   const { szene, stoffe } = welt3d;
+  const winter = spiel.land === "winter"; luft.schnee.value = winter ? 1 : 0; if (welt3d.wasser) { welt3d.wasser.uniforms.flach.value.set(winter ? "#b4cfd6" : "#6fae9c"); welt3d.wasser.uniforms.tief.value.set(winter ? "#2c5468" : "#123f50"); }
   for (const m of [welt3d.boden, ...(welt3d.gewaesser || [])]) if (m) { szene.remove(m); m.geometry.dispose(); }
   welt3d.gewaesser = []; welt3d.seen = spiel.seen;
   const G = BREITE + 1500, N = Math.round(G / 22), g = new THREE.PlaneGeometry(G, G, N, N); g.rotateX(-Math.PI / 2); g.translate(BREITE / 2, 0, HOEHE / 2);
@@ -3392,7 +3469,7 @@ function stelleKamera() {
   kamera.aspect = schirm.b / schirm.h;
   const c = Math.cos(neigung) * weit; kamera.position.set(sicht.x + Math.sin(sicht.dreh) * c, h + 8 + Math.sin(neigung) * weit, sicht.y + Math.cos(sicht.dreh) * c);
   kamera.position.y = Math.max(kamera.position.y, hoehe(kamera.position.x, kamera.position.z) + 25);
-  kamera.near = Math.max(4, weit * .12); kamera.far = weit * 4 + 3500; welt3d.szene.fog.near = weit * 1.5 + 300; welt3d.szene.fog.far = weit * 3.4 + 2300;
+  kamera.near = Math.max(4, weit * .12); kamera.far = weit * 4 + 3500; { const klar = welt3d.klar ?? 1; welt3d.szene.fog.near = (weit * 1.5 + 300) * klar * klar; welt3d.szene.fog.far = (weit * 3.4 + 2300) * klar; }
   kamera.lookAt(sicht.x, h + 8, sicht.y); kamera.updateProjectionMatrix(); kamera.updateMatrixWorld();
   sichtMatrix.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse);
   // Sonne wandert mit, damit die Schatten dort scharf sind, wo man hinschaut
@@ -3463,7 +3540,7 @@ function stange(ax, ah, ay, bx, bh, by, dick) { const d = new THREE.Vector3(bx -
 function stelleMauer(g, h, f, tuch) {
   const c = Math.cos(g.dreh || 0), s = -Math.sin(g.dreh || 0), l = g.typ === "tor" ? 14 : 7;
   if (g.bau >= BAUZEIT[g.typ]) { for (const d of [-l, l]) stange(g.x + c * d, h - 1, g.y + s * d, g.x + c * d, h + 9, g.y + s * d, .7); for (const y of [4, 7.5]) stange(g.x - c * l, h + y, g.y - s * l, g.x + c * l, h + y, g.y + s * l, .28); return; }
-  const hoch = hochVon(g), anteil = g.bau > 0 ? 1 - g.bau / BAUZEIT[g.typ] : 1; stelleAuf(modell(g.typ, g.seite), lage(g.x, h - 1, g.y, g.dreh || 0), alterVon(g.seite) < 3 ? tuch : f, g.bau > 0 ? 2 + (hoch + 6) * anteil : 9999);
+  const hoch = hochVon(g), anteil = g.bau > 0 ? 1 - g.bau / BAUZEIT[g.typ] : 1; stelleAuf(modell(g.typ, g.seite), lage(g.x, h - 1, g.y, g.dreh || 0), tuch, g.bau > 0 ? 2 + (hoch + 6) * anteil : 9999);
   if (g.typ === "tor" && !g.bau) for (const d of [-12, 12]) stelleFahne(g.x + c * d, h + (alterVon(g.seite) < 3 ? 17 : 30), g.y + s * d, tuch, .6);
   if (g.leben < vollesLeben(g) * .4 && !g.bau) stelleRauch(g.x, h + 8, g.y);
 }
@@ -3475,7 +3552,8 @@ function stelleGebaeude(g) {
     lage(g.x, h, g.y, 0, GROESSE[g.typ] / 20); stelleAuf("bauplatz", _m, tuch); return;
   }
   const anteil = g.bau > 0 ? 1 - g.bau / BAUZEIT[g.typ] : 1, schnitt = g.bau > 0 ? 2 + (hochVon(g) + 6) * anteil : 9999;
-  lage(g.x, h, g.y); stelleAuf(modell(g.typ, g.seite), _m, alterVon(g.seite) < 3 ? tuch : f, schnitt);
+  if (g.id) stelleAuf("rand", lage(g.x, h + 1.1, g.y, 0, GROESSE[g.typ] * 1.22 + 4), tuch);
+  dachTon = dachVon(g.typ, alterVon(g.seite), g.id); lage(g.x, h, g.y, g.typ === "haus" ? ((g.id * 37 % 11) - 5) * .022 : 0); stelleAuf(modell(g.typ, g.seite), _m, tuch, schnitt); dachTon = null;
   if (g.typ === "feld") { for (let r = 0; r < 7; r++) for (let i = 0; i < 6; i++) if (r * 6 + i < 42 * anteil) stelleAuf("weizenreihe", lage(g.x - 17 + i * 6.8, h + 1.6, g.y - 15 + r * 5, (r * 7 + i * 3) % 5, .95 + (r * i % 4) * .06)); }
   if (g.bau > 0) {   // Gerüst aus Stangen und Brettern
     if (g.typ === "feld") return;
@@ -3487,6 +3565,7 @@ function stelleGebaeude(g) {
   }
   const alt = alterVon(g.seite);
   if (g.typ === "muehle" && alt > 1) { _m.compose(_p.set(g.x, h + 33, g.y + 17.5), _q.setFromEuler(_e.set(0, 0, uhrzeit * .8)), _s.set(1, 1, 1)); stelleAuf("fluegel", _m); }
+  if (g.typ === "haus" && alt > 1 && g.id % 3 === 0) stelleFahne(g.x + (alt === 4 ? 20 : 17), h + (alt === 2 ? 24 : alt === 4 ? 40 : 29), g.y, tuch, .5);
   if (g.typ === "haus") { if (alt === 1) { stelleFeuer(g.x + 14, h + 2, g.y + 19, .45); stelleRauch(g.x, h + 37, g.y - 2); } else if (alt === 4) stelleRauch(g.x + 11, h + 55, g.y - 5); else stelleRauch(g.x + 9, h + (alt === 2 ? 31 : 41), g.y - 4); }
   if (g.typ === "zentrum") { if (alt === 1) { stelleFeuer(g.x + 24, h + 3, g.y + 34, .6); stelleRauch(g.x - 4, h + 52, g.y - 4); stelleFahne(g.x - 32, h + 27, g.y + 34, tuch, 1); } else { stelleRauch(g.x + 10, h + (alt === 2 ? 50 : 68), g.y - (alt === 2 ? 4 : 9)); stelleFahne(g.x - (alt === 2 ? 6 : alt === 4 ? 45 : 20), h + (alt === 2 ? 46 : alt === 4 ? 95 : 76), g.y - (alt === 4 ? 6 : 0), tuch, .9); } }
   if (g.typ === "kaserne") stelleFahne(g.x + (alt < 3 ? (alt === 1 ? 31 : 36) : 30), h + (alt < 3 ? (alt === 1 ? 6 : 12) : 38), g.y + (alt < 3 ? 26 : 0), tuch, 1);
@@ -3684,7 +3763,7 @@ function stelleSeeRand() {
 function zeichneWelt() {
   schaueUm(); maleNebel(Math.min(.1, bildDauer)); const haeuser = bekannteHaeuser();
   if (welt3d.seen !== spiel.seen) baueBoden();
-  stelleKamera(); leereSzene(); wind.value = uhrzeit;
+  _grau ||= new THREE.Color(); stelleStimmung(); stelleKamera(); stelleNiederschlag(); leereSzene(); wind.value = uhrzeit;
   luft.uhr.value = uhrzeit; nutzeBoden(Math.min(.1, bildDauer), false, haeuser); zeigeGras();
   spiel.quellen.forEach((q, i) => { if (!q.feld && (q = bekannteQuelle(q, i))) stelleQuelle(q, i); });
   for (const r of RANDWALD) { if (!warSchonDa(r)) continue; const h = hoeheVon(r); if (imBild(r.x, r.y, h + 20, 60)) stelleBaum(r.x, r.y, h - 1, r.nr, 1.15); }
@@ -3761,10 +3840,10 @@ let fotoZiel = null;
 function fotografiere(typ, alter) {
   const { maler, szene, kamera, sonne } = welt3d, b = 300, h = 240, blatt = document.createElement("canvas"); blatt.width = b; blatt.height = h;
   fotoZiel ||= new THREE.WebGLRenderTarget(b, h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false }); fotoZiel.texture.encoding = THREE.sRGBEncoding;
-  const merke = { ...schirm }, weite = sicht.weite, grund = szene.background, an = luft.sichtAn.value, wolken = luft.wolken.value, o = ORT[DU], ich = spiel.seiten[DU], echt = ich.zeitalter, hell = [sonne.intensity], weg = [welt3d.himmel, welt3d.boden, ...welt3d.gewaesser, ...welt3d.rasen], vorher = weg.map(m => m.visible), ausZustand = maler.getClearAlpha();
+  for (const m of [welt3d.regen, welt3d.flocken]) if (m) m.visible = false; const merke = { ...schirm }, weite = sicht.weite, grund = szene.background, an = luft.sichtAn.value, wolken = luft.wolken.value, o = ORT[DU], ich = spiel.seiten[DU], echt = ich.zeitalter, hell = [sonne.intensity], weg = [welt3d.himmel, welt3d.boden, ...welt3d.gewaesser, ...welt3d.rasen], vorher = weg.map(m => m.visible), ausZustand = maler.getClearAlpha();
   const mensch = !!EINHEIT[typ], gross = mensch ? { reiter: 52, ramme: 62, kanone: 60 }[typ] || 32 : istWall({ typ }) ? 62 : Math.max(GROESSE[typ] * 2.9, 0), hoch = mensch ? gross * .36 : null;
   try {
-    ich.zeitalter = alter; schirm.b = b; schirm.h = h; sicht.weite = 200; szene.background = null; luft.sichtAn.value = 0; luft.wolken.value = 0; weg.forEach(m => { m.visible = false; }); szene.fog.near = 1e6; szene.fog.far = 2e6; leereSzene();
+    _grau ||= new THREE.Color(); stelleStimmung(true); ich.zeitalter = alter; schirm.b = b; schirm.h = h; sicht.weite = 200; szene.background = null; luft.sichtAn.value = 0; luft.wolken.value = 0; weg.forEach(m => { m.visible = false; }); szene.fog.near = 1e6; szene.fog.far = 2e6; leereSzene();
     const oben = mensch ? hoch : istWall({ typ }) ? 14 : hochVon({ typ, seite: DU }) * .47, weit = Math.max(gross, mensch ? 0 : hochVon({ typ, seite: DU }) * 1.3), d = weit / 2 / Math.tan(kamera.fov * Math.PI / 360) * 1.02;
     kamera.aspect = b / h; kamera.near = 10; kamera.far = 4000; kamera.position.set(o.x + d * .3, oben + d * .42, o.y + d * .9); kamera.lookAt(o.x, oben, o.y); kamera.updateProjectionMatrix(); kamera.updateMatrixWorld(); sichtMatrix.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse);
     const s = sonne.shadow.camera, r = weit; sonne.target.position.set(o.x, 0, o.y); sonne.position.set(o.x - 640, 980, o.y + 620); s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 100; s.far = 2600; s.updateProjectionMatrix(); sonne.target.updateMatrixWorld();

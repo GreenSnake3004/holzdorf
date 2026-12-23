@@ -1,6 +1,6 @@
 # Holzdorf
 
-Eigenes Aufbau- und Strategiespiel im Browser. Es besteht aus drei Dateien, die nebeneinander liegen müssen: `index.html` (das Spiel), `figuren.js` (Körper, Kleidung und Bewegungen der Menschen) und `tiere.js` (Pferd, Hirsch, Reh, Wolf).
+Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake3004.github.io/holzdorf/ (GitHub Pages, Zweig `main`; jeder Push auf `main` ist kurz danach für alle sichtbar). Es besteht aus vier Dateien, die nebeneinander liegen müssen: `index.html` (das Spiel), `figuren.js` (Körper, Kleidung und Bewegungen der Menschen), `tiere.js` (Pferd, Hirsch, Reh, Wolf) und `peerjs.min.js` (Verbindung zwischen Geräten, MIT-Lizenz, siehe `LIZENZEN.md`).
 
 ## Zusammenarbeit
 - Der Besitzer programmiert nicht selbst. Er beschreibt, was er will, Claude setzt es um.
@@ -22,6 +22,16 @@ Eigenes Aufbau- und Strategiespiel im Browser. Es besteht aus drei Dateien, die 
 - Modelle für die ersten zwei Zeitalter heißen `haus_1`, `haus_2` usw., ohne Zahl gelten sie ab dem dritten, `_4` gilt für das vierte. `tausch` am Baukasten ersetzt Materialien, zum Beispiel Holz durch Stein.
 - Spielregeln und Zeichnen sind getrennt: `schritt(sekunden)` rechnet ohne Bild. So lassen sich ganze Runden schnell simulieren.
 
+## Mit Freunden spielen (Abschnitt 7b und 11)
+- 2 bis 5 Menschen, freie Plätze füllt der Computer. Jeder gegen jeden oder alle Menschen zusammen gegen den Computer (`team`).
+- Jedes Gerät rechnet die ganze Runde mit. Der Gastgeber zählt die Takte (0,05 s) und verteilt nur die Befehle. Alle 2 Sekunden wird eine Prüfsumme verglichen, bei Abweichung kommt der ganze Stand neu.
+- Deshalb in den Regeln (Abschnitt 2 bis 7) nie `Math.random`, `Math.sin`, `Math.hypot` usw. benutzen, sondern `losen`, `sin`, `cos`, `atan2`, `asin`, `hypot`. Regeln dürfen nicht davon abhängen, wer `DU` ist.
+- Die Bedienung ändert nie direkt etwas am Spiel, sondern ruft `befehl("name", …)`. Neue Knöpfe brauchen einen Eintrag in `BEFEHLE`, der alles prüft, denn er kann von einem fremden Gerät kommen.
+- Freund und Feind unterscheidet nur `gegner(a, b)`. `mensch` sagt, ob ein Mensch oder der Computer ein Dorf führt.
+- Fehlt jemand, wartet die Runde 60 Sekunden, dann übernimmt der Computer. Wer später zurückkommt, bekommt sein Dorf wieder.
+- `FASSUNG` erhöhen, sobald sich Regeln oder Nachrichten ändern, damit alte und neue Seiten nicht zusammen spielen.
+- Zum Testen auf dem eigenen Rechner: `?vermittler=127.0.0.1:PORT` mit einem lokalen PeerJS-Server.
+
 ## Regeln, die gelten sollen
 - Ziel: Weltwunder (2000 Holz, 2000 Nahrung, 800 Stein, 400 Eisen, ab dem 4. Zeitalter) bauen und 3 Minuten halten, oder alle feindlichen Dorfzentren zerstören.
 - Vier Zeitalter: Steinzeit, Frühes Mittelalter, Hochmittelalter, Spätmittelalter. Aufstieg am Dorfzentrum gegen Bezahlung und Wartezeit (`AUFSTIEG`). Gebäude sehen danach sofort und kostenlos neu aus.
@@ -30,7 +40,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Es besteht aus drei Dateien, die 
 - Einheiten stehen in `EINHEIT`, Stärken und Schwächen in `VORTEIL`: Lanzen schlagen Reiter, Reiter schlagen Schützen, Schützen schlagen Nahkämpfer, Nahkämpfer schlagen Lanzen. Rammbock und Kanone sind für Gebäude.
 - Dorfbewohner greifen mit 50 % eines Nahkämpfers an und jagen mit 50 % eines Bogenschützen. Sie kämpfen nur auf Befehl, sonst fliehen sie.
 - Gebäude ab dem 2.: Steinlager, Stall, Schmiede (alle Waffen und Rüstungen), Mauer und Tor. Ab dem 3.: Eisenlager, Markt, Werkstatt, Burg.
-- Mauern: Anfang und Ende antippen oder ziehen. Lange Mauern bekommen von selbst ein Tor. Ab dem 3. Zeitalter sind sie aus Stein.
+- Mauern: Anfang und Ende antippen, gelbe Griffe verschieben, erst „Mauer bauen“ baut. Ein Finger schiebt dabei immer die Karte. Lange Mauern bekommen von selbst ein Tor. Ab dem 3. Zeitalter sind sie aus Stein.
 - Karte: Rehe und Hirsche zum Jagen, Wolfsrudel, alte Steinkreise (geben laufend Rohstoffe, wenn nur eigene Kämpfer darin stehen).
 - Verbesserungen (`VERBESSERUNG`) haben Stufen je Zeitalter. Kämpfer bekommen damit alle auf einmal neue Ausrüstung.
 - Ein Dorf ohne Kaserne und ohne Kämpfer ergibt sich, wenn 4 Kämpfer aus dem 2. Zeitalter oder später 20 Sekunden davorstehen (`AUFGEBEN`).
@@ -49,4 +59,4 @@ Eigenes Aufbau- und Strategiespiel im Browser. Es besteht aus drei Dateien, die 
 - Vor dem Abschluss: Spiel starten, Fehlermeldungen prüfen, Tutorial einmal durchspielen.
 
 ## Später geplant
-- Boote, Nebel über der Karte, Mehrspieler.
+- Boote, Nebel über der Karte.

@@ -122,6 +122,24 @@ i.nahrung{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
 #tutorial{background:#6d5140;color:#fff3dc;box-shadow:0 4px 0 #24150c}
 #mehr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #mehr button{background:#6d5140;color:#fff3dc;box-shadow:0 4px 0 #24150c}
+.leise,#raumFort{background:#6d5140;color:#fff3dc;box-shadow:0 4px 0 #24150c}#raumFort{background:#fff3dc;color:#2a180d;box-shadow:0 4px 0 #b39b78}
+#mitFreunden{background:#fff3dc;box-shadow:0 4px 0 #b39b78}
+#seiteFreunde p,#seiteRaum p{margin:0;font-size:16px;line-height:1.25;color:#e3d2bd;text-align:center}
+#freundeForm,#raumEinstellung,#nurImNetz{display:grid;gap:14px}
+#seiteFreunde label{display:grid;gap:5px;font-size:17px;color:#f3c15c}
+#seiteFreunde input{width:100%;min-height:50px;border:2px solid #6d5140;border-radius:8px;background:#24150c;color:#fff3dc;font:700 20px Grenze,Georgia,serif;padding:4px 12px}
+#seiteFreunde input:focus{outline:none;border-color:#f3c15c}
+#raumCode{text-transform:uppercase;letter-spacing:4px}
+.reihe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.reihe button{padding:4px 18px}
+#seiteFreunde #freundeFehler,#seiteRaum #raumStatus{background:#7d2f22;color:#fff3dc;border-radius:8px;padding:9px 12px}
+#nurImNetz a{color:#f3c15c;font-size:18px;text-align:center;overflow-wrap:anywhere}
+#raumCodeGross{color:#f3c15c;letter-spacing:4px;font-size:32px;user-select:all}
+#raumLeute{display:grid;gap:5px}#raumLeute div{display:flex;align-items:center;gap:10px;background:#24150c;border-radius:8px;padding:9px 12px;font-size:18px}#raumLeute i{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid #fff3dc80}#raumLeute span{overflow:hidden;text-overflow:ellipsis}#raumLeute em{margin-left:auto;font-style:normal;font-size:15px;color:#e3d2bd;white-space:nowrap}
+.zwei,.fuenf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fuenf{grid-template-columns:repeat(5,minmax(0,1fr))}
+#wahl .gruppe button:disabled{opacity:.45;box-shadow:none}
+#raumStart{font-size:21px;min-height:60px}
+#netzBand{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 32px);background:#24150cee;border:2px solid #f3c15c;border-radius:10px;padding:12px 18px;font-size:19px;text-align:center;pointer-events:none}
+#mauerLeiste{display:grid;grid-template-columns:1fr 1fr 1.5fr 46px;gap:6px}#mauerWeg,#mauerZurueck{background:#6d5140;color:#fff3dc;box-shadow:none}#mauerLeiste button:disabled{opacity:.6}
 .schub button{padding:4px 3px;hyphens:manual}
 [hidden]{display:none!important}
 h2{font-size:26px;line-height:1.1;margin:0;text-align:center}
@@ -166,6 +184,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="schub" id="schubLeute" hidden><button id="bewohner"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="soldat"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="bogen"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="lanze"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="reiter_"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="ramme"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="buechse"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="kanone"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button></div>
   <div class="schub" id="schubBauen" hidden><button id="haus"><span data-t="haus"></span><small></small></button><button id="lager"><span data-t="lager"></span><small></small></button><button id="muehle"><span data-t="muehle"></span><small></small></button><button id="feld"><span data-t="feld"></span><small></small></button><button id="kaserne"><span data-t="kaserne"></span><small></small></button><button id="turm"><span data-t="turm"></span><small></small></button><button id="steinlager"><span data-t="steinlager"></span><small></small></button><button id="mauer"><span data-t="mauer"></span><small></small></button><button id="stall"><span data-t="stall"></span><small></small></button><button id="schmiede"><span data-t="schmiede"></span><small></small></button><button id="eisenlager"><span data-t="eisenlager"></span><small></small></button><button id="markt_"><span data-t="markt"></span><small></small></button><button id="werkstatt"><span data-t="werkstatt"></span><small></small></button><button id="burg"><span data-t="burg"></span><small></small></button><button id="wunder"><span data-t="wunder"></span><small></small></button></div>
   <div class="schub" id="schubHaus" hidden><p id="hausName"></p><button id="aufstieg"><span></span><small></small></button><div id="schlange"></div><div id="bilden"></div><button id="v_soldat"><span data-t="v_soldat"></span><small></small></button><button id="v_bogen"><span data-t="v_bogen"></span><small></small></button><button id="v_reiter"><span data-t="v_reiter"></span><small></small></button><button id="v_belagerung"><span data-t="v_belagerung"></span><small></small></button><button id="v_nahrung"><span data-t="v_nahrung"></span><small></small></button><button id="v_holz"><span data-t="v_holz"></span><small></small></button><button id="v_stein"><span data-t="v_stein"></span><small></small></button><button id="v_eisen"><span data-t="v_eisen"></span><small></small></button><button id="v_fleiss"><span data-t="v_fleiss"></span><small></small></button><div id="markt" hidden></div><button id="neueArbeit"></button><button id="hinein" data-t="hineinKnopf"></button><button id="reparieren" data-t="reparierenKnopf"></button><button id="heraus" data-t="herausKnopf"></button><button id="zumTor"><span data-t="zumTor"></span><small></small></button><button id="abreissen"></button></div>
+  <div id="mauerLeiste" hidden><button id="mauerWeg" data-t="abbrechen"></button><button id="mauerZurueck" data-t="mauerZurueck"></button><button id="mauerBauen"><span data-t="mauerBauen"></span><small></small></button></div>
   <div id="reiter"><button id="reiterBauen" data-t="schubBauen" aria-expanded="false">Bauen</button><button id="reiterLeute" data-t="schubLeute" aria-expanded="false">Ausbilden</button><button id="rahmen" data-t="rahmen">Rahmen</button></div>
 </div>
 <button id="menueWeg" aria-label="Menü ein- oder ausblenden" aria-pressed="false"><span></span></button>
@@ -191,14 +210,43 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div class="gruppe"><h3 id="lGegner" data-t="frageGegner"></h3><div class="vier" role="group" aria-labelledby="lGegner"><button id="gegner1">1</button><button id="gegner2">2</button><button id="gegner3">3</button><button id="gegner4">4</button></div></div>
     <div class="gruppe"><h3 id="lKarte" data-t="frageKarte"></h3><div class="vier" role="group" aria-labelledby="lKarte"><button id="karte_klein"><span></span><small></small></button><button id="karte_mittel"><span></span><small></small></button><button id="karte_gross"><span></span><small></small></button><button id="karte_riesig"><span></span><small></small></button></div><p id="karteText"></p></div>
     <button id="starten" data-t="starten">Spiel starten</button>
+    <button id="mitFreunden"><span data-t="mitFreunden"></span><small data-t="mitFreundenInfo"></small></button>
     <button id="tutorial"><span data-t="tutorial"></span><small data-t="tutorialInfo"></small></button>
     <div id="mehr"><button id="zurAnleitung" data-t="anleitung">Anleitung</button><button id="zurSprache" data-t="sprache">Sprache</button><button id="ton">Ton: an</button><button id="musik">Musik: an</button></div>
   </section>
+  <section id="seiteFreunde" hidden>
+    <h2 data-t="titelFreunde"></h2>
+    <p id="freundeFehler" role="alert" hidden></p>
+    <div id="freundeForm"><button id="raumFort" data-t="raumFort" hidden></button><p data-t="freundeText"></p>
+      <label><span data-t="deinName"></span><input id="meinName" maxlength="14" autocomplete="off" enterkeyhint="done"></label>
+      <button id="raumNeu" data-t="raumNeu"></button>
+      <label><span data-t="oderCode"></span><span class="reihe"><input id="raumCode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button id="raumRein" data-t="raumRein"></button></span></label></div>
+    <div id="nurImNetz" hidden><p id="nurImNetzText"></p><a id="nurImNetzLink" target="_blank" rel="noopener"></a></div>
+    <button id="freundeZurueck" class="leise" data-t="zurueck"></button>
+  </section>
+  <section id="seiteRaum" hidden>
+    <h2><span data-t="raumTitel"></span> <b id="raumCodeGross"></b></h2>
+    <p id="raumStatus" role="status" hidden></p>
+    <button id="raumTeilen" data-t="raumTeilen"></button>
+    <div id="raumLeute"></div>
+    <p id="raumWarten" hidden></p>
+    <div id="raumEinstellung">
+      <div class="gruppe"><h3 data-t="frageModus"></h3><div class="zwei" id="raumModus"></div></div>
+      <div class="gruppe"><h3 data-t="frageRechner"></h3><div class="fuenf" id="raumRechner"></div></div>
+      <div class="gruppe" id="raumStufeGruppe"><h3 data-t="frageStufe"></h3><div class="drei" id="raumStufe"></div></div>
+      <div class="gruppe"><h3 data-t="frageKarte"></h3><div class="vier" id="raumKarte"></div></div>
+    </div>
+    <button id="raumStart"></button>
+    <button id="raumWeiter" data-t="weiter" hidden></button>
+    <button id="raumVerlassen" class="leise"></button>
+  </section>
 </div>
+<div id="netzBand" role="status" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="figuren.js"></script>
 <script src="tiere.js"></script>
+<script src="peerjs.min.js"></script>
 <script>
 {
 // ===== 1. EINSTELLUNGEN: Hier kannst du gefahrlos Zahlen ändern =====
@@ -326,7 +374,13 @@ const TEXTE = {
     inSchlange: (n, max) => `In Ausbildung: ${n}/${max}. Antippen bricht ab.`, wartetPlatz: "Es fehlt Platz: Bau ein Haus, dann kommen die neuen Leute heraus.", volleSchlange: "voll", leuteVoll: "100 Leute", brauchtBau: name => `braucht ${name}`,
     neueArbeit: was => `Neue Bewohner: ${was}`, neuWarten: "warten", zumTor: "Zum Tor umbauen", abreissen: "Abreißen", wirklich: "Wirklich abreißen?", abgerissen: "Abgerissen.",
     gib: "Gib", nimm: "Nimm", tauschen: (a, x, b, y) => `Tauschen: ${x} ${a} → ${y} ${b}`,
-    mauerStart: "Tippe auf den Anfang der Mauer. Oder zieh sie mit dem Finger.", mauerWeiter: (n, stoff) => `Tippe auf das Ende. ${n ? `Kostet ${n} ${stoff}.` : ""} „Fertig“ beendet die Mauer.`, mauerSteht: "Schick Bewohner hin, sie bauen die ganze Mauer. Tippe weiter oder auf „Fertig“.", mauerFertig: "Fertig",
+    spieler: "Spieler", mitFreunden: "Mit Freunden spielen", mitFreundenInfo: "2 bis 5 Leute übers Internet", titelFreunde: "Mit Freunden spielen", freundeText: "Einer eröffnet einen Raum und schickt den anderen den Link. Sein Gerät leitet die Runde und muss an bleiben.",
+    deinName: "Dein Name", raumNeu: "Raum eröffnen", oderCode: "Oder tritt mit einem Code bei", raumRein: "Beitreten", zurueck: "Zurück", raumFort: "Zurück in die laufende Runde", raumTitel: "Raum", raumTeilen: "Link verschicken", kopiert: "Link kopiert", einladung: code => `Spiel mit mir Holzdorf! Raum: ${code}`,
+    raumWirdGeoeffnet: "Der Raum wird geöffnet …", verbindet: "Verbinde …", keinNetz: "Keine Verbindung. Ich versuche es weiter.", codeFalsch: "Der Code hat 5 Zeichen.", raumWeg: "Diesen Raum gibt es nicht, oder die Verbindung klappt in diesem Netz nicht. Versuch es mit einem anderen WLAN oder mit mobilen Daten.", raumVoll: "Der Raum ist schon voll.", rundeLaeuft: "Dort läuft schon eine Runde.", seiteAlt: "Ihr habt verschiedene Fassungen. Ladet beide die Seite neu.", gastgeberWeg: "Der Gastgeber hat die Runde beendet.",
+    frageModus: "Wer gegen wen?", modusAlle: "Jeder gegen jeden", modusTeam: "Zusammen gegen Computer", frageRechner: "Computergegner", rechner: "Computer", gastgeber: "Gastgeber", dasBistDu: "du", istWeg: "nicht verbunden", warteAufStart: "Der Gastgeber startet gleich.", nochmal: "Noch eine Runde", verlassen: "Raum verlassen", verlassenWirklich: "Wirklich verlassen?",
+    nurImNetz: "Mit Freunden geht es nur auf der eigenen Internetseite des Spiels:", duSpielst: f => `Du spielst ${f}. Viel Erfolg!`, farbeDu: ["Blau", "Rot", "Gelb", "Lila", "Schwarz"], gastgeberStumm: "Keine Verbindung zum Gastgeber. Bitte warten …", warteAuf: (name, s) => `Warte auf ${name}: noch ${s} Sekunden`, zuschauen: "Dein Dorf ist gefallen. Du kannst weiter zuschauen.",
+    siegTeam: "Ihr habt gewonnen!", dauerNetz: z => `Die Runde dauerte ${z} Minuten.`, siegWunderTeam: "Das Weltwunder deines Teams hat gehalten!", siegVon: n => `${n} hat gewonnen.`, blau: "Blau", mauerZurueck: "Zurück", mauerBauen: "Mauer bauen",
+    mauerStart: "Tippe an, wo die Mauer anfängt. Ein Finger schiebt die Karte.", mauerEnde: "Tippe an, wo sie aufhört.", mauerWeiter: "Zieh an den gelben Griffen oder tippe weiter, dann „Mauer bauen“.", mauerTeuer: (n, stoff) => `Zu teuer: Du brauchst ${n} ${stoff}.`, mauerSteht: "Schick Bewohner hin, sie bauen die ganze Mauer.",
     jagd: "Auf zur Jagd! Danach holen sie das Fleisch.", wolfAchtung: "Wölfe sind gefährlich. Geh nur in Gruppen hin.", bewohnerKampf: "Bewohner greifen an. Sie sind nur halb so stark wie Nahkämpfer.",
     kreisDu: "Der Steinkreis gehört dir. Solange deine Kämpfer dort stehen, bekommst du laufend Rohstoffe.", kreisVon: wer => `${wer} hält einen Steinkreis und bekommt dort Rohstoffe.`,
     abbrechen: "Abbrechen", brauchtKaserne: "braucht Kaserne", brauchtHaus: "braucht Haus", brauchtBurg: "braucht Burg", steht: "steht", gekauft: "fertig", leben: "Leben", drin: (n, m) => `${n}/${m} drin`, feuer: p => p ? `schießt mit ${p} %` : "schießt erst mit Bewohnern",
@@ -402,7 +456,7 @@ const TEXTE = {
       ["Auswahl", "Links gibt es Knöpfe für Armee, Freie und jede Arbeit. Oder tippe Leute an oder zieh einen Rahmen."],
       ["Karte", "Ein Finger schiebt. Zwei Finger: auseinander zoomt, gemeinsam hoch, runter oder seitlich ändert den Blickwinkel."],
       ["Wer schlägt wen?", "Lanzen schlagen Reiter, Reiter schlagen Schützen, Schützen schlagen Nahkämpfer, Nahkämpfer schlagen Lanzen. Rammbock und Kanone zerstören Gebäude."],
-      ["Mauern", "Tippe Anfang und Ende an. Lange Mauern bekommen ein Tor, durch das nur deine Leute gehen."],
+      ["Mauern", "Tippe Anfang und Ende an und zieh an den gelben Griffen. Gebaut wird erst mit „Mauer bauen“. Lange Mauern bekommen ein Tor, durch das nur deine Leute gehen."],
       ["Jagd", "Schick Bewohner zu Rehen, das Fleisch ist Nahrung. Wölfe greifen an: Geh nur in Gruppen hin."],
       ["Steinkreis", "Stehen nur deine Kämpfer in einem alten Steinkreis, bekommst du laufend Rohstoffe."]],
   },
@@ -416,7 +470,13 @@ const TEXTE = {
     inSchlange: (n, max) => `W szkoleniu: ${n}/${max}. Dotknij, aby anulować.`, wartetPlatz: "Brakuje miejsca: zbuduj dom, wtedy nowi ludzie wyjdą.", volleSchlange: "pełno", leuteVoll: "100 osób", brauchtBau: name => `brak: ${name}`,
     neueArbeit: was => `Nowi osadnicy: ${was}`, neuWarten: "czekają", zumTor: "Zmień w bramę", abreissen: "Zburz", wirklich: "Na pewno zburzyć?", abgerissen: "Zburzono.",
     gib: "Dajesz", nimm: "Bierzesz", tauschen: (a, x, b, y) => `Wymień: ${x} ${a} → ${y} ${b}`,
-    mauerStart: "Dotknij początku muru. Albo narysuj go palcem.", mauerWeiter: (n, stoff) => `Dotknij końca. ${n ? `Koszt: ${n} (${stoff}).` : ""} „Gotowe” kończy mur.`, mauerSteht: "Wyślij osadników, zbudują cały mur. Dotykaj dalej albo wybierz „Gotowe”.", mauerFertig: "Gotowe",
+    spieler: "Gracz", mitFreunden: "Graj ze znajomymi", mitFreundenInfo: "Od 2 do 5 osób przez internet", titelFreunde: "Gra ze znajomymi", freundeText: "Jedna osoba otwiera pokój i wysyła innym link. Jej urządzenie prowadzi grę i musi pozostać włączone.",
+    deinName: "Twoje imię", raumNeu: "Otwórz pokój", oderCode: "Albo dołącz za pomocą kodu", raumRein: "Dołącz", zurueck: "Wróć", raumFort: "Wróć do trwającej gry", raumTitel: "Pokój", raumTeilen: "Wyślij link", kopiert: "Link skopiowany", einladung: code => `Zagraj ze mną w Holzdorf! Pokój: ${code}`,
+    raumWirdGeoeffnet: "Otwieranie pokoju …", verbindet: "Łączenie …", keinNetz: "Brak połączenia. Próbuję dalej.", codeFalsch: "Kod ma 5 znaków.", raumWeg: "Nie ma takiego pokoju albo w tej sieci nie da się połączyć. Spróbuj przez inne Wi-Fi lub dane komórkowe.", raumVoll: "Pokój jest już pełny.", rundeLaeuft: "Tam trwa już gra.", seiteAlt: "Macie różne wersje gry. Odświeżcie stronę na obu urządzeniach.", gastgeberWeg: "Gospodarz zakończył grę.",
+    frageModus: "Kto przeciw komu?", modusAlle: "Każdy na każdego", modusTeam: "Razem na komputer", frageRechner: "Wrogowie komputerowi", rechner: "Komputer", gastgeber: "gospodarz", dasBistDu: "ty", istWeg: "brak połączenia", warteAufStart: "Gospodarz zaraz zacznie.", nochmal: "Jeszcze jedna gra", verlassen: "Opuść pokój", verlassenWirklich: "Na pewno opuścić?",
+    nurImNetz: "Ze znajomymi można grać tylko na osobnej stronie gry:", duSpielst: f => `Twój kolor: ${f}. Powodzenia!`, farbeDu: ["niebieski", "czerwony", "żółty", "fioletowy", "czarny"], gastgeberStumm: "Brak połączenia z gospodarzem. Proszę czekać …", warteAuf: (name, s) => `Czekamy na: ${name}, jeszcze ${s} s`, zuschauen: "Twoja wioska upadła. Możesz dalej oglądać.",
+    siegTeam: "Wygraliście!", dauerNetz: z => `Gra trwała ${z} min.`, siegWunderTeam: "Cud świata twojej drużyny przetrwał!", siegVon: n => `Zwycięstwo: ${n}.`, blau: "Niebieski", mauerZurueck: "Cofnij", mauerBauen: "Buduj mur",
+    mauerStart: "Dotknij miejsca, gdzie mur się zaczyna. Jednym palcem przesuwasz mapę.", mauerEnde: "Dotknij miejsca, gdzie się kończy.", mauerWeiter: "Przeciągnij żółte uchwyty albo dotykaj dalej, potem „Buduj mur”.", mauerTeuer: (n, stoff) => `Za drogo. Potrzeba: ${n} (${stoff}).`, mauerSteht: "Wyślij osadników, zbudują cały mur.",
     jagd: "Na polowanie! Potem przyniosą mięso.", wolfAchtung: "Wilki są groźne. Idź tylko w grupie.", bewohnerKampf: "Osadnicy atakują. Są o połowę słabsi od piechoty.",
     kreisDu: "Kamienny krąg jest twój. Dopóki stoją tam twoi wojownicy, dostajesz surowce.", kreisVon: wer => `${wer} zajmuje kamienny krąg i dostaje tam surowce.`,
     abbrechen: "Anuluj", brauchtKaserne: "wymaga koszar", brauchtHaus: "wymaga domu", brauchtBurg: "wymaga zamku", steht: "gotowy", gekauft: "gotowe", leben: "Życie", drin: (n, m) => `w środku ${n}/${m}`, feuer: p => p ? `strzela z siłą ${p}%` : "strzela tylko z osadnikami",
@@ -492,7 +552,7 @@ const TEXTE = {
       ["Wybór", "Po lewej są przyciski: wojsko, wolni i każda praca. Możesz też dotknąć ludzi lub użyć ramki."],
       ["Mapa", "Jeden palec przesuwa. Dwa palce: rozsuń, aby przybliżyć, przesuń razem, aby zmienić kąt widzenia."],
       ["Kto kogo bije?", "Włócznicy biją jeźdźców, jeźdźcy strzelców, strzelcy piechotę, a piechota włóczników. Taran i armata niszczą budynki."],
-      ["Mury", "Dotknij początku i końca. Długi mur dostaje bramę, przez którą przechodzą tylko twoi ludzie."],
+      ["Mury", "Dotknij początku i końca, popraw żółte uchwyty i wybierz „Buduj mur”. Długi mur dostaje bramę, przez którą przechodzą tylko twoi ludzie."],
       ["Polowanie", "Wyślij osadników na sarny, mięso to żywność. Wilki atakują: idź tylko w grupie."],
       ["Kamienny krąg", "Gdy w starym kręgu stoją tylko twoi wojownicy, dostajesz surowce."]],
   },
@@ -501,13 +561,20 @@ let sprache = "de";
 const T = () => TEXTE[sprache];
 
 // ===== 2. SPIELSTAND: Alles, was sich im Spiel verändert =====
+// Beim Spielen mit Freunden rechnet jedes Gerät dieselbe Runde mit. Deshalb müssen Zufall und Winkel überall genau gleich ausfallen.
+const hypot = (x, y) => Math.sqrt(x * x + y * y), sin = w => Math.fround(Math.sin(w)), cos = w => Math.fround(Math.cos(w)), atan2 = (y, x) => Math.fround(Math.atan2(y, x)), asin = x => Math.fround(Math.asin(x));
+const losen = () => (spiel.saat = spiel.saat * 16807 % 2147483647) / 2147483647;
 // Kartengrößen. Jede ist ein Vorschlag für so viele Gegner, wählen darf man aber jede Mischung.
 const KARTEN = { klein: { kante: 1800, fuer: 1 }, mittel: { kante: 2300, fuer: 2 }, gross: { kante: 2800, fuer: 3 }, riesig: { kante: 3300, fuer: 4 } };
 const MAX_GEGNER = 4;
 let BREITE = 1800, HOEHE = 1800, MINI = .05;   // Größe der ganzen Karte und Maßstab der Übersicht
-const DU = 0;                                  // Seite 0 bist du, 1 bis 4 sind die Gegner
+let netz = null;                                // der gemeinsame Raum, wenn man mit Freunden spielt (Abschnitt 11)
+let DU = 0;                                    // Welche Seite bist du? Allein immer 0, mit Freunden hat jeder eine andere
 let ORT = [{ x: 440, y: 1360 }];               // Wo die Dorfzentren stehen
-const istFeind = d => d.seite !== undefined && d.seite !== DU;
+// Verbündete haben dasselbe Team und greifen sich nicht an
+const gegner = (a, b) => a !== b && spiel.seiten[a].team !== spiel.seiten[b].team;
+const istFeind = d => d.seite !== undefined && gegner(d.seite, DU);
+const gewonnen = () => !!spiel.ende && !gegner(spiel.ende.sieger, DU);
 const GROESSE = { wunder: 54, burg: 46, zentrum: 38, muehle: 24, lager: 21, steinlager: 21, eisenlager: 21, kaserne: 28, stall: 28, schmiede: 22, markt: 26, werkstatt: 28, haus: 18, feld: 20, turm: 17, mauer: 8, tor: 16, bewohner: 6, soldat: 6, bogen: 6, lanze: 6, buechse: 6, reiter: 9, ramme: 14, kanone: 10, reh: 7, hirsch: 8, wolf: 6 };
 
 // Abstände vom Dorfzentrum. Der Gegner bekommt alles gespiegelt, damit es fair ist.
@@ -522,7 +589,7 @@ function richteKarteEin(kante, seiten, orte) {
   BREITE = HOEHE = kante; MINI = 92 / kante;
   const halb = kante / 2 - 400;
   ORT = orte || Array.from({ length: seiten }, (_, i) => {
-    const w = Math.PI * .75 + i * 2 * Math.PI / seiten, c = Math.cos(w), n = Math.sin(w), d = Math.min(halb * 1.3, halb / Math.max(Math.abs(c), Math.abs(n)));
+    const w = Math.PI * .75 + i * 2 * Math.PI / seiten, c = cos(w), n = sin(w), d = Math.min(halb * 1.3, halb / Math.max(Math.abs(c), Math.abs(n)));
     return { x: Math.round(kante / 2 + c * d), y: Math.round(kante / 2 + n * d) };
   });
   verteileZier();
@@ -536,23 +603,23 @@ function stelle(seite, [dx, dy]) {
 }
 // Ein See ist eine flache Ellipse mit leicht welligem Ufer. q = wie flach, form = welches Ufer.
 const SEE_Q = .8;
-function uferRadius(see, winkel) { return see.r * (.95 + .05 * Math.sin(winkel * 3 + see.form) + .035 * Math.sin(winkel * 5 + see.form * 2)); }
-function imWasser(punkt, rand) { return spiel.seen.find(s => Math.hypot((punkt.x - s.x) / (s.r + rand), (punkt.y - s.y) / (s.r * SEE_Q + rand)) < 1); }
+function uferRadius(see, winkel) { return see.r * (.95 + .05 * sin(winkel * 3 + see.form) + .035 * sin(winkel * 5 + see.form * 2)); }
+function imWasser(punkt, rand) { return spiel.seen.find(s => hypot((punkt.x - s.x) / (s.r + rand), (punkt.y - s.y) / (s.r * SEE_Q + rand)) < 1); }
 function ansUfer(punkt, rand) {   // schiebt einen Punkt aus dem Wasser heraus
   const s = imWasser(punkt, rand);
   if (!s) return punkt;
-  const a = Math.atan2((punkt.y - s.y) / (s.r * SEE_Q + rand), (punkt.x - s.x) / (s.r + rand));
-  return { x: s.x + Math.cos(a) * (s.r + rand + .5), y: s.y + Math.sin(a) * (s.r * SEE_Q + rand + .5) };
+  const a = atan2((punkt.y - s.y) / (s.r * SEE_Q + rand), (punkt.x - s.x) / (s.r + rand));
+  return { x: s.x + cos(a) * (s.r + rand + .5), y: s.y + sin(a) * (s.r * SEE_Q + rand + .5) };
 }
 const aufKarte = (x, y, rand) => x > rand && x < BREITE - rand && y > rand + 20 && y < HOEHE - rand;
 function verteileSeen() {
   const seen = [];
-  const passt = (x, y, r, dorf) => aufKarte(x, y, r + 12) && ORT.every(o => abstand(o, { x, y }) > dorf + r) && seen.every(s => Math.hypot(s.x - x, s.y - y) > s.r + r + 80);
+  const passt = (x, y, r, dorf) => aufKarte(x, y, r + 12) && ORT.every(o => abstand(o, { x, y }) > dorf + r) && seen.every(s => hypot(s.x - x, s.y - y) > s.r + r + 80);
   // Jedes Dorf bekommt einen See gleich nebenan, der keine Beeren verdeckt
   ORT.forEach((o, seite) => {
     for (let v = 0; v < 120; v++) {
-      const r = 88 + Math.random() * 16, w = Math.random() * 6.28, d = 325 + Math.random() * 90, x = o.x + Math.cos(w) * d, y = o.y + Math.sin(w) * d;
-      if (!passt(x, y, r, 205) || STRAEUCHER.some(b => { const p = stelle(seite, b); return Math.hypot(p.x - x, p.y - y) < r + 22; })) continue;
+      const r = 88 + Math.random() * 16, w = Math.random() * 6.28, d = 325 + Math.random() * 90, x = o.x + cos(w) * d, y = o.y + sin(w) * d;
+      if (!passt(x, y, r, 205) || STRAEUCHER.some(b => { const p = stelle(seite, b); return hypot(p.x - x, p.y - y) < r + 22; })) continue;
       seen.push({ x, y, r, form: Math.random() * 6 }); break;
     }
   });
@@ -564,16 +631,16 @@ function verteileSeen() {
 // Bäume und Beeren: ein fester Grundstock an jedem Dorf, dazu Wälder in der Nähe und quer über die Karte
 function verteileNatur() {
   const neu = (x, y, art, platz) => {
-    if (!aufKarte(x, y, 28) || imWasser({ x, y }, 22) || spiel.quellen.some(q => !q.fisch && Math.hypot(q.x - x, q.y - y) < platz)) return false;
+    if (!aufKarte(x, y, 28) || imWasser({ x, y }, 22) || spiel.quellen.some(q => !q.fisch && hypot(q.x - x, q.y - y) < platz)) return false;
     spiel.quellen.push({ x: Math.round(x), y: Math.round(y), art, rest: art === "holz" ? HOLZ_PRO_BAUM : art === "stein" ? STEIN_PRO_FELSEN : art === "eisen" ? EISEN_PRO_ADER : NAHRUNG_PRO_STRAUCH }); return true;
   };
   ORT.forEach((_, seite) => {
     for (const o of BAEUME) { const p = stelle(seite, o); neu(p.x, p.y, "holz", 20); }
     for (const o of STRAEUCHER) { const p = stelle(seite, o); neu(p.x, p.y, "nahrung", 20); }
   });
-  const gruppe = (x, y, art, anzahl) => { for (let n = 0, v = 0; n < anzahl && v < 90; v++) { const w = Math.random() * 6.28, d = Math.sqrt(Math.random()) * (art === "holz" ? 76 : 50); if (neu(x + Math.cos(w) * d, y + Math.sin(w) * d, art, 34)) n++; } };
+  const gruppe = (x, y, art, anzahl) => { for (let n = 0, v = 0; n < anzahl && v < 90; v++) { const w = Math.random() * 6.28, d = Math.sqrt(Math.random()) * (art === "holz" ? 76 : 50); if (neu(x + cos(w) * d, y + sin(w) * d, art, 34)) n++; } };
   const frei = (x, y, dorf) => aufKarte(x, y, 60) && !imWasser({ x, y }, 40) && ORT.every(o => abstand(o, { x, y }) > dorf);
-  const nahe = (o, art, zahl, wie) => { for (let n = 0, v = 0; n < zahl && v < 80; v++) { const w = Math.random() * 6.28, d = 420 + Math.random() * 230, x = o.x + Math.cos(w) * d, y = o.y + Math.sin(w) * d; if (frei(x, y, 330)) { gruppe(x, y, art, wie); n++; } } };
+  const nahe = (o, art, zahl, wie) => { for (let n = 0, v = 0; n < zahl && v < 80; v++) { const w = Math.random() * 6.28, d = 420 + Math.random() * 230, x = o.x + cos(w) * d, y = o.y + sin(w) * d; if (frei(x, y, 330)) { gruppe(x, y, art, wie); n++; } } };
   for (const o of ORT) { nahe(o, "holz", 4, 8); nahe(o, "nahrung", 2, 5); }
   const flaeche = BREITE * HOEHE;
   for (let n = 0, v = 0; n < flaeche / 3.6e5 && v < 500; v++) { const x = Math.random() * BREITE, y = Math.random() * HOEHE; if (frei(x, y, 380)) { gruppe(x, y, "holz", 6 + Math.random() * 4 | 0); n++; } }
@@ -582,9 +649,9 @@ function verteileNatur() {
 
 // Felsen und Eisenadern: zwei Felsgruppen und eine Ader bei jedem Dorf, dazu welche quer über die Karte
 function verteileSteine() {
-  const passt = (x, y) => aufKarte(x, y, 45) && !imWasser({ x, y }, 32) && ORT.every(o => abstand(o, { x, y }) > 215) && spiel.gebaeude.every(g => abstand(g, { x, y }) > GROESSE[g.typ] + 30) && spiel.quellen.every(q => q.fisch || Math.hypot(q.x - x, q.y - y) > 25);
+  const passt = (x, y) => aufKarte(x, y, 45) && !imWasser({ x, y }, 32) && ORT.every(o => abstand(o, { x, y }) > 215) && spiel.gebaeude.every(g => abstand(g, { x, y }) > GROESSE[g.typ] + 30) && spiel.quellen.every(q => q.fisch || hypot(q.x - x, q.y - y) > 25);
   const gruppe = (x, y, art) => { let n = 0; for (const [dx, dy] of [[0, 0], [31, 9], [9, 30]]) if (passt(x + dx, y + dy)) { spiel.quellen.push({ x: Math.round(x + dx), y: Math.round(y + dy), art, rest: art === "eisen" ? EISEN_PRO_ADER : STEIN_PRO_FELSEN }); n++; } return n > 1; };
-  const beimDorf = (art, zahl, ab) => { for (const o of ORT) for (let n = 0, v = 0; n < zahl && v < 500; v++) { const w = Math.random() * 6.28, d = ab + v * .4 + Math.random() * 60; if (gruppe(o.x + Math.cos(w) * d, o.y + Math.sin(w) * d, art)) n++; } };
+  const beimDorf = (art, zahl, ab) => { for (const o of ORT) for (let n = 0, v = 0; n < zahl && v < 500; v++) { const w = Math.random() * 6.28, d = ab + v * .4 + Math.random() * 60; if (gruppe(o.x + cos(w) * d, o.y + sin(w) * d, art)) n++; } };
   beimDorf("stein", 2, 235); beimDorf("eisen", 1, 330);
   const verstreut = (art, zahl) => { for (let n = 0, v = 0; n < zahl && v < 400; v++) { const x = Math.random() * BREITE, y = Math.random() * HOEHE; if (ORT.every(o => abstand(o, { x, y }) > 420) && gruppe(x, y, art)) n++; } };
   verstreut("stein", BREITE * HOEHE / 9e5); verstreut("eisen", BREITE * HOEHE / 1.1e6);
@@ -603,8 +670,8 @@ function verteileWild() {
     spiel.kreise.push({ x: Math.round(bester.x), y: Math.round(bester.y), seite: null, uhr: 0, nr: 0 });
     spiel.quellen = spiel.quellen.filter(q => q.fisch || abstand(q, bester) > KREIS.r + 22);   // Platz schaffen
   }
-  const rudel = (typ, p, n) => { for (let i = 0; i < n; i++) { const w = i * 2.4, q = ansUfer({ x: p.x + Math.cos(w) * (14 + i * 9), y: p.y + Math.sin(w) * (14 + i * 9) }, 9); neuesTier(typ, q.x, q.y); } };
-  for (const o of ORT) for (let i = 0; i < 2; i++) { for (let v = 0; v < 80; v++) { const w = Math.random() * 6.28, d = 270 + Math.random() * 170, p = { x: o.x + Math.cos(w) * d, y: o.y + Math.sin(w) * d }; if (!frei(p.x, p.y, 230)) continue; rudel(i ? "hirsch" : "reh", p, i ? 2 : 4); break; } }
+  const rudel = (typ, p, n) => { for (let i = 0; i < n; i++) { const w = i * 2.4, q = ansUfer({ x: p.x + cos(w) * (14 + i * 9), y: p.y + sin(w) * (14 + i * 9) }, 9); neuesTier(typ, q.x, q.y); } };
+  for (const o of ORT) for (let i = 0; i < 2; i++) { for (let v = 0; v < 80; v++) { const w = Math.random() * 6.28, d = 270 + Math.random() * 170, p = { x: o.x + cos(w) * d, y: o.y + sin(w) * d }; if (!frei(p.x, p.y, 230)) continue; rudel(i ? "hirsch" : "reh", p, i ? 2 : 4); break; } }
   for (let i = 0; i < BREITE * HOEHE / 9e5; i++) { const p = suche(420); if (p) rudel(i % 2 ? "hirsch" : "reh", p, 3 + i % 3); }
   // Wölfe: an Eisen, Felsen oder Beeren, weit weg von den Dörfern
   const gut = spiel.quellen.filter(q => (q.art === "eisen" || q.art === "nahrung" && !q.fisch || q.art === "stein") && ORT.every(o => abstand(o, q) > 480));
@@ -614,17 +681,17 @@ function verteileWild() {
 const AUSBILDUNG = {}; for (const typ of LEUTE) (AUSBILDUNG[EINHEIT[typ].ort] ||= []).push(typ);   // Gebäude -> wen es ausbildet
 function neuesSpiel(stufe, gegner = 1, karte = "klein") {
   richteKarteEin(KARTEN[karte].kante, gegner + 1);
-  spiel = { version: 14, stufe, gegner, karte, orte: ORT, zeit: 0, laeuft: false, ende: null, auswahl: [], bauen: null, nummer: 0, alarm: -99, lehrgang: null,
+  spiel = { version: 14, stufe, gegner, karte, orte: ORT, zeit: 0, laeuft: false, ende: null, auswahl: [], bauen: null, nummer: 0, saat: 1 + Math.floor(Math.random() * 2e9), alarm: -99, lehrgang: null,
             nachrichten: [], seen: [], seiten: [], quellen: [], gebaeude: [], leute: [], pfeile: [], tiere: [], kreise: [] };
   spiel.seen = verteileSeen();
   // Fischgründe dicht am Ufer. x und y: wo der Angler steht, fx und fy: wo die Fische sind.
   for (const s of spiel.seen) for (const w of [.5, 1.9, 3.3, 4.8]) {
     const a = w + Math.random() * .7, weit = uferRadius(s, a) - 20;
-    spiel.quellen.push({ x: s.x + Math.cos(a) * (s.r + 9), y: s.y + Math.sin(a) * (s.r * SEE_Q + 9), fx: s.x + Math.cos(a) * weit, fy: s.y + Math.sin(a) * weit * SEE_Q, art: "nahrung", fisch: true, rest: FISCHE_PRO_STELLE });
+    spiel.quellen.push({ x: s.x + cos(a) * (s.r + 9), y: s.y + sin(a) * (s.r * SEE_Q + 9), fx: s.x + cos(a) * weit, fy: s.y + sin(a) * weit * SEE_Q, art: "nahrung", fisch: true, rest: FISCHE_PRO_STELLE });
   }
   verteileNatur();
   ORT.forEach((o, seite) => {
-    spiel.seiten.push({ holz: 0, nahrung: 0, stein: 0, eisen: 0, aufstieg: null, uhr: seite * .23, zeitalter: 1, besser: {}, raus: false, neueArbeit: null, feind: null, welle: 0, angriffAb: 0, krieger: Math.random() < .5 });
+    spiel.seiten.push({ holz: 0, nahrung: 0, stein: 0, eisen: 0, aufstieg: null, uhr: seite * .23, zeitalter: 1, besser: {}, raus: false, neueArbeit: null, feind: null, welle: 0, angriffAb: 0, krieger: Math.random() < .5, mensch: seite === 0, team: seite, name: "" });
     neuesGebaeude(seite, "zentrum", o);
     for (let i = 0; i < START_BEWOHNER; i++) neueEinheit(seite, "bewohner");
   });
@@ -638,8 +705,9 @@ function scheideAus(seite, ort) {
   for (const g of spiel.gebaeude) if (g.seite === seite) passiert("einsturz", g);
   spiel.leute = spiel.leute.filter(p => p.seite !== seite);
   spiel.gebaeude = spiel.gebaeude.filter(g => g.seite !== seite); gitterNeu = true;
-  const uebrig = spiel.seiten.filter((s, i) => i !== DU && !s.raus).length;
-  if (seite === DU) beende(1, "zentrum", ort); else if (!uebrig) beende(DU, "zentrum", ort); else spiel.besiegt = { seite, uebrig, ort };
+  // Vorbei ist es, wenn nur noch ein Team steht oder kein Mensch mehr mitspielt
+  const da = spiel.seiten.map((s, i) => i).filter(i => !spiel.seiten[i].raus), teams = new Set(da.map(i => spiel.seiten[i].team)), menschen = da.some(i => spiel.seiten[i].mensch);
+  if (teams.size < 2 || !menschen) beende(menschen ? da.find(i => spiel.seiten[i].mensch) : da[0] ?? 0, "zentrum", ort); else spiel.besiegt = { seite, uebrig: da.filter(i => gegner(i, DU)).length, ort: { x: ort.x, y: ort.y } };
 }
 
 // bau: so viele Sekunden Arbeit fehlen noch. 0 = fertig.
@@ -698,7 +766,7 @@ const ereignisse = [];
 function passiert(name, ort) { if (ereignisse.length < 40) ereignisse.push([name, { x: ort.x, y: ort.y }]); }
 
 // ===== 3. REGELN: Kaufen, bauen, ausbilden =====
-function abstand(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function abstand(a, b) { return hypot(a.x - b.x, a.y - b.y); }
 function naechstes(von, liste) {
   let bestes = null, weit = Infinity;
   for (const d of liste) { const w = (von.x - d.x) ** 2 + (von.y - d.y) ** 2; if (w < weit) { weit = w; bestes = d; } }
@@ -728,7 +796,7 @@ function istPlatzFrei(punkt, typ) {
 function rueckeZurecht(punkt, typ) {
   for (let weite = 0; weite <= 64; weite += 4)
     for (let i = 0; i < 16; i++) {
-      const winkel = i * Math.PI / 8, p = { x: punkt.x + Math.cos(winkel) * weite, y: punkt.y + Math.sin(winkel) * weite };
+      const winkel = i * Math.PI / 8, p = { x: punkt.x + cos(winkel) * weite, y: punkt.y + sin(winkel) * weite };
       if (istPlatzFrei(p, typ)) return p;
     }
   return punkt;
@@ -764,7 +832,7 @@ function bildeAus(haus, sekunden) {
   if (haus.fort < EINHEIT[typ].zeit || belegt(haus.seite) >= platz(haus.seite)) return;   // fertig, aber kein Platz: warten
   haus.schlange.shift(); haus.fort = 0;
   const p = neueEinheit(haus.seite, typ, haus); if (haus.seite === DU) passiert(typ === "bewohner" ? "bewohner" : "soldat", p);
-  if (typ === "bewohner" && haus.seite === DU && spiel.seiten[DU].neueArbeit) { const n = naechsteQuelle(p, spiel.seiten[DU].neueArbeit, p); if (n >= 0 && abstand(spiel.quellen[n], p) < 700) schicke(p, n); }
+  if (typ === "bewohner" && spiel.seiten[haus.seite].neueArbeit) { const n = naechsteQuelle(p, spiel.seiten[haus.seite].neueArbeit, p); if (n >= 0 && abstand(spiel.quellen[n], p) < 700) schicke(p, n); }
 }
 
 // Verbesserungen kaufen: jede Stufe braucht ihr Zeitalter und das passende Gebäude
@@ -805,7 +873,7 @@ function pruefeAufstieg(seite) {
 // Wehrloses Dorf: Stehen genug Feinde am Dorfzentrum, läuft die Zeit bis zum Aufgeben
 function pruefeAufgeben(g, sekunden) {
   const wehrlos = !einheiten(g.seite, "kampf").length && !gebaeude(g.seite, "kaserne").length;
-  const belagert = wehrlos && spiel.leute.filter(p => p.seite !== g.seite && istKaempfer(p) && spiel.seiten[p.seite].zeitalter > 1 && abstand(p, g) < AUFGEBEN.weit).length >= AUFGEBEN.feinde;
+  const belagert = wehrlos && spiel.leute.filter(p => gegner(p.seite, g.seite) && istKaempfer(p) && spiel.seiten[p.seite].zeitalter > 1 && abstand(p, g) < AUFGEBEN.weit).length >= AUFGEBEN.feinde;
   g.ergibt = belagert ? (g.ergibt || 0) + sekunden : Math.max(0, (g.ergibt || 0) - sekunden * 2);
 }
 function reisseAb(g) {   // eigenes Gebäude abreißen. Eine Baustelle, an der noch niemand war, bringt das Geld zurück.
@@ -822,10 +890,17 @@ function beende(sieger, grund, ort) {
 // ===== 3b. REGELN: Mauern und Wege drumherum =====
 // Plant eine Mauer von a nach b: Liste der Stücke mit ihrer Richtung. In der Mitte ist ein Tor, wenn sie lang genug ist.
 function planeMauer(seite, a, b, mitTor = true) {
-  const weit = abstand(a, b), n = Math.max(1, Math.round(weit / MAUER_LANG)), dreh = -Math.atan2(b.y - a.y, b.x - a.x), an = i => ({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n, dreh }), teile = [], tor = mitTor && n >= 6 ? n >> 1 : -1;
+  const weit = abstand(a, b), n = Math.max(1, Math.round(weit / MAUER_LANG)), dreh = -atan2(b.y - a.y, b.x - a.x), an = i => ({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n, dreh }), teile = [], tor = mitTor && n >= 6 ? n >> 1 : -1;
   for (let i = 0; i < n; i++) { if (i === tor - 1) continue; const p = i === tor ? an(i) : an(i + .5); p.typ = i === tor ? "tor" : "mauer"; p.frei = istPlatzFrei(p, "mauer"); teile.push(p); }
   let preis = 0; for (const p of teile) if (p.frei) preis += Object.values(preisVon(seite, p.typ))[0];
   return { teile, preis, stoff: Object.keys(preisVon(seite, "mauer"))[0] };
+}
+// Eine Mauer über mehrere Punkte. Das Tor kommt in das längste Stück.
+function planeZug(seite, punkte) {
+  let lang = 0; for (let i = 1; i < punkte.length; i++) if (abstand(punkte[i - 1], punkte[i]) > abstand(punkte[lang], punkte[lang + 1])) lang = i - 1;
+  const teile = []; let preis = 0;
+  for (let i = 1; i < punkte.length; i++) for (const p of planeMauer(seite, punkte[i - 1], punkte[i], lang === i - 1).teile) { if (p.frei && teile.some(t => abstand(t, p) <= 9)) p.frei = false; teile.push(p); if (p.frei) preis += Object.values(preisVon(seite, p.typ))[0]; }
+  return { teile, preis, stoff: Object.keys(preisVon(seite, "mauer"))[0], lang };
 }
 function legeMauer(seite, a, b, mitTor) {
   let zahl = 0;
@@ -849,13 +924,13 @@ function baueGitter() {
   gitterNeu = false; gitterFuer = spiel; wegMerker.clear(); const waelle = spiel.gebaeude.filter(g => istWall(g) && !g.bau); wallZahl = waelle.length;
   if (!wallZahl) return;
   gitterB = Math.ceil(BREITE / FELD) + 1; gitter = new Uint8Array(gitterB * gitterB); gitterId = new Int32Array(gitterB * gitterB);
-  for (const s of spiel.seen) for (let y = (s.y - s.r) / FELD | 0; y <= (s.y + s.r) / FELD; y++) for (let x = (s.x - s.r) / FELD | 0; x <= (s.x + s.r) / FELD; x++) if (x >= 0 && y >= 0 && x < gitterB && y < gitterB && Math.hypot(((x + .5) * FELD - s.x) / (s.r + 4), ((y + .5) * FELD - s.y) / (s.r * SEE_Q + 4)) < 1) gitter[y * gitterB + x] = 99;
-  for (const typ of ["mauer", "tor"]) for (const g of waelle) if (g.typ === typ) { const c = Math.cos(g.dreh || 0), s = -Math.sin(g.dreh || 0), l = typ === "tor" ? 11 : 9; for (let d = -l; d <= l; d += 2) { const i = ((g.y + s * d) / FELD | 0) * gitterB + ((g.x + c * d) / FELD | 0); gitter[i] = g.seite + (typ === "tor" ? 11 : 1); gitterId[i] = g.id; } }
+  for (const s of spiel.seen) for (let y = (s.y - s.r) / FELD | 0; y <= (s.y + s.r) / FELD; y++) for (let x = (s.x - s.r) / FELD | 0; x <= (s.x + s.r) / FELD; x++) if (x >= 0 && y >= 0 && x < gitterB && y < gitterB && hypot(((x + .5) * FELD - s.x) / (s.r + 4), ((y + .5) * FELD - s.y) / (s.r * SEE_Q + 4)) < 1) gitter[y * gitterB + x] = 99;
+  for (const typ of ["mauer", "tor"]) for (const g of waelle) if (g.typ === typ) { const c = cos(g.dreh || 0), s = -sin(g.dreh || 0), l = typ === "tor" ? 11 : 9; for (let d = -l; d <= l; d += 2) { const i = ((g.y + s * d) / FELD | 0) * gitterB + ((g.x + c * d) / FELD | 0); gitter[i] = g.seite + (typ === "tor" ? 11 : 1); gitterId[i] = g.id; } }
 }
-const offen = (i, seite) => { const v = gitter[i]; return !v || v === seite + 11; };
+const offen = (i, seite) => { const v = gitter[i]; return !v || v > 10 && v < 99 && !gegner(v - 11, seite); };
 // Ist der gerade Weg frei? Antwort: 0 oder die Nummer der Mauer, die im Weg steht (Wasser wird umlaufen)
 function wallImWeg(x1, y1, x2, y2, seite, wasser) {
-  const l = Math.hypot(x2 - x1, y2 - y1), n = Math.ceil(l / 6); let vx = x1 / FELD | 0, vy = y1 / FELD | 0;
+  const l = hypot(x2 - x1, y2 - y1), n = Math.ceil(l / 6); let vx = x1 / FELD | 0, vy = y1 / FELD | 0;
   for (let k = 1; k <= n; k++) {
     const x = (x1 + (x2 - x1) * k / n) / FELD | 0, y = (y1 + (y2 - y1) * k / n) / FELD | 0; if (x === vx && y === vy) continue;
     const i = y * gitterB + x; if (!offen(i, seite) && (gitter[i] !== 99 || wasser)) return gitterId[i] || -1;
@@ -872,12 +947,12 @@ function sucheWeg(von, ziel, seite, naehe) {
   let ende = -1;
   for (let n = 0; heap.length && n < 9000; n++) {
     const i = raus()[1]; if (zu.has(i)) { n--; continue; } zu.add(i); const x = i % B, y = i / B | 0;
-    if (Math.hypot(x - zx, y - zy) <= reicht) { ende = i; break; }
+    if (hypot(x - zx, y - zy) <= reicht) { ende = i; break; }
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
       if (!dx && !dy) continue; const nx = x + dx, ny = y + dy, k = ny * B + nx; if (nx < 1 || ny < 1 || nx >= B - 1 || ny >= B - 1 || zu.has(k) || !offen(k, seite)) continue;
       if (dx && dy && (!offen(y * B + nx, seite) || !offen(ny * B + x, seite))) continue;
       const c = kosten.get(i) + (dx && dy ? 1.414 : 1); if (c >= (kosten.get(k) ?? 1e9)) continue;
-      kosten.set(k, c); her.set(k, i); rein([c + Math.hypot(nx - zx, ny - zy), k]);
+      kosten.set(k, c); her.set(k, i); rein([c + hypot(nx - zx, ny - zy), k]);
     }
   }
   if (ende < 0) return null;
@@ -896,8 +971,8 @@ function naechsterPunkt(person, ziel, naehe) {
   if (weg === undefined) { if (wegSuchen >= 3) { w.bis = 0; return person; } wegSuchen++; weg = sucheWeg(person, ziel, person.seite, naehe); if (wegMerker.size > 200) wegMerker.clear(); wegMerker.set(name, weg); }
   w.bis = spiel.zeit + 3;
   const mauer = finde(im);
-  if (weg && !(mauer && mauer.seite !== person.seite && istKaempfer(person) && weg.lang > l * 2.2 + 300)) { w.p = weg.p.map(p => ({ ...p })); return w.p[0] || ziel; }
-  if (mauer && mauer.seite !== person.seite && istKaempfer(person)) { person.mauer = mauer.id; person.mauerBis = spiel.zeit + 5; }   // zu weit herum: einreißen
+  if (weg && !(mauer && gegner(mauer.seite, person.seite) && istKaempfer(person) && weg.lang > l * 2.2 + 300)) { w.p = weg.p.map(p => ({ ...p })); return w.p[0] || ziel; }
+  if (mauer && gegner(mauer.seite, person.seite) && istKaempfer(person)) { person.mauer = mauer.id; person.mauerBis = spiel.zeit + 5; }   // zu weit herum: einreißen
   return ziel;   // eigene Leute ohne Tor steigen einfach über ihre Mauer
 }
 // ===== 4. REGELN: Laufen und sammeln =====
@@ -916,10 +991,10 @@ function gehe(person, ziel, schritt) {
     // Rechnet so, als wäre der See ein Kreis mit Radius 1
     const a = s.r + 7, b = s.r * SEE_Q + 7, px = (person.x - s.x) / a, py = (person.y - s.y) / b, zx = (ziel.x - s.x) / a, zy = (ziel.y - s.y) / b;
     const wx = zx - px, wy = zy - py, laenge = wx * wx + wy * wy, t = -(px * wx + py * wy) / laenge;
-    if (t <= 0 || t >= 1 || Math.hypot(px + wx * t, py + wy * t) >= .995) continue;   // Der See liegt nicht im Weg
+    if (t <= 0 || t >= 1 || hypot(px + wx * t, py + wy * t) >= .995) continue;   // Der See liegt nicht im Weg
     // Am Rand entlang: auf der Seite, auf der es kürzer ist
-    const d = Math.max(1.001, Math.hypot(px, py)), seite = px * wy - py * wx > 0 ? 1 : -1;
-    const richtung = Math.atan2(-py, -px) + seite * -Math.asin(1 / d), rx = Math.cos(richtung) * a, ry = Math.sin(richtung) * b, l = Math.hypot(rx, ry);
+    const d = Math.max(1.001, hypot(px, py)), seite = px * wy - py * wx > 0 ? 1 : -1;
+    const richtung = atan2(-py, -px) + seite * -asin(1 / d), rx = cos(richtung) * a, ry = sin(richtung) * b, l = hypot(rx, ry);
     dx = rx / l; dy = ry / l;
     break;
   }
@@ -964,7 +1039,7 @@ function arbeiteAm(person, sekunden) {
   if (!g || !istKaputt(g)) return nachDemBauen(person, g);
   // Jeder steht an einer anderen Stelle um das Gebäude herum
   const winkel = person.id * 2.4, weit = GROESSE[g.typ] + 7;
-  if (!geheZu(person, { x: g.x + Math.cos(winkel) * weit, y: g.y + 6 + Math.sin(winkel) * weit * .6 }, 2, sekunden)) return;
+  if (!geheZu(person, { x: g.x + cos(winkel) * weit, y: g.y + 6 + sin(winkel) * weit * .6 }, 2, sekunden)) return;
   person.amBau = true; sekunden *= mal(person.seite, "fleiss");
   if (g.bau > 0) {
     // Jeder Bewohner zieht seine eigene Zeit ab: mehr Leute, schneller fertig
@@ -994,7 +1069,7 @@ function nachDemBauen(person, g) {
 
 // --- Fliehen und verstecken ---
 const insassen = g => spiel.leute.filter(p => p.drin === g.id).length;
-const feindNahe = (ort, seite, weit) => { let bester = null, d = weit * weit; for (const p of spiel.leute) if (p.seite !== seite && istKaempfer(p)) { const w = (p.x - ort.x) ** 2 + (p.y - ort.y) ** 2; if (w < d) { d = w; bester = p; } } return bester; };
+const feindNahe = (ort, seite, weit) => { let bester = null, d = weit * weit; for (const p of spiel.leute) if (istKaempfer(p) && gegner(p.seite, seite)) { const w = (p.x - ort.x) ** 2 + (p.y - ort.y) ** 2; if (w < d) { d = w; bester = p; } } return bester; };
 const wolfNahe = (ort, weit) => spiel.tiere.find(t => t.typ === "wolf" && t.opfer && abstand(t, ort) < weit);
 function merkeArbeit(person) { person.davor = { aufgabe: person.aufgabe, tier: person.tier, quelle: person.quelle, baustelle: person.baustelle, vorher: person.vorher, ort: person.ort }; }
 function pruefeFlucht(person) {
@@ -1029,14 +1104,14 @@ function fliehe(person, sekunden) {
   if (!feind && !person.freiwillig) { person.ruhe += sekunden; if (person.ruhe > 1.5) return verlasse(person); } else person.ruhe = 0;
   if (g) { if (geheZu(person, g, GROESSE[g.typ], sekunden * 1.15)) { person.drin = g.id; person.ruhe = 0; } }
   else if (feind) {   // alles voll: einfach weg von den Soldaten
-    const w = Math.atan2(person.y - feind.y, person.x - feind.x);
-    geheZu(person, ansUfer({ x: Math.max(15, Math.min(BREITE - 15, person.x + Math.cos(w) * 90)), y: Math.max(20, Math.min(HOEHE - 15, person.y + Math.sin(w) * 90)) }, 9), 2, sekunden * 1.15);
+    const w = atan2(person.y - feind.y, person.x - feind.x);
+    geheZu(person, ansUfer({ x: Math.max(15, Math.min(BREITE - 15, person.x + cos(w) * 90)), y: Math.max(20, Math.min(HOEHE - 15, person.y + sin(w) * 90)) }, 9), 2, sekunden * 1.15);
   }
 }
 // Wieder herauskommen und dort weitermachen, wo man aufgehört hat
 function verlasse(person) {
   const g = finde(person.drin), alt = person.davor || {};
-  if (person.drin) { const w = person.id * 2.4, ort = ansUfer({ x: person.x + Math.cos(w) * ((g ? GROESSE[g.typ] : 20) + 12), y: person.y + Math.abs(Math.sin(w)) * ((g ? GROESSE[g.typ] : 20) + 14) }, 9); person.x = ort.x; person.y = ort.y; }
+  if (person.drin) { const w = person.id * 2.4, ort = ansUfer({ x: person.x + cos(w) * ((g ? GROESSE[g.typ] : 20) + 12), y: person.y + Math.abs(sin(w)) * ((g ? GROESSE[g.typ] : 20) + 14) }, 9); person.x = ort.x; person.y = ort.y; }
   person.drin = null; person.schutz = null; person.davor = null; person.freiwillig = false; person.aufgabe = "warten"; person.quelle = -1; person.vorher = -1;
   const bau = alt.aufgabe === "bauen" && finde(alt.baustelle), q = spiel.quellen[alt.quelle];
   if (bau && istKaputt(bau)) { schickeBauen(person, bau); person.vorher = alt.vorher ?? -1; }
@@ -1143,7 +1218,7 @@ function greifeAn(p, ziel, sekunden, geradeaus) {
   if (e.schuss) {
     if (p.uhr > 0) return;                 // noch am Nachladen
     p.uhr = e.pause; const d = abstand(p, ziel), art = p.typ === "kanone" ? "kugel" : p.typ === "buechse" ? "schrot" : wurfweite(p) === SPEER_REICHWEITE ? "speer" : "pfeil";
-    spiel.pfeile.push({ x: p.x, y: p.y, h0: p.typ === "kanone" ? 9 : 15, art, weit: d + 1, rest: d, ziel: ziel.id, zx: ziel.x, zy: ziel.y, seite: p.seite, von: p.id, richtung: 0, schaden: schaden(p, ziel), flaeche: e.flaeche, w: Math.atan2(ziel.y - p.y, ziel.x - p.x) });
+    spiel.pfeile.push({ x: p.x, y: p.y, h0: p.typ === "kanone" ? 9 : 15, art, weit: d + 1, rest: d, ziel: ziel.id, zx: ziel.x, zy: ziel.y, seite: p.seite, von: p.id, richtung: 0, schaden: schaden(p, ziel), flaeche: e.flaeche, w: atan2(ziel.y - p.y, ziel.x - p.x) });
     passiert(p.typ === "kanone" ? "kanone" : p.typ === "buechse" ? "buechse" : "sehne", p);
     return;
   }
@@ -1156,7 +1231,7 @@ function umsehen(p, ziel) {
   const e = EINHEIT[p.typ], weit = e.schuss ? wurfweite(p) + 20 : 115; let bester = null, wert = Infinity;
   if (p.typ !== "ramme") {
     for (const f of spiel.leute) {
-      if (f.seite === p.seite || f.drin) continue; const d = abstand(f, p); if (d >= weit) continue;
+      if (f.drin || !gegner(f.seite, p.seite)) continue; const d = abstand(f, p); if (d >= weit) continue;
       const w = d / vorteil(p.typ, f) + (istKaempfer(f) ? 0 : 1000); if (w < wert) { wert = w; bester = f; }
     }
     if (bester && !(p.typ === "kanone" && ziel && !lebt(ziel) && wert >= 1000)) return bester;
@@ -1165,7 +1240,7 @@ function umsehen(p, ziel) {
   if (ziel) return null;
   bester = null; wert = Infinity;
   for (const g of spiel.gebaeude) {
-    if (g.seite === p.seite) continue; const d = abstand(g, p) - GROESSE[g.typ]; if (d >= (e.schuss ? weit : IN_DER_NAEHE)) continue;
+    if (!gegner(g.seite, p.seite)) continue; const d = abstand(g, p) - GROESSE[g.typ]; if (d >= (e.schuss ? weit : IN_DER_NAEHE)) continue;
     const w = d + (g.typ === "feld" ? 400 : istWall(g) ? 800 : 0); if (w < wert) { wert = w; bester = g; }
   }
   return wert < 800 ? bester : null;   // Mauern nur, wenn sie im Weg stehen oder man sie antippt
@@ -1201,7 +1276,7 @@ function schiesse(haus, sekunden) {
   haus.uhr = .25;
   const kraft = feuerkraft(haus), weit = reichweite(haus.typ);
   if (!kraft) return;
-  const nah = spiel.leute.filter(p => p.seite !== haus.seite && !p.drin && abstand(p, haus) < weit);
+  const nah = spiel.leute.filter(p => gegner(p.seite, haus.seite) && !p.drin && abstand(p, haus) < weit);
   const ziel = naechstes(haus, nah.filter(istKaempfer)) || naechstes(haus, nah);
   if (!ziel) return;
   haus.uhr = TURM_PAUSE;
@@ -1220,11 +1295,11 @@ function bewegePfeil(pfeil, sekunden) {
   else if (!ziel || ziel.drin) { pfeil.weg = true; return; }
   const ort = pfeil.flaeche ? { x: pfeil.zx, y: pfeil.zy } : ziel, d = abstand(pfeil, ort), schritt = FLUGTEMPO[pfeil.art] * sekunden;
   pfeil.rest = d;
-  pfeil.richtung = Math.atan2(ort.y - pfeil.y, ort.x - pfeil.x);
+  pfeil.richtung = atan2(ort.y - pfeil.y, ort.x - pfeil.x);
   if (d > schritt + 4) { pfeil.x += (ort.x - pfeil.x) / d * schritt; pfeil.y += (ort.y - pfeil.y) / d * schritt; return; }
   pfeil.weg = true;
   if (pfeil.flaeche) {   // Einschlag: trifft alle Feinde ringsum, am Rand schwächer
-    for (const p of spiel.leute) if (p.seite !== pfeil.seite && !p.drin) { const w = abstand(p, ort); if (w < pfeil.flaeche) { p.leben -= EINHEIT.kanone.schuss * mal(pfeil.seite, "belagerung") * (1 - w / pfeil.flaeche * .6) * vorteil("kanone", p); meldeAlarm(p); } }
+    for (const p of spiel.leute) if (!p.drin && gegner(p.seite, pfeil.seite)) { const w = abstand(p, ort); if (w < pfeil.flaeche) { p.leben -= EINHEIT.kanone.schuss * mal(pfeil.seite, "belagerung") * (1 - w / pfeil.flaeche * .6) * vorteil("kanone", p); meldeAlarm(p); } }
     if (ziel && !lebt(ziel)) { ziel.leben -= pfeil.schaden; meldeAlarm(ziel); }
     passiert("einschlag", ort); return;
   }
@@ -1253,30 +1328,30 @@ function rueckeAuseinander() {
 // --- Tiere und Steinkreise ---
 function erschrecke(tier, vor) {   // Rehe rennen weg, das ganze Rudel mit. Wölfe werden wütend.
   if (tier.typ === "wolf") { for (const t of spiel.tiere) if (t.typ === "wolf" && abstand(t, tier) < 150) t.wut = spiel.zeit + 6; return; }
-  for (const t of spiel.tiere) if (t.typ !== "wolf" && abstand(t, tier) < 70 && !(t.flucht > spiel.zeit)) { t.flucht = spiel.zeit + 1.3 + Math.random() * .6; t.w = Math.atan2(t.y - vor.y, t.x - vor.x) + Math.random() * .8 - .4; }
+  for (const t of spiel.tiere) if (t.typ !== "wolf" && abstand(t, tier) < 70 && !(t.flucht > spiel.zeit)) { t.flucht = spiel.zeit + 1.3 + losen() * .6; t.w = atan2(t.y - vor.y, t.x - vor.x) + losen() * .8 - .4; }
 }
 function bewegeTier(t, sekunden) {
   t.uhr -= sekunden;
-  const laufe = (w, tempo) => { const p = ansUfer({ x: Math.max(30, Math.min(BREITE - 30, t.x + Math.cos(w) * tempo * sekunden)), y: Math.max(45, Math.min(HOEHE - 30, t.y + Math.sin(w) * tempo * sekunden)) }, 6); t.x = p.x; t.y = p.y; };
+  const laufe = (w, tempo) => { const p = ansUfer({ x: Math.max(30, Math.min(BREITE - 30, t.x + cos(w) * tempo * sekunden)), y: Math.max(45, Math.min(HOEHE - 30, t.y + sin(w) * tempo * sekunden)) }, 6); t.x = p.x; t.y = p.y; };
   if (t.typ === "wolf") {
     let o = t.opfer && finde(t.opfer); const wild = t.wut > spiel.zeit;
     if (t.uhr <= 0) {   // zweimal pro Sekunde wittern
-      t.uhr = .5; const revier = Math.hypot(t.x - t.hx, t.y - t.hy) < WOLF.revier * (wild ? 1.5 : 1); o = null; let weit = wild ? 200 : WOLF.weit;
+      t.uhr = .5; const revier = hypot(t.x - t.hx, t.y - t.hy) < WOLF.revier * (wild ? 1.5 : 1); o = null; let weit = wild ? 200 : WOLF.weit;
       if (revier) for (const p of spiel.leute) { if (p.drin) continue; const d = abstand(p, t); if (d < weit) { weit = d; o = p; } }
       t.opfer = o?.id || null;
     }
     if (o && !o.drin) {
-      const d = abstand(o, t); t.w = Math.atan2(o.y - t.y, o.x - t.x);
+      const d = abstand(o, t); t.w = atan2(o.y - t.y, o.x - t.x);
       if (d > 13) { t.tut = "lauf"; laufe(t.w, Math.min(WOLF.tempo, (d - 12) / sekunden)); } else { t.tut = "biss"; o.leben -= WOLF.schaden * sekunden; meldeAlarm(o); }
       return;
     }
-    if (Math.hypot(t.x - t.hx, t.y - t.hy) > 25) { t.w = Math.atan2(t.hy - t.y, t.hx - t.x); t.tut = "geh"; laufe(t.w, 30); if (t.leben < LEBEN.wolf) t.leben = Math.min(LEBEN.wolf, t.leben + 3 * sekunden); } else t.tut = t.id % 3 ? "ruhe" : "friss";
+    if (hypot(t.x - t.hx, t.y - t.hy) > 25) { t.w = atan2(t.hy - t.y, t.hx - t.x); t.tut = "geh"; laufe(t.w, 30); if (t.leben < LEBEN.wolf) t.leben = Math.min(LEBEN.wolf, t.leben + 3 * sekunden); } else t.tut = t.id % 3 ? "ruhe" : "friss";
     return;
   }
   if (t.flucht > spiel.zeit) { t.tut = "lauf"; laufe(t.w, 92); t.uhr = 1; return; }
   if (t.uhr <= 0) {   // fressen, schauen, ein Stück weiterziehen
-    const z = Math.random(); t.uhr = 2 + Math.random() * 5; t.tut = z < .45 ? "friss" : z < .7 ? "ruhe" : "geh";
-    if (t.tut === "geh") t.w = Math.hypot(t.x - t.hx, t.y - t.hy) > 90 ? Math.atan2(t.hy - t.y, t.hx - t.x) : Math.random() * 6.28;
+    const z = losen(); t.uhr = 2 + losen() * 5; t.tut = z < .45 ? "friss" : z < .7 ? "ruhe" : "geh";
+    if (t.tut === "geh") t.w = hypot(t.x - t.hx, t.y - t.hy) > 90 ? atan2(t.hy - t.y, t.hx - t.x) : losen() * 6.28;
   }
   if (t.tut === "geh") laufe(t.w, 14); else if (t.tut === "lauf") t.tut = "ruhe";
 }
@@ -1285,7 +1360,7 @@ function erlege(t) { spiel.quellen.push({ x: Math.round(t.x), y: Math.round(t.y)
 function pruefeKreis(k, sekunden) {
   k.uhr += sekunden; if (k.uhr < 1) return; k.uhr -= 1;
   const da = new Set(); for (const p of spiel.leute) if (istKaempfer(p) && abstand(p, k) < KREIS.r + 8) da.add(p.seite);
-  const vorher = k.seite; k.seite = da.size === 1 ? [...da][0] : null;
+  const vorher = k.seite; const alle = [...da].sort((a, b) => a - b); k.seite = !alle.length || alle.some(s => gegner(s, alle[0])) ? null : alle.includes(vorher) ? vorher : alle[0];   // auch Verbündete dürfen zusammen dort stehen
   if (k.seite === null) return;
   if (k.seite !== vorher) spiel.nachrichten.push({ art: "kreis", seite: k.seite, ort: { x: k.x, y: k.y } });
   const ich = spiel.seiten[k.seite], stoffe = STOFFE.filter(s => ich.zeitalter >= STOFF_AB[s]); ich[stoffe[k.nr++ % stoffe.length]] += KREIS.gabe;
@@ -1296,7 +1371,7 @@ function pruefeKreis(k, sekunden) {
 function freieStelle(um, typ, von, bis = 330) {
   for (let weite = von; weite < bis; weite += 14)
     for (let i = 0; i < 16; i++) {
-      const winkel = i * Math.PI / 8 + weite, punkt = { x: um.x + Math.cos(winkel) * weite, y: um.y + Math.sin(winkel) * weite };
+      const winkel = i * Math.PI / 8 + weite, punkt = { x: um.x + cos(winkel) * weite, y: um.y + sin(winkel) * weite };
       if (istPlatzFrei(punkt, typ)) return punkt;
     }
   return null;
@@ -1319,18 +1394,19 @@ function waehleKaempfer(seite, gegen, stufe) {
 }
 
 function denke(seite, stufe) {
-  const ich = spiel.seiten[seite], heim = ORT[seite], z = ich.zeitalter, feinde = spiel.seiten.map((_, i) => i).filter(i => i !== seite && !spiel.seiten[i].raus);
+  const ich = spiel.seiten[seite], heim = ORT[seite], z = ich.zeitalter, feinde = spiel.seiten.map((_, i) => i).filter(i => gegner(i, seite) && !spiel.seiten[i].raus);
   // Mit wem lege ich mich an? Mit einem der zwei nächsten Dörfer. Nach jedem Angriff wird neu gewählt.
-  if (ich.feind === null || !feinde.includes(ich.feind)) { const nah = [...feinde].sort((a, b) => abstand(ORT[a], heim) - abstand(ORT[b], heim)).slice(0, 2); ich.feind = nah[Math.random() * nah.length | 0] ?? DU; }
+  if (ich.feind === null || !feinde.includes(ich.feind)) { const nah = [...feinde].sort((a, b) => abstand(ORT[a], heim) - abstand(ORT[b], heim)).slice(0, 2); ich.feind = nah[losen() * nah.length | 0] ?? null; }
+  if (ich.feind === null) return;
   const andere = ich.feind, meine = spiel.gebaeude.filter(g => g.seite === seite);
   const bewohner = einheiten(seite, "bewohner"), kaempfer = einheiten(seite, "kampf"), greifbar = bewohner.filter(p => p.aufgabe !== "fliehen" && p.aufgabe !== "kampf");
   const gibtEs = typ => meine.reduce((n, g) => n + (g.typ === typ), 0), fertig = typ => meine.some(g => g.typ === typ && !g.bau);   // gibtEs zählt auch Baustellen
   const leute = bewohner.length + kaempfer.length + inAusbildung(seite), sollBewohner = stufe.bewohner[z - 1], sollArmee = Math.round(stufe.armee[z - 1] * (ich.krieger ? 1.15 : .9));
-  const eindringling = naechstes(heim, spiel.leute.filter(p => p.seite !== seite && istKaempfer(p) && (abstand(p, heim) < 300 || stufe.konter && meine.some(h => !istWall(h) && abstand(p, h) < 130))));
+  const eindringling = naechstes(heim, spiel.leute.filter(p => istKaempfer(p) && gegner(p.seite, seite) && (abstand(p, heim) < 300 || stufe.konter && meine.some(h => !istWall(h) && abstand(p, h) < 130))));
 
   // --- Worauf spare ich? Auf den nächsten Aufstieg, am Ende auf das Weltwunder ---
   const amEnde = z >= LETZTES_ZEITALTER, ziel = amEnde ? (gibtEs("wunder") ? {} : PREIS.wunder) : AUFSTIEG[z + 1].preis;
-  const wunderDort = naechstes(heim, spiel.gebaeude.filter(g => g.seite !== seite && g.typ === "wunder"));
+  const wunderDort = naechstes(heim, spiel.gebaeude.filter(g => g.typ === "wunder" && gegner(g.seite, seite)));
   const spart = !ich.aufstieg && !eindringling && !wunderDort && bewohner.length >= sollBewohner * .8 && kaempfer.length + inAusbildung(seite) - inAusbildung(seite, "bewohner") >= sollArmee * .5;
   const uebrig = (preis, streng = spart) => Object.entries(preis).every(([s, m]) => ich[s] - (streng ? ziel[s] || 0 : 0) >= m);
   if (!ich.aufstieg && bewohner.length >= sollBewohner * .6) steigeAuf(seite);
@@ -1352,19 +1428,19 @@ function denke(seite, stufe) {
     if (z >= STEIN_AB) lagerFuer("stein"); if (z >= EISEN_AB) lagerFuer("eisen");
     if (z > 1 && fertig("kaserne")) {
       if (!gibtEs("stall")) baue("stall", stelle(seite, [150, -20]), 0); if (!gibtEs("schmiede")) baue("schmiede", stelle(seite, [-60, -150]), 0);
-      if (gibtEs("turm") < stufe.tuerme[z - 1]) { const n = gibtEs("turm"), w = Math.atan2(ORT[andere].y - heim.y, ORT[andere].x - heim.x) + [0, .9, -.9, 1.8][n % 4]; baue("turm", { x: heim.x + Math.cos(w) * 175, y: heim.y + Math.sin(w) * 175 }); }
+      if (gibtEs("turm") < stufe.tuerme[z - 1]) { const n = gibtEs("turm"), w = atan2(ORT[andere].y - heim.y, ORT[andere].x - heim.x) + [0, .9, -.9, 1.8][n % 4]; baue("turm", { x: heim.x + cos(w) * 175, y: heim.y + sin(w) * 175 }); }
       if (gibtEs("kaserne") < (bewohner.length > 24 ? 2 : 1)) baue("kaserne", heim, 150);
     }
     if (z > 2) { if (!gibtEs("werkstatt")) baue("werkstatt", heim, 150); if (!gibtEs("markt")) baue("markt", heim, 130); if (stufe.konter && uebrig(PREIS.burg, true)) baue("burg", heim, 120); }
   }
   // Mauer in Richtung des Feindes, mit einem Tor in der Mitte
   if (stufe.mauer && z > 1 && !ich.mauer && fertig("schmiede") && uebrig(z > 2 ? { stein: 170 } : { holz: 170 }) && !eindringling) {
-    ich.mauer = true; const w = Math.atan2(ORT[andere].y - heim.y, ORT[andere].x - heim.x), an = i => ({ x: heim.x + Math.cos(w + i * .42) * 268, y: heim.y + Math.sin(w + i * .42) * 268 });
+    ich.mauer = true; const w = atan2(ORT[andere].y - heim.y, ORT[andere].x - heim.x), an = i => ({ x: heim.x + cos(w + i * .42) * 268, y: heim.y + sin(w + i * .42) * 268 });
     for (let i = -2; i < 2; i++) legeMauer(seite, an(i + .0), an(i + 1), i === 0);
   }
   // Verbesserungen: erst Sammeln, dann Waffen
   for (const was of ["holz", "nahrung", "soldat", "bogen", "fleiss", "stein", "reiter", "eisen", "belagerung"]) {
-    if (!stufe.konter && Math.random() < .97) continue;
+    if (!stufe.konter && losen() < .97) continue;
     const p = VERBESSERUNG[was].preis[stufeVon(seite, was)]; if (p && uebrig(p) && verbessere(seite, was)) break;
   }
 
@@ -1412,14 +1488,14 @@ function denke(seite, stufe) {
   const daheim = kaempfer.filter(p => !p.angriff), weg = kaempfer.filter(p => p.angriff && !p.rueckzug);
   const beute = von => {
     if (wunderDort && stufe.konter) return wunderDort;
-    const leuteDort = stufe.jagt && Math.random() < .5 ? einheiten(andere, "bewohner").filter(p => !p.drin) : [];
+    const leuteDort = stufe.jagt && losen() < .5 ? einheiten(andere, "bewohner").filter(p => !p.drin) : [];
     return naechstes(von, leuteDort.length ? leuteDort : spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g)));
   };
   const los = trupp => { const o = beute(trupp[0]); if (!o) return; for (const p of trupp) { p.angriff = true; p.rueckzug = false; p.ort = null; p.befehl = p.typ === "ramme" || p.typ === "kanone" ? naechstes(p, spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g)))?.id : o.id; } };
   const heimwaerts = trupp => trupp.forEach((p, i) => { p.befehl = null; p.fest = false; p.rueckzug = true; p.angriff = false; const o = stelle(seite, [70 + i % 6 * 17, -110 - (i / 6 | 0) * 17]); p.ort = ansUfer(o, 9); });
   // Läuft es schlecht? Dann zieht sich der Trupp zurück.
   if (weg.length && stufe.konter) {
-    const vorn = weg.filter(p => p.kaempft)[0]; if (vorn) { const feindDort = spiel.leute.filter(p => p.seite !== seite && istKaempfer(p) && abstand(p, vorn) < 260), wir = kaempfer.filter(p => abstand(p, vorn) < 260), tuerme = spiel.gebaeude.filter(g => g.seite !== seite && abstand(g, vorn) < 200).reduce((n, g) => n + feuerkraft(g) * 1.5, 0); if (staerke(wir) < (staerke(feindDort) + tuerme) * .5) { heimwaerts(weg); ich.angriffAb = Math.max(ich.angriffAb, spiel.zeit + stufe.ruhe * .6); } }
+    const vorn = weg.filter(p => p.kaempft)[0]; if (vorn) { const feindDort = spiel.leute.filter(p => istKaempfer(p) && gegner(p.seite, seite) && abstand(p, vorn) < 260), wir = kaempfer.filter(p => abstand(p, vorn) < 260), tuerme = spiel.gebaeude.filter(g => gegner(g.seite, seite) && abstand(g, vorn) < 200).reduce((n, g) => n + feuerkraft(g) * 1.5, 0); if (staerke(wir) < (staerke(feindDort) + tuerme) * .5) { heimwaerts(weg); ich.angriffAb = Math.max(ich.angriffAb, spiel.zeit + stufe.ruhe * .6); } }
   }
   if (eindringling) daheim.forEach(p => { p.befehl = eindringling.id; p.ort = null; p.rueckzug = false; });
   else if (wunderDort && stufe.konter && kaempfer.length > 3) los(kaempfer.filter(p => p.befehl !== wunderDort.id || !p.angriff).slice(0, 40).length ? kaempfer : [kaempfer[0]]);
@@ -1445,7 +1521,7 @@ function schritt(sekunden) {
   if (gitterNeu || gitterFuer !== spiel) baueGitter();
   for (const p of spiel.leute) {
     if (istKaempfer(p)) bewegeSoldat(p, sekunden);
-    else bewegeBewohner(p, sekunden * (p.seite !== DU && p.aufgabe !== "fliehen" ? stufe.tempo : 1));
+    else bewegeBewohner(p, sekunden * (!spiel.seiten[p.seite].mensch && p.aufgabe !== "fliehen" ? stufe.tempo : 1));
   }
   rueckeAuseinander();
   for (const t of spiel.tiere) bewegeTier(t, sekunden);
@@ -1473,7 +1549,56 @@ function schritt(sekunden) {
   // Steht ein Weltwunder lange genug? Dann hat diese Seite gewonnen.
   const sieg = spiel.gebaeude.find(g => g.typ === "wunder" && !g.bau && wunderRest(g) <= 0);
   if (sieg) return beende(sieg.seite, "wunder", sieg);
-  if (spiel.lehrgang === null) spiel.seiten.forEach((ki, seite) => { if (seite !== DU && !ki.raus && (ki.uhr += sekunden) >= 1) { ki.uhr = 0; denke(seite, stufe); } });
+  if (spiel.lehrgang === null) spiel.seiten.forEach((ki, seite) => { if (!ki.mensch && !ki.raus && (ki.uhr += sekunden) >= 1) { ki.uhr = 0; denke(seite, stufe); } });
+}
+
+// ===== 7b. BEFEHLE: Alles, was ein Mensch tun kann. Die Bedienung ändert nie direkt etwas am Spiel. =====
+// Mit Freunden gehen die Befehle erst zum Gastgeber und werden dann auf allen Geräten im selben Moment ausgeführt.
+// Darum wird hier alles noch einmal geprüft: Die Liste kann von einem fremden Gerät kommen.
+const hat = (ding, name) => typeof name === "string" && Object.hasOwn(ding, name);
+const meineLeute = (seite, ids, wen) => (Array.isArray(ids) ? [...new Set(ids)].slice(0, 200) : []).map(id => typeof id === "number" ? finde(id) : null).filter(p => p && p.seite === seite && istMensch(p) && (!p.drin || wen === "drin") && (!wen || wen === "drin" || (wen === "bewohner" ? p.typ === "bewohner" : istKaempfer(p))));
+const meinHaus = (seite, id) => { const g = finde(id); return g && g.seite === seite && !istMensch(g) && !g.tier ? g : null; };
+const ortOk = o => !!o && Number.isFinite(o.x) && Number.isFinite(o.y);
+const BEFEHLE = {
+  jagen(seite, ids, ziel) { const t = finde(ziel); if (t?.tier) meineLeute(seite, ids, "bewohner").forEach(p => { p.mutig = spiel.zeit + 4; schickeJagen(p, t); }); },
+  kaempfen(seite, ids, ziel) { const z = finde(ziel); if (z && (z.tier || gegner(z.seite, seite))) meineLeute(seite, ids, "bewohner").forEach(p => { p.mutig = spiel.zeit + 4; schickeKaempfen(p, z); }); },
+  angriff(seite, ids, ziel) { const z = finde(ziel); if (z && (z.tier || gegner(z.seite, seite))) meineLeute(seite, ids, "kampf").forEach(p => { p.befehl = z.id; p.fest = true; p.ort = null; p.rueckzug = false; }); },
+  bauen(seite, ids, haeuser) { const g = (Array.isArray(haeuser) ? haeuser.slice(0, 400) : []).map(id => meinHaus(seite, id)).filter(Boolean); if (g.length) meineLeute(seite, ids, "bewohner").forEach((p, i) => { p.mutig = spiel.zeit + 4; schickeBauen(p, g[i % g.length]); }); },
+  sammeln(seite, ids, nr) {   // Auf ein Feld passt nur einer, die anderen suchen sich Nahrung in der Nähe
+    const q = Number.isInteger(nr) && spiel.quellen[nr]; if (!q) return;
+    for (const p of meineLeute(seite, ids, "bewohner")) { p.mutig = spiel.zeit + 4; const n = istNutzbar(q, p) ? nr : naechsteQuelle(q, q.art, p); if (n >= 0) schicke(p, n); }
+  },
+  gehen(seite, ids, ort) {   // alle stellen sich dort in Reihen auf
+    if (!ortOk(ort)) return; const wer = meineLeute(seite, ids), reihe = Math.ceil(Math.sqrt(wer.length));
+    wer.forEach((p, i) => {
+      p.befehl = null; p.angriff = p.fest = p.rueckzug = false;
+      p.ort = ansUfer({ x: Math.max(12, Math.min(BREITE - 12, ort.x + (i % reihe - (reihe - 1) / 2) * 19)), y: Math.max(20, Math.min(HOEHE - 12, ort.y + Math.floor(i / reihe) * 19)) }, 9);
+      if (p.typ === "bewohner") { p.mutig = spiel.zeit + 4; p.aufgabe = "gehen"; p.quelle = -1; p.uhr = 0; }
+    });
+  },
+  rueckzug(seite, ids) { meineLeute(seite, ids, "kampf").forEach(p => { if (p.ort) p.rueckzug = true; }); },
+  hinein(seite, ids, haus) { const g = meinHaus(seite, haus); if (g && SCHUTZ[g.typ] && !g.bau) meineLeute(seite, ids, "bewohner").slice(0, Math.max(0, platzIn(g))).forEach(p => { p.mutig = spiel.zeit + 4; schickeHinein(p, g); }); },
+  rauskommen(seite, ids) { meineLeute(seite, ids, "drin").forEach(p => { if (p.aufgabe === "fliehen") { verlasse(p); p.mutig = spiel.zeit + 8; } }); },
+  heraus(seite, haus) { spiel.leute.filter(p => p.seite === seite && (p.drin === haus || p.aufgabe === "fliehen" && p.schutz === haus)).forEach(p => { verlasse(p); p.mutig = spiel.zeit + 8; }); },
+  kaufe(seite, was, ort) { if (hat(EINHEIT, was)) return bilde(seite, was); return hat(PREIS, was) && !istWall({ typ: was }) && ortOk(ort) && kaufe(seite, was, { x: ort.x, y: ort.y }); },
+  bilde(seite, typ, haus) { const g = meinHaus(seite, haus); return hat(EINHEIT, typ) && !!g && g.typ === EINHEIT[typ].ort && spiel.seiten[seite].zeitalter >= EINHEIT[typ].ab && bilde(seite, typ, g); },
+  brichAb(seite, haus, i) { const g = meinHaus(seite, haus); if (g?.schlange && Number.isInteger(i) && i >= 0 && i < g.schlange.length) brichAb(g, i); },
+  verbessere(seite, was) { return hat(VERBESSERUNG, was) && verbessere(seite, was); },
+  aufstieg(seite) { return steigeAuf(seite); },
+  tausche(seite, gib, nimm) { return STOFFE.includes(gib) && STOFFE.includes(nimm) && tausche(seite, gib, nimm); },
+  neueArbeit(seite, was) { spiel.seiten[seite].neueArbeit = STOFFE.includes(was) ? was : null; },
+  tor(seite, haus) { const g = meinHaus(seite, haus); return !!g && !g.bau && !!macheTor(g); },
+  abreissen(seite, haus) { const g = meinHaus(seite, haus); if (g) reisseAb(g); },
+  mauer(seite, punkte) {
+    if (spiel.ende || !Array.isArray(punkte) || punkte.length < 2 || punkte.length > 40 || !punkte.every(p => ortOk(p) && p.x >= 0 && p.y >= 0 && p.x <= BREITE && p.y <= HOEHE) || spiel.seiten[seite].zeitalter < AB_ZEITALTER.mauer) return false;
+    const { lang } = planeZug(seite, punkte); let zahl = 0; for (let i = 1; i < punkte.length; i++) zahl += legeMauer(seite, punkte[i - 1], punkte[i], lang === i - 1); return zahl > 0;
+  },
+};
+// Gibt den eigenen Leuten einen Befehl. Allein sofort, mit Freunden über den Gastgeber.
+function befehl(name, ...dazu) {
+  if (spiel.ende || spiel.seiten[DU].raus) return false;
+  if (netz && netz.laeuft) { sendeBefehl(name, dazu); return true; }
+  spiel.laeuft = true; return BEFEHLE[name](DU, ...dazu);
 }
 
 // ===== 8. EINGABE: Was passiert beim Tippen und Schieben? =====
@@ -1513,10 +1638,12 @@ function tippen(px, py) {
   if (spiel.ende) return;
   if (schub === "Haus") zeigeSchub(null);
   const punkt = aufBoden(px, py);
+  if (spiel.bauen === "mauer") return tippeMauer(punkt);
+  if (spiel.seiten[DU].raus) return;
   // Zweimal schnell auf dieselbe Stelle: Rückzug, die Soldaten laufen dorthin, ohne zu kämpfen
   const m = letzterMarsch; letzterMarsch = null;
   if (m && performance.now() - m.wann < 450 && Math.hypot(px - m.px, py - m.py) < 30) {
-    spiel.leute.forEach(p => { if (m.ids.includes(p.id) && p.ort) p.rueckzug = true; });
+    befehl("rueckzug", m.ids);
     klang("ja_soldat"); return melde(T().rueckzug);
   }
   // Schauen, was auf dem Bildschirm am nächsten am Finger liegt
@@ -1534,30 +1661,31 @@ function tippen(px, py) {
   });
 
   // Eigene Leute: antippen wählt aus, noch einmal antippen wählt ab
-  if (ziel && ziel.seite === DU && istMensch(ziel)) { if (ziel.aufgabe === "fliehen") { verlasse(ziel); ziel.mutig = spiel.zeit + 8; } waehle([ziel.id]); klang("waehlen_" + (ziel.typ === "bewohner" || ziel.typ === "bogen" ? ziel.typ : "soldat")); return; }
+  if (ziel && ziel.seite === DU && istMensch(ziel)) { if (ziel.aufgabe === "fliehen") befehl("rauskommen", [ziel.id]); waehle([ziel.id]); klang("waehlen_" + (ziel.typ === "bewohner" || ziel.typ === "bogen" ? ziel.typ : "soldat")); return; }
 
   const gewaehlt = spiel.leute.filter(p => spiel.auswahl.includes(p.id));
   const kaempfer = gewaehlt.filter(istKaempfer), arbeiter = gewaehlt.filter(p => p.typ === "bewohner");
-  arbeiter.forEach(p => { p.mutig = spiel.zeit + 4; });   // wer einen Befehl hat, läuft nicht sofort wieder weg
+  const nummern = wer => wer.map(p => p.id), fertig = () => { spiel.auswahl = []; };
   // Wild: Bewohner jagen es. Wölfe greift man mit allen Ausgewählten an.
   if (ziel && ziel.tier && !kaempfer.length && ziel.typ !== "wolf") {
     const wer = arbeiter.length ? arbeiter : [naechstes(ziel, einheiten(DU, "bewohner").filter(istFrei))].filter(Boolean);
     if (!wer.length) return fehler(T().niemand);
-    wer.forEach(p => schickeJagen(p, ziel)); spiel.auswahl = []; spiel.laeuft = true; klang("ja_bewohner"); return melde(T().jagd, ziel);
+    befehl("jagen", nummern(wer), ziel.id); fertig(); klang("ja_bewohner"); return melde(T().jagd, ziel);
   }
   if (ziel && (ziel.tier || istFeind(ziel)) && arbeiter.length) {   // Bewohner kämpfen nur auf Befehl
-    arbeiter.forEach(p => schickeKaempfen(p, ziel)); spiel.auswahl = []; spiel.laeuft = true;
+    befehl("kaempfen", nummern(arbeiter), ziel.id); fertig();
     if (!kaempfer.length) { klang("ja_bewohner"); return melde(ziel.tier ? T().wolfAchtung : T().bewohnerKampf, ziel); }
   }
   if (ziel && (ziel.tier || istFeind(ziel))) {
     // Niemand ausgewählt? Dann greifen alle Soldaten an.
     const trupp = kaempfer.length ? kaempfer : einheiten(DU, "kampf");
     if (!trupp.length) return fehler(T().ohneSoldaten);
-    trupp.forEach(p => { p.befehl = ziel.id; p.fest = true; p.ort = null; p.rueckzug = false; });
+    befehl("angriff", nummern(trupp), ziel.id);
     spiel.auswahl = [];
     klang("ja_soldat");
     return melde(wucht(DU, ziel) < 1 ? T().angriffFrueh : T().angriff, ziel);
   }
+  if (ziel && ziel.typ && ziel.seite !== DU) return;   // Gebäude von Verbündeten
   if (ziel && ziel.typ && !kaempfer.length) {
     // Bewohner ausgewählt: bauen, reparieren oder hineingehen. Niemand ausgewählt: Das Menü des Gebäudes geht auf.
     if (!arbeiter.length) { if (ziel.bau > 0) fehler(T().erstWaehlen); else klang("klick"); return oeffneHaus(ziel); }
@@ -1565,10 +1693,10 @@ function tippen(px, py) {
     if (!istKaputt(ziel)) return;
     // Bei Mauern verteilen sich die Leute auf die Stücke ringsum
     const stuecke = istWall(ziel) && ziel.bau > 0 ? spiel.gebaeude.filter(g => g.seite === DU && istWall(g) && g.bau > 0).sort((a, b) => abstand(a, ziel) - abstand(b, ziel)) : [ziel];
-    arbeiter.forEach((p, i) => schickeBauen(p, stuecke[i % stuecke.length]));
-    spiel.auswahl = []; spiel.laeuft = true;
+    const schon = einheiten(DU, "bewohner").filter(p => p.baustelle === ziel.id && p.aufgabe === "bauen" && !arbeiter.includes(p)).length;
+    befehl("bauen", nummern(arbeiter), nummern(stuecke.slice(0, 400))); fertig();
     klang("ja_bewohner");
-    return melde(ziel.bau > 0 ? T().baustelle(einheiten(DU, "bewohner").filter(p => p.baustelle === ziel.id && p.aufgabe === "bauen").length) : T().repariert, ziel);
+    return melde(ziel.bau > 0 ? T().baustelle(schon + arbeiter.length) : T().repariert, ziel);
   }
   if (ziel && !kaempfer.length) {
     if (!ziel.typ && spiel.seiten[DU].zeitalter < STOFF_AB[ziel.art]) return fehler(T().steinSpaeter[ziel.art]);
@@ -1576,19 +1704,10 @@ function tippen(px, py) {
     const wer = arbeiter.length ? arbeiter : [naechstes(ziel, einheiten(DU, "bewohner").filter(istFrei))].filter(Boolean);
     if (!wer.length) return fehler(T().niemand);
     if (wer.length === 1 && !istNutzbar(ziel, wer[0])) return fehler(T().feldVoll);
-    for (const p of wer) {
-      // Auf ein Feld passt nur einer, die anderen suchen sich Nahrung in der Nähe
-      const nummer = istNutzbar(ziel, p) ? spiel.quellen.indexOf(ziel) : naechsteQuelle(ziel, ziel.art, p);
-      if (nummer >= 0) schicke(p, nummer);
-    }
+    befehl("sammeln", nummern(wer), spiel.quellen.indexOf(ziel));
   } else if (gewaehlt.length) {
     // Freie Stelle: alle Ausgewählten gehen dorthin und stellen sich in Reihen auf
-    const reihe = Math.ceil(Math.sqrt(gewaehlt.length));
-    gewaehlt.forEach((p, i) => {
-      p.befehl = null; p.angriff = p.fest = p.rueckzug = false;
-      p.ort = ansUfer({ x: Math.max(12, Math.min(BREITE - 12, punkt.x + (i % reihe - (reihe - 1) / 2) * 19)), y: Math.max(20, Math.min(HOEHE - 12, punkt.y + Math.floor(i / reihe) * 19)) }, 9);
-      if (p.typ === "bewohner") { p.aufgabe = "gehen"; p.quelle = -1; p.uhr = 0; }
-    });
+    befehl("gehen", nummern(gewaehlt), { x: punkt.x, y: punkt.y });
     if (kaempfer.length) { letzterMarsch = { px, py, wann: performance.now(), ids: kaempfer.map(p => p.id) }; melde(T().marsch); }
   } else return;
   spiel.auswahl = [];
@@ -1602,8 +1721,8 @@ function oeffneHaus(g) { hausId = g.id; abrissFrage = 0; if (schub !== "Haus") z
 function geheHinein(wer, g) {
   const passt = wer.slice(0, Math.max(0, platzIn(g)));
   if (!passt.length) return fehler(T().voll);
-  passt.forEach(p => schickeHinein(p, g));
-  spiel.auswahl = []; spiel.laeuft = true; klang("ja_bewohner");
+  befehl("hinein", passt.map(p => p.id), g.id);
+  spiel.auswahl = []; klang("ja_bewohner");
   melde(passt.length < wer.length ? T().fastVoll(passt.length) : T().hinein(passt.length), g);
 }
 const ausgewaehlteArbeiter = () => spiel.leute.filter(p => p.typ === "bewohner" && spiel.auswahl.includes(p.id));
@@ -1635,17 +1754,17 @@ function zeigeKlein(knopf, text) { const klein = knopf.querySelector("small"); i
 const nameVon = (typ, seite = DU) => { const n = T().einheit[typ]; return n[Math.min(n.length - 1, typ === "reiter" ? spiel.seiten[seite].zeitalter - 1 : stufeVon(seite, EINHEIT[typ].linie))]; };
 function zeigeSchlange(g) {   // ein Knopf je Person in der Schlange, Antippen bricht ab
   const feld = $("schlange"), liste = !g.bau && g.schlange || []; feld.hidden = !liste.length;
-  while (feld.children.length < SCHLANGE_MAX) { const i = feld.children.length, k = document.createElement("button"); k.innerHTML = '<span></span><b class="laden"></b>'; k.addEventListener("click", () => { const h = finde(hausId); if (h && i < h.schlange.length) { klang("klick"); brichAb(h, i); } }); feld.append(k); }
+  while (feld.children.length < SCHLANGE_MAX) { const i = feld.children.length, k = document.createElement("button"); k.innerHTML = '<span></span><b class="laden"></b>'; k.addEventListener("click", () => { const h = finde(hausId); if (h && i < h.schlange.length) { klang("klick"); befehl("brichAb", h.id, i); } }); feld.append(k); }
   [...feld.children].forEach((k, i) => { k.hidden = i >= liste.length; if (k.hidden) return; setze(k.querySelector("span"), nameVon(liste[i])); k.querySelector(".laden").style.width = i ? "0" : Math.min(100, g.fort / EINHEIT[liste[0]].zeit * 100) + "%"; });
   const bilden = $("bilden"), wer = !g.bau && AUSBILDUNG[g.typ] ? AUSBILDUNG[g.typ].filter(t => spiel.seiten[DU].zeitalter >= EINHEIT[t].ab) : []; bilden.hidden = !wer.length;
-  const name = wer.join(); if (bilden.dataset.fuer !== name) { bilden.dataset.fuer = name; bilden.replaceChildren(...wer.map(typ => { const k = document.createElement("button"); k.innerHTML = "<span></span><small></small>"; k.dataset.typ = typ; k.addEventListener("click", () => { const h = finde(hausId); if (h && bilde(DU, typ, h)) klang("klick"); else klang("nein"); }); return k; })); }
+  const name = wer.join(); if (bilden.dataset.fuer !== name) { bilden.dataset.fuer = name; bilden.replaceChildren(...wer.map(typ => { const k = document.createElement("button"); k.innerHTML = "<span></span><small></small>"; k.dataset.typ = typ; k.addEventListener("click", () => { const h = finde(hausId); if (h && befehl("bilde", typ, h.id)) klang("klick"); else klang("nein"); }); return k; })); }
   for (const k of bilden.children) { setze(k.querySelector("span"), nameVon(k.dataset.typ)); zeigeKlein(k, preisBild(EINHEIT[k.dataset.typ].preis)); k.disabled = g.schlange.length >= SCHLANGE_MAX || !kannKaufen(DU, k.dataset.typ); }
 }
 function zeigeMarkt(g) {
   const feld = $("markt"), t = T(), ich = spiel.seiten[DU]; feld.hidden = g.typ !== "markt" || g.bau > 0; if (feld.hidden) return;
   if (!feld.children.length) {
     for (const art of ["gib", "nimm"]) { const n = document.createElement("span"); n.dataset.art = art; feld.append(n); for (const s of STOFFE) { const k = document.createElement("button"); k.dataset.art = art; k.dataset.stoff = s; k.innerHTML = `<i class="${s}"></i>`; k.addEventListener("click", () => { const anders = art === "gib" ? "nimm" : "gib"; if (handel[anders] === s) handel[anders] = handel[art]; handel[art] = s; klang("klick"); }); feld.append(k); } }
-    const los = document.createElement("button"); los.className = "los"; los.addEventListener("click", () => klang(tausche(DU, handel.gib, handel.nimm) ? "korb" : "nein")); feld.append(los);
+    const los = document.createElement("button"); los.className = "los"; los.addEventListener("click", () => klang(befehl("tausche", handel.gib, handel.nimm) ? "korb" : "nein")); feld.append(los);
   }
   for (const k of feld.children) if (k.dataset.stoff) { k.setAttribute("aria-pressed", String(handel[k.dataset.art] === k.dataset.stoff)); k.setAttribute("aria-label", `${t[k.dataset.art]} ${t[k.dataset.stoff]}`); } else if (k.dataset.art) setze(k, t[k.dataset.art]);
   const los = feld.lastChild; setze(los, t.tauschen(TAUSCH.gib, t[handel.gib], TAUSCH.nimm, t[handel.nimm])); los.disabled = ich[handel.gib] < TAUSCH.gib;
@@ -1654,38 +1773,51 @@ const preisBild = preis => Object.entries(preis).map(([stoff, menge]) => `<span 
 
 // --- Bauen mit Vorschau ---
 let vorschau = null;   // wo das Gebäude gerade stehen würde
-// Mauer: Anfang und Ende antippen oder mit dem Finger ziehen. Danach geht es am Ende weiter, bis man „Fertig“ tippt.
-let mauerVon = null, mauerPlan = null;
-function fangeMauer(ort) { const an = naechstes(ort, spiel.gebaeude.filter(g => g.seite === DU && istWall(g))); if (!an || abstand(an, ort) > 24) return ort; const l = (an.typ === "tor" ? 1 : .5) * MAUER_LANG, c = Math.cos(an.dreh || 0) * l, s = -Math.sin(an.dreh || 0) * l; return naechstes(ort, [{ x: an.x + c, y: an.y + s }, { x: an.x - c, y: an.y - s }]); }
-function planeVorschau(ende) { mauerPlan = mauerVon ? planeMauer(DU, mauerVon, ende || mauerVon) : null; if (mauerPlan && !ende) mauerPlan.preis = 0; }
-function setzeMauer(ende) {
-  ende = fangeMauer(ende);
-  if (!mauerVon) { mauerVon = ende; planeVorschau(null); klang("klick"); return; }
-  if (abstand(mauerVon, ende) < 8) return;
-  const plan = planeMauer(DU, mauerVon, ende); if (!plan.preis) return fehler(T().keinPlatz);
-  if (spiel.seiten[DU][plan.stoff] < Math.min(plan.preis, 4)) return fehler(T().keinHolz);
-  const reicht = spiel.seiten[DU][plan.stoff] >= plan.preis; legeMauer(DU, mauerVon, ende); mauerVon = ende; planeVorschau(null); spiel.laeuft = true;
-  if (reicht) melde(T().mauerSteht); else fehler(T().keinHolz);
+// Mauer: Punkte antippen, Griffe verschieben. Gebaut wird erst mit dem Knopf „Mauer bauen“. Ein Finger schiebt immer die Karte.
+let mauerPunkte = [], mauerPlan = null, mauerGeplant = 0;
+const GRIFF = 34;                        // so nah am Griff (in Bildpunkten) muss der Finger sein
+function fangeMauer(ort, ohne = -1) {    // rastet an eigenen Mauern und am eigenen Anfang ein
+  ort = { x: Math.max(12, Math.min(BREITE - 12, ort.x)), y: Math.max(20, Math.min(HOEHE - 12, ort.y)) };
+  const anfang = mauerPunkte.length > 2 && ohne !== 0 && mauerPunkte[0]; if (anfang && abstand(anfang, ort) < 18) return { ...anfang };
+  const an = naechstes(ort, spiel.gebaeude.filter(g => g.seite === DU && istWall(g))); if (!an || abstand(an, ort) > 24) return ort;
+  const l = (an.typ === "tor" ? 1 : .5) * MAUER_LANG, c = Math.cos(an.dreh || 0) * l, s = -Math.sin(an.dreh || 0) * l; return naechstes(ort, [{ x: an.x + c, y: an.y + s }, { x: an.x - c, y: an.y - s }]);
 }
+function planeVorschau() { mauerGeplant = performance.now(); mauerPlan = mauerPunkte.length > 1 ? planeZug(DU, mauerPunkte) : null; }
+function tippeMauer(ort) {
+  const p = fangeMauer(ort); if (mauerPunkte.length >= 40 || mauerPunkte.length && abstand(mauerPunkte.at(-1), p) < 8) return;
+  mauerPunkte.push(p); planeVorschau(); klang("klick");
+}
+const griffOrt = p => projiziere(p.x, p.y, hoehe(p.x, p.y) + 3);
+function griffBei(x, y) { let wahl = -1, weit = GRIFF; mauerPunkte.forEach((p, i) => { const g = griffOrt(p), d = Math.hypot(g.x - x, g.y - y); if (g.da && d <= weit) { weit = d; wahl = i; } }); return wahl; }
+function zieheGriff(p) { zug.x = p.x; zug.y = p.y; mauerPunkte[zug.griff] = fangeMauer(aufBoden(p.x + zug.dx, p.y + zug.dy), zug.griff); planeVorschau(); }
+function baueMauer() {
+  planeVorschau(); if (!mauerPlan?.preis) return fehler(T().keinPlatz); if (spiel.seiten[DU][mauerPlan.stoff] < mauerPlan.preis) return fehler(T().mauerTeuer(mauerPlan.preis, T()[mauerPlan.stoff]));
+  const ort = mauerPunkte[0]; if (!befehl("mauer", mauerPunkte.map(p => ({ x: p.x, y: p.y })))) return fehler(T().keinPlatz);
+  starteBauen(null); melde(T().mauerSteht, ort);
+}
+$("mauerBauen").addEventListener("click", baueMauer);
+$("mauerZurueck").addEventListener("click", () => { klang("klick"); mauerPunkte.pop(); planeVorschau(); });
+$("mauerWeg").addEventListener("click", () => starteBauen(null));
 function setzeVorschau(p, finger) {
   // Beim Tippen mit dem Finger etwas höher, damit der Finger das Gebäude nicht verdeckt
   const ort = rueckeZurecht(aufBoden(p.x, p.y - (finger ? 55 : 0)), spiel.bauen);
   vorschau = { x: ort.x, y: ort.y, frei: istPlatzFrei(ort, spiel.bauen), px: p.x, py: p.y, finger };
 }
-function starteBauen(was) { spiel.bauen = was; mauerVon = mauerPlan = null; if (was === "mauer") { rahmenAn = false; vorschau = null; return; } rahmenAn = false; if (was) setzeVorschau({ x: schirm.b / 2, y: schirm.h * .45 }, false); else vorschau = null; }
+function starteBauen(was) { spiel.bauen = was; mauerPunkte = []; mauerPlan = null; rahmenAn = false; if (was === "mauer") { vorschau = null; spiel.auswahl = []; return; } if (was) setzeVorschau({ x: schirm.b / 2, y: schirm.h * .45 }, false); else vorschau = null; }
 function setzeBaustelle() {   // Finger losgelassen. Setzt nur die Baustelle, gebaut wird erst, wenn man Bewohner hinschickt.
   if (!spiel.bauen || !vorschau) return;
-  if (vorschau.frei && kaufe(DU, spiel.bauen, { x: vorschau.x, y: vorschau.y })) { starteBauen(null); spiel.laeuft = true; melde(T().baustelleWartet, spiel.gebaeude[spiel.gebaeude.length - 1]); }
+  const ort = { x: vorschau.x, y: vorschau.y };
+  if (vorschau.frei && kannKaufen(DU, spiel.bauen) && befehl("kaufe", spiel.bauen, ort)) { starteBauen(null); melde(T().baustelleWartet, ort); }
   else fehler(kannZahlen(DU, spiel.bauen) ? T().keinPlatz : T().keinHolz);
 }
 // Hält man die Vorschau an den Bildrand, wandert die Karte mit
 function schiebeAmRand(sekunden) {
-  if (!zieht || !vorschau) return;
-  const rand = 44, dx = vorschau.px < rand ? -1 : vorschau.px > schirm.b - rand ? 1 : 0, dy = vorschau.py < rand + 40 ? -1 : vorschau.py > schirm.h - rand ? 1 : 0;
+  const griff = zug?.griff !== undefined; if (!griff && (!zieht || !vorschau)) return; const an = griff ? { px: zug.x, py: zug.y } : vorschau;
+  const rand = 44, dx = an.px < rand ? -1 : an.px > schirm.b - rand ? 1 : 0, dy = an.py < rand + 40 ? -1 : an.py > schirm.h - rand - (griff ? 40 : 0) ? 1 : 0;
   if (!dx && !dy) return;
   const w = sicht.weite * .8 * sekunden, c = Math.cos(sicht.dreh), s = Math.sin(sicht.dreh);
   zeige({ x: sicht.x + (dx * c + dy * s) * w, y: sicht.y + (dy * c - dx * s) * w }); stelleKamera();
-  setzeVorschau({ x: vorschau.px, y: vorschau.py }, vorschau.finger);
+  if (griff) zieheGriff({ x: zug.x, y: zug.y }); else setzeVorschau({ x: vorschau.px, y: vorschau.py }, vorschau.finger);
 }
 let zieht = false;
 
@@ -1710,8 +1842,8 @@ karte.addEventListener("pointerdown", e => {
   try { karte.setPointerCapture(e.pointerId); } catch {}
   const p = imSpielbild(e); finger.set(e.pointerId, p);
   const mini = miniOrt(), aufMini = menueAn && p.x >= mini.x && p.y >= mini.y && p.y <= mini.y + HOEHE * MINI;
-  if (finger.size === 1 && spiel.bauen === "mauer" && !aufMini) { zug = { mauer: true, px: p.x, py: p.y, boden: aufBoden(p.x, p.y), geschoben: false }; return; }
-  if (finger.size === 1 && spiel.bauen && !aufMini) { zug = { baut: true }; zieht = true; setzeVorschau(p, e.pointerType === "touch"); return; }
+  if (finger.size === 1 && spiel.bauen === "mauer" && !aufMini) { const griff = griffBei(p.x, p.y); if (griff >= 0) { const g = griffOrt(mauerPunkte[griff]); zug = { griff, dx: g.x - p.x, dy: g.y - p.y, px: p.x, py: p.y, x: p.x, y: p.y }; return; } }
+  if (finger.size === 1 && spiel.bauen && spiel.bauen !== "mauer" && !aufMini) { zug = { baut: true }; zieht = true; setzeVorschau(p, e.pointerType === "touch"); return; }
   if (finger.size === 1) zug = { px: p.x, py: p.y, boden: aufBoden(p.x, p.y), geschoben: false };
   if (finger.size === 2) { rahmen = null; zieht = false; const z = zweiFinger(); zug = { zoom: z, start: z.winkel, dreht: false }; }
 });
@@ -1719,10 +1851,7 @@ karte.addEventListener("pointermove", e => {
   if (!finger.has(e.pointerId) || !zug) return;
   const p = imSpielbild(e); finger.set(e.pointerId, p);
   if (zug.baut) { if (spiel.bauen) setzeVorschau(p, e.pointerType === "touch"); return; }
-  if (zug.mauer) {
-    if (Math.hypot(p.x - zug.px, p.y - zug.py) > 14 && !zug.geschoben) { zug.geschoben = true; mauerVon = fangeMauer(zug.boden); }
-    if (zug.geschoben) planeVorschau(fangeMauer(aufBoden(p.x, p.y))); return;
-  }
+  if (zug.griff !== undefined) { if (!zug.los && Math.hypot(p.x - zug.px, p.y - zug.py) < 5) return; zug.los = true; zieheGriff(p); return; }
   if (zug.zoom) {
     if (finger.size !== 2) return;
     const neu = zweiFinger(), alt = zug.zoom;
@@ -1748,7 +1877,7 @@ karte.addEventListener("pointermove", e => {
 function fingerWeg(e, zaehlt) {
   if (!finger.delete(e.pointerId) || !zug) return;
   if (zug.baut) { zieht = false; if (zaehlt) setzeBaustelle(); zug = finger.size ? zug : null; return; }
-  if (zug.mauer) { if (zaehlt && spiel.bauen === "mauer") { const p = imSpielbild(e); setzeMauer(aufBoden(p.x, p.y)); } zug = null; return; }
+  if (zug.griff !== undefined) { zug = null; return; }
   if (!zug.zoom && zaehlt) {
     if (rahmen) {
       const [a, b] = rahmen, ids = einheiten(DU, "bewohner").concat(einheiten(DU, "kampf")).filter(p => { if (p.drin || p.aufgabe === "fliehen") return false; const q = projiziere(p.x, p.y, hoehe(p.x, p.y) + 9); return q.da && q.x > Math.min(a.x, b.x) && q.x < Math.max(a.x, b.x) && q.y > Math.min(a.y, b.y) && q.y < Math.max(a.y, b.y); }).map(p => p.id);
@@ -1774,20 +1903,20 @@ const GRUPPEN = [["alleNah", "nah", "nahkampf"], ["alleBogen", "fern", "schuetze
 for (const [knopf, name] of GRUPPEN) $(knopf).addEventListener("click", () => { klang(name === "fern" ? "waehlen_bogen" : "waehlen_soldat"); spiel.auswahl = gruppe(DU, name).map(p => p.id); });
 const sammlerVon = stoff => einheiten(DU, "bewohner").filter(p => !istFrei(p) && (p.aufgabe === "jagen" ? stoff === "nahrung" : p.aufgabe !== "bauen" && p.quelle >= 0 && spiel.quellen[p.quelle].art === stoff));
 for (const [knopf, stoff] of [["alleHolz", "holz"], ["alleNahrung", "nahrung"], ["alleStein", "stein"], ["alleEisen", "eisen"]]) $(knopf).addEventListener("click", () => { klang("waehlen_bewohner"); spiel.auswahl = sammlerVon(stoff).map(p => p.id); });
-for (const was of Object.keys(VERBESSERUNG)) $("v_" + was).addEventListener("click", () => { if (verbessere(DU, was)) { klang("fertig"); melde(T().verbessert(T().verbesserung[was])); } });
-$("aufstieg").addEventListener("click", () => { if (steigeAuf(DU)) { klang("fertig"); melde(T().aufstiegLaeuft); } });
+for (const was of Object.keys(VERBESSERUNG)) $("v_" + was).addEventListener("click", () => { if (befehl("verbessere", was)) { klang("fertig"); melde(T().verbessert(T().verbesserung[was])); } });
+$("aufstieg").addEventListener("click", () => { if (befehl("aufstieg")) { klang("fertig"); melde(T().aufstiegLaeuft); } });
 $("hinein").addEventListener("click", () => { const g = finde(hausId); if (g) geheHinein(ausgewaehlteArbeiter(), g); zeigeSchub(null); });
-$("reparieren").addEventListener("click", () => { const g = finde(hausId); if (g) { ausgewaehlteArbeiter().forEach(p => schickeBauen(p, g)); spiel.auswahl = []; klang("ja_bewohner"); melde(T().repariert, g); } zeigeSchub(null); });
+$("reparieren").addEventListener("click", () => { const g = finde(hausId); if (g) { befehl("bauen", ausgewaehlteArbeiter().map(p => p.id), [g.id]); spiel.auswahl = []; klang("ja_bewohner"); melde(T().repariert, g); } zeigeSchub(null); });
 $("heraus").addEventListener("click", () => {
-  spiel.leute.filter(p => p.drin === hausId || p.aufgabe === "fliehen" && p.schutz === hausId).forEach(p => { verlasse(p); p.mutig = spiel.zeit + 8; });
+  befehl("heraus", hausId);
   klang("ja_bewohner"); melde(T().herausgerufen); zeigeSchub(null);
 });
-$("neueArbeit").addEventListener("click", () => { const ich = spiel.seiten[DU], wahl = [null, ...STOFFE.filter(s => ich.zeitalter >= STOFF_AB[s])]; ich.neueArbeit = wahl[(wahl.indexOf(ich.neueArbeit) + 1) % wahl.length]; });
-$("zumTor").addEventListener("click", () => { const g = finde(hausId), t = g && macheTor(g); if (t) { zeigeSchub(null); melde(T().baustelleWartet, t); } else klang("nein"); });
+$("neueArbeit").addEventListener("click", () => { const ich = spiel.seiten[DU], wahl = [null, ...STOFFE.filter(s => ich.zeitalter >= STOFF_AB[s])]; befehl("neueArbeit", wahl[(wahl.indexOf(ich.neueArbeit) + 1) % wahl.length]); });
+$("zumTor").addEventListener("click", () => { const g = finde(hausId), ort = g && { x: g.x, y: g.y }; if (g && befehl("tor", g.id)) { zeigeSchub(null); melde(T().baustelleWartet, ort); } else klang("nein"); });
 $("abreissen").addEventListener("click", () => {   // zweimal tippen, damit es nicht aus Versehen passiert
   const g = finde(hausId); if (!g) return;
   if (performance.now() > abrissFrage) { abrissFrage = performance.now() + 3500; return; }
-  reisseAb(g); spiel.laeuft = true; zeigeSchub(null); melde(T().abgerissen);
+  befehl("abreissen", g.id); zeigeSchub(null); melde(T().abgerissen);
 });
 $("aufheben").addEventListener("click", () => { spiel.auswahl = []; rahmenAn = false; });
 // Aufklappbare Menüs: Es ist immer höchstens eines offen
@@ -1803,7 +1932,7 @@ $("mehrInfo").addEventListener("click", () => { $("info").hidden = !$("info").hi
 $("menueWeg").addEventListener("click", () => { menueAn = !menueAn; document.body.classList.toggle("frei", !menueAn); $("menueWeg").setAttribute("aria-pressed", String(!menueAn)); });
 const knopfFuer = was => $(was === "reiter" || was === "markt" ? was + "_" : was);   // diese zwei Namen sind schon vergeben
 const BAUBAR = ["haus", "lager", "muehle", "feld", "kaserne", "turm", "steinlager", "mauer", "stall", "schmiede", "eisenlager", "markt", "werkstatt", "burg", "wunder"];
-for (const was of LEUTE) knopfFuer(was).addEventListener("click", () => { if (kaufe(DU, was)) { spiel.laeuft = true; if (EINHEIT[was].gruppe && spiel.lehrgang === null) melde(`${nameVon(was).replace("\u00ad", "")}: ${T().starkGegen[was]}`); } });
+for (const was of LEUTE) knopfFuer(was).addEventListener("click", () => { if (befehl("kaufe", was)) { if (EINHEIT[was].gruppe && spiel.lehrgang === null) melde(`${nameVon(was).replace("\u00ad", "")}: ${T().starkGegen[was]}`); } });
 for (const was of BAUBAR) {
   // Antippen: Vorschau erscheint in der Mitte. Oder direkt vom Knopf auf die Karte ziehen.
   let von = null, gezogen = false;
@@ -1878,7 +2007,8 @@ $("lehrWeiter").addEventListener("click", () => { spiel.lehrgang = Math.min(LEHR
 let rundeOffen = false;   // läuft gerade eine Runde, zu der man aus dem Menü zurück kann?
 function zeigeSeite(name) {   // "seiteSprache", "seiteAnleitung", "seiteStufe" oder null
   $("wahl").hidden = !name;
-  for (const seite of ["seiteSprache", "seiteAnleitung", "seiteStufe"]) $(seite).hidden = seite !== name;
+  for (const seite of ["seiteSprache", "seiteAnleitung", "seiteStufe", "seiteFreunde", "seiteRaum"]) $(seite).hidden = seite !== name;
+  if (name === "seiteStufe" || name === "seiteRaum") $(name).append($("mehr"));
   $("weiter").hidden = !rundeOffen || !!spiel.ende;
   $("wahl").scrollTop = 0;
 }
@@ -1895,11 +2025,11 @@ function setzeSprache(neu) {
     zeile.querySelector("p").textContent = text;
   });
 }
-for (const neu of Object.keys(TEXTE)) $(neu).addEventListener("click", () => { setzeSprache(neu); zeigeSeite("seiteAnleitung"); });
-$("verstanden").addEventListener("click", () => zeigeSeite("seiteStufe"));
+for (const neu of Object.keys(TEXTE)) $(neu).addEventListener("click", () => { setzeSprache(neu); try { localStorage.setItem("holzdorf-sprache", neu); } catch {} zeigeSeite("seiteAnleitung"); });
+$("verstanden").addEventListener("click", () => { if (netz) return zeigeSeite("seiteRaum"); if (eingeladen) { eingeladen = false; return zeigeSeite("seiteFreunde"); } zeigeSeite("seiteStufe"); });
 $("zurAnleitung").addEventListener("click", () => zeigeSeite("seiteAnleitung"));
 $("zurSprache").addEventListener("click", () => zeigeSeite("seiteSprache"));
-$("neu").addEventListener("click", () => zeigeSeite("seiteStufe"));
+$("neu").addEventListener("click", () => zeigeSeite(netz ? "seiteRaum" : "seiteStufe"));
 $("weiter").addEventListener("click", () => zeigeSeite(null));
 // Rundeneinstellung: Schwierigkeit, Gegner und Karte. Die Karte folgt dem Vorschlag, bis man selbst eine wählt.
 const wunsch = { stufe: "leicht", gegner: 1, karte: "klein", selbst: false };
@@ -1918,6 +2048,7 @@ for (const k of Object.keys(STUFEN)) $(k).addEventListener("click", () => aender
 for (let n = 1; n <= MAX_GEGNER; n++) $("gegner" + n).addEventListener("click", () => aendereWunsch({ gegner: n }));
 for (const k of Object.keys(KARTEN)) $("karte_" + k).addEventListener("click", () => aendereWunsch({ karte: k, selbst: k !== vorschlag() }));
 $("starten").addEventListener("click", () => {
+  DU = 0;
   neuesSpiel(wunsch.stufe, wunsch.gegner, wunsch.karte); rundeOffen = true;
   lehrStand = null; starteBauen(null); zeigeSchub(null);
   spiel.sprache = sprache;
@@ -3356,8 +3487,8 @@ function zeichneWelt() {
   spiel.quellen.forEach((q, i) => { if (!q.feld) stelleQuelle(q, i); });
   for (const r of RANDWALD) { const h = hoeheVon(r); if (imBild(r.x, r.y, h + 20, 60)) stelleBaum(r.x, r.y, h - 1, r.nr, 1.15); }
   spiel.kreise.forEach(stelleKreis); spiel.tiere.forEach(stelleTier);
-  if (spiel.bauen === "mauer" && mauerVon) {
-    const h = hoehe(mauerVon.x, mauerVon.y); stelleAuf("ring", lage(mauerVon.x, h + 1.5, mauerVon.y, 0, 1.2));
+  if (spiel.bauen === "mauer") {
+    if (performance.now() - mauerGeplant > 500) planeVorschau();
     if (mauerPlan?.preis) { let rest = spiel.seiten[DU][mauerPlan.stoff]; for (const t of mauerPlan.teile) { rest -= t.frei ? Object.values(preisVon(DU, t.typ))[0] : 0; stelleGeist(modell(t.typ, DU), t.frei && rest >= 0 ? 0 : 1, lage(t.x, hoehe(t.x, t.y) + .5, t.y, t.dreh)); } }
   }
   if (vorschau && spiel.bauen) {
@@ -3427,16 +3558,19 @@ function besteZeit() { try { return Number(localStorage.getItem(bestName())) || 
 
 function setze(el, text) { if (el.textContent !== text) el.textContent = text; }
 
+const seitenName = seite => spiel.seiten[seite].name || (seite ? T().farben[seite - 1] : T().blau);
 // Was gerade wichtig ist: Text und die Stellen, zu denen man beim Antippen springt
 function hinweis() {
   const t = T(), meine = einheiten(DU, "bewohner");
   if (spiel.ende) {
     const { sieger, grund } = spiel.ende, zeit = alsUhr(spiel.zeit), orte = [spiel.ende.ort];
+    if (spiel.netz) { const sieg = gewonnen(); return [`${sieg ? (grund === "wunder" ? (sieger === DU ? t.siegWunder : t.siegWunderTeam) : t.siegZentrum) : t.siegVon(seitenName(sieger))} ${t.dauerNetz(zeit)}`, orte]; }
     if (sieger === DU) return [`${grund === "wunder" ? t.siegWunder : t.siegZentrum} ${t.zeiten(zeit, t.stufen[spiel.stufe], alsUhr(besteZeit() || spiel.zeit))}`, orte];
     return [grund === "wunder" ? t.pechWunder(zeit) : t.pechZentrum(zeit), orte];
   }
   if (performance.now() < meldungBis) return [meldung, meldungOrt ? [meldungOrt] : []];
-  if (spiel.bauen === "mauer") return [mauerVon ? t.mauerWeiter(mauerPlan?.preis, t[mauerPlan?.stoff]) : t.mauerStart, []];
+  if (spiel.bauen === "mauer") return [!mauerPunkte.length ? t.mauerStart : mauerPunkte.length < 2 ? t.mauerEnde : !mauerPlan?.preis ? t.keinPlatz : spiel.seiten[DU][mauerPlan.stoff] < mauerPlan.preis ? t.mauerTeuer(mauerPlan.preis, t[mauerPlan.stoff]) : t.mauerWeiter, []];
+  if (spiel.seiten[DU].raus) return [t.zuschauen, []];
   if (spiel.bauen) return [t.baue[spiel.bauen], []];
   if (rahmenAn) return [t.zieheRahmen, []];
   const wahl = spiel.leute.filter(p => spiel.auswahl.includes(p.id)), kaempfer = wahl.filter(istKaempfer).length;
@@ -3487,7 +3621,7 @@ function zeigeUhren() {
   const feld = $("uhren"), t = T(), mein = gebaeude(DU, "zentrum")[0], auf = spiel.seiten[DU].aufstieg, uhren = [];
   if (!spiel.ende) {
     for (const g of spiel.gebaeude) {
-      const wer = g.seite === DU ? null : t.farben[g.seite - 1];
+      const wer = g.seite === DU ? null : seitenName(g.seite);
       if (g.typ === "wunder" && !g.bau) uhren.push([g, `${wer ? t.wunderVon(wer) : t.deinWunder} ${alsUhr(wunderRest(g))}`]);
       if (g.typ === "zentrum" && g.ergibt > .5) uhren.push([g, `${wer ? t.ergibtVon(wer) : t.ergibtDu} ${alsUhr(AUFGEBEN.zeit - g.ergibt)}`]);
     }
@@ -3510,7 +3644,7 @@ function zeichne() {
     if (!istKaputt(g)) continue;
     const p = projiziere(g.x, g.y, hoeheVon(g) + (g.bau >= BAUZEIT[g.typ] ? 20 : hochVon(g) + 8)); if (!drin(p)) continue;
     if (g.bau > 0) { if (g.bau < BAUZEIT[g.typ]) balken("#f3c15c", p, 38 * gross, 1 - g.bau / BAUZEIT[g.typ]); }
-    else balken(g.seite === DU ? "#7fd0ff" : "#ff8a70", p, 38 * gross, g.leben / vollesLeben(g));
+    else balken(!istFeind(g) ? "#7fd0ff" : "#ff8a70", p, 38 * gross, g.leben / vollesLeben(g));
   }
   // Ausbildung: Balken über dem Gebäude, dazu wie viele noch warten
   for (const g of spiel.gebaeude) {
@@ -3530,7 +3664,7 @@ function zeichne() {
     const verletzt = l.leben < vollesLeben(l) - .01, frei = l.typ === "bewohner" && l.aufgabe === "warten" && l.seite === DU && !spiel.auswahl.includes(l.id);
     if (!verletzt && !frei) continue;
     const p = projiziere(l.x, l.y, hoehe(l.x, l.y) + (l.typ === "reiter" ? 38 : 27)); if (!drin(p)) continue;
-    if (verletzt) balken(l.seite === DU ? "#7fd0ff" : "#ff8a70", p, 18 * gross, l.leben / vollesLeben(l));
+    if (verletzt) balken(!istFeind(l) ? "#7fd0ff" : "#ff8a70", p, 18 * gross, l.leben / vollesLeben(l));
     if (frei) { const y = p.y - 9 + Math.sin(uhrzeit * 4) * 1.5, r = 7 * Math.min(1.3, gross); kreis("rgba(28,16,8,.8)", p.x, y, r + 1.4); kreis("#fff3dc", p.x, y, r); kasten("#b8392e", p.x - r * .16, y - r * .62, r * .34, r * .78); kasten("#b8392e", p.x - r * .16, y + r * .32, r * .34, r * .32); }
   }
   const pfeilZu = flugPfeil && performance.now() < flugPfeil.bis ? flugPfeil.ort : zeigePfeil;
@@ -3538,13 +3672,18 @@ function zeichne() {
     const z = pfeilZu, p = projiziere(z.x, z.y, hoehe(z.x, z.y) + (z.typ && HOCH[z.typ] ? 34 : z.art === "holz" && !z.typ ? 58 : 32)), x = Math.max(26, Math.min(schirm.b - 26, p.x)), y = Math.max(190, Math.min(schirm.h - 190, p.y)) - 6 - Math.abs(Math.sin(uhrzeit * 4)) * 12, unter = p.y > schirm.h - 190;
     for (const [f, g] of [["#24150c", 1.22], ["#ffd23e", 1]]) form(f, unter || p.y >= 190 ? [[x, y + 3 * g], [x - 15 * g, y - 17 * g], [x - 6 * g, y - 17 * g], [x - 6 * g, y - 36 * g], [x + 6 * g, y - 36 * g], [x + 6 * g, y - 17 * g], [x + 15 * g, y - 17 * g]] : [[x, y - 36 * g], [x - 15 * g, y - 16 * g], [x - 6 * g, y - 16 * g], [x - 6 * g, y + 3 * g], [x + 6 * g, y + 3 * g], [x + 6 * g, y - 16 * g], [x + 15 * g, y - 16 * g]]);
   }
+  if (spiel.bauen === "mauer") mauerPunkte.forEach((m, i) => {   // Griffe der Mauer
+    const p = griffOrt(m), ende = !i || i === mauerPunkte.length - 1, r = zug?.griff === i ? 21 : ende ? 17 : 12; if (!p.da) return;
+    kreis("rgba(28,16,8,.85)", p.x, p.y, r + 3); kreis("#ffd23e", p.x, p.y, r); stift.strokeStyle = "#2a180d"; stift.lineWidth = 2.5; const l = r * .55, k = l * .45; stift.beginPath();
+    for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = p.x + x * l, Y = p.y + y * l; stift.moveTo(p.x, p.y); stift.lineTo(X, Y); stift.moveTo(X - x * k + y * k, Y - y * k + x * k); stift.lineTo(X, Y); stift.lineTo(X - x * k - y * k, Y - y * k - x * k); } stift.stroke();
+  });
   if (rahmen) { const [a, b] = rahmen; kasten("rgba(255,255,255,.16)", a.x, a.y, b.x - a.x, b.y - a.y); stift.strokeStyle = "#fff"; stift.lineWidth = 2; stift.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y); }
   if (menueAn) zeichneUebersicht();
   if (spiel.ende) {
-    const sieg = spiel.ende.sieger === DU, y = schirm.h * .62;
+    const sieg = gewonnen(), y = schirm.h * .62;
     kasten(sieg ? "#1f4a86e6" : "#93291de6", 0, y, schirm.b, 60);
     stift.fillStyle = "#fff"; stift.textAlign = "center"; stift.font = "700 38px Grenze, Georgia, serif";
-    stift.fillText(sieg ? T().gewonnen : T().verloren, schirm.b / 2, y + 43);
+    stift.fillText(sieg ? (spiel.netz && spiel.seiten.some((s, i) => i !== DU && !gegner(i, DU)) ? T().siegTeam : T().gewonnen) : T().verloren, schirm.b / 2, y + 43);
   }
 
   const ich = spiel.seiten[DU];
@@ -3561,8 +3700,9 @@ function zeichne() {
     $(knopf).hidden = !zahl || !da || !!spiel.ende || !!schub && knopf !== "alleSoldaten" && knopf !== "freie"; setze($(knopf), `${T()[name]} ${zahl}`);
   }
   zeigeHaus(); zeigeUhren();
-  $("aufheben").hidden = !spiel.auswahl.length; $("bauAbbrechen").hidden = !spiel.bauen;
-  fuehreLehrgang();
+  $("aufheben").hidden = !spiel.auswahl.length; $("bauAbbrechen").hidden = !spiel.bauen || spiel.bauen === "mauer"; $("mauerLeiste").hidden = spiel.bauen !== "mauer"; $("reiter").hidden = spiel.bauen === "mauer" || !!spiel.seiten[DU].raus;
+  if (spiel.bauen === "mauer") { $("mauerZurueck").disabled = !mauerPunkte.length; $("mauerBauen").disabled = !mauerPlan?.preis || ich[mauerPlan.stoff] < mauerPlan.preis; zeigeKlein($("mauerBauen"), mauerPlan?.preis ? preisBild({ [mauerPlan.stoff]: mauerPlan.preis }) : "&nbsp;"); }
+  fuehreLehrgang(); zeigeNetz();
   // Wer macht was?
   const leute = einheiten(DU, "bewohner"), flucht = leute.filter(p => p.aufgabe === "fliehen").length, bauer = leute.filter(p => p.aufgabe === "bauen").length;
   setze($("anzahl"), `${belegt(DU)}/${platz(DU)}`); let arbeitet = 0;
@@ -3574,11 +3714,11 @@ function zeichne() {
   // Wie weit sind die Gegner? Erst mit der Burg, dann mit dem Weltwunder
   const liste = $("gegnerliste"); while (liste.children.length < spiel.seiten.length - 1) liste.append($("gegnervorlage").content.cloneNode(true));
   [...liste.children].forEach((zeile, i) => {
-    const seite = i + 1, er = spiel.seiten[seite]; zeile.hidden = !er; if (!er) return;
+    const seite = i + (i >= DU), er = spiel.seiten[seite]; zeile.hidden = !er; if (!er) return;
 const amEnde = er.zeitalter >= LETZTES_ZEITALTER, g = amEnde && alleGebaeude(seite, "wunder")[0], preis = Object.entries(amEnde ? PREIS.wunder : AUFSTIEG[er.zeitalter + 1].preis);
     const anteil = g ? 1 - g.bau / BAUZEIT.wunder : er.aufstieg ? (spiel.zeit - er.aufstieg.von) / (er.aufstieg.bis - er.aufstieg.von) : preis.reduce((n, [stoff, menge]) => n + Math.min(1, er[stoff] / menge), 0) / preis.length, prozent = Math.min(100, Math.floor(anteil * 100));
     zeile.style.setProperty("--f", FARBE[seite].hell); zeile.classList.toggle("raus", er.raus);
-    setze(zeile.querySelector("span"), T().farben[i]); zeile.querySelector("i").style.width = (er.raus ? 0 : prozent) + "%";
+    setze(zeile.querySelector("span"), seitenName(seite)); zeile.querySelector("i").style.width = (er.raus ? 0 : prozent) + "%";
     setze(zeile.querySelector("em"), er.raus ? T().besiegt : g && !g.bau ? alsUhr(wunderRest(g)) : g ? T().imBau(prozent) : amEnde ? `${T().wunderKurz} ${prozent} %` : T().zeitalterKurz(er.zeitalter));
   });
   setze($("infoStufe"), T().runde(ich.zeitalter, T().stufen[spiel.stufe], T().karten[spiel.karte]));
@@ -3593,7 +3733,7 @@ const amEnde = er.zeitalter >= LETZTES_ZEITALTER, g = amEnde && alleGebaeude(sei
     zeigeKlein(k, baut ? T().abbrechen : (was === "burg" || was === "wunder") && alleGebaeude(DU, was).length ? (gebaeude(DU, was).length ? T().steht : T().wirdGebaut) : ich.zeitalter < ab ? T().abZeitalter(ab) : preisBild(preisVon(DU, was)));
     k.setAttribute("aria-pressed", String(baut)); k.disabled = !baut && !kannKaufen(DU, was);
   }
-  setze($("bauAbbrechen"), spiel.bauen === "mauer" ? T().mauerFertig : T().abbrechen);
+  setze($("bauAbbrechen"), T().abbrechen);
   const [text, orte] = hinweis();
   setze($("hinweis"), text); hinweisOrte = orte; $("hinweis").classList.toggle("springt", orte.length > 0);
 }
@@ -3763,14 +3903,14 @@ function spieleEreignisse() {
   for (const [name, ort] of ereignisse) { klang(name, ort); if (name === "kanone" || name === "buechse" || name === "einschlag") effekt(name, ort); }
   ereignisse.length = 0;
   const seine = spiel.gebaeude.find(g => istFeind(g) && g.typ === "wunder" && g.bau && !g.gemeldet);
-  if (seine && !spiel.ende) { klang("alarm"); melde(T().gegnerBaut(T().farben[seine.seite - 1]), seine); meldungBis += 4000; seine.gemeldet = true; }
+  if (seine && !spiel.ende) { klang("alarm"); melde(T().gegnerBaut(seitenName(seine.seite)), seine); meldungBis += 4000; seine.gemeldet = true; }
   const neu = performance.now() > meldungBis - 1500 && spiel.nachrichten.shift();
   if (neu && !spiel.ende) {
-    const t = T(), wer = neu.seite === DU ? null : t.farben[neu.seite - 1];
-    klang(neu.art === "kreis" ? "befehl" : !wer ? "sieg" : neu.art === "wunder" ? "alarm" : "befehl");
+    const t = T(), wer = neu.seite === DU ? null : seitenName(neu.seite);
+    klang(neu.art === "kreis" ? "befehl" : !wer ? "sieg" : neu.art === "wunder" && gegner(neu.seite, DU) ? "alarm" : "befehl");
     melde(neu.art === "kreis" ? (wer ? t.kreisVon(wer) : t.kreisDu) : neu.art === "zeitalter" ? (wer ? t.zeitalterVon(wer, neu.zeitalter) : t.zeitalterDu(neu.zeitalter)) : wer ? t.wunderFertigVon(wer) : t.wunderFertigDu, neu.ort); meldungBis += 3500;
   }
-  if (spiel.besiegt && !spiel.ende) { klang("sieg"); melde(T().einerWeg(T().farben[spiel.besiegt.seite - 1], spiel.besiegt.uebrig), spiel.besiegt.ort); meldungBis += 2500; spiel.besiegt = null; }
+  if (spiel.besiegt && !spiel.ende) { const b = spiel.besiegt; klang(gegner(b.seite, DU) ? "sieg" : "niederlage"); if (b.seite === DU) { starteBauen(null); zeigeSchub(null); } melde(b.seite === DU ? T().zuschauen : T().einerWeg(seitenName(b.seite), b.uebrig), b.ort); meldungBis += 2500; spiel.besiegt = null; }
   if ($("wahl").hidden && !spiel.ende) {
     if (uhrzeit > naechsterVogel) { klang(spiel.tiere.some(t => t.typ === "wolf" && abstand(t, sicht) < 350) && Math.random() < .5 ? "heulen" : "tier"); naechsterVogel = uhrzeit + zufall(3, 9); }
     spieleMusik();
@@ -3819,20 +3959,20 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) audio
 // ===== 10. SPIELSCHLEIFE: Läuft etwa 60-mal pro Sekunde =====
 let letzteZeit = 0, warEnde = false;
 function schleife(jetzt) {
-  if ($("wahl").hidden) schritt(Math.min((jetzt - letzteZeit) / 1000, 0.1));
+  if (netz?.laeuft) netzLauf((jetzt - letzteZeit) / 1000); else if ($("wahl").hidden && !spiel.netz) schritt(Math.min((jetzt - letzteZeit) / 1000, 0.1));
   bildDauer = (jetzt - letzteZeit) / 1000;
   letzteZeit = jetzt;
   uhrzeit = jetzt / 1000;
   spieleEreignisse();
   if (spiel.ende && !warEnde) {
-    klang(spiel.ende.sieger === DU ? "sieg" : "niederlage");
-    if (spiel.lehrgang === null && spiel.ende.sieger === DU && (!besteZeit() || spiel.zeit < besteZeit())) try { localStorage.setItem(bestName(), String(spiel.zeit)); } catch {}
+    klang(gewonnen() ? "sieg" : "niederlage");
+    if (spiel.lehrgang === null && !spiel.netz && gewonnen() && (!besteZeit() || spiel.zeit < besteZeit())) try { localStorage.setItem(bestName(), String(spiel.zeit)); } catch {}
     // Zeigen, wo sich das Spiel entschieden hat
     zeige(spiel.ende.ort);
   }
-  if (spiel.ende && !warEnde || jetzt - gespeichert > 5000) { gespeichert = jetzt; speichere(); }
+  if (spiel.ende && !warEnde || jetzt - gespeichert > 5000) { gespeichert = jetzt; if (netz) merkeRaum(); else speichere(); }
   warEnde = !!spiel.ende;
-  zeichne();
+  mitZwischenbild(zeichne);
   requestAnimationFrame(schleife);
 }
 
@@ -3848,7 +3988,7 @@ function passeAn() {
 const SPEICHER = "holzdorf-spielstand";
 let gespeichert = 0;
 function speichere() {
-  if (!spiel || spiel.lehrgang !== null || !rundeOffen || !spiel.laeuft) return;
+  if (!spiel || spiel.netz || spiel.lehrgang !== null || !rundeOffen || !spiel.laeuft) return;
   try { if (spiel.ende) localStorage.removeItem(SPEICHER); else localStorage.setItem(SPEICHER, JSON.stringify(spiel, (name, wert) => name === "wurf" || name === "weg" ? undefined : wert)); } catch {}
 }
 function ladeSpielstand() {
@@ -3857,14 +3997,294 @@ function ladeSpielstand() {
 document.addEventListener("visibilitychange", () => { if (document.hidden) speichere(); });
 window.addEventListener("pagehide", speichere);
 
-// ===== 11. START =====
+// ===== 11. MIT FREUNDEN: Mehrere Geräte spielen dieselbe Runde =====
+// Einer ist der Gastgeber. Jedes Gerät rechnet die ganze Runde mit, übertragen werden nur die Befehle.
+// Der Gastgeber sagt an, welcher Befehl in welchem Takt gilt. Weicht ein Gerät ab, bekommt es den ganzen Stand neu.
+const FASSUNG = 1;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
+const TAKT = .05;                        // So viele Sekunden dauert ein Rechenschritt
+const WARTEN_AUF = 60;                   // So lange wartet die Runde auf jemanden, der weg ist. Dann übernimmt der Computer.
+const SEITE_IM_NETZ = "https://greensnake3004.github.io/holzdorf/";
+const MERKER = "holzdorf-raum";
+const ZEICHEN = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const zeichenfolge = n => [...crypto.getRandomValues(new Uint32Array(n))].map(z => ZEICHEN[z % ZEICHEN.length]).join("");
+const jetztMs = () => performance.now();
+let netzBruch = 1;                       // wie weit das Bild zwischen zwei Takten steht
+
+// --- Senden: Lange Nachrichten werden in Stücke geteilt ---
+function sende(leitung, ding) {
+  if (!leitung?.open) return; const text = JSON.stringify(ding).replace(/[\u0080-\uffff]/g, z => "\\u" + z.charCodeAt(0).toString(16).padStart(4, "0")), lang = 12000;
+  try { if (text.length <= lang) return leitung.send("0" + text); for (let i = 0; i < text.length; i += lang) leitung.send((i + lang < text.length ? "1" : "2") + text.slice(i, i + lang)); } catch {}
+}
+function empfange(leitung, tu, hoechstens) {
+  let teile = "";
+  leitung.on("data", roh => {
+    if (typeof roh !== "string") return; const art = roh[0]; teile = art === "0" ? roh.slice(1) : teile + roh.slice(1); if (teile.length > hoechstens) { teile = ""; return leitung.close(); } if (art === "1") return;
+    let d; try { d = JSON.parse(teile); } catch { d = null; } teile = ""; if (d && typeof d === "object") tu(d);
+  });
+}
+function neuerPeer(name) {
+  const o = { debug: 0 }, test = new URLSearchParams(location.search).get("vermittler");
+  if (test && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const [host, port] = test.split(":"); Object.assign(o, { host, port: Number(port), path: "/", secure: false, config: { iceServers: [] } }); }   // nur zum Testen auf dem eigenen Rechner
+  return name ? new Peer(name, o) : new Peer(o);
+}
+const saubererName = n => String(n ?? "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e<>]/g, "").trim().slice(0, 14);
+const raumName = code => "holzdorf-" + code;
+const meinName = () => saubererName($("meinName").value) || T().spieler;
+let wachhalter = null;
+async function halteWach() { try { if (netz && !document.hidden && navigator.wakeLock) wachhalter = await navigator.wakeLock.request("screen"); } catch {} }
+
+// --- Raum eröffnen (Gastgeber) ---
+const PLAETZE = 5;
+function neuerRaum(alt = null) {
+  netz = { gastgeber: true, code: alt?.code || zeichenfolge(5), plaetze: alt?.plaetze || [{ marke: "ich", name: meinName() }], wahl: alt?.wahl || { modus: "alle", rechner: 0, stufe: wunsch.stufe, karte: null },
+           laeuft: false, takt: 0, rest: 0, befehle: [], neu: [], status: T().raumWirdGeoeffnet, bereit: false, pruefsumme: null };
+  speichere(); oeffnePeer(); halteWach(); zeigeSeite("seiteRaum");
+}
+function oeffnePeer() {
+  const n = netz, peer = n.peer = neuerPeer(raumName(n.code)); n.versuch = (n.versuch || 0) + 1;
+  peer.on("open", () => { n.bereit = true; n.versuch = 0; n.status = ""; });
+  peer.on("connection", leitung => { empfange(leitung, d => vomGast(leitung, d), 60000); leitung.on("close", () => gastWeg(leitung)); leitung.on("error", () => gastWeg(leitung)); });
+  peer.on("disconnected", () => { n.bereit = false; setTimeout(() => { if (netz === n && n.peer === peer && !peer.destroyed && peer.disconnected) try { peer.reconnect(); } catch {} }, 2000); });
+  peer.on("error", e => {
+    if (netz !== n || n.peer !== peer) return; if (e.type === "peer-unavailable" || e.type === "webrtc") return;
+    if (e.type === "unavailable-id" && !n.laeuft && !n.fortgesetzt && n.versuch < 3) n.code = zeichenfolge(5);
+    n.bereit = false; n.status = T().keinNetz; peer.destroy(); setTimeout(() => { if (netz === n && n.peer === peer) oeffnePeer(); }, 3000);
+  });
+}
+const platzVon = leitung => netz?.plaetze?.find(p => p.leitung === leitung);
+function vomGast(leitung, d) {
+  if (!netz?.gastgeber) return; let p = platzVon(leitung);
+  if (d.hallo) {
+    if (d.fassung !== FASSUNG) { sende(leitung, { nein: "fassung" }); return; }
+    const marke = String(d.marke || "").slice(0, 40); if (marke.length < 8) return;
+    p = netz.plaetze.find(q => q.marke === marke);
+    if (!p) {
+      if (netz.laeuft) return sende(leitung, { nein: "laeuft" }); if (netz.plaetze.length >= PLAETZE) return sende(leitung, { nein: "voll" });
+      netz.plaetze.push(p = { marke }); netz.wahl.rechner = Math.min(netz.wahl.rechner, PLAETZE - netz.plaetze.length);
+    }
+    if (p.leitung && p.leitung !== leitung) { const alt = p.leitung; p.leitung = null; try { alt.close(); } catch {} }
+    p.name = saubererName(d.name) || T().spieler; p.leitung = leitung; p.zuletzt = jetztMs(); p.takt = netz.takt; klang("bewohner");
+    if (netz.laeuft) { netz.neu.push(p); netz.plaetze.forEach((q, i) => { if (q === p && spiel.seiten[i] && !spiel.seiten[i].mensch && !spiel.seiten[i].raus) netz.befehle.push([-1, "mensch", [i, true]]); }); }
+    return teileRaum();
+  }
+  if (!p) return; p.zuletzt = jetztMs();
+  if (Number.isInteger(d.p)) p.takt = d.p;
+  if (d.b && netz.laeuft) { const seite = netz.plaetze.indexOf(p); if (Array.isArray(d.b) && d.b.length === 2 && Array.isArray(d.b[1]) && hat(BEFEHLE, d.b[0]) && netz.befehle.length < 300) netz.befehle.push([seite, d.b[0], d.b[1]]); }
+  if (d.neu && netz.laeuft && !netz.neu.includes(p)) netz.neu.push(p);
+  if (d.tschuess) { gastGeht(p); }
+}
+function gastWeg(leitung) { const p = platzVon(leitung); if (!p) return; p.leitung = null; if (!netz.laeuft) { setTimeout(() => { if (netz?.gastgeber && !netz.laeuft && !p.leitung) { netz.plaetze = netz.plaetze.filter(q => q !== p); teileRaum(); } }, 8000); } teileRaum(); }
+function gastGeht(p) {   // hat selbst „Verlassen“ getippt
+  const i = netz.plaetze.indexOf(p); p.leitung = null; if (netz.laeuft) { p.marke = zeichenfolge(20); gibAnRechner(i); } else netz.plaetze.splice(i, 1); teileRaum();
+}
+function gibAnRechner(i) { if (spiel.seiten[i]?.mensch && !netz.befehle.some(b => b[1] === "mensch" && b[2][0] === i && !b[2][1])) netz.befehle.push([-1, "mensch", [i, false]]); }
+const anGaeste = ding => { for (const p of netz.plaetze) if (p.leitung) sende(p.leitung, ding); };
+function teileRaum() {
+  if (!netz?.gastgeber) return; const w = netz.wahl, menschen = netz.plaetze.length;
+  w.rechner = Math.max(menschen + (w.modus === "team" ? 0 : w.rechner) < 2 ? 1 : 0, Math.min(PLAETZE - menschen, w.rechner)); if (w.modus === "team" && !w.rechner && menschen < PLAETZE) w.rechner = 1; if (w.modus === "team" && menschen >= PLAETZE) w.modus = "alle";
+  netz.plaetze.forEach((p, i) => { if (p.leitung) sende(p.leitung, { raum: { namen: netz.plaetze.map(q => q.name), da: netz.plaetze.map((q, k) => !k || !!q.leitung), wahl: w, du: i, laeuft: netz.laeuft } }); });
+}
+function starteRunde() {
+  const n = netz, w = n.wahl; if (!n?.gastgeber || n.laeuft) return; n.plaetze = n.plaetze.filter((p, i) => !i || p.leitung); teileRaum();
+  const menschen = n.plaetze.length, zahl = menschen + w.rechner; if (zahl < 2) return;
+  neuesSpiel(w.stufe, zahl - 1, w.karte || Object.keys(KARTEN).find(k => KARTEN[k].fuer === zahl - 1));
+  spiel.netz = true; spiel.laeuft = true; spiel.sprache = sprache;
+  spiel.seiten.forEach((s, i) => { s.mensch = i < menschen; s.name = i < menschen ? n.plaetze[i].name : ""; s.team = w.modus === "team" ? (i < menschen ? 0 : 1) : i; });
+  Object.assign(n, { laeuft: true, takt: 0, rest: 0, befehle: [], neu: [], seit: jetztMs(), pause: null, pruefsumme: null }); n.plaetze.forEach(p => { p.takt = 0; p.zuletzt = jetztMs(); p.wegSeit = null; });
+  n.plaetze.forEach((p, i) => { if (p.leitung) sende(p.leitung, { start: true, du: i, t: 0, stand: packeStand() }); });
+  beginneAnsicht(0); merkeRaum();
+}
+// --- Beitreten (Gast) ---
+function trittBei(code, marke = null) {
+  code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); if (code.length < 5) { raumFehler = T().codeFalsch; return zeigeRaum(); }
+  netz = { gastgeber: false, code, marke: marke || zeichenfolge(20), name: meinName(), laeuft: false, takt: 0, rest: 0, schlange: [], summen: new Map(), status: T().verbindet, zuletzt: 0, du: 0, beginn: jetztMs() };
+  speichere(); verbinde(); halteWach(); zeigeSeite("seiteRaum");
+}
+function verbinde() {
+  const n = netz; n.letzterVersuch = jetztMs(); try { n.peer?.destroy(); } catch {} n.leitung = null;
+  const peer = n.peer = neuerPeer();
+  peer.on("open", () => {
+    if (netz !== n || n.peer !== peer) return peer.destroy();
+    const l = peer.connect(raumName(n.code), { reliable: true, serialization: "raw" });
+    l.on("open", () => { n.leitung = l; n.zuletzt = jetztMs(); sende(l, { hallo: 1, fassung: FASSUNG, name: n.name, marke: n.marke }); });
+    empfange(l, d => { if (netz === n && n.peer === peer) vomGastgeber(d); }, 2e7); l.on("close", () => { if (n.leitung === l) n.leitung = null; });
+  });
+  peer.on("error", e => { if (netz !== n || n.peer !== peer) return; if (e.type === "peer-unavailable" && !n.warDrin) return verlasseRaum(T().raumWeg); if (!n.warDrin) n.status = T().keinNetz; });
+}
+function vomGastgeber(d) {
+  const n = netz; n.zuletzt = jetztMs();
+  if (d.nein) return verlasseRaum({ fassung: T().seiteAlt, laeuft: T().rundeLaeuft, voll: T().raumVoll }[d.nein] || T().raumWeg);
+  if (d.ende) return verlasseRaum(T().gastgeberWeg);
+  if (d.raum && Array.isArray(d.raum.namen)) { n.warDrin = true; n.status = ""; n.raum = d.raum; n.du = d.raum.du; if (!d.raum.laeuft && n.laeuft) { n.laeuft = false; zeigeSeite("seiteRaum"); } merkeRaum(); }
+  if (d.stand) {
+    let s; try { s = JSON.parse(d.stand); } catch { return; } const neu = !n.laeuft || !spiel.netz || d.start;
+    if (neu) { spiel = s; richteKarteEin(KARTEN[s.karte].kante, s.gegner + 1, s.orte); s.auswahl = []; s.bauen = null; s.sprache = sprache; s.nachrichten = []; s.besiegt = null; s.alarm = -99; }
+    else { const behalte = {}; for (const k of ["auswahl", "bauen", "sprache", "nachrichten", "besiegt", "alarm", "alarmOrt", "seen", "orte"]) behalte[k] = spiel[k]; for (const k of Object.keys(spiel)) delete spiel[k]; Object.assign(spiel, s, behalte); }
+    gitterNeu = true; verzeichnisVon = null; n.takt = d.t; n.schlange = n.schlange.filter(m => m.t > d.t); n.summen.clear(); n.fragt = false; n.laeuft = true; n.pause = null; if (neu) beginneAnsicht(d.du);
+  }
+  if (Number.isInteger(d.t) && Array.isArray(d.c) && n.laeuft) { n.schlange.push(d); n.pause = null; }
+  if (d.pause !== undefined) n.pause = d.pause;
+}
+// --- Der gemeinsame Takt ---
+const packeStand = () => JSON.stringify(spiel, (name, wert) => name === "wurf" || name === "vx" || name === "vy" || name === "auswahl" || name === "nachrichten" ? undefined : wert);
+function pruefsummeVonSpiel() {
+  let h = spiel.saat | 0; const da = z => { h = Math.imul(h ^ Math.round(z * 64), 16777619); };
+  for (const p of spiel.leute) { da(p.id); da(p.x); da(p.y); da(p.leben); } for (const g of spiel.gebaeude) { da(g.id); da(g.leben); da(g.bau); } for (const t of spiel.tiere) { da(t.x); da(t.y); }
+  for (const s of spiel.seiten) { da(s.holz); da(s.nahrung); da(s.stein); da(s.eisen); da(s.zeitalter); } da(spiel.pfeile.length); return h;
+}
+function sendeBefehl(name, dazu) { if (netz.gastgeber) netz.befehle.push([0, name, JSON.parse(JSON.stringify(dazu))]); else sende(netz.leitung, { b: [name, dazu] }); }
+function rechneTakt(befehle) {
+  for (const l of [spiel.leute, spiel.tiere, spiel.pfeile]) for (const p of l) { p.vx = p.x; p.vy = p.y; }
+  erneuereVerzeichnis();
+  for (const [seite, name, dazu] of befehle) try {
+    if (seite === -1) { if (name === "mensch" && spiel.seiten[dazu[0]]) spiel.seiten[dazu[0]].mensch = !!dazu[1]; else if (name === "frisch") { gitterNeu = true; } }
+    else if (spiel.seiten[seite] && !spiel.seiten[seite].raus && !spiel.ende && hat(BEFEHLE, name)) BEFEHLE[name](seite, ...dazu);
+  } catch {}
+  spiel.laeuft = true; schritt(TAKT);
+}
+function gibStand(wem) { const n = netz, stand = packeStand(); for (const p of wem) if (p.leitung) { p.takt = n.takt; sende(p.leitung, { t: n.takt, du: n.plaetze.indexOf(p), stand }); } }
+function netzLauf(sekunden, imHintergrund = false) {
+  const n = netz; if (!n.laeuft || spiel.ende) { netzBruch = 1; if (n.laeuft && n.gastgeber && n.neu.length) gibStand(n.neu.splice(0)); return; }
+  n.rest += Math.min(imHintergrund ? 1.5 : .25, sekunden);
+  if (n.gastgeber) {
+    if (pruefeGaeste()) { n.rest = 0; netzBruch = 1; return; }
+    while (n.rest >= TAKT && !spiel.ende) {
+      n.rest -= TAKT; n.takt++; const neu = n.neu.splice(0);
+      const c = n.befehle.splice(0), m = { t: n.takt, c }; if (n.pruefsumme) { m.h = n.pruefsumme; n.pruefsumme = null; }
+      anGaeste(m); rechneTakt(c); if (n.takt % 40 === 0) n.pruefsumme = [n.takt, pruefsummeVonSpiel()];
+      if (neu.length) { gibStand(neu); n.befehle.push([-1, "frisch", []]); }   // danach fangen alle mit frischen Wegen an
+    }
+  } else {
+    const voll = n.schlange.length; if (voll > 4) n.rest += Math.min(.6, sekunden * (voll - 4) * .25);   // hinterher? Dann etwas schneller
+    let zahl = 0; const beginn = jetztMs();
+    while (n.rest >= TAKT && n.schlange.length && zahl++ < (imHintergrund ? 40 : 14) && (imHintergrund || jetztMs() - beginn < 60)) {
+      n.rest -= TAKT; const m = n.schlange.shift(); if (m.t <= n.takt) continue;
+      if (m.t !== n.takt + 1) { frageStand(); n.schlange.length = 0; break; }
+      n.takt = m.t; rechneTakt(m.c); if (n.takt % 40 === 0) { n.summen.set(n.takt, pruefsummeVonSpiel()); if (n.summen.size > 6) n.summen.delete(n.summen.keys().next().value); }
+      if (m.h && n.summen.has(m.h[0]) && n.summen.get(m.h[0]) !== m.h[1]) frageStand();
+    }
+    if (!n.schlange.length) n.rest = Math.min(n.rest, TAKT);
+  }
+  netzBruch = Math.min(1, n.rest / TAKT);
+}
+function frageStand() { const n = netz; if (n.fragt && jetztMs() - n.fragt < 3000) return; n.fragt = jetztMs(); n.neuGefragt = (n.neuGefragt || 0) + 1; sende(n.leitung, { neu: 1 }); }
+// Fehlt jemand? Dann wartet die Runde. Antwort: true = gerade nicht weiterrechnen
+function pruefeGaeste() {
+  const n = netz, jetzt = jetztMs(); let warte = null, bremse = false;
+  n.plaetze.forEach((p, i) => {
+    if (!i || !spiel.seiten[i]?.mensch || spiel.seiten[i].raus) return;
+    const weg = !p.leitung || jetzt - p.zuletzt > 5000;
+    if (!weg) { p.wegSeit = null; if (n.takt - p.takt > 60 && !n.neu.includes(p)) bremse = true; return; }
+    p.wegSeit ||= jetzt; const rest = Math.ceil(WARTEN_AUF - (jetzt - p.wegSeit) / 1000);
+    if (rest <= 0) { p.wegSeit = null; gibAnRechner(i); if (p.leitung) { const l = p.leitung; p.leitung = null; try { l.close(); } catch {} } } else if (!warte || rest < warte[1]) warte = [p.name, rest];
+  });
+  const neu = warte && JSON.stringify(warte); if (neu !== n.pauseText) { n.pauseText = neu; n.pause = warte; anGaeste({ pause: warte }); }
+  return !!warte && !n.befehle.some(b => b[1] === "mensch" && !b[2][1]) || bremse;
+}
+function pulsNetz() {   // läuft auch, wenn gerade nicht gezeichnet wird
+  const n = netz; if (!n) return; const jetzt = jetztMs();
+  if (document.hidden && n.laeuft) netzLauf((jetzt - (n.puls || jetzt)) / 1000, true); n.puls = jetzt;   // Fenster im Hintergrund: weiterrechnen, solange das Gerät es erlaubt
+  if (n.gastgeber) { anGaeste({ puls: 1 }); }
+  else {
+    if (n.leitung) sende(n.leitung, { p: n.takt });
+    if (jetzt - Math.max(n.zuletzt, n.letzterVersuch) > (n.zuletzt && jetzt - n.zuletzt < 8000 ? 6000 : 9000)) { if (!n.warDrin && jetzt - n.beginn > 40000) return verlasseRaum(T().raumWeg); verbinde(); }
+  }
+}
+setInterval(pulsNetz, 500);
+document.addEventListener("visibilitychange", () => { if (document.hidden || !netz) return; halteWach(); if (netz.gastgeber) { netz.plaetze.forEach(p => { p.zuletzt = jetztMs(); }); if (netz.peer?.disconnected && !netz.peer.destroyed) try { netz.peer.reconnect(); } catch {} } else if (jetztMs() - netz.zuletzt > 4000) verbinde(); });
+window.addEventListener("pagehide", () => { if (netz) merkeRaum(); });
+// Zeichnen zwischen zwei Takten: Alles steht für das Bild kurz auf der Zwischenstelle
+function mitZwischenbild(tu) {
+  if (!netz?.laeuft || netzBruch >= 1) return tu(); const f = netzBruch, alt = [];
+  for (const l of [spiel.leute, spiel.tiere, spiel.pfeile]) for (const p of l) if (p.vx !== undefined && Math.abs(p.x - p.vx) + Math.abs(p.y - p.vy) < 60) { alt.push(p, p.x, p.y); p.x = p.vx + (p.x - p.vx) * f; p.y = p.vy + (p.y - p.vy) * f; }
+  try { tu(); } finally { for (let i = 0; i < alt.length; i += 3) { alt[i].x = alt[i + 1]; alt[i].y = alt[i + 2]; } }
+}
+// --- Merken, damit man nach einem Neuladen zurückkommt ---
+function merkeRaum() {
+  const n = netz; if (!n) return; try {
+    if (n.gastgeber) { if (n.laeuft && !spiel.ende) localStorage.setItem(MERKER, JSON.stringify({ gastgeber: true, wann: Date.now(), fassung: FASSUNG, code: n.code, wahl: n.wahl, plaetze: n.plaetze.map(({ marke, name }) => ({ marke, name })), takt: n.takt, spiel: packeStand() })); else localStorage.removeItem(MERKER); }
+    else if (n.warDrin) localStorage.setItem(MERKER, JSON.stringify({ wann: Date.now(), fassung: FASSUNG, code: n.code, marke: n.marke, name: n.name }));
+  } catch {}
+}
+function gemerkterRaum() { try { const m = JSON.parse(localStorage.getItem(MERKER)); return m && m.fassung === FASSUNG && Date.now() - m.wann < 3 * 3600e3 && typeof m.code === "string" ? m : null; } catch { return null; } }
+function setzeFort() {
+  const m = gemerkterRaum(); if (!m) return;
+  if (!m.gastgeber) { $("meinName").value = m.name || ""; return trittBei(m.code, m.marke); }
+  spiel = JSON.parse(m.spiel); spiel.auswahl = []; spiel.nachrichten = []; spiel.sprache = sprache; richteKarteEin(KARTEN[spiel.karte].kante, spiel.gegner + 1, spiel.orte); gitterNeu = true; verzeichnisVon = null;
+  neuerRaum(m); Object.assign(netz, { laeuft: true, takt: m.takt, fortgesetzt: true }); netz.plaetze.forEach(p => { p.takt = m.takt; p.zuletzt = jetztMs(); }); beginneAnsicht(0);
+}
+function verlasseRaum(grund = "") {
+  const n = netz; if (!n) return; if (n.gastgeber) anGaeste({ ende: 1 }); else sende(n.leitung, { tschuess: 1 });
+  netz = null; netzBruch = 1; try { localStorage.removeItem(MERKER); } catch {} setTimeout(() => { try { n.peer?.destroy(); } catch {} }, 400); try { wachhalter?.release(); } catch {}
+  raumFehler = typeof grund === "string" ? grund : ""; if (spiel.netz) { DU = 0; const alt = ladeSpielstand(); if (alt) { spiel = alt; richteKarteEin(KARTEN[alt.karte].kante, alt.gegner + 1, alt.orte); } else neuesSpiel("leicht"); spiel.sprache = sprache; rundeOffen = !!alt; gitterNeu = true; warEnde = false; zeige(ORT[0]); } starteBauen(null); zeigeSeite("seiteFreunde");
+}
+function beginneAnsicht(du) {
+  DU = du; rundeOffen = true; lehrStand = null; starteBauen(null); zeigeSchub(null); sicht.weite = 360; sicht.dreh = sicht.kippen = 0; zeige(ORT[DU]); zeigeSeite(null); netzBruch = 1; warEnde = false;
+  melde(T().duSpielst(T().farbeDu[DU])); meldungBis += 2500;
+}
+// --- Seiten: „Mit Freunden“ und der Raum ---
+let eingeladen = false, raumFehler = "", verlassenFrage = 0, raumBild = "";
+const imKlaude = () => typeof Peer === "undefined" || !!window.claude;
+$("mitFreunden").addEventListener("click", () => { raumFehler = ""; zeigeSeite("seiteFreunde"); });
+$("raumFort").addEventListener("click", setzeFort);
+$("freundeZurueck").addEventListener("click", () => zeigeSeite("seiteStufe"));
+$("raumNeu").addEventListener("click", () => { raumFehler = ""; merkeName(); neuerRaum(); teileRaum(); });
+$("raumRein").addEventListener("click", () => { raumFehler = ""; merkeName(); trittBei($("raumCode").value); });
+$("raumCode").addEventListener("keydown", e => { if (e.key === "Enter") $("raumRein").click(); });
+function merkeName() { try { localStorage.setItem("holzdorf-name", meinName()); } catch {} }
+try { $("meinName").value = saubererName(localStorage.getItem("holzdorf-name")); } catch {}
+const einladung = () => { const u = new URL(location.href); u.search = u.hash = ""; u.searchParams.set("raum", netz.code); return u.href; };
+$("raumTeilen").addEventListener("click", async () => {
+  const text = T().einladung(netz.code), url = einladung(); try { if (navigator.share) return await navigator.share({ title: "Holzdorf", text, url }); await navigator.clipboard.writeText(`${text} ${url}`); setze($("raumTeilen"), T().kopiert); setTimeout(() => { setze($("raumTeilen"), T().raumTeilen); }, 1800); } catch {}
+});
+$("raumStart").addEventListener("click", () => { if (spiel.ende && netz.laeuft) { netz.laeuft = false; merkeRaum(); teileRaum(); raumBild = ""; } else starteRunde(); });
+$("raumVerlassen").addEventListener("click", () => { if (jetztMs() > verlassenFrage && netz?.laeuft && !spiel.ende) { verlassenFrage = jetztMs() + 3500; return; } verlassenFrage = 0; verlasseRaum(); });
+function wahlKnoepfe(feld, werte, jetzt, tu) {   // eine Reihe Knöpfe, einer ist gedrückt
+  const name = werte.map(w => w[1]).join("|"); if (feld.dataset.fuer !== name) { feld.dataset.fuer = name; feld.replaceChildren(...werte.map(([wert, text]) => { const k = document.createElement("button"); k.textContent = text; k.addEventListener("click", () => { feld.tu(wert); teileRaum(); zeigeRaum(); }); return k; })); }
+  feld.tu = tu; [...feld.children].forEach((k, i) => { k.setAttribute("aria-pressed", String(werte[i][0] === jetzt)); k.disabled = !!werte[i][2]; });
+}
+function zeigeRaum() {   // wird laufend aufgerufen, solange eine der beiden Seiten offen ist
+  const t = T(); if (!$("seiteFreunde").hidden) {
+    const nein = imKlaude(); $("freundeForm").hidden = nein; $("nurImNetz").hidden = !nein; if (nein) { setze($("nurImNetzText"), t.nurImNetz); $("nurImNetzLink").textContent = SEITE_IM_NETZ.replace("https://", ""); $("nurImNetzLink").href = SEITE_IM_NETZ; }
+    $("raumFort").hidden = nein || !gemerkterRaum(); setze($("freundeFehler"), raumFehler); $("freundeFehler").hidden = !raumFehler;
+  }
+  if ($("seiteRaum").hidden || !netz) return;
+  const n = netz, laeuft = n.laeuft, ende = laeuft && !!spiel.ende, raum = n.gastgeber ? { namen: n.plaetze.map(p => p.name), da: n.plaetze.map((p, i) => !i || !!p.leitung), wahl: n.wahl, du: 0 } : n.raum;
+  setze($("raumCodeGross"), n.code); setze($("raumStatus"), n.status || (n.gastgeber && !n.bereit ? t.keinNetz : "")); $("raumStatus").hidden = !$("raumStatus").textContent;
+  $("raumTeilen").hidden = laeuft; $("raumEinstellung").hidden = !n.gastgeber || laeuft && !ende || ende; $("raumWarten").hidden = n.gastgeber || laeuft || !raum;
+  $("raumStart").hidden = !n.gastgeber || laeuft && !ende; setze($("raumStart"), ende ? t.nochmal : t.starten); setze($("raumVerlassen"), jetztMs() < verlassenFrage ? t.verlassenWirklich : t.verlassen); $("raumWeiter").hidden = !laeuft;
+  if (!raum) return $("raumLeute").replaceChildren();
+  const w = raum.wahl, zahl = raum.namen.length, bild = JSON.stringify([raum, sprache, laeuft]);
+  if (bild !== raumBild) {
+    raumBild = bild; const zeile = (i, text, klein) => { const z = document.createElement("div"), p = document.createElement("i"), s = document.createElement("span"), e = document.createElement("em"); p.style.background = FARBE[i].hell; s.textContent = text; e.textContent = klein; z.append(p, s, e); return z; };
+    $("raumLeute").replaceChildren(...raum.namen.map((name, i) => zeile(i, name, !raum.da[i] ? t.istWeg : i === raum.du ? t.dasBistDu : i ? "" : t.gastgeber)), ...Array.from({ length: w.rechner }, (_, k) => zeile(zahl + k, t.rechner, t.stufen[w.stufe])));
+    setze($("raumWarten"), `${w.modus === "team" ? t.modusTeam : t.modusAlle}. ${t.warteAufStart}`);
+  }
+  if (!n.gastgeber || laeuft) return;
+  wahlKnoepfe($("raumModus"), [["alle", t.modusAlle], ["team", t.modusTeam, zahl >= PLAETZE]], w.modus, x => { w.modus = x; });
+  wahlKnoepfe($("raumRechner"), [0, 1, 2, 3, 4].map(k => [k, String(k), k > PLAETZE - zahl || k < 1 && (w.modus === "team" || zahl < 2)]), w.rechner, x => { w.rechner = x; });
+  $("raumStufeGruppe").hidden = !w.rechner; wahlKnoepfe($("raumStufe"), Object.keys(STUFEN).map(k => [k, t.stufen[k]]), w.stufe, x => { w.stufe = x; });
+  const passt = Object.keys(KARTEN).find(k => KARTEN[k].fuer === Math.max(1, zahl + w.rechner - 1)); wahlKnoepfe($("raumKarte"), Object.keys(KARTEN).map(k => [k, t.karten[k]]), w.karte || passt, x => { w.karte = x === passt ? null : x; });
+  $("raumStart").disabled = !n.bereit && zahl < 2;
+}
+$("raumWeiter").addEventListener("click", () => zeigeSeite(null));
+// Meldung oben im Bild, wenn die Runde gerade wartet
+function zeigeNetz() {
+  zeigeRaum(); const f = $("netzBand"); let text = "";
+  if (netz?.laeuft && !spiel.ende) { const t = T(), stumm = !netz.gastgeber && jetztMs() - netz.zuletzt > 4000; text = stumm ? t.gastgeberStumm : netz.pause ? t.warteAuf(netz.pause[0], netz.pause[1]) : spiel.seiten[DU].raus ? t.zuschauen : ""; }
+  f.hidden = !text; setze(f, text);
+}
+
+// ===== 12. START =====
 function start(alt) {
   const vomGeraet = alt && alt.version === 14 ? null : ladeSpielstand();
   if (vomGeraet) alt = vomGeraet;
+  const einlade = (new URLSearchParams(location.search).get("raum") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); if (einlade.length === 5) { $("raumCode").value = einlade; eingeladen = true; }
   if (alt && alt.version === 14) { spiel = alt; richteKarteEin(KARTEN[spiel.karte].kante, spiel.gegner + 1, spiel.orte); } else neuesSpiel("leicht");
   setzeSprache(spiel.sprache || "de");
   rundeOffen = spiel.laeuft;
-  zeigeSeite(vomGeraet ? "seiteStufe" : spiel.laeuft ? null : "seiteSprache");   // gespeicherte Runde: "Weiterspielen" steht oben
+  let gemerkteSprache = null; try { gemerkteSprache = localStorage.getItem("holzdorf-sprache"); } catch {} if (eingeladen && TEXTE[gemerkteSprache]) setzeSprache(gemerkteSprache);
+  zeigeSeite(eingeladen ? (TEXTE[gemerkteSprache] ? "seiteFreunde" : "seiteSprache") : vomGeraet ? "seiteStufe" : spiel.laeuft ? null : "seiteSprache");   // gespeicherte Runde: "Weiterspielen" steht oben
   if (!richte3dEin()) { $("lade").textContent = T().kein3d; return; }
   maleBilder();
   $("lade").hidden = true;
@@ -3874,7 +4294,7 @@ function start(alt) {
   requestAnimationFrame(t => { letzteZeit = t; schleife(t); });
 }
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => spiel);
+hot?.snapshot?.(() => spiel.netz ? null : spiel);
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 }
 </script>

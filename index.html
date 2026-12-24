@@ -2845,14 +2845,14 @@ function baueKulisse() {
   ["burg", "haus", "muehle", "haus", "turm", "haus", "markt", "haus", "schmiede", "feld", "haus", "feld", "stall", "turm", "haus", "kaserne", "haus"].forEach((typ, i) => { const a = i * 2.4 + .5, d = 105 + i * 8.5, o = freieStelle({ x: O.x + Math.cos(a) * d, y: O.y + Math.sin(a) * d }, typ, 0, 150); if (o) { const g = neuesGebaeude(0, typ, o); g.bau = 0; g.leben = vollesLeben(g); } });
   for (let i = 0; i < 26; i++) { const a = w() * 6.28, d = 70 + w() * 120; neueEinheitBei(0, i % 5 === 4 ? "bogen" : i % 5 === 3 ? "soldat" : "bewohner", { x: O.x + Math.cos(a) * d, y: O.y + Math.sin(a) * d }); }
   spiel.leute.forEach((p, i) => { if (p.seite === 0 && p.typ === "bewohner") { const q = spiel.quellen.map((q, n) => [abstand(q, p), n, q]).filter(([, , q]) => q.rest > 0 && !q.fisch && (i % 2 ? q.art === "holz" : q.art === "nahrung")).sort((a, b) => a[0] - b[0])[i % 6]; if (q) { p.aufgabe = "sammeln"; p.quelle = q[1]; } } });
-  dekoStand = ""; warEnde = false; sicht.weite = 330; sicht.kippen = -.16; sicht.dreh = .5; zeige({ x: O.x, y: O.y + 6 }); gitterNeu = true; verzeichnisVon = null;
+  dekoStand = ""; warEnde = false; sicht.weite = 330; sicht.kippen = -.50; sicht.dreh = .5; zeige({ x: O.x, y: O.y + 6 }); gitterNeu = true; verzeichnisVon = null;
 }
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)");   // wer am Gerät weniger Bewegung eingestellt hat, bekommt keine Kamerafahrten
 let anflug = null;   // Kamerafahrt zu Beginn einer Runde. Jede Berührung beendet sie.
-function starteAnflug() { if (ruhig.matches) return; anflug = { von: performance.now(), weite: 360 }; sicht.weite = 900; sicht.dreh = -.9; sicht.kippen = -.12; }
+function starteAnflug() { if (ruhig.matches) return; anflug = { von: performance.now(), weite: 360 }; sicht.weite = 760; sicht.dreh = -1.1; sicht.kippen = -.62; }
 function bewegeAnflug() {
   if (spiel.kulisse) { if ($("wahl").hidden || ruhig.matches) return; sicht.dreh += Math.min(.05, bildDauer) * .045; return; }
-  if (!anflug) return; const t = Math.min(1, (performance.now() - anflug.von) / 3400), e = 1 - (1 - t) ** 3; sicht.weite = 900 + (anflug.weite - 900) * e; sicht.dreh = -.9 * (1 - e); sicht.kippen = -.12 * (1 - e); if (t >= 1) anflug = null;
+  if (!anflug) return; const t = Math.min(1, (performance.now() - anflug.von) / 4600), e = t * t * (3 - 2 * t); sicht.weite = 760 + (anflug.weite - 760) * e; sicht.dreh = -1.1 * (1 - e); sicht.kippen = -.62 * (1 - e); if (t >= 1) anflug = null;
 }
 window.addEventListener("pointerdown", () => { if (anflug) { sicht.weite = anflug.weite; sicht.dreh = sicht.kippen = 0; anflug = null; } }, { capture: true, passive: true });
 function starteAllein(auftrag = null) {
@@ -3988,7 +3988,7 @@ const STIMMUNG = {
 };
 const WASSERHOEHE = 2.6;
 // Werte, die sich alle Oberflächen teilen
-const luft = { tiefeAn: { value: 0 }, fein: { value: 1 }, schnee: { value: 0 }, uhr: { value: 0 }, rauschen: { value: null }, wolken: { value: STIMMUNG.wolkenschatten }, bodenkarte: { value: null }, kartenMass: { value: 1800 }, sichtkarte: { value: null }, sichtAn: { value: 0 }, wolkeHell: { value: new THREE.Color(.96, .92, .86) }, wolkeDunkel: { value: new THREE.Color(.5, .58, .72) }, wolkeLicht: { value: new THREE.Vector2(-.8, .5) }, wiesenkarte: { value: null }, rasenWeit: { value: 900 }, auge: { value: null } };
+const luft = { tiefeAn: { value: 0 }, fein: { value: 1 }, schnee: { value: 0 }, uhr: { value: 0 }, rauschen: { value: null }, wolken: { value: STIMMUNG.wolkenschatten }, bodenkarte: { value: null }, kartenMass: { value: 1800 }, sichtkarte: { value: null }, sichtAn: { value: 0 }, wolkeHell: { value: new THREE.Color(.96, .92, .86) }, wolkeDunkel: { value: new THREE.Color(.5, .58, .72) }, wolkeLicht: { value: new THREE.Vector2(-.8, .5) }, wiesenkarte: { value: null }, rasenWeit: { value: 900 }, auge: { value: new THREE.Vector3() } };
 
 // Weiches, nahtloses Rauschen: Grundlage für Wolken, Erde und Wasser
 function maleRauschen() {
@@ -4009,7 +4009,7 @@ function maleRauschen() {
 
 // Gibt einer Oberfläche Wolkenschatten und Dunst. Mit "extra" kann sie noch mehr eigene Regeln bekommen.
 const WOLKENMEER = `float wDicht(vec2 p){vec2 v=texture2D(rauschen,p/1900.+vec2(uhr*.0011,-uhr*.0008)).rg-.5;float a=texture2D(rauschen,p/1400.+v*.10+vec2(uhr*.0016,uhr*.0006)).r,b=texture2D(rauschen,p.yx/590.+v*.22+vec2(-uhr*.0021,uhr*.0017)).r,c=texture2D(rauschen,p/210.-v*.35+vec2(uhr*.0042,uhr*.0026)).r;return a*.52+b*.33+c*.15;}
-vec3 wolkenmeer(vec2 p){float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.);vec3 dunkel=mix(wolkeDunkel,wolkeHell,.76)*vec3(.95,.99,1.07);vec3 c=mix(dunkel,wolkeHell*.89,smoothstep(.33,.62,d));return c*(1.+clamp(l*2.,-.18,.06));}
+vec3 wolkenmeer(vec2 p){float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.);vec3 dunkel=mix(wolkeDunkel,wolkeHell,.76)*vec3(.95,.99,1.07);vec3 c=mix(dunkel,wolkeHell*.89,smoothstep(.33,.62,d));c*=1.+clamp(l*2.,-.18,.06);return mix(c,wolkeHell*.94,smoothstep(1300.,3200.,distance(p,auge.xz))*.9);}
 `;
 const LUFT_KOPF = "uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
 const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec3 sk=texture2D(sichtkarte,vOrt.xz/kartenMass).rgb;float gr=dot(${f},vec3(.3,.59,.11));
@@ -4064,15 +4064,37 @@ const mitKrone = s => { mitDeckung(s); s.fragmentShader = s.fragmentShader.repla
 function baueHimmel() {
   const f = n => ({ value: new THREE.Color(n) });
   welt3d.sonnenrichtung = new THREE.Vector3(...STIMMUNG.sonnenrichtung).normalize();
-  const stoff = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { oben: f(STIMMUNG.himmelOben), unten: f(STIMMUNG.himmelUnten), dunst: f(STIMMUNG.dunst), sonne: { value: welt3d.sonnenrichtung }, uhr: luft.uhr, rauschen: luft.rauschen, tiefeAn: luft.tiefeAn },
+  const stoff = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { oben: f(STIMMUNG.himmelOben), unten: f(STIMMUNG.himmelUnten), dunst: f(STIMMUNG.dunst), sonne: { value: welt3d.sonnenrichtung }, uhr: luft.uhr, rauschen: luft.rauschen, tiefeAn: luft.tiefeAn, wolkeHell: luft.wolkeHell, schnee: luft.schnee, senke: { value: 0 }, wucht: { value: 1 } },
     vertexShader: "varying vec3 vR;void main(){vR=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-    fragmentShader: `uniform float tiefeAn;uniform vec3 oben;uniform vec3 unten;uniform vec3 dunst;uniform vec3 sonne;uniform float uhr;uniform sampler2D rauschen;varying vec3 vR;
-void main(){vec3 r=normalize(vR);float h=max(r.y,0.);vec3 f=mix(unten,oben,pow(smoothstep(0.,.75,h),.6));
-vec2 p=r.xz/(h+.22);float w=texture2D(rauschen,p*.11+uhr*.0011).r*.65+texture2D(rauschen,p*.31-uhr*.0016).r*.35;w=smoothstep(.47,.72,w)*smoothstep(.02,.3,h);
-f=mix(f,vec3(1.,.97,.92),w*.85);float s=max(dot(r,sonne),0.);f+=vec3(1.,.72,.38)*(pow(s,9.)*.28+pow(s,240.)*.8);
-gl_FragColor=vec4(mix(dunst,f,smoothstep(-.02,.1,r.y)),tiefeAn>.5?6000.:1.);}` });
+    // Ferne: drei Bergketten hintereinander, je weiter weg, desto blasser. Unten verschwinden sie im Dunst über dem Wolkenmeer
+    fragmentShader: `uniform float tiefeAn;uniform float schnee;uniform float senke;uniform float wucht;uniform vec3 oben;uniform vec3 unten;uniform vec3 dunst;uniform vec3 wolkeHell;uniform vec3 sonne;uniform float uhr;uniform sampler2D rauschen;varying vec3 vR;
+float rs(vec2 p){return texture2D(rauschen,p).r;}
+float zack(vec2 p){float a=1.-abs(rs(p)*2.2-1.1);return a*a;}
+float kamm(vec2 d,float k){float a=rs(d*.21+k),b=zack(d*.46+k*1.7),c=zack(d*1.15+k*2.3),e=zack(d*2.9+k),g=zack(d*7.+k*3.);return .16+smoothstep(.15,.85,a)*.34+b*(.18+a*.22)+(c*.13+e*.055+g*.02)*(.5+a);}
+float rz(vec2 p){return texture2D(rauschen,p,-9.).r;}
+// Felsflanke als Höhenbild: Grate laufen vom Kamm schräg herab und verzweigen sich
+float flanke(vec2 p){vec2 w=vec2(rz(p*.5)-.5,rz(p*.5+.37)-.5);p+=w*.30;float a=1.-abs(rz(p*vec2(1.,.42))*2.4-1.2),b=1.-abs(rz(p*vec2(2.,1.1)+.21)*2.4-1.2),c=rz(p*vec2(5.,3.)+.6);return a*a*.6+b*b*(.12+a*.26)+c*.10;}
+vec3 berge(vec3 f,vec3 r){vec2 d=normalize(r.xz),q=vec2(-d.y,d.x);float h=r.y+senke,az=atan(d.y,d.x)*.1591549,seite=dot(q,normalize(sonne.xz));
+for(int i=0;i<3;i++){float n=float(i),k=.13+n*.31,hoch=(.200-n*.052)*wucht,g=hoch*kamm(d,k);if(h>g+.002)continue;
+float rel=clamp(h/hoch,0.,1.),mass=18.-n*4.;vec2 P=vec2(az*mass+k,(h-g*.55)*mass*.26);
+float H=flanke(P),L=flanke(P+vec2(seite>0.?.016:-.016,.011)),fein=rz(P*vec2(9.,5.))-.5;
+float licht=clamp(.50+(H-L)*3.*(.35+abs(seite))+fein*.18,0.,1.);
+vec3 hell=mix(unten,vec3(max(unten.r,max(unten.g,unten.b))),.35),fels=mix(oben*.34+vec3(.015,.025,.04),hell*vec3(.72,.67,.61),licht*.82);
+float weiss=smoothstep(.46-schnee*.32,.56-schnee*.26,rel+fein*.14+(H-.45)*.55);fels=mix(fels,mix(mix(oben,dunst,.40)*.92,hell*1.0,smoothstep(.22,.72,licht)),weiss*.92);
+fels=mix(fels,mix(dunst,unten,.4),.16+.29*(2.-n));
+fels=mix(wolkeHell*.94,fels,smoothstep(.0,.045,h+fein*.022+(rs(d*.9+uhr*.0006)-.5)*.035));
+f=mix(f,fels,smoothstep(g+.0008,g-.0008,h));}
+return f;}
+void main(){vec3 r=normalize(vR);float h=max(r.y,0.);vec3 f=mix(unten,oben,pow(smoothstep(0.,.62,h),.55));
+vec2 p=r.xz/(h+.16),v=vec2(uhr*.0011,uhr*.0004);float w=rs(p*.085+v)*.6+rs(p*.26-v)*.27+rs(p*.71+v*2.)*.13,w2=rs((p+sonne.xz*.5)*.085+v)*.6+rs((p+sonne.xz*.35)*.26-v)*.4;
+float dicht=smoothstep(.47,.64,w)*smoothstep(.015,.2,h),hell=clamp(.72+(w-w2)*2.6-(dicht-.5)*.25,0.,1.);
+f=mix(f,mix(mix(oben,dunst,.62)*.92,vec3(1.,.975,.94)*(max(unten.r,unten.g)*.18+.86*max(unten.r,max(unten.g,unten.b))),hell),dicht*.92);
+float s=max(dot(r,sonne),0.);f+=vec3(1.,.72,.38)*(pow(s,9.)*.20+pow(s,240.)*.8);
+f=berge(f,r);
+gl_FragColor=vec4(mix(wolkeHell*.94,f,smoothstep(-.012,.004,r.y+senke)),tiefeAn>.5?6000.:1.);}` });
   const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), stoff); m.frustumCulled = false; m.renderOrder = -10;
-  m.onBeforeRender = (_, __, kam) => { m.matrixWorld.makeScale(100, 100, 100).setPosition(kam.matrixWorld.elements[12], kam.matrixWorld.elements[13], kam.matrixWorld.elements[14]); m.modelViewMatrix.multiplyMatrices(kam.matrixWorldInverse, m.matrixWorld); };
+  m.onBeforeRender = (_, __, kam) => { const oben = kam.matrixWorld.elements[13]; stoff.uniforms.senke.value = Math.min(.3, spiel.kulisse ? .062 : oben / 2750); stoff.uniforms.wucht.value = spiel.kulisse ? .95 : 1 + Math.min(.6, oben / 900);   // von oben gesehen liegen die Gipfel tiefer
+    m.matrixWorld.makeScale(3000, 3000, 3000).setPosition(kam.matrixWorld.elements[12], kam.matrixWorld.elements[13], kam.matrixWorld.elements[14]); m.modelViewMatrix.multiplyMatrices(kam.matrixWorldInverse, m.matrixWorld); };
   welt3d.szene.add(m); welt3d.himmel = m;
 }
 
@@ -4296,7 +4318,7 @@ function baueWasser() {
   return new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -40,
     uniforms: { ...luft, wellen: { value: t }, spiegel: { value: welt3d.spiegel.texture }, spiegelMatrix: { value: new THREE.Matrix4() }, spiegelAn: { value: 0 }, sonne: { value: welt3d.sonnenrichtung }, flach: farbe("#6d8a68"), tief: farbe("#0f2f38"), himmelF: farbe("#a9c6dc"), dunst: farbe(STIMMUNG.dunst), nebel: { value: new THREE.Vector2(1500, 5000) }, glanz: { value: 1 }, licht: { value: 1 } },
     vertexShader: "attribute float mitte;uniform mat4 spiegelMatrix;varying float vM;varying vec3 vOrt;varying vec4 vSp;varying float vTiefe;void main(){vM=mitte;vec4 o=modelMatrix*vec4(position,1.);vOrt=o.xyz;vSp=spiegelMatrix*o;vec4 v=viewMatrix*o;vTiefe=-v.z;gl_Position=projectionMatrix*v;}",
-    fragmentShader: `uniform float uhr;uniform float schnee;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D wellen;uniform sampler2D spiegel;uniform float spiegelAn;uniform vec3 sonne;uniform vec3 flach;uniform vec3 tief;uniform vec3 himmelF;uniform vec3 dunst;uniform vec2 nebel;uniform float glanz;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float licht;
+    fragmentShader: `uniform float uhr;uniform vec3 auge;uniform float schnee;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D wellen;uniform sampler2D spiegel;uniform float spiegelAn;uniform vec3 sonne;uniform vec3 flach;uniform vec3 tief;uniform vec3 himmelF;uniform vec3 dunst;uniform vec2 nebel;uniform float glanz;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float licht;
 varying float vM;varying vec3 vOrt;varying vec4 vSp;varying float vTiefe;
 ${WOLKENMEER}void main(){
 vec2 q=vOrt.xz,q2=vec2(q.x*.8-q.y*.6,q.x*.6+q.y*.8);float fern=clamp(vTiefe/1500.,0.,1.);
@@ -4365,7 +4387,7 @@ if(z<5000.){float weit=1.-exp(-max(z-mitte*.75,0.)/mix(2600.,900.,dunstig));
 float t=texture2D(rauschen,W.xz/620.+uhr*vec2(.004,.0017)).r*.65+texture2D(rauschen,W.zx/190.-uhr*.0052).r*.35;
 float tal=dunstig*smoothstep(.30,.72,t)*exp(-max(W.y-2.,0.)/16.)*(1.-exp(-z/420.));
 f=mix(f,dunst,clamp(weit*.6+tal*.62,0.,.9));}
-float u=z<5000.?clamp(max((z-mitte*1.35)/(mitte*1.3),(mitte*.62-z)/(mitte*.42)),0.,1.)*linse:linse*.6;f=mix(f,texture2D(unscharf,vUv).rgb,u);}
+float u=z<5000.?clamp(max((z-mitte*1.35)/(mitte*1.3),(mitte*.62-z)/(mitte*.42)),0.,1.)*linse:linse*.12;f=mix(f,texture2D(unscharf,vUv).rgb,u);}
 f+=texture2D(schein,vUv).rgb*leuchten;
 if(strahl>.01){vec2 q=vUv-.5;float laengs=dot(q,sonne.xy),quer=dot(q,vec2(-sonne.y,sonne.x));float st=texture2D(rauschen,vec2(quer*.42+uhr*.0021,laengs*.022+uhr*.0009)).r*.6+texture2D(rauschen,vec2(quer*1.1-uhr*.003,.37+laengs*.03)).r*.4;f+=vec3(1.,.84,.60)*smoothstep(.50,.80,st)*smoothstep(-.35,.6,laengs)*strahl;}
 float h=dot(f,vec3(.299,.587,.114));float satt=max(f.r,max(f.g,f.b))-min(f.r,min(f.g,f.b));f=mix(vec3(h),f,.97-.20*satt);
@@ -4388,7 +4410,7 @@ function maleBild() {
   maler.setRenderTarget(f.bild); maler.render(szene, kamera); luft.tiefeAn.value = 0; maler.shadowMap.autoUpdate = false;
   const k = sicht.weite, u = f.ende.uniforms, s = welt3d.sonnenrichtung, c = Math.cos(sicht.dreh), si = Math.sin(sicht.dreh), x = s.x * c - s.z * si, l = Math.hypot(x, .8), th = Math.tan(kamera.fov * Math.PI / 360);
   u.eckeAn.value = raum ? 1 : 0; u.feld.value.set(th * kamera.aspect, th); u.pixel.value.set(1 / f.bild.width, 1 / f.bild.height); u.lage.value.copy(kamera.matrixWorld); u.mitte.value = kamera.position.distanceTo(_p.set(sicht.x, 0, sicht.y)); u.dunst.value.copy(szene.fog.color); u.dunstig.value = Math.max(wetter[2], morgendunst(), wetter[1] * .5);
-  u.linse.value = raum ? Math.max(.12, Math.min(.85, 1.05 - k / 520)) : 0; u.sonne.value.set(x / l, .8 / l, 0); u.strahl.value = Math.max(0, .75 - s.y) * .34 * (1 - (welt3d.nacht || 0)) * (1 - wetter[0]); u.unscharf.value = f.c.texture; u.ecke.value = f.eckA.texture;
+  u.linse.value = raum ? Math.max(.12, Math.min(.85, 1.05 - k / 520)) : 0; u.sonne.value.set(x / l, .8 / l, 0); u.strahl.value = Math.max(0, .75 - s.y) * .34 * Math.max(0, Math.min(1, (grundNeigung() + sicht.kippen - .35) * 3)) * (1 - (welt3d.nacht || 0)) * (1 - wetter[0]); u.unscharf.value = f.c.texture; u.ecke.value = f.eckA.texture;
   if (raum) {
     const e = f.ecken[grafikStufe > 1 ? 1 : 0]; e.uniforms.bild.value = f.bild.texture; e.uniforms.feld.value.copy(u.feld.value); e.uniforms.pixel.value.set(1 / f.eckA.width, 1 / f.eckA.height); durch(e, f.eckA);
     const g = f.glatt.uniforms; g.bild.value = f.bild.texture; g.ecke.value = f.eckA.texture; g.schritt.value.set(1 / f.eckA.width, 0); durch(f.glatt, f.eckB); g.ecke.value = f.eckB.texture; g.schritt.value.set(0, 1 / f.eckA.height); durch(f.glatt, f.eckA);
@@ -4648,7 +4670,14 @@ function hoehe(x, y) {
   for (const s of spiel.seen) { const d = Math.hypot((x - s.x) / (s.r + 26), (y - s.y) / (s.r * SEE_Q + 26)); if (d < 1.6) f = Math.min(f, Math.max(0, (d - 1) / .6)); }
   for (const o of ORT) { const d = Math.hypot(x - o.x, y - o.y); if (d < 330) f = Math.min(f, Math.max(0, (d - 150) / 180)); }
   const aussen = Math.max(0, -x, x - BREITE, -y, y - HOEHE);
-  return (h + 6) * f * f * (3 - 2 * f) + (aussen > 40 ? Math.pow((aussen - 40) / 60, 1.5) * (7 + 4 * Math.sin(x / 90) * Math.cos(y / 120)) : 0);
+  return (h + 6) * f * f * (3 - 2 * f) + (aussen > 40 ? randberge(x, y, aussen - 40) : 0);
+}
+// Rund um die Karte steigt das Land zu felsigen Hügeln an und fällt dahinter ins Wolkenmeer ab
+const streu2d = (x, y) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
+function wert2d(x, y) { const i = Math.floor(x), k = Math.floor(y), a = x - i, b = y - k, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b); return (streu2d(i, k) * (1 - u) + streu2d(i + 1, k) * u) * (1 - v) + (streu2d(i, k + 1) * (1 - u) + streu2d(i + 1, k + 1) * u) * v; }
+function randberge(x, y, u) {
+  const weich = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, grat = (m, s) => 1 - Math.abs(wert2d(x / m + s, y / m - s) * 2 - 1), a = grat(260, 3.3), b = grat(105, 7.1), hoch = weich(u / 300), ab = weich((u - 330) / 300);
+  return (hoch * (14 + 92 * a * a + 34 * a * b * b + (wert2d(x / 44, y / 44) - .5) * 26) + u * .03) * (1 - ab) - ab * 190;
 }
 function hoeheVon(d) { return d.h3 !== undefined && d.hx === d.x && d.hy === d.y ? d.h3 : (d.hx = d.x, d.hy = d.y, d.h3 = hoehe(d.x, d.y)); }
 function baueBoden() {

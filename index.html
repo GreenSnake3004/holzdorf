@@ -3674,6 +3674,13 @@ const MODELLE = {
     for (const x of [-1, 1]) { b.kugel("bunt", 1, x * 1.32, 2.7, -.25, { mx: .34, my: .78, mz: 1.45, rx: .18, farbe: B, ecken: 8, ringe: 6 }); b.kugel("bunt", 1, x * 1.38, 2.55, -1, { mx: .28, my: .5, mz: 1.15, rx: .3, farbe: D, ecken: 7, ringe: 5 }); b.kiste("bunt", .2, 1.5, .2, x * .55, 0, .1, { farbe: "#c98a2e" }); b.kiste("bunt", .75, .14, .85, x * .55, 0, .35, { farbe: "#c98a2e" }); }
     for (let i = 0; i < 5; i++) b.kugel("bunt", 1, (i - 2) * .22, 3.7 + (i % 2) * .3, -2.15 - (i % 2) * .15, { mx: .16, my: 1.15, mz: .5, rx: -.62 - Math.abs(i - 2) * .1, rz: -(i - 2) * .16, farbe: i % 2 ? D : B, ecken: 6, ringe: 5 });
   },
+  ente(b, erpel = 1) {
+    const o = { ecken: 10, ringe: 7 }, K = erpel ? "#c9c4b8" : "#a98660", D = erpel ? "#4a3a30" : "#7a5a3c";
+    b.kugel("bunt", 1.5, 0, .75, -.2, { mz: 1.75, my: .8, farbe: K, ...o }); b.kugel("bunt", 1.2, 0, .8, 1.35, { my: .9, farbe: erpel ? "#6b3a26" : "#b28d66", ...o }); b.nimm("bunt", new THREE.ConeGeometry(.8, 1.8, 7), 0, 1.35, -2.9, { rx: -1.15, my: 1, farbe: erpel ? "#1f1d1c" : D });
+    b.balken("bunt", [0, 1.2, 1.7], [0, 3, 2.15], .52, { ecken: 8, farbe: erpel ? "#1e5a3c" : "#a98660" }); if (erpel) b.rolle("bunt", .6, .66, .22, 0, 1.75, 1.86, { ecken: 9, farbe: "#f2efe6" }); b.kugel("bunt", .74, 0, 3.25, 2.35, { mz: 1.15, farbe: erpel ? "#1c6a44" : "#94724e", ...o });
+    b.kiste("bunt", .6, .22, 1.1, 0, 2.95, 3.1, { farbe: "#d9a92e", rund: 0 }); for (const x of [-1, 1]) { b.kugel("bunt", .12, x * .52, 3.45, 2.75, { farbe: "#120e0b", ecken: 5, ringe: 4 }); b.kugel("bunt", 1, x * 1.22, 1.15, -.6, { mx: .4, my: .62, mz: 1.9, rx: .1, farbe: D, ecken: 8, ringe: 6 }); b.kugel("bunt", .5, x * 1.5, 1.05, -.9, { mx: .3, my: .5, mz: 1.2, farbe: "#3f62b8", ecken: 6, ringe: 5 }); }
+  },
+  entenfrau(b) { MODELLE.ente(b, 0); },
   brettchen(b) { b.kiste("brett", 1, 1, 1, 0, 0, 0); },
   pfeil(b) { b.rolle("bunt", .32, .32, 11, 0, 0, 0, { rx: Math.PI / 2, mitte: true, ecken: 5, farbe: "#6d4c30" }); b.nimm("bunt", new THREE.ConeGeometry(.9, 2.6, 5), 0, 0, 6.4, { rx: Math.PI / 2, farbe: "#dfe5e9" }); for (const r of [0, 1.57]) b.kiste("bunt", 1.9, .15, 2.6, 0, 0, -4.6, { rz: r, mitte: true, farbe: "#f2efe6" }); },
   vogel(b) { b.kugel("bunt", 1, 0, 0, 0, { mz: 2.4, farbe: "#33302e", ecken: 6, ringe: 5 }); },
@@ -4737,7 +4744,7 @@ lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11
   { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); lege("fleck", [["fleck", g]], 520, false); const g2 = g.clone(); lege("schein", [["schein", g2]], 260, false); }
   lege("rauch", flach("rauch"), 700, false); lege("flamme", flach("flamme"), 360, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 460, false);
   baue("baustoff", 60); baue("leiter", 60);
-  for (const n of ["leine", "handkarren", "heuhaufen", "laterne", "beet", "bank", "huhn"]) baue(n, n === "huhn" ? 160 : 90, n !== "huhn");
+  for (const n of ["leine", "handkarren", "heuhaufen", "laterne", "beet", "bank", "huhn"]) baue(n, n === "huhn" ? 160 : 90, n !== "huhn"); for (const n of ["ente", "entenfrau"]) baue(n, 40, false);
 }
 
 // Durchsichtige Vorschau eines Modells, wird erst beim ersten Gebrauch gebaut
@@ -5269,6 +5276,9 @@ function stellePerson(p) {
   if (lange) stelleStab("lanze", bild, w, p.kaempft ? 1.42 : .06, p.kaempft ? Math.sin(phase * 25) * 3.4 : 0, TEAM.tuch[p.seite]);
   if (p.typ === "heiler") { stelleStab("heilstab", bild, w, p.kaempft ? .5 : .08, 0, TEAM.tuch[p.seite]); if (p.kaempft && Math.random() < bildDauer * 5) streueTeilchen(p.zielX, p.zielY, h + 12, "#9be08a", 1); }
   if (buechse) stelleStab("buechse", bild, w, p.kaempft ? 1.52 : -.35, 0);
+  if ((welt3d.nacht || 0) > .25 && p.id % 3 === 0 && !gemerkt && (p.typ === "bewohner" || lange || p.typ === "heiler") && ["geh", "lauf", "steh", "schau", "wache"].includes(name)) {   // Nachts trägt jeder Dritte eine Fackel
+    punktAn(HAND_L, [.8, 1.437, .02], bild, _a).applyMatrix4(koerper); const fx = _a.x + Math.sin(w) * 1.6, fy = _a.z + Math.cos(w) * 1.6, fh = _a.y + 6, zuck = 1 + Math.sin(uhrzeit * 13 + p.id) * .12; stange(_a.x, _a.y - 1.6, _a.z, fx, fh, fy, .3); stelleBild("flamme", fx, fh + 1.3, fy, 2.1 * zuck, 3.4 * zuck); stelleAuf("schein", lage(p.x, h + 1.55, p.y, 0, 58 * zuck));
+  }
   if (sicht.weite < 210) {
     if ((p.typ === "bogen" || p.typ === "waldlaeufer") && !urig) stelleSehne(bild, name === "spannen" && jetzt > .42);
     if (q && q.fisch) { punktAn(HAND_R, [-.795, 1.437, 1.9], bild, _a).applyMatrix4(koerper); stange(_a.x, _a.y, _a.z, q.fx, 3, q.fy, .1); }   // Schnur bis zu den Fischen
@@ -5344,6 +5354,11 @@ function stelleSeeRand() {
   for (const s of spiel.seen) {
     if (!imBild(s.x, s.y, 0, s.r + 40)) continue;
     const w = wuerfel(Math.round(s.form * 1000) + 7);
+    if (spiel.land !== "winter" && sicht.weite < 520 && welt3d.qualitaet > .5) for (let i = 0; i < 3 + Math.min(5, s.r / 28); i++) {   // Enten ziehen in kleinen Gruppen ihre Runden
+      const ort = z => { const a = s.form * 9 + (i / 4 | 0) * 2.7 + z * .021 + Math.sin(z * .11 + i) * .1 - i % 4 * 7 / s.r, d = s.r * (.40 + .16 * Math.sin(z * .037 + (i / 4 | 0) * 2) + (i % 2) * 6 / s.r); return [s.x + Math.cos(a) * d, s.y + Math.sin(a) * d * SEE_Q]; };
+      const [x, y] = ort(uhrzeit), [x2, y2] = ort(uhrzeit + .4), taucht = Math.sin(uhrzeit * .31 + i * 2.1) > .93 ? 1 : 0;
+      _m.compose(_p.set(x, WASSERHOEHE + .1 + Math.sin(uhrzeit * 2 + i) * .12, y), _q.setFromEuler(_e.set(taucht * 1.1, Math.atan2(x2 - x, y2 - y), Math.sin(uhrzeit * 1.6 + i) * .04, "YXZ")), _s.setScalar(1.15)); stelleAuf(i % 3 ? "entenfrau" : "ente", _m); if (taucht && sicht.weite < 300) stelleAuf("welle", lage(x, WASSERHOEHE + .25, y, 0, 2.4 + uhrzeit * 2.2 % 2.4));
+    }
     for (let i = 0; i < s.r * .5; i++) { const a = w() * 6.28, d = uferRadius(s, a) + w() * 7 - 1, g = 1.4 + w() * 3.6; stelleAuf("stein", lage(s.x + Math.cos(a) * d, .6, s.y + Math.sin(a) * d * SEE_Q, a, g)); }
     for (let i = 0; i < s.r / 13; i++) { const a = w() * 6.28; for (let k = 0; k < 5; k++) { const b = a + (w() - .5) * .22, d = uferRadius(s, b) - 3 + w() * 5; stelleAuf("schilfbueschel", lage(s.x + Math.cos(b) * d, .8, s.y + Math.sin(b) * d * SEE_Q, w() * 6, .8 + w() * .6)); } }
     if (spiel.land !== "winter") for (let i = 0; i < s.r / 7; i++) { const a = w() * 6.28, d = uferRadius(s, a) * (.68 + w() * .2), x = s.x + Math.cos(a) * d, y = s.y + Math.sin(a) * d * SEE_Q; stelleAuf("seerose", lage(x, 2.9, y, a, .8 + w() * .6)); if (i % 3 === 0) stelleAuf("seebluete", lage(x, 3, y)); }

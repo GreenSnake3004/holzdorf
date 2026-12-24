@@ -4154,6 +4154,17 @@ if(schnee>.5&&vLn.y>.6)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.45,.56),s
 // Fahnen wehen als ein Stück Stoff
 const mitWehen = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "float fx=position.x/20.,fw=uhr*4.6+instanceMatrix[3].x*.7+instanceMatrix[3].z*.4;vec3 transformed=position;transformed.z+=(sin(fw-fx*7.)*1.9+sin(fw*1.7-fx*12.+position.y*.3)*.7)*fx;transformed.y+=sin(fw*.8-fx*5.)*.9*fx-fx*fx*2.2;").replace("#include <beginnormal_vertex>", "float gx=position.x/20.,gw=uhr*4.6+instanceMatrix[3].x*.7+instanceMatrix[3].z*.4;vec3 objectNormal=normalize(vec3(-(cos(gw-gx*7.)*-7.*1.9+cos(gw*1.7-gx*12.)*-12.*.7)*gx/20.,0.,1.));"); if (!s.vertexShader.includes("uniform float uhr;")) s.vertexShader = "uniform float uhr;\n" + s.vertexShader; mitGebrauch(true)(s); };
 
+// Dächer im Winter: Die Schneedecke liegt auch über den Kanten der Schindelreihen, am Rand schaut das Dach hervor
+const mitDach = s => { mitFuss(s); s.fragmentShader = s.fragmentShader.replace("smoothstep(.3,.6,vOben+(texture2D(rauschen,vOrt.xz/23.).r-.5)*.5)", "clamp(smoothstep(.3,.6,vOben+(texture2D(rauschen,vOrt.xz/23.).r-.5)*.5)+smoothstep(-.95,-.5,vOben)*smoothstep(.34,.56,texture2D(rauschen,vOrt.xz/31.+vOrt.y/47.).r)*.86,0.,1.)"); };
+// Feuer: Zungen steigen auf, reißen ab und züngeln, jede Flamme anders
+const mitFeuer = s => {
+  s.fragmentShader = "float feuerDeckung;\n" + s.fragmentShader.replace("#include <map_fragment>", `{vec2 u=vUv;float id=fract(vWurz.x*.1373+vWurz.y*.0917),z=uhr*1.25+id*19.;
+float n1=texture2D(rauschen,vec2(u.x*.10+id,u.y*.09-z*.16)).r,n2=texture2D(rauschen,vec2(u.x*.24-id,u.y*.15-z*.29)).r,n3=texture2D(rauschen,vec2(u.x*.5+id*3.,u.y*.3-z*.5)).r;
+float x=(u.x-.5)*2.+(n1-.5)*2.6*u.y+(n2-.5)*.9*u.y,w=.80*pow(1.-u.y,.62)*(.55+.45*smoothstep(0.,.22,u.y));
+float f=(1.-abs(x)/max(w,.02))*.95+(n2-.5)*2.4*(.25+u.y)+(n3-.5)*1.3*u.y-u.y*.34;f*=smoothstep(0.,.10,u.y)*smoothstep(1.,.86,u.y);
+feuerDeckung=smoothstep(.02,.24,f);vec3 fc=mix(vec3(.30,.022,.001),vec3(.62,.115,.004),smoothstep(.06,.34,f));fc=mix(fc,vec3(.92,.36,.035),smoothstep(.34,.72,f));fc=mix(fc,vec3(1.05,.62,.17),smoothstep(.72,1.15,f));
+diffuseColor=vec4(fc,1.);if(feuerDeckung<.01)discard;}`).replace("#include <premultiplied_alpha_fragment>", "gl_FragColor.rgb*=feuerDeckung;gl_FragColor.a=feuerDeckung*.72;");
+};
 // Schnee auf Bäumen und Büschen
 const mitReif = s => { s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(schnee>.5){float re=texture2D(rauschen,vOrt.xz/17.+vOrt.y*.013).r;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.62,.52,.60),vec3(.46,.54,.66),smoothstep(.22,.62,re*.62+texture2D(rauschen,vOrt.xz/6.+vOrt.y*.05).r*.38)*.86);}"); };
 // Laubwolken: Schnee folgt den Blättern im Bild, sonst sähe man runde Scheiben
@@ -4686,7 +4697,7 @@ function baueBuehne() {
     laubwand: fest(fotoStoff("baum_eiche"), 0, { alphaTest: .36, bumpMap: null, color: new THREE.Color(1.5, 1.75, 1.9) }), eichenrinde: fest(fotoStoff("rinde_eiche"), .8, relief("rinde_eiche")), lindenrinde: fest(fotoStoff("rinde_linde"), .8, relief("rinde_linde")), birkenrinde: fest(tex.birkenrinde, .5, { color: new THREE.Color(1.25, 1.25, 1.25) }),
     laub: pflanze(fotoStoff('blatt_laub', 8) || tex.laub, .010, .34), nadel: pflanze(fotoStoff('blatt_tanne', 8) || tex.nadel, .006, .3), birke: pflanze(fotoStoff('blatt_birke', 8) || tex.laub, .013, .34), korn: pflanze(null, .035), halm: pflanze(null, .018), bluete: pflanze(null, .03), stiel: pflanze(null, .03), wedel: pflanze(null, .03),
     fisch: (() => { const m = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x8a9aa0, side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = "uniform float wind;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.x+=sin(wind*6.+position.z*.42+instanceMatrix[3].x*.3)*(.14+.02*(5.-position.z)*(5.-position.z)*.32);"); }; return m; })(),
-    rauch: new THREE.MeshBasicMaterial({ map: tex.rauch, transparent: true, opacity: .62, depthWrite: false }), flamme: new THREE.MeshBasicMaterial({ map: tex.flamme, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+    rauch: new THREE.MeshBasicMaterial({ map: tex.rauch, transparent: true, opacity: .62, depthWrite: false }), flamme: new THREE.MeshBasicMaterial({ map: tex.flamme, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }),
     felswand: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 6, specular: 0x15130f, ...(FOTO.fels ? { map: fotoStoff("fels"), bumpMap: fotoStoff("fels"), bumpScale: 1.4, color: new THREE.Color(2.7, 2.7, 2.7) } : {}) })),
     fleck: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0x0b0d14, transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 }),
     rasen: pflanze(null, .05), aehre: pflanze(null, .045), wildblume: pflanze(null, .03), kraut: pflanze(null, .03), falter: new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
@@ -4694,7 +4705,7 @@ function baueBuehne() {
     wiese: new THREE.MeshLambertMaterial({ map: tex.wiese, color: linear("#cde2bd"), vertexColors: true }),
   };
   const rasenRegel = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 bk=texture2D(bodenkarte,instanceMatrix[3].xz/kartenMass);transformed*=(1.-smoothstep(.26,.46,bk.r))*(1.-.45*bk.g)*(1.-smoothstep(.3,.6,bk.b)*.8)*(1.-smoothstep(rasenWeit*.75,rasenWeit,distance(auge,instanceMatrix[3].xyz)));"); s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=.84+.5*smoothstep(.42,.74,texture2D(rauschen,vOrt.xz/520.+vec2(uhr*.045,uhr*.018)).r);"); };
-  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : n === "glas" ? mitGlas : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
+  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : n === "glas" ? mitGlas : n === "flamme" ? mitFeuer : ["dach", "ziegel", "stroh"].includes(n) ? mitDach : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
   welt3d.stoffe.eiche.color.setRGB(1.35, 1.62, 1.75); welt3d.stoffe.linde.color.setRGB(1.75, 1.42, 1.3); welt3d.stoffe.tanne.color.setRGB(1.5, 1.6, 1.65); welt3d.stoffe.moosfels.color.setRGB(2, 2.05, 2.15);
   welt3d.stoffe.tuch.color.setRGB(.8, .8, .82); welt3d.stoffe.fahne.color.setRGB(.8, .8, .82);
   welt3d.stoffe.korn.color.setRGB(.43, .275, .062);
@@ -4756,7 +4767,7 @@ lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11
   lege("blume", [["bluete", blumenkoepfe(3)], ["stiel", blumenstiele(3)]], 500, false); { const b = baukasten(); schilfhalme(b, 8); lege("schilfbueschel", [["halm", b.fertig()[0][1]], ["stiel", halme(9, 26, 5, 17, .42, true)]], 500, false); } lege("weizenreihe", [["korn", aehren(11, 19, true, 4.3, 10.5)]], 2400, false);
   const flach = (stoff) => { const g = new THREE.PlaneGeometry(1, 1); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); return [[stoff, g]]; };
   { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); lege("fleck", [["fleck", g]], 520, false); const g2 = g.clone(); lege("schein", [["schein", g2]], 260, false); }
-  lege("rauch", flach("rauch"), 700, false); lege("flamme", flach("flamme"), 360, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 460, false);
+  lege("rauch", flach("rauch"), 1000, false); lege("flamme", flach("flamme"), 360, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 460, false);
   baue("baustoff", 60); baue("leiter", 60);
   for (const n of ["leine", "handkarren", "heuhaufen", "laterne", "beet", "bank", "huhn"]) baue(n, n === "huhn" ? 160 : 90, n !== "huhn"); for (const n of ["ente", "entenfrau"]) baue(n, 40, false);
 }
@@ -5183,7 +5194,7 @@ function stelleBeute(q, h) {   // erlegtes Tier, wird mit der Zeit kleiner
 function stelleKreis(k) { const h = hoeheVon(k); if (!imBild(k.x, k.y, h + 10, 100)) return; stelleAuf("menhir", lage(k.x, h, k.y, 0)); if (k.seite === null) return; const f = TEAM.tuch[k.seite]; for (const a of [.5, 2.6, 4.7]) stelleFahne(k.x + Math.cos(a) * 44, h, k.y + Math.sin(a) * 44, f, 1.3); stelleFeuer(k.x, h + 6, k.y, .8); }
 // Pulverdampf, Mündungsfeuer, Einschläge und ihre Spuren. Alles nur fürs Auge.
 const effekte = [], narben = [], funken = []; let beben = 0;
-const RAUCHTON = { hell: [1, 1, 1], pulver: [.72, .70, .67], dunkel: [.16, .145, .13], erde: [.42, .33, .23], sand: [.72, .60, .42] };
+const RAUCHTON = { fackel: [.34, .20, .08], glut: [.62, .24, .06], hell: [1, 1, 1], pulver: [.72, .70, .67], dunkel: [.16, .145, .13], erde: [.42, .33, .23], sand: [.72, .60, .42] };
 function rauchTon(name) { const f = RAUCHTON[name]; return f.isColor ? f : RAUCHTON[name] = new THREE.Color(...f); }
 function bebe(ort, kraft) { if (!ruhig.matches) beben = Math.min(1.4, beben + kraft * Math.max(0, 1 - Math.hypot(ort.x - sicht.x, ort.y - sicht.y) / (sicht.weite * 1.1 + 60))); }
 function spruehe(x, y, h, anzahl, kraft, rest = .5) { for (let i = 0; i < anzahl && funken.length < 160; i++) { const a = Math.random() * 6.283, v = kraft * (.35 + Math.random()); funken.push({ x, y, h, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vh: kraft * (.3 + Math.random() * .9), rest: rest * (.5 + Math.random()), voll: rest }); } }
@@ -5218,10 +5229,10 @@ function stelleBrand(g, h) {
   const voll = vollesLeben(g), schlimm = 1 - g.leben / (voll * .55); if (schlimm <= 0 || g.bau || g.typ === "feld" || gemerkt || !imBild(g.x, g.y, h, 70)) return;
   const r = GROESSE[g.typ], w = wuerfel(g.id + 3), n = 1 + schlimm * 4 | 0, dach = hochVon(g) * .62, dreh = g.dreh || 0;
   for (let i = 0; i < n; i++) { const a = (w() - .5) * r * 1.05, b = (w() - .5) * r * .6, x = g.x + a * Math.cos(dreh) + b * Math.sin(dreh), y = g.y - a * Math.sin(dreh) + b * Math.cos(dreh), hh = h + dach * (.55 + w() * .5), k = .7 + schlimm * .8;
-    for (let f = 0; f < 3; f++) { const z = 1 + Math.sin(uhrzeit * 10 + f * 2.3 + i) * .24; stelleBild("flamme", x + (f - 1) * 4 * k, hh + 5 * k * z, y + f % 2 * 2, 8 * k, 14 * k * z); }
-    for (let f = 0; f < 10; f++) { const t = (uhrzeit * .2 + f / 10 + i * .17) % 1; stelleBild("rauch", x + t * 24 + Math.sin(t * 6 + i) * 3, hh + 8 + t * 62, y + Math.cos(f * 2.1) * t * 7, (8 + t * 24) * Math.min(1, (1 - t) * 2) * k, undefined, rauchTon("dunkel")); }
+    for (let f = 0; f < 4; f++) { const z = 1 + Math.sin(uhrzeit * 5 + f * 2.3 + i) * .12, m = [1.25, .8, 1, .65][f]; stelleBild("flamme", x + (f - 1.5) * 4.4 * k, hh + 8 * k * z * m, y + f % 2 * 2, 13 * k * m, 23 * k * z * m); }
+    for (let f = 0; f < 13; f++) { const t = (uhrzeit * .15 + f / 13 + i * .17) % 1; stelleBild("rauch", x + t * t * 46 + Math.sin(t * 6 + i + f) * 4, hh + 16 * k + t * 84, y + Math.cos(f * 2.1) * t * 10, (11 + t * 38) * Math.min(1, (1 - t) * 1.8) * Math.min(1, t * 6 + .2) * k, undefined, rauchTon("dunkel")); }
     const t = (uhrzeit * .8 + i * .3) % 1; stelleBild("funke", x + Math.sin(t * 8 + i) * 5 + t * 9, hh + t * 36, y, 1.6 * (1 - t) + .2); }
-  if ((welt3d.nacht || 0) > .05) stelleAuf("schein", lage(g.x, h + 1.6, g.y, 0, r * 4.5 * (1 + Math.sin(uhrzeit * 8) * .06)));
+  if ((welt3d.nacht || 0) > .05) stelleAuf("schein", lage(g.x, h + 1.6, g.y, 0, r * 4.5 * (1 + Math.sin(uhrzeit * 8) * .06)), rauchTon("glut"));
 }
 // Gewitter: Bei starkem Regen leuchtet der Himmel auf, manchmal schlägt ein Blitz sichtbar ein
 const gewitter = { naechster: 0, seit: -9, donner: 0, ort: null };
@@ -5291,7 +5302,7 @@ function stellePerson(p) {
   if (p.typ === "heiler") { stelleStab("heilstab", bild, w, p.kaempft ? .5 : .08, 0, TEAM.tuch[p.seite]); if (p.kaempft && Math.random() < bildDauer * 5) streueTeilchen(p.zielX, p.zielY, h + 12, "#9be08a", 1); }
   if (buechse) stelleStab("buechse", bild, w, p.kaempft ? 1.52 : -.35, 0);
   if ((welt3d.nacht || 0) > .25 && p.id % 3 === 0 && !gemerkt && (p.typ === "bewohner" || lange || p.typ === "heiler") && ["geh", "lauf", "steh", "schau", "wache"].includes(name)) {   // Nachts trägt jeder Dritte eine Fackel
-    punktAn(HAND_L, [.8, 1.437, .02], bild, _a).applyMatrix4(koerper); const fx = _a.x + Math.sin(w) * 1.6, fy = _a.z + Math.cos(w) * 1.6, fh = _a.y + 6, zuck = 1 + Math.sin(uhrzeit * 13 + p.id) * .12; stange(_a.x, _a.y - 1.6, _a.z, fx, fh, fy, .3); stelleBild("flamme", fx, fh + 1.3, fy, 2.1 * zuck, 3.4 * zuck); stelleAuf("schein", lage(p.x, h + 1.55, p.y, 0, 58 * zuck));
+    punktAn(HAND_L, [.8, 1.437, .02], bild, _a).applyMatrix4(koerper); const fx = _a.x + Math.sin(w) * 1.6, fy = _a.z + Math.cos(w) * 1.6, fh = _a.y + 6, zuck = 1 + Math.sin(uhrzeit * 13 + p.id) * .12; stange(_a.x, _a.y - 1.6, _a.z, fx, fh, fy, .3); stelleBild("flamme", fx, fh + 1.3, fy, 2.1 * zuck, 3.4 * zuck); stelleAuf("schein", lage(p.x, h + 1.55, p.y, 0, 58 * zuck), rauchTon("fackel"));
   }
   if (sicht.weite < 210) {
     if ((p.typ === "bogen" || p.typ === "waldlaeufer") && !urig) stelleSehne(bild, name === "spannen" && jetzt > .42);

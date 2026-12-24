@@ -81,6 +81,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #menueWeg{position:fixed;right:6px;bottom:6px;width:46px;padding:0;background:#24150ccc;box-shadow:none}
 @media(max-width:430px){#oben em{display:block;font-size:12px;line-height:1;margin:0 0 1px}#oben i{width:23px;height:23px;margin-right:3px}#oben{gap:8px}#oben b{font-size:18px}}
 @media(min-width:652px){#menueWeg{right:calc(50% - 320px)}}
+#foto{position:fixed;right:60px;bottom:6px;width:46px;padding:0;background:#24150ccc;box-shadow:none;display:grid;place-items:center}#foto[hidden]{display:none}#foto svg{width:24px;height:24px}@media(min-width:652px){#foto{right:calc(50% - 266px)}}
+#blitz{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}#blitz.an{animation:blitz .45s ease-out}@keyframes blitz{0%{opacity:.85}100%{opacity:0}}
 #menueWeg span{display:block;width:20px;height:12px;margin:auto;border:2.5px solid #fff3dc;border-radius:60%/80%;position:relative}
 #menueWeg span::after{content:"";position:absolute;inset:2px 6px;border-radius:50%;background:#fff3dc}
 #menueWeg[aria-pressed=true]{background:#fff3dc}#menueWeg[aria-pressed=true] span{border-color:#2a180d}#menueWeg[aria-pressed=true] span::after{background:#2a180d}
@@ -254,7 +256,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
   <div id="wahlLeiste" hidden><div id="wahlArten"></div><div id="wahlTun"><button data-schick="holz" class="arbeit"><i class="holz"></i></button><button data-schick="nahrung" class="arbeit"><i class="nahrung"></i></button><button data-schick="stein" class="arbeit"><i class="stein"></i></button><button data-schick="eisen" class="arbeit"><i class="eisen"></i></button><button id="wahlBauen" class="arbeit" data-t="schubBauen"></button><button id="heim" data-t="heim"></button><span id="merken"><span data-t="merken"></span><button data-merk="0">1</button><button data-merk="1">2</button><button data-merk="2">3</button></span><button id="gruppeWeg" hidden></button><button id="aufheben" aria-label="×">×</button></div></div>
   <div id="reiter"><button id="reiterBauen" data-t="schubBauen" aria-expanded="false">Bauen</button><button id="reiterLeute" data-t="schubLeute" aria-expanded="false">Ausbilden</button><button id="reiterVolk" data-t="bewohnerAlle" aria-expanded="false"></button><button id="alleSoldaten"><span></span></button></div>
 </div>
-<button id="menueWeg" aria-label="Menü" hidden><span></span></button>
+<button id="menueWeg" aria-label="Menü" hidden><span></span></button><button id="foto" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff3dc" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l1.800-3h6.400L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.800"/></svg></button><div id="blitz"></div>
 
 <div id="wahl">
   <section id="seiteSprache">
@@ -590,7 +592,7 @@ const TEXTE = {
     frageLand: "Landschaft", land: { wiese: "Sommer", wald: "Herbstwald", see: "Frühling", winter: "Winter" }, frageVolk: "Dein Volk", volk: { wald: "Waldvolk", berg: "Bergvolk", steppe: "Steppenvolk" },
     volkText: { wald: "Holzhütten und spitze Dächer, grüne Umhänge. Fällt Holz 20 % schneller. Eigene Einheit: Waldläufer, ein schneller Schütze mit großer Reichweite.", berg: "Dicke Steinmauern, Mäntel aus Fell. Baut Stein und Eisen 25 % schneller ab, Gebäude halten 15 % mehr aus. Eigene Einheit: Axtkämpfer, zäh und gut gegen Gebäude.", steppe: "Runde Zelte und Kuppeln, lange Mäntel. Sammelt Nahrung 15 % schneller. Eigene Einheit: berittener Schütze." },
     duLeitest: "Der Gastgeber ist weg. Dein Gerät leitet jetzt die Runde.",
-    menueAus: "Alles ausblenden", heim: "Rückzug", merken: "Merken", rahmenLang: "Rahmen ziehen", schnellstart: "Schnellstart", allein: "Allein spielen", alleinInfo: "Gegen 1 bis 4 Computergegner", gegnerZahl: n => `${n} Gegner`, tippeZiel: "Tippe auf ein Ziel.",
+    foto: "Foto machen", fotoFertig: "Foto gespeichert.", fotoGing: "Das Foto hat nicht geklappt.", menueAus: "Ausblenden und Foto", heim: "Rückzug", merken: "Merken", rahmenLang: "Rahmen ziehen", schnellstart: "Schnellstart", allein: "Allein spielen", alleinInfo: "Gegen 1 bis 4 Computergegner", gegnerZahl: n => `${n} Gegner`, tippeZiel: "Tippe auf ein Ziel.",
     karteien: { dorf: "Dorf", rohstoffe: "Rohstoffe", militaer: "Militär", kaempfer: "Kämpfer" }, nichtsBekannt: "Davon kennst du noch keine Stelle. Erkunde die Karte.", schickt: (n, was) => `${n} ${n === 1 ? "Bewohner holt" : "Bewohner holen"} jetzt ${was}.`, kommen: n => `${n} ${n === 1 ? "Bewohner kommt" : "Bewohner kommen"} zum Bauen.`,
     zeichen: { alarm: "Du wirst angegriffen! Tippe auf die Angreifer.", aufstieg: "Du kannst ins nächste Zeitalter aufsteigen!", platz: "Es fehlt Platz für neue Leute. Bau ein Haus.", vorrat: "Viele Rohstoffe liegen herum. Bilde Leute aus oder bau etwas.", bau: "Hier wartet eine Baustelle.", kaputt: "Dieses Gebäude ist beschädigt." },
     bewohnerAlle: "Bewohner", keineArmee: "Du hast noch keine Kämpfer. Bilde sie unter „Ausbilden“ aus.", gruppeWeg: n => `Gruppe ${n} auflösen`, gruppeGeloest: n => `Gruppe ${n} ist aufgelöst. Die Leute bleiben.`, keinBauer: "Dafür ist gerade niemand passend. Wähle Bewohner aus und tippe auf die Baustelle.",
@@ -716,7 +718,7 @@ const TEXTE = {
     frageLand: "Kraina", land: { wiese: "Lato", wald: "Jesienny las", see: "Wiosna", winter: "Zima" }, frageVolk: "Twój lud", volk: { wald: "Lud lasu", berg: "Lud gór", steppe: "Lud stepu" },
     volkText: { wald: "Drewniane domy i strome dachy, zielone peleryny. Ścina drewno o 20% szybciej. Własna jednostka: tropiciel, szybki strzelec o dużym zasięgu.", berg: "Grube kamienne mury, futrzane płaszcze. Wydobywa kamień i żelazo o 25% szybciej, budynki są o 15% trwalsze. Własna jednostka: topornik, wytrzymały i dobry na budynki.", steppe: "Okrągłe namioty i kopuły, długie płaszcze. Zbiera żywność o 15% szybciej. Własna jednostka: konny łucznik." },
     duLeitest: "Gospodarz zniknął. Teraz twoje urządzenie prowadzi grę.",
-    menueAus: "Ukryj wszystko", heim: "Odwrót", merken: "Zapisz", rahmenLang: "Zaznacz ramką", schnellstart: "Szybki start", allein: "Graj sam", alleinInfo: "Przeciw 1 do 4 wrogom komputerowym", gegnerZahl: n => `Wrogowie: ${n}`, tippeZiel: "Dotknij celu.",
+    foto: "Zrób zdjęcie", fotoFertig: "Zdjęcie zapisane.", fotoGing: "Nie udało się zrobić zdjęcia.", menueAus: "Ukryj i zrób zdjęcie", heim: "Odwrót", merken: "Zapisz", rahmenLang: "Zaznacz ramką", schnellstart: "Szybki start", allein: "Graj sam", alleinInfo: "Przeciw 1 do 4 wrogom komputerowym", gegnerZahl: n => `Wrogowie: ${n}`, tippeZiel: "Dotknij celu.",
     karteien: { dorf: "Wioska", rohstoffe: "Surowce", militaer: "Wojsko", kaempfer: "Wojownicy" }, nichtsBekannt: "Nie znasz jeszcze takiego miejsca. Zbadaj mapę.", schickt: (n, was) => `Osadnicy w drodze: ${n}. Surowiec: ${was}.`, kommen: n => `Osadnicy idą budować: ${n}.`,
     zeichen: { alarm: "Atakują cię! Dotknij napastników.", aufstieg: "Możesz przejść do następnej epoki!", platz: "Brakuje miejsca dla nowych ludzi. Zbuduj dom.", vorrat: "Masz dużo surowców. Szkol ludzi albo buduj.", bau: "Tu czeka budowa.", kaputt: "Ten budynek jest uszkodzony." },
     bewohnerAlle: "Osadnicy", keineArmee: "Nie masz jeszcze wojowników. Wyszkol ich w menu „Szkolenie”.", gruppeWeg: n => `Rozwiąż grupę ${n}`, gruppeGeloest: n => `Grupa ${n} rozwiązana. Ludzie zostają.`, keinBauer: "Nikt teraz nie pasuje do tej budowy. Wybierz osadników i dotknij budowy.",
@@ -2666,7 +2668,19 @@ $("reiterLeute").addEventListener("click", () => sammelWahl = false);
 $("reiterLeute").addEventListener("click", () => zeigeSchub("Leute"));
 $("reiterBauen").addEventListener("click", () => zeigeSchub("Bauen"));
 $("mehrInfo").addEventListener("click", () => { $("info").hidden = !$("info").hidden; $("mehrInfo").setAttribute("aria-expanded", String(!$("info").hidden)); });
-for (const k of ["menueWeg", "menueAus"]) $(k).addEventListener("click", () => { menueAn = !menueAn; document.body.classList.toggle("frei", !menueAn); $("menueWeg").hidden = menueAn; $("info").hidden = true; $("mehrInfo").setAttribute("aria-expanded", "false"); });
+// Foto der Landschaft ohne Knöpfe: Auf dem Handy öffnet sich das Teilen-Menü, sonst wird es heruntergeladen
+$("foto").addEventListener("click", () => {
+  if (!welt3d) return; klang("klick"); const wahl = spiel.auswahl; spiel.auswahl = []; zeichneWelt(); spiel.auswahl = wahl;
+  const q = $("welt"), c = document.createElement("canvas"), z = c.getContext("2d"); c.width = q.width; c.height = q.height; z.fillStyle = "#24150c"; z.fillRect(0, 0, c.width, c.height); z.drawImage(q, 0, 0);
+  const g = Math.round(c.width * .045); z.font = `700 ${g}px Grenze, Georgia, serif`; z.textAlign = "right"; z.shadowColor = "rgba(20,10,4,.8)"; z.shadowBlur = g * .4; z.fillStyle = "rgba(255,243,220,.92)"; z.fillText("Holzdorf", c.width - g * .7, c.height - g * .7);
+  const b = $("blitz"); b.classList.remove("an"); void b.offsetWidth; b.classList.add("an");
+  c.toBlob(async bild => {
+    if (!bild) return melde(T().fotoGing); const name = `holzdorf-${alsUhr(spiel.zeit).replace(":", "-")}.jpg`, datei = new File([bild], name, { type: "image/jpeg" });
+    try { if (navigator.canShare?.({ files: [datei] })) return await navigator.share({ files: [datei] }); } catch (e) { if (e.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(bild); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); melde(T().fotoFertig);
+  }, "image/jpeg", .93);
+});
+for (const k of ["menueWeg", "menueAus"]) $(k).addEventListener("click", () => { menueAn = !menueAn; document.body.classList.toggle("frei", !menueAn); $("menueWeg").hidden = $("foto").hidden = menueAn; $("foto").setAttribute("aria-label", T().foto); $("info").hidden = true; $("mehrInfo").setAttribute("aria-expanded", "false"); });
 const knopfFuer = was => $(was === "reiter" || was === "markt" ? was + "_" : was);   // diese zwei Namen sind schon vergeben
 // Jeder Kauf-Knopf bekommt ein kleines Bild vom Modell. Es passt zum eigenen Zeitalter und wird erst gemalt, wenn man es braucht.
 // Kleine Zahl links oben im Knopf: So viele hast du schon davon

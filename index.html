@@ -340,6 +340,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
 <script src="figuren.js"></script>
 <script src="tiere.js"></script>
 <script src="fotos.js"></script>
+<script src="baeume.js"></script>
 <script src="peerjs.min.js"></script>
 <script>
 {
@@ -3405,10 +3406,10 @@ const MODELLE = {
   tor_2(b) { for (const s of [-1, 1]) { b.palisade(s * 14.4, 0, s * 10.6, 0, 17); b.balken("rinde", [s * 8.6, -2, 0], [s * 8.6, 26, 0], 2, { ecken: 8 }); b.kiste("brett", .9, 15, 8.6, s * 7.6, 0, s > 0 ? 5.2 : 5.2, { ry: s * .2 }); } b.balken("rinde", [-11, 24, 0], [11, 24, 0], 1.7); b.kiste("brett", 20, 2, 8, 0, 21, 0); b.kiste("tuch", 7, 6, .5, 0, 14.6, 4.2); },
   tor(b) { for (const s of [-1, 1]) { b.kiste("mauer", 9, 31, 13, s * 12, -3, 0); b.kiste("mauer", 10.4, 2.4, 14.6, s * 12, 27, 0); for (const z of [-5.6, 5.6]) for (const x of [-3, 3]) b.kiste("mauer", 3.2, 4.6, 3.2, s * 12 + x, 29, z); b.kiste("brett", .9, 16, 7.4, s * 7, 0, 9, { ry: s * .2 }); b.kiste("tuch", 5, 11, .5, s * 12, 11, 6.9); } b.kiste("mauer", 16, 10, 9, 0, 17, 0); for (const x of [-4.4, 0, 4.4]) b.kiste("mauer", 2.8, 4, 2.4, x, 27, 3.4); for (let i = 0; i < 5; i++) b.kiste("bunt", .8, 6, .8, -5.6 + i * 2.8, 13, 3, { farbe: "#33363a" }); },
   // Eisenader, Steinkreis
-  erz(b) { b.felsblock(0, 5, 0, 10, 11, "#5f5550"); b.felsblock(9, 2.6, 5, 6.4, 12, "#6b4b3a"); b.felsblock(-9, 2.8, 3, 6.8, 13, "#554e4c"); b.felsblock(2, 2, -9, 5.6, 14, "#704e3a"); const w = wuerfel(77); for (let i = 0; i < 26; i++) { const a = w() * 6.28, r = 5 + w() * 8; b.nimm("bunt", new THREE.OctahedronGeometry(1.1 + w() * 1.2), Math.cos(a) * r, 3 + w() * 8 - r * .3, Math.sin(a) * r, { rx: w() * 3, ry: w() * 3, farbe: ["#c4d3de", "#9fb4c4", "#d47a3a", "#e8f0f5"][i % 4] }); } },
+  erz(b) { [[3, 0, -2.4, 0, 20, 18, 2.4], [0, 10, -1.6, 6, 14, 12, 4], [4, -11, -1.6, 4, 14, 13, 3], [2, 2, -1.4, -10, 12, 10, 1]].forEach(([n, x, y, z, breit, hoch, ry]) => b.nimm("moosfels", stueck(n, breit, hoch), x, y, z, { ry, farbe: "#a87f6c" })); const w = wuerfel(77); for (let i = 0; i < 26; i++) { const a = w() * 6.28, r = 5 + w() * 8; b.nimm("bunt", new THREE.OctahedronGeometry(1.1 + w() * 1.2), Math.cos(a) * r, 3 + w() * 8 - r * .3, Math.sin(a) * r, { rx: w() * 3, ry: w() * 3, farbe: ["#c4d3de", "#9fb4c4", "#d47a3a", "#e8f0f5"][i % 4] }); } },
   menhir(b) {
-    for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, x = Math.cos(a) * 58, z = Math.sin(a) * 58, h = 26 + (i * 5 % 4) * 3; b.kiste("bunt", 9.6, h, 6, x, -3, z, { ry: Math.PI / 2 - a, rz: (i % 3 - 1) * .035, farbe: "#8d8f84" }); b.felsblock(x * .93, 0, z * .93, 2.6, i + 2, "#7c8471"); b.felsblock(x * 1.09, .4, z * 1.07, 3.2, i + 21, "#7c8471"); }
-    for (const i of [0, 2, 4, 6]) { const a = (i + .5) / 9 * 6.283; b.kiste("bunt", 47, 6, 7.6, Math.cos(a) * 55, 25.5 + (i % 4), Math.sin(a) * 55, { ry: Math.PI / 2 - a, farbe: "#8d8f84" }); } b.rolle("bunt", 9, 10.4, 4.4, 0, -.6, 0, { ecken: 9, farbe: "#8d8f84" }); b.kiste("bunt", 15, 3, 9, 0, 3.6, 0, { ry: .4, farbe: "#a3a598" }); b.steinkreis(0, 0, 22, 14, 1.7);
+    for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, x = Math.cos(a) * 58, z = Math.sin(a) * 58, h = 26 + (i * 5 % 4) * 3; b.nimm("moosfels", stueck([3, 2, 0][i % 3], 12, h * 1.25), x, -3, z, { ry: Math.PI / 2 - a, rz: (i % 3 - 1) * .035, farbe: "#f4f2ec" }); b.nimm("moosfels", stueck(6 + i % 3, 5, 4), x * .9, -.8, z * .9, { ry: i, farbe: "#e8e6df" }); b.nimm("moosfels", stueck(6 + (i + 1) % 3, 6.5, 5), x * 1.12, -.8, z * 1.1, { ry: i * 2, farbe: "#e8e6df" }); }
+    for (const i of [0, 2, 4, 6]) { const a = (i + .5) / 9 * 6.283; b.nimm("moosfels", stueck(1, 11, 14).scale(1, 1, 4.6), Math.cos(a) * 55, 25 + (i % 4), Math.sin(a) * 55, { ry: -a, farbe: "#f0eee8" }); } b.rolle("bunt", 9, 10.4, 4.4, 0, -.6, 0, { ecken: 9, farbe: "#8d8f84" }); b.kiste("bunt", 15, 3, 9, 0, 3.6, 0, { ry: .4, farbe: "#a3a598" }); b.steinkreis(0, 0, 22, 14, 1.7);
     for (let i = 0; i < 5; i++) b.nimm("bunt", new THREE.TorusGeometry(2.6 + i * .1, .28, 5, 14), Math.cos(i * 1.257) * 15, .7, Math.sin(i * 1.257) * 15, { rx: Math.PI / 2, farbe: "#d9e4c0" });
   },
   // Belagerungsgerät: Vorne ist +z
@@ -3449,7 +3450,7 @@ const MODELLE = {
   buechse(b) { b.rolle("eisen", .42, .5, 14, 0, -1, .3, { ecken: 7, farbe: "#6d757c" }); b.kiste("bunt", .8, 9, 1.1, 0, -3, -.3, { farbe: "#6b4427" }); b.kiste("bunt", .9, 5, 2, 0, -7.4, -.7, { rx: .22, farbe: "#7d5030" }); b.kiste("eisen", .5, 1.4, .8, .6, 1, .2, { farbe: "#aab2b8" }); },
   kugel(b) { b.kugel("bunt", 1.7, 0, 0, 0, { farbe: "#1f2024", ecken: 8 }); },
   // Steinvorkommen
-  felsen(b) { b.felsblock(0, 5, 0, 11, 1, "#8f8a82"); b.felsblock(9, 2.4, 6, 6.6, 2, "#85807a"); b.felsblock(-9, 2.6, 4, 7, 3, "#8a847b"); b.felsblock(3, 2, -9, 6, 4, "#79746d"); b.felsblock(-4, 1.4, 11, 4, 5, "#969087"); b.felsblock(12, .8, -4, 3, 6); },
+  felsen(b) { [[3, 0, -2.4, 0, 21, 19, .4], [0, 10, -1.6, 7, 14, 12, 2], [4, -11, -1.6, 5, 15, 14, 1], [2, 3, -1.4, -11, 13, 11, 4], [1, -5, -1, 13, 10, 9, 5.4], [5, 13, -.8, -5, 9, 8, 3]].forEach(([n, x, y, z, breit, hoch, ry]) => b.nimm("moosfels", stueck(n, breit, hoch), x, y, z, { ry, my: 1, farbe: "#ffffff" })); },
   // Steinzeit-Kleidung und Waffen
   speer(b) { b.rolle("bunt", .38, .34, 21, 0, 0, 0, { rx: Math.PI / 2, mitte: true, ecken: 6, farbe: "#8a6a45" }); b.nimm("bunt", new THREE.ConeGeometry(1, 3.6, 4), 0, 0, 12, { rx: Math.PI / 2, my: 1, mx: .5, farbe: "#5f5a54" }); b.rolle("bunt", .6, .6, 1.4, 0, 0, 9.8, { rx: Math.PI / 2, mitte: true, ecken: 6, farbe: "#d9c49b" }); b.rolle("tuch", .55, .55, 2, 0, 0, -6, { rx: Math.PI / 2, mitte: true, ecken: 6 }); },
   // Frühes Mittelalter: Leder
@@ -3563,8 +3564,8 @@ const MODELLE = {
   stamm(b) { rindenstamm(b, "rinde", 2.5, 1.2, 36, 5, 5, 3.1); const w = wuerfel(5); for (let i = 0; i < 6; i++) { const a = i * 1.05 + w() * .5, y = 15 + i * 2.6, l = 13 - i * .7, m = [Math.cos(a) * l * .5, y + 4.5, Math.sin(a) * l * .5]; b.balken("rinde", [0, y, 0], m, 1, { ecken: 7 }); b.balken("rinde", m, [Math.cos(a + .2) * l, y + 13, Math.sin(a + .2) * l], .6, { ecken: 5 }); } },
   birkenstamm(b) { rindenstamm(b, "bunt", 1.45, .55, 50, 4, 9, 1.2, "#d9d2c4"); const w = wuerfel(12); for (let i = 0; i < 26; i++) { const y = 1.5 + i * 1.75, a = w() * 6.28, q = 1.5 - y * .018; b.kiste("bunt", .7 + w() * 1.3, .22 + w() * .4, .3, Math.cos(a) * q, y, Math.sin(a) * q, { ry: 1.57 - a, farbe: "#37302a" }); } for (let i = 0; i < 6; i++) b.balken("bunt", [0, 20 + i * 4, 0], [Math.cos(i * 1.7) * 7, 29 + i * 4.4, Math.sin(i * 1.7) * 7], .4, { farbe: "#a79f8e", ecken: 5 }); },
   tannenstamm(b) { rindenstamm(b, "rinde", 2.1, .35, 56, 5, 3, 1.9); },
-  stumpf(b) { b.rolle("rinde", 3, 3.8, 6, 0, -1.4, 0, { ecken: 9 }); b.rolle("bunt", 2.9, 2.9, .3, 0, 4.6, 0, { ecken: 9, farbe: "#d2a873" }); b.rolle("bunt", 1.5, 1.5, .35, 0, 4.65, 0, { ecken: 9, farbe: "#b98a52" }); for (let i = 0; i < 4; i++) b.balken("rinde", [Math.cos(i * 1.6) * 2.6, 1, Math.sin(i * 1.6) * 2.6], [Math.cos(i * 1.6) * 7, -1, Math.sin(i * 1.6) * 7], 1, { ecken: 5 }); },
-  stein(b) { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const f = 1 + .13 * Math.sin(p.getX(i) * 4 + p.getY(i) * 5) + .1 * Math.cos(p.getZ(i) * 5) + .05 * Math.sin(p.getX(i) * 9 + p.getZ(i) * 8); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * .66, p.getZ(i) * f); } g.computeVertexNormals(); const f = []; b.nimm("bunt", glaette(g, .7), 0, .2, 0, { farbe: "#8d877b" }); },
+  stumpf(b) { b.nimm("stumpfholz", stueck(0, 17, 20, "stumpf"), 0, -1.6, 0, { farbe: "#ffffff" }); },
+  stein(b) { b.nimm("moosfels", stueck(7, 2.3, 2), 0, -.55, 0, { farbe: "#ece8e2" }); },
   beere(b) { b.kugel("bunt", 1.25, 0, 0, 0, { ecken: 6, ringe: 5, farbe: "#b8203f" }); },
   pilz(b) { b.rolle("bunt", .8, 1, 3, 0, 0, 0, { farbe: "#efe2c8", ecken: 6 }); b.kugel("bunt", 2.6, 0, 2.6, 0, { halb: true, my: .8, ecken: 9, farbe: "#b83a28" }); for (let i = 0; i < 5; i++) b.kugel("bunt", .42, Math.cos(i * 1.3) * 1.5, 4.1, Math.sin(i * 1.3) * 1.5, { ecken: 5, ringe: 4, farbe: "#fff6ea" }); },
   seerose(b) { b.rolle("bunt", 3.4, 3.4, .3, 0, 0, 0, { ecken: 12, farbe: "#5b8743" }); },
@@ -3682,6 +3683,29 @@ function fischkoerper() {
   return geometrie(ort, normal, uv, farbe);
 }
 function geometrie(ort, normal, uv, farbe) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(ort, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(farbe, 3)); return g; }
+// Echte Bäume (baeume.js): Der Stamm ist ein Modell, die Krone besteht aus Foto-Zweigen auf gekreuzten Flächen
+const lies = (text, Art) => { const roh = atob(text), b = new Uint8Array(roh.length); for (let i = 0; i < b.length; i++) b[i] = roh.charCodeAt(i); return new Art(b.buffer); };
+function fotokrone(baum, hoch, breit, dicht = 1.15, wahl = null, tafeln = 128) {
+  const z = lies(baum.karten, Int16Array), ort = [], normal = [], uv = [], farbe = [], [mx, my, mz] = baum.mitte, spalten = 16, zeilen = tafeln / spalten;
+  baum.nr.forEach((nr, k) => { if (wahl && !wahl(k)) return;
+    const e = [0, 1, 2, 3].map(i => [z[k * 12 + i * 3] / 8192, z[k * 12 + i * 3 + 1] / 8192, z[k * 12 + i * 3 + 2] / 8192]), c = [0, 1, 2].map(a => (e[0][a] + e[1][a] + e[2][a] + e[3][a]) / 4), u = nr % spalten / spalten, v = 1 - ((nr / spalten | 0) + 1) / zeilen, bu = 1 / spalten, bv = 1 / zeilen;
+    const t = .9 + (k * 37 % 20) / 100;
+    for (const i of [0, 1, 2, 0, 2, 3]) { const [x, y, q] = e[i].map((w, a) => c[a] + (w - c[a]) * dicht), n = [x - mx, (y - my) * .8 + .16, q - mz], l = Math.hypot(...n) || 1; ort.push(x * breit, y * hoch, q * breit); normal.push(n[0] / l, n[1] / l, n[2] / l); uv.push(u + (i === 1 || i === 2 ? bu : 0), v + (i > 1 ? bv : 0)); farbe.push(t, t, t); } });
+  return geometrie(ort, normal, uv, farbe);
+}
+function fotostamm(m, hoch, breit = hoch) {
+  const p = lies(m.p, Int16Array), n = lies(m.n, Int8Array), u = lies(m.u, Int16Array), i = lies(m.i, Uint16Array), anz = p.length / 3, g = new THREE.BufferGeometry(), ort = new Float32Array(anz * 3), nor = new Float32Array(anz * 3), uv = new Float32Array(anz * 2);
+  for (let k = 0; k < anz; k++) { for (let a = 0; a < 3; a++) { ort[k * 3 + a] = p[k * 3 + a] / 8192 * (a === 1 ? hoch : breit); nor[k * 3 + a] = n[k * 3 + a] / 127; } uv[k * 2] = u[k * 2] / 8192; uv[k * 2 + 1] = 1 - u[k * 2 + 1] / 8192; }
+  g.setIndex([...i]); g.setAttribute("position", new THREE.BufferAttribute(ort, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(anz * 3).fill(1), 3)); return g;
+}
+function fotobusch(baum, anzahl, breit, hoch, gross) {   // runder Strauch aus denselben Foto-Zweigen
+  const z = lies(baum.karten, Int16Array), w = wuerfel(41), ort = [], normal = [], uv = [], farbe = [];
+  for (let i = 0; i < anzahl; i++) { const k = (i * 13 + 2) % 128, nr = baum.nr[k], ecke = [0, 1, 2, 3].map(j => new THREE.Vector3(z[k * 12 + j * 3], z[k * 12 + j * 3 + 1], z[k * 12 + j * 3 + 2])), m = ecke.reduce((a, e) => a.add(e), new THREE.Vector3()).multiplyScalar(.25), g = gross / ecke[0].distanceTo(ecke[2]) * (.85 + w() * .4);
+    const h = (i + .5) / anzahl, a = i * 2.4 + w(), q = Math.sqrt(1 - h * h) * breit * (.55 + w() * .4), o = new THREE.Vector3(Math.cos(a) * q, h * hoch * .8 + gross * .22, Math.sin(a) * q), n = new THREE.Vector3(o.x / breit, .45 + h, o.z / breit).normalize(), t = .62 + h * .45;
+    for (const j of [0, 1, 2, 0, 2, 3]) { const e = ecke[j].clone().sub(m).multiplyScalar(g).add(o); ort.push(e.x, Math.max(e.y, -.6), e.z); normal.push(n.x, n.y, n.z); uv.push((nr % 16 + (j === 1 || j === 2)) / 16, 1 - ((nr >> 4) + 1 - (j > 1)) / 8); farbe.push(t, t, t); } }
+  return geometrie(ort, normal, uv, farbe);
+}
+const stueck = (n, breit, hoch = breit, name = "fels1") => fotostamm(window.BAEUME[name].teile[n], hoch, breit);   // fotografierter Stein oder Stumpf
 function tannenkrone() {
   const b = baukasten();
   for (let i = 0; i < 8; i++) { const y = 9 + i * 6.3, r = 17.5 - i * 2; const g = new THREE.ConeGeometry(r, 13 - i * .5, 12, 1, true), uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * 3, uv.getY(k)); b.nimm("nadel", g, 0, y + 4, 0, { ry: i * .7, farbe: abstufenHex("#c8c8c8", .8 + i * .06) }); }
@@ -3991,6 +4015,10 @@ const mitFuss = s => {
 const mitReif = s => { s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(schnee>.5){float re=texture2D(rauschen,vOrt.xz/17.+vOrt.y*.013).r;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.62,.52,.60),vec3(.46,.54,.66),smoothstep(.22,.62,re*.62+texture2D(rauschen,vOrt.xz/6.+vOrt.y*.05).r*.38)*.86);}"); };
 // Laubwolken: Schnee folgt den Blättern im Bild, sonst sähe man runde Scheiben
 const mitLaubreif = s => { s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(schnee>.5){float lu=dot(diffuseColor.rgb,vec3(.3,.6,.1)),re=texture2D(rauschen,vUv*.55+vOrt.xz/37.).r*.6+texture2D(rauschen,vUv*2.1+vOrt.xz/13.).r*.4;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.7,.6,.68),vec3(.44,.52,.64)*(.42+min(lu*3.4,.66)),smoothstep(.30,.52,re)*.9);}"); };
+// Foto-Zweige: In der Ferne würden sie beim Verkleinern dünn, deshalb wird die Deckung dort angehoben. Schnee liegt oben auf.
+const KRONEN = ["eiche", "linde", "tanne"];
+const mitDeckung = s => { s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n{vec2 dt=vUv*vec2(2048.,1024.);float mip=max(0.,.5*log2(max(dot(dFdx(dt),dFdx(dt)),dot(dFdy(dt),dFdy(dt)))));diffuseColor.a*=1.+mip*.34;}"); };
+const mitKrone = s => { mitDeckung(s); s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(schnee>.5){float lu=dot(diffuseColor.rgb,vec3(.3,.6,.1)),re=texture2D(rauschen,vUv*9.+vOrt.xz/37.).r*.55+texture2D(rauschen,vUv*23.).r*.45;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.8,.75,.85),vec3(.52,.58,.68)*(.5+min(lu*3.,.6)),smoothstep(.34,.56,re)*.9);}"); };
 // --- Himmel ---
 function baueHimmel() {
   const f = n => ({ value: new THREE.Color(n) });
@@ -4446,6 +4474,9 @@ function baueBuehne() {
     ring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
     kreis: new THREE.MeshBasicMaterial({ color: 0xf2fbff, transparent: true, opacity: .3, side: THREE.DoubleSide, depthWrite: false }),
     teamring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .42, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
+    eiche: pflanze(fotoStoff("baum_eiche", 4), .010, .36), linde: pflanze(fotoStoff("baum_linde", 4), .012, .36), tanne: pflanze(fotoStoff("baum_tanne", 4), .006, .34),
+    moosfels: fest(fotoStoff("rinde_fels1", 8), .8, relief("rinde_fels1")), stumpfholz: fest(fotoStoff("rinde_stumpf"), .8, relief("rinde_stumpf")), totholz: fest(fotoStoff("rinde_stammholz"), .8, relief("rinde_stammholz")),
+    eichenrinde: fest(fotoStoff("rinde_eiche"), .8, relief("rinde_eiche")), lindenrinde: fest(fotoStoff("rinde_linde"), .8, relief("rinde_linde")),
     laub: pflanze(fotoStoff('blatt_laub', 8) || tex.laub, .010, .34), nadel: pflanze(fotoStoff('blatt_tanne', 8) || tex.nadel, .006, .3), birke: pflanze(fotoStoff('blatt_birke', 8) || tex.laub, .013, .34), weizen: pflanze(tex.weizen, .035, .3), halm: pflanze(null, .018), bluete: pflanze(null, .03), stiel: pflanze(null, .03), wedel: pflanze(null, .03),
     fisch: (() => { const m = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x8a9aa0, side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = "uniform float wind;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.x+=sin(wind*6.+position.z*.42+instanceMatrix[3].x*.3)*(.14+.02*(5.-position.z)*(5.-position.z)*.32);"); }; return m; })(),
     rauch: new THREE.MeshBasicMaterial({ map: tex.rauch, transparent: true, opacity: .38, depthWrite: false }), flamme: new THREE.MeshBasicMaterial({ map: tex.flamme, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
@@ -4456,7 +4487,8 @@ function baueBuehne() {
     wiese: new THREE.MeshLambertMaterial({ map: tex.wiese, color: linear("#cde2bd"), vertexColors: true }),
   };
   const rasenRegel = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 bk=texture2D(bodenkarte,instanceMatrix[3].xz/kartenMass);transformed*=(1.-smoothstep(.26,.46,bk.r))*(1.-.45*bk.g)*(1.-smoothstep(.3,.6,bk.b)*.8)*(1.-smoothstep(rasenWeit*.75,rasenWeit,distance(auge,instanceMatrix[3].xyz)));"); s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=.84+.5*smoothstep(.42,.74,texture2D(rauschen,vOrt.xz/520.+vec2(uhr*.045,uhr*.018)).r);"); };
-  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand"].includes(n) ? mitFuss : null, n === "wiese");
+  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
+  welt3d.stoffe.eiche.color.setRGB(1.5, 1.62, 1.5); welt3d.stoffe.linde.color.setRGB(1.42, 1.4, 1.3); welt3d.stoffe.tanne.color.setRGB(1.5, 1.6, 1.6);
   if (FOTO.blatt_laub) { welt3d.stoffe.laub.color.setRGB(1.38, 1.72, 1.75); welt3d.stoffe.birke.color.setRGB(1.35, 1.6, 1.6); welt3d.stoffe.nadel.color.setRGB(1.35, 1.4, 1.5); } else welt3d.stoffe.laub.color.setRGB(1.12, 1.1, 1.05); welt3d.stoffe.rasen.color.setRGB(1.8, 1.8, 1.55); welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wedel.color.setRGB(.13, .27, .06);
   Object.assign(welt3d.stoffe, { wolke: new THREE.MeshBasicMaterial({ map: tex.wolke, transparent: true, opacity: .5, depthWrite: false, toneMapped: false, fog: false }), schein: new THREE.MeshBasicMaterial({ map: tex.rauch, color: 0xff7d28, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7, fog: false }), funke: new THREE.MeshBasicMaterial({ map: tex.rauch, color: 0xffb04a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }) });
   welt3d.wiesenformen = { hoch: { nah: aehren(4, 15, true), weit: aehren(4, 8, false) }, kopf: { nah: blumenkoepfe(6), weit: blumenkoepfe(6, true) }, stiel: { nah: blumenstiele(6), weit: halme(6, 4, 4, 6, .45, false) }, klee: { nah: kleeblatt(3, 16), weit: kleeblatt(3, 6) }, kies: { nah: kieselgruppe(2, 1), weit: kieselgruppe(2, 0) } };
@@ -4466,15 +4498,15 @@ function baueBuehne() {
   welt3d.tex = tex;
 
   // Welche Modelle wie oft gleichzeitig vorkommen dürfen
-  const farbig = new Set(["teamring", "dach", "ziegel", "tuch", "faerben", "laub", "nadel", "birke", "bluete", "falter"]);
+  const farbig = new Set(["teamring", "dach", "ziegel", "tuch", "faerben", "laub", "nadel", "birke", "bluete", "falter", ...KRONEN]);
   const lege = (name, teile, anzahl, schatten = true) => { SCHAR[name] = teile.map(([stoff, g]) => {
     const m = new THREE.InstancedMesh(g, welt3d.stoffe[stoff], anzahl); m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     m.castShadow = schatten; m.receiveShadow = !["ring", "teamring", "kreis", "rauch", "flamme", "fleck", "wolke", "schein", "funke"].includes(stoff);
     if (farbig.has(stoff) || name === "krume") m.setColorAt(0, new THREE.Color(1, 1, 1));
     m.count = 0;
-    const s = m.material.onBeforeCompile && ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "rinde", "bunt", "tuch", "licht", "felswand"].includes(stoff) ? new THREE.InstancedBufferAttribute(new Float32Array(anzahl).fill(9999), 1) : null;
+    const s = m.material.onBeforeCompile && ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "rinde", "bunt", "tuch", "licht", "felswand", "moosfels"].includes(stoff) ? new THREE.InstancedBufferAttribute(new Float32Array(anzahl).fill(9999), 1) : null;
     if (s) { s.setUsage(THREE.DynamicDrawUsage); g.setAttribute("schnitt", s); }
-    if (["laub", "nadel", "birke"].includes(stoff)) m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: m.material.map, alphaTest: .4 }); if (stoff === "laub" || stoff === "birke") m.customDepthMaterial.onBeforeCompile = LAUBDREHUNG;
+    if (["laub", "nadel", "birke", ...KRONEN].includes(stoff)) m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: m.material.map, alphaTest: .3 }); if (stoff === "laub" || stoff === "birke") m.customDepthMaterial.onBeforeCompile = LAUBDREHUNG;
     if (["ring", "rauch", "flamme", "funke"].includes(stoff)) m.renderOrder = 5; if (stoff === "wolke") m.renderOrder = 6; if (stoff === "fleck") m.renderOrder = 1; if (stoff === "schein") m.renderOrder = 2;
     szene.add(m); return { m, s, voll: anzahl, dach: stoff === "dach" || stoff === "ziegel" };
   }); };
@@ -4500,13 +4532,14 @@ function baueBuehne() {
   baueFiguren(szene);
   // Durchsichtige Vorschau beim Bauen: grün = passt, rot = kein Platz
   welt3d.geist = [["ja", "#52e06a"], ["nein", "#ff4a38"]].map(([, f]) => new THREE.MeshPhongMaterial({ color: linear(f), emissive: linear(f), emissiveIntensity: .35, transparent: true, opacity: .55, depthWrite: true }));
-  lege("laubkrone", [["laub", laubwolke([[0, 37, 0, 12], [-12, 32, 5, 9.5], [12, 34, -4, 9.5], [4, 30, 13, 9], [-4, 33, -12, 9.5], [1, 51, 1, 10], [-8, 44, -7, 9], [9, 45, 7, 9]], 17, 6.1, 7, 20, 62)]], 1000);
-  lege("eichenkrone", [["laub", laubwolke([[0, 36, 0, 13], [-18, 31, 6, 9.5], [18, 33, -6, 9.5], [6, 29, 18, 9.5], [-6, 32, -18, 9.5], [-10, 44, 8, 10], [11, 45, -6, 10], [0, 50, 0, 9]], 18, 6.3, 23, 19, 60)]], 700);
-  lege("birkenkrone", [["birke", laubwolke([[0, 46, 0, 8.4], [-7, 37, 3, 7.4], [7, 39, -3, 7.4], [0, 58, 0, 6.6], [4, 30, 7, 6.2], [-5, 51, -5, 6.4], [2, 23, -5, 4.6], [5, 50, 5, 5.6]], 13, 4.9, 19, 18, 66)]], 420);
   lege("falter", [["falter", falterform()]], 60, false);
-  lege("tannenkrone", [["nadel", FOTO.blatt_tanne ? tannenaeste(1) : tannenkrone()]], 560); lege("tannejung", [["nadel", FOTO.blatt_tanne ? tannenaeste(2) : tannenkrone()]], 400);
+  const B = window.BAEUME, eiche = B.eiche.baeume[0], linde = B.linde.baeume[0];
+  lege("eichenkrone", [["eiche", fotokrone(eiche, 62, 58)]], 1000); lege("eichenstamm", [["eichenrinde", fotostamm(eiche.stamm, 62, 58)]], 1000);
+  lege("lindenkrone", [["linde", fotokrone(linde, 72, 62)]], 1000); lege("lindenstamm", [["lindenrinde", fotostamm(linde.stamm, 72, 62)]], 1000);
+  lege("birkenkrone", [["linde", fotokrone(linde, 66, 42, 1.1)]], 420);
+  lege("tannenkrone", [["tanne", fotokrone(B.tanne.baeume[0], 74, 70, 1.2)]], 560); lege("tannejung", [["tanne", fotokrone(B.tanne.baeume[1], 62, 60, 1.2)]], 400);
   lege("farn", [["wedel", farnwedel()]], 700, false);
-  lege("busch", [["laub", laubwolke([[0, 6, 0, 6.2], [-7, 4.4, 2, 5], [7, 4.6, -1, 5], [1, 4, 7, 5], [-1, 4.4, -6.5, 4.8]], 15, 3.4, 27, -2, 13)]], 420);
+lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11)]], 420);
   lege("blume", [["bluete", blumenkoepfe(3)], ["stiel", blumenstiele(3)]], 500, false); { const b = baukasten(); schilfhalme(b, 8); lege("schilfbueschel", [["halm", b.fertig()[0][1]], ["stiel", halme(9, 26, 5, 17, .42, true)]], 500, false); } lege("weizenreihe", [["weizen", kreuz(8, 13)]], 2400, false);
   const flach = (stoff) => { const g = new THREE.PlaneGeometry(1, 1); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); return [[stoff, g]]; };
   { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); lege("fleck", [["fleck", g]], 520, false); const g2 = g.clone(); lege("schein", [["schein", g2]], 260, false); }
@@ -4636,8 +4669,8 @@ function stelleBaum(x, y, h, nr, g = 1) {
   const art = (nr * 5 + (nr >> 2) * 3) % 7, dreh = nr * 2.399, gross = g * (.98 + (nr * 37 % 100) / 100 * .42);
   lage(x, h, y, dreh, gross);
   if (art === 1 || art === 4) { stelleAuf("tannenstamm", _m); stelleAuf(nr % 3 ? "tannenkrone" : "tannejung", _m, TEAM.laub[art === 1 ? 0 : 5]); }
-  else if (art === 3) { stelleAuf("birkenstamm", _m); stelleAuf("birkenkrone", _m, TEAM.laub[5]); }
-  else { stelleAuf("stamm", _m); stelleAuf(art === 2 || art === 6 ? "eichenkrone" : "laubkrone", _m, TEAM.laub[(nr * 3 + art) % 5]); }
+  else if (art === 3) { stelleAuf("birkenstamm", _m); stelleAuf("birkenkrone", _m, TEAM.birke); }
+  else { const eiche = art === 2 || art === 5; stelleAuf(eiche ? "eichenstamm" : "lindenstamm", _m); stelleAuf(eiche ? "eichenkrone" : "lindenkrone", _m, TEAM.laub[(nr * 3 + art) % 5]); }
   if (sicht.weite < 520 && welt3d.qualitaet > .7 && g > .8) for (let i = 0; i < 2; i++) { const a = nr * 1.7 + i * 2.6, d = 11 + (nr * 13 + i * 7) % 9, fx = x + Math.cos(a) * d, fy = y + Math.sin(a) * d; if ((nr + i) % 3 && erdeBei(fx, fy) < .4) stelleAuf("farn", lage(fx, h - .4, fy, a * 3, .7 + (nr * 7 + i * 3) % 6 * .1)); }
 }
 function stelleQuelle(q, nr) {
@@ -5050,7 +5083,7 @@ function setzeGroesse() { const dichte = window.devicePixelRatio || 1; welt3d.ma
 function richte3dEin() {
   if (typeof THREE === "undefined") return false;
   _p = new THREE.Vector3(); _q = new THREE.Quaternion(); _s = new THREE.Vector3(); _e = new THREE.Euler(); _m = new THREE.Matrix4(); _achse = new THREE.Vector3(0, 1, 0); koerper = new THREE.Matrix4(); _a = new THREE.Vector3(); _b = new THREE.Vector3(); _c = new THREE.Vector3(); sichtMatrix = new THREE.Matrix4();
-  TEAM.weiss = new THREE.Color(1, 1, 1); TEAM.falter = ["#fff6d8", "#ff9a2e", "#7fb4ff", "#ffe25a"].map(linear); TEAM.dach = ["#4d8cf2", "#ee6a48", "#f0c94e", "#b08ce8", "#7d828a"].map(linear); TEAM.tuch = ["#4a7dc0", "#c4503a", "#d9ac2e", "#8557bd", "#3d4047"].map(linear); TEAM.laub = TOENE_LAUB.map(linear); TEAM.hose = ["#8a7252", "#6b5842", "#767e86"].map(linear); TEAM.bluete = ["#ffffff", "#ffd84a", "#f08ad0", "#b9a0ff"].map(linear);
+  TEAM.weiss = new THREE.Color(1, 1, 1); TEAM.birke = linear("#fff3c0"); TEAM.falter = ["#fff6d8", "#ff9a2e", "#7fb4ff", "#ffe25a"].map(linear); TEAM.dach = ["#4d8cf2", "#ee6a48", "#f0c94e", "#b08ce8", "#7d828a"].map(linear); TEAM.tuch = ["#4a7dc0", "#c4503a", "#d9ac2e", "#8557bd", "#3d4047"].map(linear); TEAM.laub = TOENE_LAUB.map(linear); TEAM.hose = ["#8a7252", "#6b5842", "#767e86"].map(linear); TEAM.bluete = ["#ffffff", "#ffd84a", "#f08ad0", "#b9a0ff"].map(linear);
   try { baueBuehne(); } catch (f) { console.warn(f); return false; }
   stelleGrafik();
   return true;

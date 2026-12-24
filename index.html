@@ -2872,7 +2872,7 @@ let endeBild = "", endeKlein = false;
 $("endeNeu").addEventListener("click", () => { klang("klick"); if (!spiel.netz) { const n = spiel.auftrag?.nr; return n === undefined ? starteAllein() : starteAllein(gewonnen() && n + 1 < AUFTRAEGE.length ? n + 1 : n); } zeigeSeite("seiteRaum"); if (netz?.gastgeber) $("raumStart").click(); });
 $("endeKarte").addEventListener("click", () => { klang("klick"); endeKlein = !endeKlein; endeBild = ""; });
 function zeigeEnde() {
-  const an = !!spiel.ende && $("wahl").hidden; $("ende").hidden = !an; document.body.classList.toggle("vorbei", an); if (!an) { endeBild = ""; if (!spiel.ende) endeKlein = false; return; }
+  const an = !!spiel.ende && $("wahl").hidden && !(feier?.kreist && uhrzeit < feier.von + 6.5); $("ende").hidden = !an; document.body.classList.toggle("vorbei", an); if (!an) { endeBild = ""; if (!spiel.ende) endeKlein = false; return; }
   const bild = [spiel.runde, sprache, endeKlein, schirm.b].join(); if (bild === endeBild) return; endeBild = bild;
   const t = T(), sieg = gewonnen(), team = spiel.netz && spiel.seiten.some((s, i) => i !== DU && !gegner(i, DU)); $("ende").classList.toggle("sieg", sieg);
   setze($("endeTitel"), sieg ? team ? t.siegTeam : t.gewonnen : t.verloren); setze($("endeText"), [hinweis()[0], ...neueErfolge.map(n => t.neuerErfolg(t.erfolg[n][0]) + ".")].join(" ")); $("endeMehr").hidden = endeKlein; setze($("endeKarte"), endeKlein ? t.auswertung : t.karteAnsehen); setze($("endeNeu"), !spiel.auftrag ? t.nochEineRunde : sieg && spiel.auftrag.nr + 1 < AUFTRAEGE.length ? t.naechsterAuftrag : t.nochmalAuftrag);
@@ -3736,7 +3736,7 @@ function blumenkoepfe(nr, grob) {
   return geometrie(ort, normal, uv, farbe);
 }
 function schilfhalme(b, nr) {
-  const w = wuerfel(nr); for (let i = 0; i < 3; i++) { const a = w() * 6.28, d = Math.sqrt(w()) * 4, x = Math.cos(a) * d, z = Math.sin(a) * d, h = 13 + w() * 7, nx = (w() - .5) * 4, nz = (w() - .5) * 4; b.balken("halm", [x, -2, z], [x + nx, h, z + nz], .2, { ecken: 3, farbe: "#7f8f45" }); b.rolle("halm", .5, .6, 3.4, x + nx, h - .6, z + nz, { ecken: 7, farbe: "#3a2413" }); b.rolle("halm", .04, .12, 1.8, x + nx, h + 2.8, z + nz, { ecken: 4, farbe: "#a58b58" }); }
+  const w = wuerfel(nr); for (let i = 0; i < 3; i++) { const a = w() * 6.28, d = Math.sqrt(w()) * 4, x = Math.cos(a) * d, z = Math.sin(a) * d, h = 13 + w() * 7, nx = (w() - .5) * 4, nz = (w() - .5) * 4; b.balken("halm", [x, -2, z], [x + nx, h, z + nz], .2, { ecken: 3, farbe: "#7f8f45" }); b.rolle("halm", .3, .34, 2.7, x + nx, h - .3, z + nz, { ecken: 7, farbe: "#3a2413" }); b.rolle("halm", .04, .12, 1.8, x + nx, h + 2.8, z + nz, { ecken: 4, farbe: "#a58b58" }); }
 }
 function farnwedel() {
   const ort = [], normal = [], uv = [], farbe = [];
@@ -4177,8 +4177,8 @@ function wetterBei(zeit) {   // Antwort: [bedeckt, Niederschlag, Nebel] von 0 bi
 let wetter = [0, 0, 0];
 function stelleStimmung(neutral = false) {
   const F = tageslicht ||= TAGESZEITEN.map(z => z.map((w, i) => typeof w === "string" ? i === 7 || i === 8 || i === 9 ? new THREE.Color(w) : linear(w) : Array.isArray(w) ? new THREE.Vector3(...w) : w));
-  const t = neutral || spiel.lehrgang !== null ? .45 : (spiel.zeit / TAG_LANG + .08) % 1; let i = F.length - 1; while (F[i][0] > t) i--; const a = F[i], b = F[(i + 1) % F.length], ende = i + 1 < F.length ? b[0] : 1; let k = (t - a[0]) / (ende - a[0]); k = k * k * (3 - 2 * k);
-  wetter = neutral || spiel.lehrgang !== null ? [0, 0, 0] : spiel.ereignis?.was === "frost" ? [.6, .8 * Math.min(1, (spiel.ereignis.bis - spiel.zeit) / 6, (EREIGNIS.frost.dauer + spiel.zeit - spiel.ereignis.bis) / 6), .15] : wetterBei(spiel.zeit); const [wolkig, , dunstig] = wetter, zahl = n => a[n] + (b[n] - a[n]) * k, { sonne, himmelslicht: h, szene, himmel, wasser, stoffe } = welt3d, grau = stelleStimmung.grau ||= new THREE.Color("#a9b0b8"), hell = Math.min(1, zahl(2) / 1.9);
+  let t = neutral || spiel.lehrgang !== null ? .45 : (spiel.zeit / TAG_LANG + .08) % 1; if (abendrot > 0 && !neutral) t = (t + ((.655 - t + 1) % 1) * (abendrot * abendrot * (3 - 2 * abendrot))) % 1; let i = F.length - 1; while (F[i][0] > t) i--; const a = F[i], b = F[(i + 1) % F.length], ende = i + 1 < F.length ? b[0] : 1; let k = (t - a[0]) / (ende - a[0]); k = k * k * (3 - 2 * k);
+  wetter = neutral || spiel.lehrgang !== null ? [0, 0, 0] : spiel.ereignis?.was === "frost" ? [.6, .8 * Math.min(1, (spiel.ereignis.bis - spiel.zeit) / 6, (EREIGNIS.frost.dauer + spiel.zeit - spiel.ereignis.bis) / 6), .15] : wetterBei(spiel.zeit).map(w => w * (1 - abendrot)); const [wolkig, , dunstig] = wetter, zahl = n => a[n] + (b[n] - a[n]) * k, { sonne, himmelslicht: h, szene, himmel, wasser, stoffe } = welt3d, grau = stelleStimmung.grau ||= new THREE.Color("#a9b0b8"), hell = Math.min(1, zahl(2) / 1.9);
   sonne.color.copy(a[1]).lerp(b[1], k); sonne.intensity = zahl(2) * (1 - wolkig * .42 - dunstig * .15); welt3d.sonnenrichtung.copy(a[3]).lerp(b[3], k).normalize();
   h.color.copy(a[4]).lerp(b[4], k); h.groundColor.copy(a[5]).lerp(b[5], k); h.intensity = zahl(6) * (1 + wolkig * .1);
   const triste = Math.min(1, wolkig * .55 + dunstig * .3), misch = (ziel, n) => ziel.copy(a[n]).lerp(b[n], k).lerp(_grau.copy(grau).multiplyScalar(.35 + .65 * hell), triste);
@@ -5255,6 +5255,39 @@ function stelleTote() {
 }
 // Splitter, Funken und Spritzer: fliegen kurz und verschwinden
 let teilchen = [];
+// --- Feuerwerk beim Aufstieg und beim Sieg: Die Grafikkarte bewegt die Funken, hier wird nur gezündet ---
+const FEUER_N = 4200, FEUERFARBEN = [[1, .56, .10], [1, .10, .05], [.10, .36, 1], [.16, 1, .16], [1, .14, .62], [1, .74, .42]];
+let feier = null, abendrot = 0;   // abendrot: Beim Sieg senkt sich die Sonne, damit man das Feuerwerk sieht
+function baueFeuerwerk() {
+  const g = new THREE.BufferGeometry(), f = (n, g2) => { const a = new THREE.BufferAttribute(new Float32Array(FEUER_N * n), n); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(g2, a); return a; };
+  const o = { position: f(3, "position"), tempo: f(3, "tempo"), ton: f(3, "ton"), zeit: f(4, "zeit") }; for (let i = 0; i < FEUER_N; i++) o.zeit.array[i * 4] = -999;
+  const m = new THREE.Points(g, schoneTiefe(new THREE.ShaderMaterial({ uniforms: { uhr: { value: 0 }, bild: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: "attribute vec3 tempo;attribute vec3 ton;attribute vec4 zeit;uniform float uhr;uniform float bild;varying vec4 vF;void main(){float t=uhr-zeit.x;if(t<0.||t>zeit.y){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;vF=vec4(0.);return;}float k=1.7,a=t/zeit.y;vec3 p=position+tempo*(1.-exp(-k*t))/k;p.y-=zeit.z*t*t;float funkel=.7+.5*sin(uhr*38.+position.x*7.+tempo.y);vF=vec4(mix(ton,vec3(1.,.42,.10),a*.35)*mix(2.4,1.1,a),(1.-a*a)*mix(1.,funkel,smoothstep(.45,.8,a)));vec4 q=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;gl_PointSize=clamp(zeit.w*bild/max(1.,-q.z),2.5,90.);}",
+    fragmentShader: "varying vec4 vF;void main(){float d=length(gl_PointCoord-.5)*2.;float a=max(0.,1.-d);gl_FragColor=vec4(vF.rgb*(a*1.5+smoothstep(.45,.1,d)*1.6)+vec3(.55)*smoothstep(.28,.0,d),vF.a*min(1.,a*1.6));}" })));
+  m.frustumCulled = false; m.renderOrder = 9; m.visible = false; welt3d.szene.add(m); return welt3d.feuerwerk = { m, o, nr: 0, bis: 0 };
+}
+function funkeln(w, x, y, h, vx, vh, vy, ton, ab, dauer, fall, gross) { const i = w.nr++ % FEUER_N, { position: p, tempo: v, ton: c, zeit: z } = w.o; p.setXYZ(i, x, h, y); v.setXYZ(i, vx, vh, vy); c.setXYZ(i, ...ton); z.setXYZW(i, ab, dauer, fall, gross); }
+// Eine Rakete steigt auf und zerplatzt. ziel = Höhe, weit = Größe der Blüte
+function zuende(x, y, ziel, weit, farbe) {
+  const w = welt3d.feuerwerk?.m.parent === welt3d.szene ? welt3d.feuerwerk : baueFeuerwerk(), jetzt = uhrzeit, h = hoehe(x, y), f = FEUERFARBEN[farbe % FEUERFARBEN.length], f2 = FEUERFARBEN[(farbe + 2) % FEUERFARBEN.length], steig = .75, art = farbe % 3, wild = (a = 1) => (Math.random() - .5) * a;
+  for (let i = 0; i < 26; i++) { const t = i / 26, e = 1 - (1 - t) * (1 - t); funkeln(w, x + wild(1.5), y + wild(1.5), h + (ziel - h) * e, wild(8), -14 - Math.random() * 14, wild(8), [1, .72, .36], jetzt + t * steig, .35 + Math.random() * .35, 10, 5); }
+  const n = art === 1 ? 64 : 84; for (let i = 0; i < n; i++) { const u = 1 - 2 * (i + .5) / n, q = Math.sqrt(1 - u * u), a = i * 2.39996, v = weit * 1.75 * (art === 2 ? (i % 2 ? 1 : .55) : .92 + Math.random() * .16), lang = (art === 1 ? 2.3 : 1.5) + Math.random() * .5, c = art === 2 && i % 2 ? f2 : f;
+    for (let k = 0; k < (art === 1 ? 5 : 3); k++) funkeln(w, x, y, ziel, Math.cos(a) * q * v, u * v, Math.sin(a) * q * v, k ? c.map(z => z * (.62 - k * .1)) : c, jetzt + steig + k * .045, lang - k * .1, art === 1 ? 15 : 9, k ? 9 - k * 1.2 : 12); }
+  for (let i = 0; i < 10; i++) funkeln(w, x, y, ziel, wild(20), wild(20), wild(20), [1, .95, .85], jetzt + steig, .22, 0, 34);
+  for (const k in w.o) w.o[k].needsUpdate = true; w.bis = jetzt + 5; setTimeout(() => klang("feuerwerk", { x, y }), steig * 1000);
+}
+function feiere(ort, buehne) { if (!welt3d || spiel.kulisse) return; feier = { x: ort.x, y: ort.y, von: uhrzeit, bis: uhrzeit + (buehne ? 60 : 3.4), naechste: uhrzeit + (buehne ? 1.6 : 0), nr: Math.random() * 6 | 0, buehne, kreist: buehne && !ruhig.matches }; if (feier.kreist) { anflug = null; fliege(ort); flug.weite = 330; flugPfeil = null; } }
+function stelleFeier() {
+  const w = welt3d.feuerwerk, sek = Math.min(.05, bildDauer); if (feier?.buehne && !spiel.ende) feier = null;
+  abendrot = Math.max(0, Math.min(1, abendrot + (feier?.buehne ? sek / 4 : -sek))); if (!feier?.buehne && !spiel.ende) abendrot = 0;
+  if (feier) {
+    if (uhrzeit > feier.bis) feier = feier.buehne ? { ...feier, naechste: 1e9, bis: 1e9 } : null;
+    else if (uhrzeit > feier.naechste) { const b = feier.buehne, a = Math.random() * 6.28, d = 30 + Math.random() * (b ? 130 : 60); feier.naechste = uhrzeit + (b ? (feier.nr % 7 > 4 ? .16 : .55 + Math.random() * .7) : .42); zuende(feier.x + Math.cos(a) * d, feier.y + Math.sin(a) * d * .8, b ? 120 + Math.random() * 75 : 78 + Math.random() * 34, b ? 48 + Math.random() * 30 : 34, feier.nr++); }
+    if (feier?.kreist) { sicht.dreh += sek * .10; sicht.kippen += (-.42 - sicht.kippen) * sek * .9; }
+  }
+  if (w) { w.m.visible = uhrzeit < w.bis; w.m.material.uniforms.uhr.value = uhrzeit; w.m.material.uniforms.bild.value = welt3d.maler.domElement.height * .62; }
+}
+window.addEventListener("pointerdown", () => { if (feier?.kreist) { feier.kreist = false; feier.von = -99; flug = null; } }, { capture: true, passive: true });
 function streueTeilchen(x, y, h, farbe, anzahl, kraft = 1) { if (teilchen.length > 150) return; const f = TEAM[farbe] ||= linear(farbe); for (let i = 0; i < anzahl; i++) teilchen.push({ x, y, h, vx: (Math.random() - .5) * 42 * kraft, vy: (Math.random() - .5) * 42 * kraft, vh: (22 + Math.random() * 38) * kraft, f, g: kraft > 1 ? .5 + Math.random() * 1.6 : 1, rest: (.4 + Math.random() * .3) * kraft }); }
 function stelleTeilchen(sek) { for (const t of teilchen) { t.x += t.vx * sek; t.y += t.vy * sek; t.h += t.vh * sek; t.vh -= 150 * sek; t.rest -= sek; stelleAuf("krume", lage(t.x, t.h, t.y, t.rest * 9, .5 * (t.g || 1)), t.f); } teilchen = teilchen.filter(t => t.rest > 0); }
 function stelleVoegel() {
@@ -5304,7 +5337,7 @@ function zeichneWelt() {
   const treff = !spiel.ende && spiel.seiten[DU].sammel; if (treff) { const h = hoehe(treff.x, treff.y); stelleFahne(treff.x, h, treff.y, TEAM.tuch[DU], .95); stelleAuf("welle", lage(treff.x, h + 1.4, treff.y, 0, 15)); }
   for (const g of haeuser) { gemerkt = g.z ? g : null; stelleGebaeude(g); } gemerkt = null; stelleDorfleben(haeuser); stelleEinstuerze(); stelleLuft(); spiel.leute.forEach(p => { if (p.drin || !sieht(p)) letzterOrt.delete(p.id); else stellePerson(p); }); stelleTote();
   for (const p of spiel.pfeile) { if (!siehtOrt(p)) continue; const t = 1 - Math.min(1, p.rest / p.weit), hh = (n = t) => p.h0 * (1 - n) + 11 * n + Math.sin(n * Math.PI) * p.weit * (p.art === "schrot" ? 0 : p.art === "kugel" ? .13 : .09), h = hh(), n = hh(Math.min(1, t + .04)); _m.compose(_p.set(p.x, hoehe(p.x, p.y) + h, p.y), _q.setFromEuler(_e.set(-Math.atan2(n - h, p.weit * .04), Math.PI / 2 - p.richtung, 0, "YXZ")), _s.set(1, 1, 1)); stelleAuf(p.art === "speer" ? "speer" : p.art === "kugel" ? "kugel" : "pfeil", _m); }
-  stelleEffekte(); stelleTeilchen(Math.min(.05, bildDauer)); stelleVoegel(); stelleZier(); stelleSeeRand();
+  stelleFeier(); stelleEffekte(); stelleTeilchen(Math.min(.05, bildDauer)); stelleVoegel(); stelleZier(); stelleSeeRand();
   fuelleSzene(); maleBild();
   passeQualitaetAn();
 }
@@ -5703,6 +5736,7 @@ const TOENE = {
   buechse: [z => { geraeusch(z, 1500, .6, .09, .7); geraeusch(z, 350, .7, .3, .5, .01, "lowpass"); note(z, 170, 60, .12, .4); }, z => { geraeusch(z, 1900, .6, .07, .6); geraeusch(z, 300, .7, .35, .5, .02, "lowpass"); }],
   einschlag: z => { geraeusch(z, 240, .7, .5, .8, 0, "lowpass", .004); note(z, 85, 38, .3, .6); for (let i = 0; i < 5; i++) geraeusch(z, zufall(600, 1800), 1.5, .05, .2, zufall(.05, .35)); },
   heulen: z => { note(z, 330, 520, .5, .08, 0, "sine", .15); note(z, 520, 390, .9, .08, .48, "sine", .05); },
+  feuerwerk: z => { const k = zufall(.8, 1.2); note(z, 130 * k, 42, .34, .5, 0, "sine"); geraeusch(z, 420 * k, .8, .4, .34); for (let i = 0; i < 9; i++) geraeusch(z, zufall(2400, 5200), 3, .03, .13, zufall(.18, .95)); },
   sieg: z => { for (const [f, w, d] of [[262, 0, .22], [330, .2, .22], [392, .4, .22], [523, .6, 1.1], [392, .6, 1.1], [330, .6, 1.1]]) horn(z, f, d, .16, w); },
   niederlage: z => { for (const [f, w, d] of [[220, 0, .5], [196, .45, .5], [165, .9, 1.4], [110, .9, 1.4]]) horn(z, f, d, .18, w); },
   klick: z => { note(z, 660, 440, .05, .14, 0, "triangle"); },
@@ -5754,7 +5788,7 @@ function spieleEreignisse() {
   else if (neu && !spiel.ende) {
     const t = T(), wer = neu.seite === DU ? null : seitenName(neu.seite);
     klang(neu.art === "kreis" ? "befehl" : !wer ? "sieg" : neu.art === "wunder" && gegner(neu.seite, DU) ? "alarm" : "befehl");
-    melde(neu.art === "kreis" ? (wer ? t.kreisVon(wer) : t.kreisDu) : neu.art === "zeitalter" ? (wer ? t.zeitalterVon(wer, neu.zeitalter) : t.zeitalterDu(neu.zeitalter)) : wer ? t.wunderFertigVon(wer) : t.wunderFertigDu, neu.art === "wunder" || siehtOrt(neu.ort) ? neu.ort : null); meldungBis += 3500;
+    melde(neu.art === "kreis" ? (wer ? t.kreisVon(wer) : t.kreisDu) : neu.art === "zeitalter" ? (wer ? t.zeitalterVon(wer, neu.zeitalter) : t.zeitalterDu(neu.zeitalter)) : wer ? t.wunderFertigVon(wer) : t.wunderFertigDu, neu.art === "wunder" || siehtOrt(neu.ort) ? neu.ort : null); meldungBis += 3500; if (neu.art === "zeitalter" && !wer) feiere(neu.ort);
   }
   if (spiel.besiegt && !spiel.ende) { const b = spiel.besiegt; klang(gegner(b.seite, DU) ? "sieg" : "niederlage"); if (b.seite === DU) { starteBauen(null); zeigeSchub(null); } melde(b.seite === DU ? T().zuschauen : T().einerWeg(seitenName(b.seite), b.uebrig), b.ort); meldungBis += 2500; spiel.besiegt = null; }
   if ($("wahl").hidden && !spiel.ende) {
@@ -5825,7 +5859,8 @@ function schleife(jetzt) {
     neueErfolge = spiel.lehrgang === null ? erreicht() : []; endeBild = "";
     if (spiel.lehrgang === null && !spiel.auftrag && !spiel.netz && gewonnen() && (!besteZeit() || spiel.zeit < besteZeit())) try { localStorage.setItem(bestName(), String(spiel.zeit)); } catch {}
     // Zeigen, wo sich das Spiel entschieden hat
-    zeige(spiel.ende.ort);
+    if (gewonnen()) feiere(spiel.ende.grund === "zentrum" && gebaeude(DU, "zentrum")[0] || spiel.ende.ort, true);
+    if (!feier?.kreist) zeige(feier || spiel.ende.ort);
   }
   if (spiel.ende && !warEnde || jetzt - gespeichert > 5000) { gespeichert = jetzt; if (netz) merkeRaum(); else speichere(); merkeSicht(); }
   warEnde = !!spiel.ende;

@@ -1,6 +1,6 @@
 # Holzdorf
 
-Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake3004.github.io/holzdorf/ (GitHub Pages, Zweig `main`; jeder Push auf `main` ist kurz danach für alle sichtbar). Es besteht aus fünf Dateien, die nebeneinander liegen müssen: `index.html` (das Spiel), `figuren.js` (Körper, Kleidung und Bewegungen der Menschen), `tiere.js` (Pferd, Hirsch, Reh, Wolf), `fotos.js` (Oberflächen) und `peerjs.min.js` (Verbindung zwischen Geräten, MIT-Lizenz, siehe `LIZENZEN.md`).
+Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake3004.github.io/holzdorf/ (GitHub Pages, Zweig `main`; jeder Push auf `main` ist kurz danach für alle sichtbar). Es besteht aus sieben Dateien, die nebeneinander liegen müssen: `index.html` (das Spiel), `figuren.js` (Körper, Kleidung und Bewegungen der Menschen), `tiere.js` (Pferd, Hirsch, Reh, Wolf), `fotos.js`, `baeume.js`, `three.min.js` (Oberflächen) und `peerjs.min.js` (Verbindung zwischen Geräten, MIT-Lizenz, siehe `LIZENZEN.md`).
 
 ## Zusammenarbeit
 - Der Besitzer programmiert nicht selbst. Er beschreibt, was er will, Claude setzt es um.
@@ -9,7 +9,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Sag ehrlich, was nicht getestet wurde und was du selbst entschieden hast.
 
 ## Technik
-- Reines JavaScript ohne Bauschritt. Zum Spielen `index.html` im Browser öffnen (Internet nötig, three.js r128 und die Schrift Grenze werden geladen).
+- Reines JavaScript ohne Bauschritt. Zum Spielen `index.html` im Browser öffnen (three.js r128 liegt als `three.min.js` daneben, nur die Schrift Grenze kommt aus dem Internet).
 - Namen und Kommentare im Code sind deutsch.
 - Der Code ist nummeriert: 1 Einstellungen, 1b Texte, danach Regeln, Gegner, Eingabe, Zeichnen, Töne.
 - Zahlen zum Ändern (Preise, Leben, Bauzeiten, Schwierigkeit) stehen ganz oben im Skript.
@@ -19,13 +19,14 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Zielgerät ist ein iPhone 16 Pro Max. Mehrere Dateien sind erlaubt.
 - Abschnitt 9b „Figuren“ zeigt die Menschen. Die Grafikkarte bewegt sie. `KLEIDUNG` und `ausruestung` legen fest, wer was trägt. Körper und Bewegungen stammen von Quaternius (CC0, frei nutzbar), Kleidung und Waffen sind selbst gebaut.
 - `fotos.js` nicht von Hand ändern: Oberflächen aus Fotos von Poly Haven (CC0), erzeugt mit `werkstatt/fotos.py`. Fehlt ein Foto, malt das Spiel die Oberfläche selbst. Der Boden mischt die Fotos in `mitFotoErde`.
-- Einstellung „Grafik: schön/flüssig“ (`stelleGrafik`, `luft.fein`). Teure neue Effekte nur bei „schön“.
+- Einstellung „Grafik“ mit drei Stufen (`grafikStufe`: 0 flüssig, 1 schön, 2 sehr schön; `stelleGrafik`, `luft.fein`). Stürzt der Aufbau ab, startet das Spiel eine Stufe einfacher. Störungen zeigt `meldeStoerung` auf Deutsch und Polnisch.
+- Bildfilter (`baueFilter`): Der vierte Farbwert des Bildes ist die Entfernung. Daraus entstehen Eckenschatten, Dunst und Kameraschärfe. Durchsichtige Stoffe brauchen deshalb `schoneTiefe`.
 - Unbekanntes ist ein helles Wolkenmeer (`WOLKENMEER`, Ballen in `stelleLuft`), die Farben folgen der Tageszeit. Der Bildfilter macht Tiefenunschärfe, Lichtstrahlen und Filmfarben.
-- Laubkronen und Büsche: `laubwolke` setzt viele kleine Blattbüschel, die Grafikkarte dreht sie zur Kamera (`LAUBDREHUNG`, auch für den Schatten). Keine festen flachen Karten verwenden, die sieht man von der Seite.
+- Büsche und Laubhütten benutzen dieselben Foto-Zweige wie die Bäume (`fotobusch`, `fotolaub`).
 - Gras, Schilf, Blumen und Farn sind echte Halme (`halme`, nah feiner als fern), keine gekreuzten Bilder.
 - `kiste` rundet Kanten von selbst (`RUNDUNG` je Material, `rund: 0` schaltet es aus).
 - Wiese: `wuchs(x, y)` legt fest, wo goldenes Gras, trockener Boden, Klee und Blumen wachsen. `malWiesenkarte` färbt danach den Boden, `saeeGras` setzt die Pflanzen. Nur Anzeige, nie für Regeln nutzen.
-- Bäume: Zweigbilder aus Fotos (`blatt_…` in `fotos.js`, gebaut mit `werkstatt/zweige.py`), Formen in `karten` und `tannenaeste`.
+- Bäume, Felsen, Stümpfe: echte Modelle von Poly Haven, umgebacken mit `werkstatt/baum.py`, `fels.py`, `pack.py` nach `baeume.js`. Kronen sind 128 Foto-Flächen (`fotokrone`), Stämme und Steine echte Formen (`fotostamm`, `stueck`).
 - Dorfleben (`DEKO`, Hühner, Laternen), Einstürze und Kamerafahrt sind nur Anzeige: nie in `spiel` speichern, nie in den Regeln benutzen.
 - Hinter dem Startmenü läuft ein Schaudorf (`baueKulisse`, `spiel.kulisse`). Es wird nie gespeichert.
 - `figuren.js` nicht von Hand ändern, sie wird erzeugt. Die Bauskripte liegen in `werkstatt/` (`figuren.py`, dann `ausgabe.py`), `tiere.py` und `ausgabe2.py` erzeugen `tiere.js`, `pferd.py` macht das Pferd. Die Pfade in den Skripten müssen angepasst werden. Die Ausgangsmodelle der Menschen (UAL1.glb, UAL2.glb, Mannequin_F.glb) liegen nicht dabei.

@@ -4521,9 +4521,16 @@ function packeAus(szene, FIGUREN, voll) {
   const bild = new THREE.DataTexture(posen, FIGUREN.knochen * 3, FIGUREN.bilder, THREE.RGBAFormat, THREE.FloatType); bild.needsUpdate = true;
   const stoff = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 42, specular: 0x9aa6b0, side: THREE.DoubleSide });
   mitLuft(stoff, s => {
-    s.uniforms.posen = { value: bild };
-    s.vertexShader = KNOCHEN_REGEL + "varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.vertexShader
+    s.uniforms.posen = { value: bild }; s.uniforms.pferd = { value: FIGUREN === window.TIERE?.pferd ? 1 : 0 };
+    s.vertexShader = KNOCHEN_REGEL + "uniform float pferd; varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.vertexShader
       .replace("#include <color_vertex>", `vArt = art; vBind = position / 15000.; vSaat = takt.w; vColor = pow(color, vec3(2.2));
+        if (pferd > .5 && art > 5.5) {   // Brauner, Fuchs, Schimmel, Rappe, Falbe: Fell erkennt man am Farbverhältnis, Leder ist röter
+          float rv = color.r / max(color.b, .02), fell = smoothstep(1.55, 1.95, rv) * (1. - step(2.5, rv)), maehne = 1. - smoothstep(1.5, 1.62, rv), hell = color.r / .42, z = fract(takt.w * 9.73); vec3 k = color;
+          if (z > .34 && z <= .56) { k = mix(k, vec3(.60, .32, .16) * hell, fell); k = mix(k, k * vec3(3.6, 2.1, 1.2), maehne * step(position.y, 32000.)); }
+          else if (z > .56 && z <= .74) { k = mix(k, vec3(.74, .72, .69) * (.35 + .65 * hell), fell); k = mix(k, k * 3.4, maehne); }
+          else if (z > .74 && z <= .87) k = mix(k, vec3(.125, .108, .10) * hell, fell);
+          else if (z > .87) k = mix(k, vec3(.74, .57, .36) * hell, fell);
+          vColor = pow(k, vec3(2.2)); }
         #ifdef USE_INSTANCING_COLOR
         if (abs(art - 1.) < .5) vColor *= mix(instanceColor.xyz, vec3(dot(instanceColor.xyz, vec3(.3, .6, .1))), .16) * (.78 + .22 * fract(takt.w * 4.3));
         #endif
@@ -4534,7 +4541,7 @@ function packeAus(szene, FIGUREN, voll) {
         if (abs(art - 5.) < .5 && takt.w >= 1.) vColor *= takt.w >= 2. ? vec3(1.35, 1.1, .82) : vec3(.62, .64, .70);`)
       .replace("#include <beginnormal_vertex>", "vec3 objectNormal = mat3(figurLage()) * normal;").replace("#include <begin_vertex>", FORM);
     // Stoffmuster: Gewebe, Kettenringe, Fell. In der Ferne blenden sie aus, damit nichts flimmert.
-    s.fragmentShader = "varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.fragmentShader
+    s.fragmentShader = "uniform float pferd; varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.fragmentShader
       .replace("#include <color_fragment>", `#include <color_fragment>
         float fein = length(fwidth(vBind)); float nah = 1. - smoothstep(.004, .012, fein); float a = floor(vArt + .5);
         if (a == 1. || a == 8. || a == 9. || a == 5. || a == 6.) { float wk = atan(vBind.x, vBind.z); float fa = texture2D(rauschen, vec2(wk * .55 + vSaat * .37, vBind.y * .32)).r, fl = texture2D(rauschen, vBind.xy * 1.7 + vSaat).r; diffuseColor.rgb *= mix(1., .52 + .95 * fa, .75) * (.84 + .32 * fl); if (a != 6.) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.35, .5, .15))) * vec3(1.04, 1., .92), .34) * .82; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.09, .065, .04), (1. - smoothstep(.02, .5, vBind.y)) * .55 * fl); }
@@ -4542,7 +4549,8 @@ function packeAus(szene, FIGUREN, voll) {
         else if (a == 4.) { vec2 r = vec2(atan(vBind.z, vBind.x) * 26. + vBind.x * 30., vBind.y * 95.); r.x += .5 * mod(floor(r.y), 2.); vec2 q = fract(r) - .5; diffuseColor.rgb *= mix(.8, .45 + .85 * smoothstep(.12, .3, length(q)) * (1. - smoothstep(.42, .55, length(q)) * .6), nah); }
         else if (a == 5.) { float f = sin(vBind.x * 190. + sin(vBind.y * 60.) * 3.) * sin(vBind.y * 105. + sin(vBind.x * 90. + vBind.z * 70.) * 2.5); diffuseColor.rgb *= 1. + .24 * f * (1. - smoothstep(.01, .03, fein)); }
         else if (a == 6.) diffuseColor.rgb *= (.80 + .40 * texture2D(rauschen, vBind.xy * vec2(1.1, 2.3) + vBind.z * .7).r) * (1. + .16 * (texture2D(rauschen, vec2(vBind.x * 9. + vBind.z * 7., vBind.y * 1.6)).r - .5) * nah) * .93 + .06 * sin(vBind.x * 70. + sin(vBind.y * 55.) * 2.) * sin(vBind.y * 48. + vBind.z * 60.);
-        else if (a == 2.) { float w = atan(vBind.x, vBind.z + .02) * 46. + sin(vBind.y * 38.) * 1.6; diffuseColor.rgb *= 1. + (.13 * sin(w) + .12 * sin(w * 2.7 + 1.)) * nah; }`)
+        if (pferd > .5 && a == 6.) { float haar = texture2D(rauschen, vec2(vBind.z * 5. + vBind.y * 1.4, vBind.y * .8 - vBind.z * .5 + vBind.x)).r, strich = texture2D(rauschen, vec2(vBind.z * 21. + vBind.y * 6., vBind.y * 2.6 - vBind.z * 2.)).r; diffuseColor.rgb *= (.80 + .40 * haar) * (1. + .55 * (strich - .5) * nah); float z = fract(vSaat * 9.73); if (z > .56 && z <= .74) diffuseColor.rgb *= .80 + .34 * smoothstep(.40, .62, texture2D(rauschen, vBind.zy * 1.9 + vBind.x).r); }   // Schimmel haben Apfelflecken
+        if (a == 2.) { float w = atan(vBind.x, vBind.z + .02) * 46. + sin(vBind.y * 38.) * 1.6; diffuseColor.rgb *= 1. + (.13 * sin(w) + .12 * sin(w * 2.7 + 1.)) * nah; }`)
       .replace("#include <specularmap_fragment>", "float specularStrength = (vArt > 6.5 && vArt < 7.5) ? 1. : (vArt > 3.5 && vArt < 4.5) ? .5 : (vArt > 5.5 && vArt < 6.5) ? .032 : .025;");
   });
   const tiefe = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); tiefe.onBeforeCompile = s => { s.uniforms.posen = { value: bild }; s.vertexShader = KNOCHEN_REGEL + s.vertexShader.replace("#include <begin_vertex>", FORM); };

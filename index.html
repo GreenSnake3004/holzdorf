@@ -3239,6 +3239,15 @@ function baukasten() {
     gestell(x, z, lang = 16, h = 13, ry = 0) { const c = Math.cos(ry), s = Math.sin(ry), an = d => [x + d * c, z - d * s]; for (const d of [-lang / 2, lang / 2]) { const [px, pz] = an(d); for (const k of [-3, 3]) b.balken("rinde", [px + k * s, -1, pz + k * c], [px - k * s * .3, h + 2, pz - k * c * .3], .6, { ecken: 5 }); } const [ax, az] = an(-lang / 2 - 1.5), [bx, bz] = an(lang / 2 + 1.5); b.balken("rinde", [ax, h, az], [bx, h, bz], .55, { ecken: 5 }); for (let i = 0; i < 5; i++) { const [px, pz] = an(-lang / 2 + 2.4 + i * (lang - 4.8) / 4); b.kiste(i % 2 ? "bunt" : "fell", 2.3, 4 + i % 3 * 1.6, .6, px, h - 4.6 - i % 3 * 1.6, pz, { ry, farbe: i % 2 ? "#8d3f2e" : "#e8c9a0" }); } return b; },
     stosszahn(x, z, s, h = 26) { const p = []; for (let i = 0; i <= 7; i++) { const u = i / 7; p.push([x + s * (Math.sin(u * 2.5) * h * .26 - u * h * .36), u * h * (1 - u * .1), z + u * 4]); } for (let i = 0; i < 7; i++) b.balken("bunt", p[i], p[i + 1], 2 - i * .25, { farbe: "#e9e0c8", ecken: 7 }); return b; },
     fass(x, z, g = 1, y = 0) { b.rolle("brett", 2.7 * g, 2.7 * g, 7 * g, x, y, z, { ecken: 10, farbe: "#c39a72" }); for (const d of [1.2, 5]) b.rolle("bunt", 2.95 * g, 2.95 * g, .8 * g, x, y + d * g, z, { ecken: 10, farbe: "#3a3836" }); return b; },
+    garbe(x, z, g = 1) {   // gebundenes Korn
+      b.rolle("stroh", 1.1 * g, 2.1 * g, 4.4 * g, x, 0, z, { ecken: 9, farbe: "#fff3cf" }); b.rolle("stroh", 2.2 * g, 1.1 * g, 2.8 * g, x, 4.3 * g, z, { ecken: 9, farbe: "#ffffff" }); b.rolle("bunt", 1.2 * g, 1.2 * g, .6 * g, x, 4 * g, z, { ecken: 9, farbe: "#8a5a2e" }); return b;
+    },
+    puppe(x, z, g = 1, hut = false) {   // Übungspuppe oder Vogelscheuche: Stroh in Sackleinen, mit Seil gebunden
+      b.balken("bunt", [x, 0, z], [x, 16 * g, z], .7 * g, { farbe: "#7b5936" }); b.balken("bunt", [x - 6.6 * g, 12 * g, z], [x + 6.6 * g, 12.4 * g, z], .5 * g, { farbe: "#7b5936" });
+      b.rolle("stroh", 2.1 * g, 1.8 * g, 4.4 * g, x, 5.4 * g, z, { ecken: 10, farbe: hut ? "#ffeec2" : "#ffffff" }); b.rolle(hut ? "tuch" : "stroh", 2.5 * g, 2.15 * g, 4.2 * g, x, 9.4 * g, z, { ecken: 10, farbe: WEISS }); for (const y of [5.6, 9.2, 12.6]) b.rolle("bunt", 2.35 * g, 2.35 * g, .45 * g, x, y * g, z, { ecken: 10, farbe: "#7a5230" });
+      for (const s of [-1, 1]) { b.balken(hut ? "tuch" : "stroh", [x + s * 2 * g, 12.2 * g, z], [x + s * 5.2 * g, 12.1 * g, z], 1.05 * g, { ecken: 8, farbe: WEISS }); for (let i = 0; i < 6; i++) b.balken("stroh", [x + s * 5.1 * g, 12.1 * g, z], [x + s * 6.9 * g, (11.4 + i * .3) * g, z + (i % 3 - 1) * .7 * g], .16 * g, { ecken: 4, farbe: "#e0c07a" }); }
+      b.kugel("bunt", 1.75 * g, x, 15.2 * g, z, { my: 1.1, farbe: "#b99a6b", ecken: 10 }); b.rolle("bunt", 1.2 * g, 1.2 * g, .4 * g, x, 13.5 * g, z, { ecken: 9, farbe: "#7a5230" }); if (hut) { b.rolle("stroh", 3.4 * g, 3.6 * g, .4 * g, x, 16.1 * g, z, { ecken: 12, farbe: "#c7a35c" }); b.rolle("stroh", 1.2 * g, 1.8 * g, 1.9 * g, x, 16.4 * g, z, { ecken: 10, farbe: "#c7a35c" }); } return b;
+    },
     schornstein(br, h, x, y, z) {   // gemauert, mit Kranz und zwei Tonrohren
       b.kiste("mauer", br, h, br, x, y, z, { farbe: "#c9b7a4" }); b.kiste("mauer", br + 1.1, 1.3, br + 1.1, x, y + h - 2.6, z, { farbe: "#a9988a" }); b.kiste("mauer", br + 1.7, 1.2, br + 1.7, x, y + h, z, { farbe: "#8f8278" });
       for (const s of [-1, 1]) { b.rolle("bunt", br * .15, br * .2, 2.6, x + s * br * .23, y + h + 1, z, { ecken: 9, farbe: "#a3502f" }); b.rolle("bunt", br * .11, br * .11, .1, x + s * br * .23, y + h + 3.56, z, { ecken: 9, farbe: "#17110d" }); } return b;
@@ -3551,7 +3560,7 @@ const MODELLE = {
     b.rolle("tuch", 4.4, 4.4, 1, -4, 20.5, 19.6, { rx: Math.PI / 2, mitte: true, ecken: 14 }); for (const s of [-1, 1]) b.kiste("bunt", 1, 13, .5, -4, 20.5, 19.2, { rz: s * .8, mitte: true, farbe: "#cfd6db" });
     // Speerständer, Übungspuppe, Zielscheibe
     for (let i = 0; i < 5; i++) { b.balken("bunt", [-42 + i * 3, 0, 20], [-41.4 + i * 3, 23, 17], .4, { farbe: "#8a6a45" }); b.rolle("bunt", .1, .9, 3, -41.4 + i * 3, 23, 17, { farbe: "#dfe5e9", ecken: 5 }); } b.balken("bunt", [-44, 11, 18.6], [-27, 11, 18.6], .8, { farbe: "#5d3a20" });
-    b.balken("bunt", [38, 0, 24], [38, 13, 24], .9, { farbe: "#7b5936" }); b.balken("bunt", [32, 11.5, 24], [44, 11.5, 24], .7, { farbe: "#7b5936" }); b.kugel("bunt", 3.4, 38, 9, 24, { my: 1.5, farbe: "#cda94f" }); b.kugel("bunt", 2.3, 38, 16.4, 24, { farbe: "#dcbc6c" });
+    b.puppe(38, 24, 1);
     for (const [r, f, d] of [[6, "#e9dfc8", 0], [4.4, "#b6442f", .25], [2.8, "#e9dfc8", .5], [1.3, "#b6442f", .75]]) b.rolle("bunt", r, r, 1, 42, 9, -4 + d, { rx: 1.35, mitte: true, ecken: 16, farbe: f }); for (const s of [-4, 4]) b.balken("bunt", [42 + s, 0, -2], [42, 14, -6], .6, { farbe: "#7b5936" });
     b.fass(-35, -12); b.fass(-41, -9);
   },
@@ -3602,7 +3611,7 @@ const MODELLE = {
   },
   feld(b) {
     b.kiste("bunt", 42, 3, 36, 0, -1.6, 0, { farbe: "#5f4028" }); for (let i = 0; i < 7; i++) b.kiste("bunt", 40, 1.6, 2.6, 0, 1, -15 + i * 5, { farbe: i % 2 ? "#6f4c30" : "#7a5536" });
-    b.zaun(-22, 19, 22, 19, 6); b.zaun(-22, -19, 22, -19, 6); b.zaun(-22, -19, -22, 19, 6); b.zaun(22, -19, 22, 6, 6); for (const [x, z] of [[-22, 19], [22, 19], [-22, -19], [22, -19]]) b.kiste("tuch", 2.6, 2.6, 2.6, x, 6.4, z);
+    b.zaun(-22, 19, 22, 19, 6); b.zaun(-22, -19, 22, -19, 6); b.zaun(-22, -19, -22, 19, 6); b.zaun(22, -19, 22, 6, 6); b.puppe(-14, -13, 1.05, true); b.kiste("brett", 5, 3.2, 3.4, 27, 0, 14, { ry: .3 }); b.garbe(27, 6); b.garbe(28.5, 1, .9);
   },
   baustoff(b) {   // liegt neben jeder Baustelle: Balken, Bretter, behauene Steine, Sand mit Schaufel
     const w = wuerfel(12); for (let l = 0; l < 3; l++) for (let i = 0; i < 4 - l; i++) { const z = -3.6 + i * 2.4 + l * 1.2, x = -19 + w() * 2, y = 1.2 + l * 2; b.balken("brett", [x, y, z], [x + 19, y, z + (w() - .5)], 1.1, { farbe: ["#c49a68", "#b58a58", "#a87d4e"][i % 3] }); }
@@ -3702,8 +3711,9 @@ function halme(nr, anzahl, breit, hoch, dick, fein) {
 // Blumen auf dünnen Stielen, Schilf mit Kolben, Farn mit hängenden Wedeln
 function blumenstiele(nr) { return halme(nr, 9, 3.4, 7, .16, true); }
 // Hohes Gras mit Ähren
-function aehren(nr, anzahl, fein) {
-  const w = wuerfel(nr), g = halme(nr, anzahl, 5.5, 12, fein ? .16 : .42, fein), ort = [...g.attributes.position.array], normal = [...g.attributes.normal.array], uv = [...g.attributes.uv.array], farbe = [...g.attributes.color.array], je = fein ? 9 : 3;
+const KORNTON = ["#ffffff", "#ffe9c4", "#d9f0b4", "#fff2d8"].map(linear);   // jedes Feld ist etwas anders reif
+function aehren(nr, anzahl, fein, breit = 5.5, hoch = 12) {
+  const w = wuerfel(nr), g = halme(nr, anzahl, breit, hoch, fein ? .16 : .42, fein), ort = [...g.attributes.position.array], normal = [...g.attributes.normal.array], uv = [...g.attributes.uv.array], farbe = [...g.attributes.color.array], je = fein ? 9 : 3;
   for (let i = 0; i < anzahl; i++) { const k = (i * je + je - 1) * 3, [x, y, z] = ort.slice(k, k + 3), a = w() * 6.28, b = fein ? .30 : .6, h = 2.6 + w() * 1.4, c = Math.cos(a) * b, s = Math.sin(a) * b;
     if (!fein) { for (const [px, py, pz, f] of [[x - c, y - .6, z - s, 1], [x + c, y - .6, z + s, 1.1], [x + c * .6, y + h, z + s * .6, 1.4]]) { ort.push(px, py, pz); normal.push(0, 1, .2); uv.push(.5, .5); farbe.push(f, f * .92, f * .75); } continue; }
     const nx = (w() - .5) * 1.1, nz = (w() - .5) * 1.1; for (let k = 0; k < 7; k++) { const t = k / 7, q = a + k * 2.4, dx = Math.cos(q), dz = Math.sin(q), mx = x + nx * t * t, mz = z + nz * t * t, my = y - 1.6 + t * h * 1.15, g = .42 * (1 - t * .45), f = .72 + k % 3 * .2; for (const [px, py, pz, m] of [[mx - dz * .12, my, mz + dx * .12, .8], [mx + dx * g + dz * .16, my + .75, mz + dz * g - dx * .16, 1], [mx + dx * g * 1.5, my + 1.9, mz + dz * g * 1.5, 1.35]]) { ort.push(px, py, pz); normal.push(dx * .3, .9, dz * .3); uv.push(.5, .5); farbe.push(f * m, f * m * .9, f * m * .7); } } }
@@ -4616,7 +4626,7 @@ function baueBuehne() {
     eiche: pflanze(fotoStoff("baum_eiche", 4), .010, .36), linde: pflanze(fotoStoff("baum_linde", 4), .012, .36), tanne: pflanze(fotoStoff("baum_tanne", 4), .006, .34),
     moosfels: fest(fotoStoff("rinde_fels1", 8), .8, relief("rinde_fels1")), stumpfholz: fest(fotoStoff("rinde_stumpf"), .8, relief("rinde_stumpf")), totholz: fest(fotoStoff("rinde_stammholz"), .8, relief("rinde_stammholz")),
     laubwand: fest(fotoStoff("baum_eiche"), 0, { alphaTest: .36, bumpMap: null, color: new THREE.Color(1.5, 1.75, 1.9) }), eichenrinde: fest(fotoStoff("rinde_eiche"), .8, relief("rinde_eiche")), lindenrinde: fest(fotoStoff("rinde_linde"), .8, relief("rinde_linde")), birkenrinde: fest(tex.birkenrinde, .5, { color: new THREE.Color(1.25, 1.25, 1.25) }),
-    laub: pflanze(fotoStoff('blatt_laub', 8) || tex.laub, .010, .34), nadel: pflanze(fotoStoff('blatt_tanne', 8) || tex.nadel, .006, .3), birke: pflanze(fotoStoff('blatt_birke', 8) || tex.laub, .013, .34), weizen: pflanze(tex.weizen, .035, .3), halm: pflanze(null, .018), bluete: pflanze(null, .03), stiel: pflanze(null, .03), wedel: pflanze(null, .03),
+    laub: pflanze(fotoStoff('blatt_laub', 8) || tex.laub, .010, .34), nadel: pflanze(fotoStoff('blatt_tanne', 8) || tex.nadel, .006, .3), birke: pflanze(fotoStoff('blatt_birke', 8) || tex.laub, .013, .34), korn: pflanze(null, .035), halm: pflanze(null, .018), bluete: pflanze(null, .03), stiel: pflanze(null, .03), wedel: pflanze(null, .03),
     fisch: (() => { const m = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x8a9aa0, side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = "uniform float wind;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.x+=sin(wind*6.+position.z*.42+instanceMatrix[3].x*.3)*(.14+.02*(5.-position.z)*(5.-position.z)*.32);"); }; return m; })(),
     rauch: new THREE.MeshBasicMaterial({ map: tex.rauch, transparent: true, opacity: .62, depthWrite: false }), flamme: new THREE.MeshBasicMaterial({ map: tex.flamme, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
     felswand: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 6, specular: 0x15130f, ...(FOTO.fels ? { map: fotoStoff("fels"), bumpMap: fotoStoff("fels"), bumpScale: 1.4, color: new THREE.Color(2.7, 2.7, 2.7) } : {}) })),
@@ -4629,7 +4639,7 @@ function baueBuehne() {
   for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : n === "glas" ? mitGlas : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
   welt3d.stoffe.eiche.color.setRGB(1.35, 1.62, 1.75); welt3d.stoffe.linde.color.setRGB(1.75, 1.42, 1.3); welt3d.stoffe.tanne.color.setRGB(1.5, 1.6, 1.65); welt3d.stoffe.moosfels.color.setRGB(2, 2.05, 2.15);
   welt3d.stoffe.tuch.color.setRGB(.8, .8, .82); welt3d.stoffe.fahne.color.setRGB(.8, .8, .82);
-  welt3d.stoffe.weizen.color.setRGB(.86, .72, .46);
+  welt3d.stoffe.korn.color.setRGB(.43, .275, .062);
   if (FOTO.blatt_laub) { welt3d.stoffe.laub.color.setRGB(1.38, 1.72, 1.75); welt3d.stoffe.birke.color.setRGB(1.35, 1.6, 1.6); welt3d.stoffe.nadel.color.setRGB(1.35, 1.4, 1.5); } else welt3d.stoffe.laub.color.setRGB(1.12, 1.1, 1.05); welt3d.stoffe.rasen.color.setRGB(1.8, 1.8, 1.55); welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wedel.color.setRGB(.13, .27, .06);
   Object.assign(welt3d.stoffe, { wolke: new THREE.MeshBasicMaterial({ map: tex.wolke, transparent: true, opacity: .5, depthWrite: false, toneMapped: false, fog: false }), schein: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xff7d28, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7, fog: false }), funke: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xffb04a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }) });
   welt3d.wiesenformen = { hoch: { nah: aehren(4, 15, true), weit: aehren(4, 8, false) }, kopf: { nah: blumenkoepfe(6), weit: blumenkoepfe(6, true) }, stiel: { nah: blumenstiele(6), weit: halme(6, 4, 4, 6, .45, false) }, klee: { nah: kleeblatt(3, 20), weit: kleeblatt(3, 6) }, kies: { nah: kieselgruppe(2, 1), weit: kieselgruppe(2, 0) } };
@@ -4685,7 +4695,7 @@ function baueBuehne() {
   lege("tannenkrone", [["tanne", fotokrone(B.tanne.baeume[0], 74, 70, 1.2)]], 560); lege("tannejung", [["tanne", fotokrone(B.tanne.baeume[1], 62, 60, 1.2)]], 400);
   lege("farn", [["wedel", farnwedel()]], 700, false);
 lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11)]], 420);
-  lege("blume", [["bluete", blumenkoepfe(3)], ["stiel", blumenstiele(3)]], 500, false); { const b = baukasten(); schilfhalme(b, 8); lege("schilfbueschel", [["halm", b.fertig()[0][1]], ["stiel", halme(9, 26, 5, 17, .42, true)]], 500, false); } lege("weizenreihe", [["weizen", kreuz(8, 13)]], 2400, false);
+  lege("blume", [["bluete", blumenkoepfe(3)], ["stiel", blumenstiele(3)]], 500, false); { const b = baukasten(); schilfhalme(b, 8); lege("schilfbueschel", [["halm", b.fertig()[0][1]], ["stiel", halme(9, 26, 5, 17, .42, true)]], 500, false); } lege("weizenreihe", [["korn", aehren(11, 19, true, 4.3, 10.5)]], 2400, false);
   const flach = (stoff) => { const g = new THREE.PlaneGeometry(1, 1); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); return [[stoff, g]]; };
   { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); lege("fleck", [["fleck", g]], 520, false); const g2 = g.clone(); lege("schein", [["schein", g2]], 260, false); }
   lege("rauch", flach("rauch"), 700, false); lege("flamme", flach("flamme"), 360, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 460, false);
@@ -4954,7 +4964,7 @@ function stelleGebaeude(g) {
   const anteil = g.bau > 0 ? 1 - g.bau / BAUZEIT[g.typ] : 1, schnitt = g.bau > 0 ? 2 + (hochVon(g) + 6) * anteil : 9999;
   if (g.id && !spiel.kulisse) stelleAuf("rand", lage(g.x, h + 1.1, g.y, 0, GROESSE[g.typ] * 1.22 + 4), tuch);
   dachTon = dachVon(g.typ, alterVon(g.seite), g.typ === "haus" ? g.id : 0, volkVon(g.seite)); lage(g.x, h, g.y, g.typ === "haus" ? ((g.id * 37 % 11) - 5) * .022 : g.typ === "hafen" ? g.dreh || 0 : 0); stelleAuf(modell(g.typ, g.seite), _m, tuch, schnitt); dachTon = null;
-  if (g.typ === "feld") { for (let r = 0; r < 7; r++) for (let i = 0; i < 6; i++) if (r * 6 + i < 42 * anteil) stelleAuf("weizenreihe", lage(g.x - 17 + i * 6.8, h + 1.6, g.y - 15 + r * 5, (r * 7 + i * 3) % 5, .95 + (r * i % 4) * .06)); }
+  if (g.typ === "feld") { for (let r = 0; r < 7; r++) for (let i = 0; i < 6; i++) if (r * 6 + i < 42 * anteil) stelleAuf("weizenreihe", lage(g.x - 17 + i * 6.8, h + 1.6, g.y - 15 + r * 5, (r * 7 + i * 3) % 5 * 1.3, .92 + (r * i % 4) * .07), KORNTON[(g.id * 3 + (r * i % 5 === 1)) % 4]); }
   if (g.bau > 0) {   // Gerüst aus Stangen und Brettern
     if (g.typ === "feld") return;
     const b = GROESSE[g.typ] + 7, t = b * .85, oben = Math.min(hochVon(g), schnitt + 16);

@@ -13,7 +13,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Namen und Kommentare im Code sind deutsch.
 - Der Code ist nummeriert: 1 Einstellungen, 1b Texte, danach Regeln, Gegner, Eingabe, Zeichnen, Töne.
 - Zahlen zum Ändern (Preise, Leben, Bauzeiten, Schwierigkeit) stehen ganz oben im Skript.
-- Der Spielstand `spiel` enthält nur einfache Daten. Ändert sich sein Aufbau, `version` erhöhen (jetzt 16). Zwischen zwei Versionen dürfen Spielstände verloren gehen, innerhalb einer Version nie.
+- Der Spielstand `spiel` enthält nur einfache Daten. Ändert sich sein Aufbau, `version` erhöhen (jetzt 19). Zwischen zwei Versionen dürfen Spielstände verloren gehen, innerhalb einer Version nie.
 - Abschnitt 9a „Stimmung“ enthält Himmel, Sonne, Wolkenschatten, Boden, Gras, Wasser und Bildfilter. Farben und Stärken stehen dort oben in `STIMMUNG`.
 - Die laufende Runde wird im Browser gespeichert (`holzdorf-spielstand`), das Tutorial nicht.
 - Zielgerät ist ein iPhone 16 Pro Max. Mehrere Dateien sind erlaubt.
@@ -27,6 +27,10 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - `kiste` rundet Kanten von selbst (`RUNDUNG` je Material, `rund: 0` schaltet es aus).
 - Wiese: `wuchs(x, y)` legt fest, wo goldenes Gras, trockener Boden, Klee und Blumen wachsen. `malWiesenkarte` färbt danach den Boden, `saeeGras` setzt die Pflanzen. Nur Anzeige, nie für Regeln nutzen.
 - Bäume, Felsen, Stümpfe: echte Modelle von Poly Haven, umgebacken mit `werkstatt/baum.py`, `fels.py`, `pack.py` nach `baeume.js`. Kronen sind 128 Foto-Flächen (`fotokrone`), Stämme und Steine echte Formen (`fotostamm`, `stueck`).
+- Himmel (`baueHimmel`): Wolken, Sterne und drei Bergketten entstehen im Shader und werden zuletzt gezeichnet, nur wo Himmel zu sehen ist. Außerhalb der Karte liegen felsige Hügel (`randberge`).
+- Fotostoffe mit `fest(…)` brauchen das Merkmal `schnitt` (setzt `mitSchnitt` selbst). Fehlt es, sind die Modelle unsichtbar und werfen nur Schatten.
+- Fenster nutzen den Stoff `glas` (`mitGlas`): tags dunkel mit Spiegelung, nachts leuchten die meisten.
+- Baustellen wachsen sichtbar: Baustoffe, Gerüst, Balken, dann Wände (`baustoff`, `leiter`).
 - Dorfleben (`DEKO`, Hühner, Laternen), Einstürze und Kamerafahrt sind nur Anzeige: nie in `spiel` speichern, nie in den Regeln benutzen.
 - Hinter dem Startmenü läuft ein Schaudorf (`baueKulisse`, `spiel.kulisse`). Es wird nie gespeichert.
 - `figuren.js` nicht von Hand ändern, sie wird erzeugt. Die Bauskripte liegen in `werkstatt/` (`figuren.py`, dann `ausgabe.py`), `tiere.py` und `ausgabe2.py` erzeugen `tiere.js`, `pferd.py` macht das Pferd. Die Pfade in den Skripten müssen angepasst werden. Die Ausgangsmodelle der Menschen (UAL1.glb, UAL2.glb, Mannequin_F.glb) liegen nicht dabei.
@@ -65,6 +69,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Mauern laufen durch Bäume, Felsen, Felder und Steinkreise hindurch, nichts wird gefällt (`istMauerPlatz`). Endet eine Mauer an einem Haus, sperrt `baueGitter` auch den Weg dazwischen. Fällt das Haus, ist dort eine Lücke.
 - Nach einem Angriff reparieren Bewohner aus der Nähe von selbst (`repariereVonSelbst`, nur bei Menschen). Ab drei Bewohnern wehrt sich eine Gruppe gegen Wölfe (`wehreWolf`), kommen Soldaten, fliehen sie.
 - Neue Bewohner mit Auftrag „Nahrung“ gehen zuerst auf freie Felder, dann zu Beeren und Wild. Die kleine Zahl am Rohstoffbild oben zeigt, wie viele gerade dafür arbeiten.
+- Erfahrung (`RANG`, `lerne`): Wer 3 oder 7 Gegner besiegt, bekommt einen oder zwei goldene Sterne und schlägt 12 oder 25 Prozent stärker zu.
 - Heiler versorgen Verletzte und laufen in der Truppe mit. Händlerkarren (Markt, ab dem 3. Zeitalter) fahren von selbst zum Handelsplatz (`spiel.posten`); wer einen Karren zerstört, bekommt die Ladung.
 - Hafen am Ufer, Fischerboote (von selbst) ab dem 2., Kriegsboote ab dem 3. Zeitalter. Boote bleiben auf ihrem See (`p.see`).
 - Landschaften (`LAND`): Wiesen, Wald, Seen, Winter.

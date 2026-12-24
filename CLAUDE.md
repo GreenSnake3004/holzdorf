@@ -72,7 +72,10 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Erfahrung (`RANG`, `lerne`): Wer 3 oder 7 Gegner besiegt, bekommt einen oder zwei goldene Sterne und schlägt 12 oder 25 Prozent stärker zu.
 - Heiler versorgen Verletzte und laufen in der Truppe mit. Händlerkarren (Markt, ab dem 3. Zeitalter) fahren von selbst zum Handelsplatz (`spiel.posten`); wer einen Karren zerstört, bekommt die Ladung.
 - Hafen am Ufer, Fischerboote (von selbst) ab dem 2., Kriegsboote ab dem 3. Zeitalter. Boote bleiben auf ihrem See (`p.see`).
-- Landschaften (`LAND`): Wiesen, Wald, Seen, Winter.
+- Landschaften (`LAND`) sind zugleich die vier Jahreszeiten: `see` = Frühling (Blütenbäume), `wiese` = Sommer, `wald` = Herbstwald (buntes Laub, fallende Blätter), `winter`. Farben über `JAHR`, `JAHRESLAUB` und die Einstellung `luft.jahr`.
+- Nur fürs Auge, ohne Einfluss auf die Regeln: Pfützen und nasser Boden bei Regen (`nass`), Enten auf Seen (`stelleSeeRand`), Fackeln bei Nacht (`stellePerson`), Brunnen (`b.brunnen`), Speichenräder (`b.rad`), Marktstände, Bäume vor Kämpfern werden durchsichtig.
+- Feuerwerk (`feiere`) beim eigenen Aufstieg und beim Sieg. Beim Sieg kreist die Kamera im Abendrot (`abendrot`), die Auswertung kommt nach etwa 6,5 Sekunden oder beim Tippen.
+- Foto-Knopf (`#foto`): nur sichtbar, wenn alles ausgeblendet ist. Handy: Teilen-Menü, sonst Herunterladen.
 - Figuren gibt es in drei Stufen: nah, `_fern` und `_weit` (wird beim Laden berechnet), damit große Kämpfe flüssig bleiben.
 - Dorffarbe nur als Akzent (Fahnen, Tücher, Balken: `AKZENT`) und als Ring am Boden, nicht auf Dächern.
 - Sammelpunkt für neue Kämpfer, drei eigene Gruppen, Auswertung am Ende mit „Noch eine Runde“.

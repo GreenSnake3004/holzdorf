@@ -4064,8 +4064,8 @@ const mitKrone = s => { mitDeckung(s); s.fragmentShader = s.fragmentShader.repla
 function baueHimmel() {
   const f = n => ({ value: new THREE.Color(n) });
   welt3d.sonnenrichtung = new THREE.Vector3(...STIMMUNG.sonnenrichtung).normalize();
-  const stoff = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { oben: f(STIMMUNG.himmelOben), unten: f(STIMMUNG.himmelUnten), dunst: f(STIMMUNG.dunst), sonne: { value: welt3d.sonnenrichtung }, uhr: luft.uhr, rauschen: luft.rauschen, tiefeAn: luft.tiefeAn, wolkeHell: luft.wolkeHell, schnee: luft.schnee, senke: { value: 0 }, wucht: { value: 1 } },
-    vertexShader: "varying vec3 vR;void main(){vR=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+  const stoff = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { oben: f(STIMMUNG.himmelOben), unten: f(STIMMUNG.himmelUnten), dunst: f(STIMMUNG.dunst), sonne: { value: welt3d.sonnenrichtung }, uhr: luft.uhr, rauschen: luft.rauschen, tiefeAn: luft.tiefeAn, wolkeHell: luft.wolkeHell, schnee: luft.schnee, senke: { value: 0 }, wucht: { value: 1 } },
+    vertexShader: "varying vec3 vR;void main(){vR=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.999999;}",
     // Ferne: drei Bergketten hintereinander, je weiter weg, desto blasser. Unten verschwinden sie im Dunst über dem Wolkenmeer
     fragmentShader: `uniform float tiefeAn;uniform float schnee;uniform float senke;uniform float wucht;uniform vec3 oben;uniform vec3 unten;uniform vec3 dunst;uniform vec3 wolkeHell;uniform vec3 sonne;uniform float uhr;uniform sampler2D rauschen;varying vec3 vR;
 float rs(vec2 p){return texture2D(rauschen,p).r;}
@@ -4085,14 +4085,14 @@ fels=mix(fels,mix(dunst,unten,.4),.16+.29*(2.-n));
 fels=mix(wolkeHell*.94,fels,smoothstep(.0,.045,h+fein*.022+(rs(d*.9+uhr*.0006)-.5)*.035));
 f=mix(f,fels,smoothstep(g+.0008,g-.0008,h));}
 return f;}
-void main(){vec3 r=normalize(vR);float h=max(r.y,0.);vec3 f=mix(unten,oben,pow(smoothstep(0.,.62,h),.55));
+void main(){vec3 r=normalize(vR);if(r.y+senke<-.03){gl_FragColor=vec4(wolkeHell*.94,tiefeAn>.5?6000.:1.);return;}float h=max(r.y,0.);vec3 f=mix(unten,oben,pow(smoothstep(0.,.62,h),.55));
 vec2 p=r.xz/(h+.16),v=vec2(uhr*.0011,uhr*.0004);float w=rs(p*.085+v)*.6+rs(p*.26-v)*.27+rs(p*.71+v*2.)*.13,w2=rs((p+sonne.xz*.5)*.085+v)*.6+rs((p+sonne.xz*.35)*.26-v)*.4;
 float dicht=smoothstep(.47,.64,w)*smoothstep(.015,.2,h),hell=clamp(.72+(w-w2)*2.6-(dicht-.5)*.25,0.,1.);
 f=mix(f,mix(mix(oben,dunst,.62)*.92,vec3(1.,.975,.94)*(max(unten.r,unten.g)*.18+.86*max(unten.r,max(unten.g,unten.b))),hell),dicht*.92);
 float s=max(dot(r,sonne),0.);f+=vec3(1.,.72,.38)*(pow(s,9.)*.20+pow(s,240.)*.8);
 f=berge(f,r);
 gl_FragColor=vec4(mix(wolkeHell*.94,f,smoothstep(-.012,.004,r.y+senke)),tiefeAn>.5?6000.:1.);}` });
-  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), stoff); m.frustumCulled = false; m.renderOrder = -10;
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), stoff); m.frustumCulled = false; m.renderOrder = 40;   // zuletzt: Nur wo wirklich Himmel zu sehen ist, wird er berechnet
   m.onBeforeRender = (_, __, kam) => { const oben = kam.matrixWorld.elements[13]; stoff.uniforms.senke.value = Math.min(.3, spiel.kulisse ? .062 : oben / 2750); stoff.uniforms.wucht.value = spiel.kulisse ? .95 : 1 + Math.min(.6, oben / 900);   // von oben gesehen liegen die Gipfel tiefer
     m.matrixWorld.makeScale(3000, 3000, 3000).setPosition(kam.matrixWorld.elements[12], kam.matrixWorld.elements[13], kam.matrixWorld.elements[14]); m.modelViewMatrix.multiplyMatrices(kam.matrixWorldInverse, m.matrixWorld); };
   welt3d.szene.add(m); welt3d.himmel = m;

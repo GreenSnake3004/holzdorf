@@ -3107,7 +3107,7 @@ function weicheKiste(br, h, t, rund, ku, kv, eng = 1) {
   for (const x of [-1, 1]) for (const y of [-1, 1]) for (const k of [-1, 1]) setze([0, 1, 2].map(a => ecke([x, y, k], a)), 0);
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(ort, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); return g;
 }
-const RUNDUNG = { putz: [.3, 1.5], mauer: [.22, 1.1], fell: [.3, .8], stroh: [.34, 1.3], tuch: [.3, .5], licht: [0, 0] };   // Anteil der dünnsten Seite, höchstens so viel
+const RUNDUNG = { putz: [.3, 1.5], mauer: [.22, 1.1], fell: [.3, .8], stroh: [.34, 1.3], tuch: [.3, .5], licht: [0, 0], glas: [0, 0] };   // Anteil der dünnsten Seite, höchstens so viel
 const rundungVon = (stoff, br, h, t) => { const d = Math.min(br, h, t), [a, m] = RUNDUNG[stoff] || [.2, .6]; return d < 1.1 ? 0 : Math.min(d * a, m); };
 // Glättet einen Stein: gemeinsame Normalen an den Ecken, ein Rest Kante bleibt
 function glaette(geo, weich = .72) {
@@ -3174,7 +3174,7 @@ function baukasten() {
     fenster(x, y, z, br = 5, h = 6, ry = 0, laden = true) {
       const s = Math.sin(ry), c = Math.cos(ry), an = (dx, dz) => [x + dx * c + dz * s, z - dx * s + dz * c];
       const teil = (st, bb, hh, tt, dx, dy, dz, farbe) => { const [px, pz] = an(dx, dz); b.kiste(st, bb, hh, tt, px, y + dy, pz, { ry, farbe }); };
-      teil("bunt", br + 1.6, h + 1.6, .9, 0, -.8, 0, "#4b3020"); teil("licht", br, h, 1.2, 0, 0, 0, "#ffd98a");
+      teil("bunt", br + 1.6, h + 1.6, .9, 0, -.8, 0, "#4b3020"); teil("glas", br, h, 1.2, 0, 0, 0, "#ffd98a");
       teil("bunt", .5, h, 1.6, 0, 0, 0, "#4b3020"); teil("bunt", br, .5, 1.6, 0, h / 2 - .25, 0, "#4b3020"); teil("bunt", br + 2.6, .8, 2.4, 0, -1.4, .4, "#6b4a2e");
       if (laden) for (const d of [-1, 1]) teil("tuch", br * .52, h + .6, .7, d * (br * .8 + .5), -.3, .3, "#d8d8d8");
       return b;
@@ -4050,6 +4050,13 @@ const mitFuss = s => {
 };
 
 // Einfarbige Teile bekommen Maserung, Flecken und Schmutz, Stoffe zusätzlich Gewebe und Falten
+// Fensterglas: tagsüber dunkel mit Himmelsspiegelung, abends leuchtet es warm, aber nicht jedes Fenster
+const fensterglut = { value: 0 };
+const mitGlas = s => { s.uniforms.fensterglut = fensterglut; s.fragmentShader = "uniform float fensterglut;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>", `
+{float fr=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2),z1=fract(sin(dot(floor(vOrt.xz/6.),vec2(12.9898,78.233)))*43758.5453),an=mix(.12,1.,step(.28,z1))*(.75+.5*z1);
+float st=smoothstep(.50,.56,fract((vOrt.y*.8+vOrt.x+vOrt.z)*.085+z1))*(1.-smoothstep(.74,.80,fract((vOrt.y*.8+vOrt.x+vOrt.z)*.085+z1)));
+vec3 himmelsglas=wolkeHell*vec3(.72,.88,1.05);diffuseColor.rgb=mix(vec3(.035,.045,.050),vec3(1.,.72,.34)*.6,fensterglut*an);
+totalEmissiveRadiance=emissive*fensterglut*an*(.8+.4*smoothstep(-.5,.5,sin(vOrt.y*.9)))+himmelsglas*(.045+fr*.34+st*.10)*(1.-fensterglut*.85);}`); };
 const mitGebrauch = tuch => s => {
   s.vertexShader = "varying vec3 vLok;varying vec3 vLn;\n" + s.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\nvLok=position;vLn=abs(normal);");
   s.fragmentShader = "varying vec3 vLok;varying vec3 vLn;\n" + s.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
@@ -4089,7 +4096,7 @@ float H=flanke(P),L=flanke(P+vec2(clamp(seite*4.,-1.,1.)*.012,.009)),fein=textur
 float licht=clamp(.50+(H-L)*3.6*(.35+abs(seite))+fein*.26,0.,1.);
 vec3 hell=mix(unten,vec3(max(unten.r,max(unten.g,unten.b))),.35),fels=mix(oben*.34+vec3(.015,.025,.04),hell*vec3(.72,.67,.61),licht*.82);
 float weiss=smoothstep(.46-schnee*.32,.56-schnee*.26,rel+fein*.14+(H-.45)*.55);fels=mix(fels,mix(mix(oben,dunst,.40)*.92,hell*1.0,smoothstep(.22,.72,licht)),weiss*.92);
-fels=mix(fels,mix(dunst,unten,.4),.16+.29*(2.-n));
+fels=mix(fels,mix(dunst,unten,.4),.30+.24*(2.-n));
 fels=mix(wolkeHell*.94,fels,smoothstep(.0,.045,h+fein*.022+(rs(d*.9+uhr*.0006)-.5)*.035));
 f=mix(f,fels,smoothstep(g+.0008,g-.0008,h));}
 return f;}
@@ -4134,7 +4141,7 @@ function stelleStimmung(neutral = false) {
   misch(szene.fog.color, 7); if (szene.background?.isColor) szene.background.copy(szene.fog.color); const u = himmel.material.uniforms; misch(u.dunst.value, 7); misch(u.oben.value, 8); misch(u.unten.value, 9);
   if (wasser) { wasser.uniforms.dunst.value.copy(u.dunst.value); wasser.uniforms.himmelF.value.copy(u.oben.value).lerp(u.unten.value, .45); wasser.uniforms.licht.value = .42 + .58 * hell; }
   { const wh = luft.wolkeHell.value, wd = luft.wolkeDunkel.value, s = stelleStimmung.weiss ||= new THREE.Color("#fff8ee"), tag = Math.min(1, zahl(2) / 2.7); welt3d.nacht = Math.max(0, Math.min(1, (zahl(10) - .8) / 1.5)); wh.copy(u.unten.value).lerp(s, .72 * tag).lerp(_grau, triste * .5).multiplyScalar(.45 + .45 * tag); wd.copy(u.oben.value).lerp(u.unten.value, .55).lerp(_grau, triste * .5).multiplyScalar(.5 + .38 * tag); luft.wolkeLicht.value.set(welt3d.sonnenrichtung.x, welt3d.sonnenrichtung.z).normalize(); }
-  luft.wolken.value = STIMMUNG.wolkenschatten * (1 - wolkig * .6); stoffe.licht.emissiveIntensity = zahl(10); welt3d.klar = 1 - dunstig * .55 - wetter[1] * .2;
+  luft.wolken.value = STIMMUNG.wolkenschatten * (1 - wolkig * .6); stoffe.licht.emissiveIntensity = zahl(10); stoffe.glas.emissiveIntensity = zahl(10); fensterglut.value = Math.max(0, Math.min(1, (zahl(10) - 1) / 2.4)); welt3d.klar = 1 - dunstig * .55 - wetter[1] * .2;
   const bl = welt3d.blitz || 0; if (bl > 0) { h.intensity += bl * 1.5; h.color.lerp(stelleStimmung.blau ||= new THREE.Color(.75, .85, 1), bl * .7); luft.wolkeHell.value.multiplyScalar(1 + bl * .7); luft.wolkeDunkel.value.multiplyScalar(1 + bl); }
 }
 // Regen oder Schnee: feste Zahl von Tropfen, die um die Bildmitte herum fallen
@@ -4558,7 +4565,7 @@ function baueBuehne() {
   welt3d.stoffe = {
     stroh: fest(tex.stroh, .9, relief("stroh")), fell: fest(tex.fell, .45), stamm: fest(tex.stamm, .9), brett: fest(tex.brett, .5, relief("brett")), dach: fest(tex.dach, .7, relief("dach")), mauer: fest(tex.mauer, .9, relief("mauer")), ziegel: fest(tex.ziegel, .8, relief("ziegel")), putz: fest(tex.putz, .25, relief("putz")), rinde: fest(tex.rinde, .8, relief("rinde")),
     bunt: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 8, specular: 0x1a1712 })), tuch: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 4, specular: 0x0a0a0a, side: THREE.DoubleSide })), fahne: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 5, specular: 0x0c0c0c, side: THREE.DoubleSide }), faerben: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: 0x16120e }),
-    licht: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, emissive: linear("#b5641a"), shininess: 90, specular: 0x667788 })), eisen: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 75, specular: 0x9aa6b0 }),
+    licht: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, emissive: linear("#b5641a"), shininess: 90, specular: 0x667788 })), glas: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, emissive: linear("#b5641a"), shininess: 140, specular: 0x99aabb })), eisen: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 75, specular: 0x9aa6b0 }),
     ring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
     kreis: new THREE.MeshBasicMaterial({ color: 0xf2fbff, transparent: true, opacity: .3, side: THREE.DoubleSide, depthWrite: false }),
     teamring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .42, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
@@ -4575,7 +4582,7 @@ function baueBuehne() {
     wiese: new THREE.MeshLambertMaterial({ map: tex.wiese, color: linear("#cde2bd"), vertexColors: true }),
   };
   const rasenRegel = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 bk=texture2D(bodenkarte,instanceMatrix[3].xz/kartenMass);transformed*=(1.-smoothstep(.26,.46,bk.r))*(1.-.45*bk.g)*(1.-smoothstep(.3,.6,bk.b)*.8)*(1.-smoothstep(rasenWeit*.75,rasenWeit,distance(auge,instanceMatrix[3].xyz)));"); s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=.84+.5*smoothstep(.42,.74,texture2D(rauschen,vOrt.xz/520.+vec2(uhr*.045,uhr*.018)).r);"); };
-  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
+  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : n === "glas" ? mitGlas : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
   welt3d.stoffe.eiche.color.setRGB(1.35, 1.62, 1.75); welt3d.stoffe.linde.color.setRGB(1.75, 1.42, 1.3); welt3d.stoffe.tanne.color.setRGB(1.5, 1.6, 1.65); welt3d.stoffe.moosfels.color.setRGB(2, 2.05, 2.15);
   welt3d.stoffe.tuch.color.setRGB(.8, .8, .82); welt3d.stoffe.fahne.color.setRGB(.8, .8, .82);
   welt3d.stoffe.weizen.color.setRGB(.86, .72, .46);

@@ -587,7 +587,7 @@ const TEXTE = {
     nochEineRunde: "Noch eine Runde", karteAnsehen: "Karte ansehen", auswertung: "Auswertung", staerkeVerlauf: "Stärke der Dörfer im Lauf der Runde", bilanz: { geholt: "Rohstoffe", ausgebildet: "Leute", besiegt: "Besiegt", verloren: "Verloren", gebaut: "Gebaut", zerstoert: "Zerstört" }, du: "Du",
     hafen: "Hafen", heiler: "Heiler", boote: "Boote", arbeitetSelbst: "Händler und Fischer arbeiten von selbst.", bootSchuetzen: "Boote erreichst du nur mit Schützen, Türmen oder eigenen Booten.",
     beuteDu: (n, was) => `Karren überfallen: +${n} ${was}!`, beuteWeg: wer => `${wer} hat einen deiner Karren überfallen!`,
-    frageLand: "Landschaft", land: { wiese: "Wiesen", wald: "Wald", see: "Seen", winter: "Winter" }, frageVolk: "Dein Volk", volk: { wald: "Waldvolk", berg: "Bergvolk", steppe: "Steppenvolk" },
+    frageLand: "Landschaft", land: { wiese: "Sommer", wald: "Herbstwald", see: "Frühling", winter: "Winter" }, frageVolk: "Dein Volk", volk: { wald: "Waldvolk", berg: "Bergvolk", steppe: "Steppenvolk" },
     volkText: { wald: "Holzhütten und spitze Dächer, grüne Umhänge. Fällt Holz 20 % schneller. Eigene Einheit: Waldläufer, ein schneller Schütze mit großer Reichweite.", berg: "Dicke Steinmauern, Mäntel aus Fell. Baut Stein und Eisen 25 % schneller ab, Gebäude halten 15 % mehr aus. Eigene Einheit: Axtkämpfer, zäh und gut gegen Gebäude.", steppe: "Runde Zelte und Kuppeln, lange Mäntel. Sammelt Nahrung 15 % schneller. Eigene Einheit: berittener Schütze." },
     duLeitest: "Der Gastgeber ist weg. Dein Gerät leitet jetzt die Runde.",
     menueAus: "Alles ausblenden", heim: "Rückzug", merken: "Merken", rahmenLang: "Rahmen ziehen", schnellstart: "Schnellstart", allein: "Allein spielen", alleinInfo: "Gegen 1 bis 4 Computergegner", gegnerZahl: n => `${n} Gegner`, tippeZiel: "Tippe auf ein Ziel.",
@@ -713,7 +713,7 @@ const TEXTE = {
     nochEineRunde: "Jeszcze jedna gra", karteAnsehen: "Zobacz mapę", auswertung: "Podsumowanie", staerkeVerlauf: "Siła wiosek w czasie gry", bilanz: { geholt: "Surowce", ausgebildet: "Ludzie", besiegt: "Pokonani", verloren: "Straty", gebaut: "Budynki", zerstoert: "Zburzone" }, du: "Ty",
     hafen: "Przystań", heiler: "Uzdrowiciele", boote: "Łodzie", arbeitetSelbst: "Kupcy i rybacy pracują sami.", bootSchuetzen: "Łodzie dosięgniesz tylko łucznikami, wieżami lub własnymi okrętami.",
     beuteDu: (n, was) => `Wóz złupiony: +${n} ${was}!`, beuteWeg: wer => `${wer} napada na twój wóz!`,
-    frageLand: "Kraina", land: { wiese: "Łąki", wald: "Las", see: "Jeziora", winter: "Zima" }, frageVolk: "Twój lud", volk: { wald: "Lud lasu", berg: "Lud gór", steppe: "Lud stepu" },
+    frageLand: "Kraina", land: { wiese: "Lato", wald: "Jesienny las", see: "Wiosna", winter: "Zima" }, frageVolk: "Twój lud", volk: { wald: "Lud lasu", berg: "Lud gór", steppe: "Lud stepu" },
     volkText: { wald: "Drewniane domy i strome dachy, zielone peleryny. Ścina drewno o 20% szybciej. Własna jednostka: tropiciel, szybki strzelec o dużym zasięgu.", berg: "Grube kamienne mury, futrzane płaszcze. Wydobywa kamień i żelazo o 25% szybciej, budynki są o 15% trwalsze. Własna jednostka: topornik, wytrzymały i dobry na budynki.", steppe: "Okrągłe namioty i kopuły, długie płaszcze. Zbiera żywność o 15% szybciej. Własna jednostka: konny łucznik." },
     duLeitest: "Gospodarz zniknął. Teraz twoje urządzenie prowadzi grę.",
     menueAus: "Ukryj wszystko", heim: "Odwrót", merken: "Zapisz", rahmenLang: "Zaznacz ramką", schnellstart: "Szybki start", allein: "Graj sam", alleinInfo: "Przeciw 1 do 4 wrogom komputerowym", gegnerZahl: n => `Wrogowie: ${n}`, tippeZiel: "Dotknij celu.",
@@ -2841,7 +2841,7 @@ let erfolgeVon = "seiteStart"; $("zuErfolgen").addEventListener("click", () => {
 $("starten").addEventListener("click", () => starteAllein());
 // --- Kulisse: Hinter dem Startmenü lebt ein fertiges Dorf, die Kamera kreist langsam darüber ---
 function baueKulisse() {
-  DU = 0; neuesSpiel("leicht", 1, "klein", "wiese", "wald", { ereignisse: false, kreise: false }); spiel.sprache = sprache; spiel.kulisse = true; spiel.zeit = 8; spiel.seiten[0].zeitalter = 4; spiel.seiten[1].zeitalter = 1; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); const O = ORT[0], w = wuerfel(5);
+  DU = 0; neuesSpiel("leicht", 1, "klein", ["wiese", "wald", "see"][Math.random() * 3 | 0], "wald", { ereignisse: false, kreise: false }); spiel.sprache = sprache; spiel.kulisse = true; spiel.zeit = 8; spiel.seiten[0].zeitalter = 4; spiel.seiten[1].zeitalter = 1; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); const O = ORT[0], w = wuerfel(5);
   ["burg", "haus", "muehle", "haus", "turm", "haus", "markt", "haus", "schmiede", "feld", "haus", "feld", "stall", "turm", "haus", "kaserne", "haus"].forEach((typ, i) => { const a = i * 2.4 + .5, d = 105 + i * 8.5, o = freieStelle({ x: O.x + Math.cos(a) * d, y: O.y + Math.sin(a) * d }, typ, 0, 150); if (o) { const g = neuesGebaeude(0, typ, o); g.bau = 0; g.leben = vollesLeben(g); } });
   for (let i = 0; i < 26; i++) { const a = w() * 6.28, d = 70 + w() * 120; neueEinheitBei(0, i % 5 === 4 ? "bogen" : i % 5 === 3 ? "soldat" : "bewohner", { x: O.x + Math.cos(a) * d, y: O.y + Math.sin(a) * d }); }
   spiel.leute.forEach((p, i) => { if (p.seite === 0 && p.typ === "bewohner") { const q = spiel.quellen.map((q, n) => [abstand(q, p), n, q]).filter(([, , q]) => q.rest > 0 && !q.fisch && (i % 2 ? q.art === "holz" : q.art === "nahrung")).sort((a, b) => a[0] - b[0])[i % 6]; if (q) { p.aufgabe = "sammeln"; p.quelle = q[1]; } } });
@@ -3651,6 +3651,7 @@ const MODELLE = {
   beere(b) { b.kugel("bunt", 1.25, 0, 0, 0, { ecken: 6, ringe: 5, farbe: "#b8203f" }); },
   pilz(b) { b.rolle("bunt", .8, 1, 3, 0, 0, 0, { farbe: "#efe2c8", ecken: 6 }); b.kugel("bunt", 2.6, 0, 2.6, 0, { halb: true, my: .8, ecken: 9, farbe: "#b83a28" }); for (let i = 0; i < 5; i++) b.kugel("bunt", .42, Math.cos(i * 1.3) * 1.5, 4.1, Math.sin(i * 1.3) * 1.5, { ecken: 5, ringe: 4, farbe: "#fff6ea" }); },
   seerose(b) { b.rolle("bunt", 3.4, 3.4, .3, 0, 0, 0, { ecken: 12, farbe: "#5b8743" }); },
+  laubblatt(b) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, -1.1, .62, .12, 0, 0, 0, 1.1, -.62, .12, 0], 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 2, 1, 0, 3, 2, 0, 1, 2, 0, 2, 3]); g.computeVertexNormals(); g.setAttribute("normal", new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3)); b.nimm("bunt", g, 0, 0, 0, { farbe: "#ffffff" }); },
   seebluete(b) { for (let i = 0; i < 7; i++) b.kugel("bunt", 1.1, Math.cos(i * .9) * 1.1, 1, Math.sin(i * .9) * 1.1, { ecken: 5, ringe: 4, farbe: "#f3c9d6" }); b.kugel("bunt", .7, 0, 1.6, 0, { ecken: 5, ringe: 4, farbe: "#f4d768" }); },
   // Werkzeuge und Kleinteile
   stange(b) { b.rolle("bunt", 1, 1, 1, 0, 0, 0, { ecken: 6, farbe: "#a5835a" }); },
@@ -4061,7 +4062,7 @@ const STIMMUNG = {
 const WASSERHOEHE = 2.6;
 // Werte, die sich alle Oberflächen teilen
 let nassUhr = 0;
-const luft = { nass: { value: 0 }, tiefeAn: { value: 0 }, fein: { value: 1 }, schnee: { value: 0 }, uhr: { value: 0 }, rauschen: { value: null }, wolken: { value: STIMMUNG.wolkenschatten }, bodenkarte: { value: null }, kartenMass: { value: 1800 }, sichtkarte: { value: null }, sichtAn: { value: 0 }, wolkeHell: { value: new THREE.Color(.96, .92, .86) }, wolkeDunkel: { value: new THREE.Color(.5, .58, .72) }, wolkeLicht: { value: new THREE.Vector2(-.8, .5) }, wiesenkarte: { value: null }, rasenWeit: { value: 900 }, auge: { value: new THREE.Vector3() } };
+const luft = { jahr: { value: 0 }, nass: { value: 0 }, tiefeAn: { value: 0 }, fein: { value: 1 }, schnee: { value: 0 }, uhr: { value: 0 }, rauschen: { value: null }, wolken: { value: STIMMUNG.wolkenschatten }, bodenkarte: { value: null }, kartenMass: { value: 1800 }, sichtkarte: { value: null }, sichtAn: { value: 0 }, wolkeHell: { value: new THREE.Color(.96, .92, .86) }, wolkeDunkel: { value: new THREE.Color(.5, .58, .72) }, wolkeLicht: { value: new THREE.Vector2(-.8, .5) }, wiesenkarte: { value: null }, rasenWeit: { value: 900 }, auge: { value: new THREE.Vector3() } };
 
 // Weiches, nahtloses Rauschen: Grundlage für Wolken, Erde und Wasser
 function maleRauschen() {
@@ -4084,7 +4085,7 @@ function maleRauschen() {
 const WOLKENMEER = `float wDicht(vec2 p){vec2 v=texture2D(rauschen,p/1900.+vec2(uhr*.0011,-uhr*.0008)).rg-.5;float a=texture2D(rauschen,p/1400.+v*.10+vec2(uhr*.0016,uhr*.0006)).r,b=texture2D(rauschen,p.yx/590.+v*.22+vec2(-uhr*.0021,uhr*.0017)).r,c=texture2D(rauschen,p/210.-v*.35+vec2(uhr*.0042,uhr*.0026)).r;return a*.52+b*.33+c*.15;}
 vec3 wolkenmeer(vec2 p){float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.);vec3 dunkel=mix(wolkeDunkel,wolkeHell,.76)*vec3(.95,.99,1.07);vec3 c=mix(dunkel,wolkeHell*.89,smoothstep(.33,.62,d));c*=1.+clamp(l*2.,-.18,.06);return mix(c,wolkeHell*.94,smoothstep(1300.,3200.,distance(p,auge.xz))*.9);}
 `;
-const LUFT_KOPF = "uniform float nass;uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
+const LUFT_KOPF = "uniform float jahr;uniform float nass;uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
 const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec3 sk=texture2D(sichtkarte,${weg ? "vWurz" : "vOrt.xz"}/kartenMass).rgb;float gr=dot(${f},vec3(.3,.59,.11));
 if(min(sk.g,sk.b)<.985){float wd=wDicht(${weg ? "vWurz" : "vOrt.xz"}),da=smoothstep(.30,.62,sk.g+(.5-wd)*.55*(1.-abs(sk.g*2.-1.)));
 ${f}=mix(mix(vec3(gr),${f},.45)*vec3(.62,.66,.74),${f},smoothstep(.15,.85,sk.r));
@@ -4139,7 +4140,7 @@ const mitLaubreif = s => { s.fragmentShader = s.fragmentShader.replace("#include
 // Foto-Zweige: In der Ferne würden sie beim Verkleinern dünn, deshalb wird die Deckung dort angehoben. Schnee liegt oben auf.
 const KRONEN = ["eiche", "linde", "tanne"];
 const mitDeckung = s => { s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n{vec2 dt=vUv*vec2(2048.,1024.);float mip=max(0.,.5*log2(max(dot(dFdx(dt),dFdx(dt)),dot(dFdy(dt),dFdy(dt)))));diffuseColor.a*=1.+mip*.34;}"); };
-const mitKrone = s => { mitDeckung(s); s.vertexShader = "attribute float schnitt;varying float vDurch;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvDurch=schnitt;"); s.fragmentShader = "varying float vDurch;float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float blatt(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}\n" + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(vDurch<.99){vec2 gp=gl_FragCoord.xy;if(fract(52.9829189*fract(dot(gp,vec2(.06711056,.00583715))))>vDurch)discard;}\n{vec2 dt=vUv*vec2(2048.,1024.);float st=exp2(floor(max(0.,.5*log2(max(dot(dFdx(dt),dFdx(dt)),dot(dFdy(dt),dFdy(dt))))+.6)));float bl=texture2D(rauschen,vUv*vec2(23.,11.5)+vOrt.xz*.011).r,b2=smoothstep(.22,.78,blatt(mat2(.8,.6,-.6,.8)*dt/(st*3.2)));diffuseColor.rgb*=.34+bl*.42+b2*.98;diffuseColor.a*=.52+b2*.95;diffuseColor.r*=.90+bl*.22;}\nif(schnee>.5){float lu=dot(diffuseColor.rgb,vec3(.3,.6,.1)),re=texture2D(rauschen,vUv*vec2(38.,19.)+vOrt.xz/37.).r*.5+texture2D(rauschen,vUv*vec2(96.,48.)).r*.5;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.74,.66,.70),vec3(.50,.55,.64)*(.42+min(lu*4.,.7)),smoothstep(.36,.60,re+lu*.5)*.84);}"); };
+const mitKrone = s => { mitDeckung(s); s.vertexShader = "attribute float schnitt;varying float vDurch;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvDurch=schnitt;"); s.fragmentShader = "varying float vDurch;float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float blatt(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}\n" + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(vDurch<.99){vec2 gp=gl_FragCoord.xy;if(fract(52.9829189*fract(dot(gp,vec2(.06711056,.00583715))))>vDurch)discard;}\n{vec2 dt=vUv*vec2(2048.,1024.);float st=exp2(floor(max(0.,.5*log2(max(dot(dFdx(dt),dFdx(dt)),dot(dFdy(dt),dFdy(dt))))+.6)));float bl=texture2D(rauschen,vUv*vec2(23.,11.5)+vOrt.xz*.011).r,b2=smoothstep(.22,.78,blatt(mat2(.8,.6,-.6,.8)*dt/(st*3.2)));diffuseColor.rgb*=.34+bl*.42+b2*.98;diffuseColor.a*=.52+b2*.95;diffuseColor.r*=.90+bl*.22;}\n#ifdef USE_COLOR\nif(jahr>.5&&vColor.r>vColor.g*1.06){vec3 ro=diffuseColor.rgb/max(vColor,vec3(.02));float lu=dot(ro,vec3(.35,.55,.10)),fl=texture2D(rauschen,vOrt.xz/19.+vOrt.y/23.).r;if(jahr>1.5){vec3 lt=mix(vColor,vColor*vec3(.92,1.9,.8),smoothstep(.52,.74,fl));lt=mix(vec3(dot(lt,vec3(.4,.5,.1))),lt,.86);diffuseColor.rgb=lt*(.16+lu*4.2);}else{float bt=smoothstep(.30,.46,fl+lu*.35);diffuseColor.rgb=mix(ro*vec3(1.05,1.15,.8),vColor*(.34+lu*2.7),bt);}}\n#endif\nif(schnee>.5){float lu=dot(diffuseColor.rgb,vec3(.3,.6,.1)),re=texture2D(rauschen,vUv*vec2(38.,19.)+vOrt.xz/37.).r*.5+texture2D(rauschen,vUv*vec2(96.,48.)).r*.5;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.74,.66,.70),vec3(.50,.55,.64)*(.42+min(lu*4.,.7)),smoothstep(.36,.60,re+lu*.5)*.84);}"); };
 // --- Himmel ---
 function baueHimmel() {
   const f = n => ({ value: new THREE.Color(n) });
@@ -4322,6 +4323,10 @@ gr=mix(gr,vec3(lg)*vec3(1.75,1.30,.50)+vec3(.016,.008,0.),wi.r*.88);
 gr=mix(gr,gr*vec3(.50,.80,.52),wi.b*.75);
 gr=mix(gr,er*vec3(1.02,.98,.90),smoothstep(.34,.80,wi.g+ze*.9)*.72);
 gr=mix(gr,wa,smoothstep(.30,.92,bk.g+ze*.9)*.86);
+if(jahr>.5&&bk.g>.02){   // Unter den Bäumen liegt buntes Laub, im Frühling liegen dort Blütenblätter
+float lw=smoothstep(.05,.62,bk.g+ze*.5),nahL=1.-smoothstep(260.,1000.,weit),b1=texture2D(rauschen,o/57.).r,b2=mix(.5,texture2D(rauschen,vec2(o.x*.8-o.y*.6,o.x*.6+o.y*.8)/31.+.3).r,1.-smoothstep(500.,1100.,weit)),fl=texture2D(rauschen,o/213.+.7).r;
+if(jahr>1.5){vec3 lf=mix(vec3(.46,.19,.035),vec3(.58,.34,.05),smoothstep(.35,.65,b1));lf=mix(lf,vec3(.36,.07,.025),smoothstep(.55,.75,b2*.5+fl*.5));float wl=dot(wa,vec3(.3,.59,.11));lf*=mix(.95,clamp(.12+wl*9.5,.25,2.1),.35+.65*nahL);gr=mix(gr,lf,lw*clamp(.18+.95*smoothstep(.36,.62,b1*.6+fl*.4),0.,.92));}
+else gr=mix(gr,vec3(.80,.50,.57),lw*mix(.16,.75*smoothstep(.105,.17,dot(wa,vec3(.3,.59,.11)))*smoothstep(.36,.60,b1),nahL));}
 gr=mix(gr,sa,smoothstep(.30,.60,bk.b+ze*.7));
 if(schnee>.5){   // Schneewehen: Wind hat Rippen und Mulden geformt, die Sonne streift darüber
 vec2 L=wolkeLicht,q=vec2(o.x*.86+o.y*.5,o.y*.86-o.x*.5);vec2 Lq=vec2(L.x*.86+L.y*.5,L.y*.86-L.x*.5);
@@ -4379,7 +4384,7 @@ function saeeGras() {
       const f = flecken(x, y), k = wuchs(x, y), ort = (art, gross, hoch, farbe) => { if (!imWasser({ x, y }, 7)) menge[art].push([x, y, dreh, gross, gross * hoch, farbe]); };
       if (winter) { if (g < .03) ort("rasen0", .5 + ton * .4, 1, c.copy(satt).lerp(hell, ton).clone()); else if (k.trocken > .5 && g > .985) ort("kies", .6 + ton * .8, 1, stroh); continue; }
       if (g < k.gold * .34) ort("hoch", .62 + k.gold * .3 + ton * .35, .85 + ton * .4, c.copy(ocker).lerp(stroh, ton).clone());
-      else if (g > 1 - k.blumen * .17) { const s = ton < .2 ? 1 : Math.min(5, Math.max(0, (k.sorte - .26) / .48 * 6 | 0)); ort("blume", .7 + ton * .5, .9 + ton * .5, toene[s]); if (g > .996 && welt3d.falter.length < 260) welt3d.falter.push({ x, y, s }); }
+      else if (g > 1 - k.blumen * [.17, .30, .06][jahrDa()]) { const s = ton < .2 ? 1 : Math.min(5, Math.max(0, (k.sorte - .26) / .48 * 6 | 0)); ort("blume", .7 + ton * .5, .9 + ton * .5, toene[s]); if (g > .996 && welt3d.falter.length < 260) welt3d.falter.push({ x, y, s }); }
       else if (g > .74 && g < .74 + k.trocken * .022) ort("kies", .5 + ton * ton * 1.5, .8, stroh);
       else if (g > .5 && g < .5 + k.klee * .2) ort("klee", .7 + ton * .6, 1, c.copy(satt).lerp(stroh, ton * .5).clone());
       else if (w() < (.12 + Math.max(0, f - .4) * 1.5) * (1 - k.trocken * .75) * (1 - k.gold * .55)) ort(i & 1 ? "rasen1" : "rasen0", .42 + f * .42 + ton * .26, .8 + ton * .5, c.copy(dunkel).lerp(satt, f).lerp(hell, ton * ton * .7).clone());
@@ -4709,7 +4714,7 @@ function baueBuehne() {
   baue("ramme", 40); baue("rammbalken", 40); baue("kanone", 40); baue("lanze", 260); baue("buechse", 200); baue("kugel", 80);
   baue("speer", 200); baue("hafen", 20); baue("fischer", 60); baue("kriegsboot", 40); baue("karren", 40); baue("ladung", 40); baue("heilstab", 90); baue("posten", 6);
   baue("haus", 90, true, stein); baue("feld", 90); baue("bauplatz", 24);
-  baue("stamm", 1000); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("totholz", 90); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); lege("fisch", [["fisch", fischkoerper()]], 160, false);
+  baue("stamm", 1000); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("totholz", 90); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); baue("laubblatt", 260, false); lege("fisch", [["fisch", fischkoerper()]], 160, false);
   baue("stange", 1400); baue("brettchen", 300); baue("pfeil", 260); baue("vogel", 12, false); baue("schwinge", 24, false); baue("krume", 260, false); baue("ring", 140, false); baue("kreisel", 120, false); baue("rand", 320, false); baue("welle", 60, false);
   { // Banner mit hellem Saum und Schwalbenschwanz
     const n = 16, m = 6, ort = [], normal = [], uv = [], farbe = [], punkt = (i, k) => { const u = i / n, v = k / m, x = u * 20 - (u > .72 ? (u - .72) / .28 * 5 * (1 - Math.abs(v * 2 - 1)) : 0), rand = k === 0 || k === m; ort.push(x, (v - .5) * (8.6 - u * 2.2), 0); normal.push(0, 0, 1); uv.push(u, v); farbe.push(...(rand ? [1.25, 1.2, 1.05] : [.82, .82, .82])); };
@@ -4784,7 +4789,7 @@ function randberge(x, y, u) {
 function hoeheVon(d) { return d.h3 !== undefined && d.hx === d.x && d.hy === d.y ? d.h3 : (d.hx = d.x, d.hy = d.y, d.h3 = hoehe(d.x, d.y)); }
 function baueBoden() {
   const { szene, stoffe } = welt3d;
-  const winter = spiel.land === "winter"; luft.schnee.value = winter ? 1 : 0; if (winter) welt3d.stoffe.stiel.color.setRGB(.42, .34, .16); else welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wiese.color.copy(linear(winter ? "#e6e4ec" : "#cde2bd")); if (winter) welt3d.stoffe.rasen.color.setRGB(.42, .36, .26); else welt3d.stoffe.rasen.color.setRGB(.235, .40, .10); if (welt3d.wasser) { welt3d.wasser.uniforms.flach.value.set(winter ? "#9db8bd" : "#6fa08c"); welt3d.wasser.uniforms.tief.value.set(winter ? "#203f4e" : "#103f4c"); }
+  const winter = spiel.land === "winter", jahr = luft.jahr.value = jahrDa(); luft.schnee.value = winter ? 1 : 0; TEAM.laub = (JAHRESLAUB[jahr]?.laub || TOENE_LAUB).map(linear); TEAM.birke = linear(JAHRESLAUB[jahr]?.birke || "#fff3c0"); if (winter) welt3d.stoffe.stiel.color.setRGB(.42, .34, .16); else welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wiese.color.copy(linear(winter ? "#e6e4ec" : ["#cde2bd", "#cfeeb6", "#dfd3a4"][jahr])); if (winter) welt3d.stoffe.rasen.color.setRGB(.42, .36, .26); else welt3d.stoffe.rasen.color.setRGB(...[[.235, .40, .10], [.25, .46, .10], [.37, .36, .10]][jahr]); if (welt3d.wasser) { welt3d.wasser.uniforms.flach.value.set(winter ? "#9db8bd" : "#6fa08c"); welt3d.wasser.uniforms.tief.value.set(winter ? "#203f4e" : "#103f4c"); }
   for (const m of [welt3d.boden, ...(welt3d.gewaesser || [])]) if (m) { szene.remove(m); m.geometry.dispose(); }
   welt3d.gewaesser = []; welt3d.seen = spiel.seen;
   const G = BREITE + 1500, N = Math.round(G / 22), g = new THREE.PlaneGeometry(G, G, N, N); g.rotateX(-Math.PI / 2); g.translate(BREITE / 2, 0, HOEHE / 2);
@@ -4860,6 +4865,10 @@ function aufBoden(px, py) {
 // --- Alles aufstellen ---
 let uhrzeit = 0, bildDauer = 0;   // läuft auch in der Pause weiter, für Fahnen, Rauch und Wind
 const TOENE_LAUB = ["#ffffff", "#f1ffe4", "#fff4d6", "#f4e6c2", "#e6f5e4", "#f8ffe8"];
+// Jede Landschaft hat ihre Jahreszeit: Seen Frühling, Wiesen Sommer, Wald Herbst. Farben mit mehr Rot als Grün färbt die Krone ganz ein, die anderen bleiben grün.
+const JAHR = { see: 1, wald: 2 };
+const JAHRESLAUB = { 1: { laub: ["#ffffff", "#f2a3c0", "#f4c3d2", "#f1ffe4", "#f6dfe2", "#f8ffe8"], birke: "#e9ffd0" }, 2: { laub: ["#ffffff", "#e8861f", "#cc4218", "#ecae28", "#dc6a1e", "#f8ffe8"], birke: "#f0b92c" } };
+const jahrDa = () => JAHR[spiel.land] || 0;
 // Damit Bäume keine Kämpfer verdecken: Kronen davor werden sanft durchsichtig
 const DURCH = { zellen: new Set(), wert: new Map(), uhr: 0, dt: 0 }, DURCH_FELD = 22;
 function merkeVerdeckte() {
@@ -4872,6 +4881,9 @@ function durchsicht(x, y, nr) {
   const alt = DURCH.wert.get(nr) ?? 1, ziel = zu ? .30 : 1; if (alt === ziel) return ziel; const neu = Math.abs(ziel - alt) < .03 ? ziel : alt + (ziel - alt) * Math.min(1, DURCH.dt * 5); if (neu === 1) DURCH.wert.delete(nr); else DURCH.wert.set(nr, neu); return neu;
 }
 function stelleBaum(x, y, h, nr, g = 1, durch = 9999) {
+  if (luft.jahr.value > .5 && sicht.weite < 430 && g > .7 && welt3d.qualitaet > .5) for (let i = 0; i < 3; i++) {   // fallende Blätter
+    const t = (uhrzeit * (.10 + i * .017) + nr * .37 + i * .33) % 1, a = nr * 1.9 + i * 2.1, d = 7 + i * 4, s = Math.sin(uhrzeit * 1.7 + nr + i * 2); if (t > .96) continue;
+    _m.compose(_p.set(x + Math.cos(a) * d + s * 3.5 + t * 14, h + 34 * (1 - t) + .4, y + Math.sin(a) * d + Math.cos(uhrzeit * 1.3 + nr) * 3), _q.setFromEuler(_e.set(s * 1.2, a + uhrzeit, uhrzeit * 1.6 + i, "YXZ")), _s.set(1, 1, 1)); stelleAuf("laubblatt", _m, TEAM.fall[luft.jahr.value > 1.5 ? (nr + i) % 3 : 3]); }
   const art = (nr * 5 + (nr >> 2) * 3) % 7, dreh = nr * 2.399, gross = g * (.98 + (nr * 37 % 100) / 100 * .42);
   lage(x, h, y, dreh, gross);
   if (art === 1 || art === 4) { stelleAuf("tannenstamm", _m); stelleAuf(nr % 3 ? "tannenkrone" : "tannejung", _m, TEAM.laub[art === 1 ? 0 : 5], durch); }
@@ -4895,7 +4907,7 @@ function stelleQuelle(q, nr) {
   if (q.fleisch) { if (q.rest > 0) stelleBeute(q, h); return; }
   if (q.art === "stein" || q.art === "eisen") { if (q.rest > 0) stelleAuf(q.art === "stein" ? "felsen" : "erz", lage(q.x, h - 1, q.y, nr * 1.7, .72 + .45 * q.rest / (q.art === "stein" ? STEIN_PRO_FELSEN : EISEN_PRO_ADER))); else for (let i = 0; i < 4; i++) stelleAuf("stein", lage(q.x + Math.cos(i * 1.7) * 7, h, q.y + Math.sin(i * 1.7) * 7, i, 2)); return; }
   // Beerenstrauch: je weniger Nahrung übrig ist, desto weniger Beeren
-  stelleAuf("busch", lage(q.x, h, q.y, nr, q.rest > 0 ? 1.25 : .6), TEAM.laub[4]);
+  stelleAuf("busch", lage(q.x, h, q.y, nr, q.rest > 0 ? 1.25 : .6), TEAM.laub[5]);   // Beerenbüsche bleiben grün, sonst sieht man die Beeren nicht
   for (let i = 0; i < Math.ceil(16 * q.rest / NAHRUNG_PRO_STRAUCH); i++) { const a = i * 2.4 + nr, hh = 3 + (i * 7 % 9), r = 9.5 - Math.abs(hh - 5) * .5 + (i % 3) * 1.2; stelleAuf("beere", lage(q.x + Math.cos(a) * r, h + hh, q.y + Math.sin(a) * r * .9)); }
 }
 function stelleFische(q, nr) {
@@ -5379,7 +5391,7 @@ function setzeGroesse() { const dichte = window.devicePixelRatio || 1; welt3d.ma
 function richte3dEin() {
   if (typeof THREE === "undefined") return false;
   _p = new THREE.Vector3(); _q = new THREE.Quaternion(); _s = new THREE.Vector3(); _e = new THREE.Euler(); _m = new THREE.Matrix4(); _achse = new THREE.Vector3(0, 1, 0); koerper = new THREE.Matrix4(); _a = new THREE.Vector3(); _b = new THREE.Vector3(); _c = new THREE.Vector3(); sichtMatrix = new THREE.Matrix4();
-  TEAM.weiss = new THREE.Color(1, 1, 1); TEAM.birke = linear("#fff3c0"); TEAM.falter = ["#fff6d8", "#ff9a2e", "#7fb4ff", "#ffe25a"].map(linear); TEAM.dach = ["#4d8cf2", "#ee6a48", "#f0c94e", "#b08ce8", "#7d828a"].map(linear); TEAM.tuch = ["#4a7dc0", "#c4503a", "#d9ac2e", "#8557bd", "#3d4047"].map(linear); TEAM.laub = TOENE_LAUB.map(linear); TEAM.hose = ["#8a7252", "#6b5842", "#767e86"].map(linear); TEAM.bluete = ["#ffffff", "#ffd84a", "#f08ad0", "#b9a0ff"].map(linear);
+  TEAM.weiss = new THREE.Color(1, 1, 1); TEAM.birke = linear("#fff3c0"); TEAM.falter = ["#fff6d8", "#ff9a2e", "#7fb4ff", "#ffe25a"].map(linear); TEAM.dach = ["#4d8cf2", "#ee6a48", "#f0c94e", "#b08ce8", "#7d828a"].map(linear); TEAM.tuch = ["#4a7dc0", "#c4503a", "#d9ac2e", "#8557bd", "#3d4047"].map(linear); TEAM.fall = ["#e07a24", "#c23c1c", "#e8b030", "#f8c6d4"].map(linear); TEAM.hose = ["#8a7252", "#6b5842", "#767e86"].map(linear); TEAM.bluete = ["#ffffff", "#ffd84a", "#f08ad0", "#b9a0ff"].map(linear);
   try { baueBuehne(); } catch (f) { console.warn(f); return false; }
   stelleGrafik();
   return true;
@@ -5486,9 +5498,9 @@ $("lehrText").addEventListener("click", () => { if (zeigePfeil) fliege(zeigePfei
 function zeichneUebersicht() {
   const m = miniOrt(), k = kasten;
   stift.save(); stift.translate(m.x, m.y);
-  k("rgba(36,21,12,.85)", -2, -2, BREITE * MINI + 4, HOEHE * MINI + 4); const boden = spiel.land === "winter" ? "#c3cdd0" : "#6d8a45"; k(boden, 0, 0, BREITE * MINI, HOEHE * MINI);
+  k("rgba(36,21,12,.85)", -2, -2, BREITE * MINI + 4, HOEHE * MINI + 4); const boden = spiel.land === "winter" ? "#c3cdd0" : ["#6d8a45", "#79a34e", "#97854a"][jahrDa()]; k(boden, 0, 0, BREITE * MINI, HOEHE * MINI);
   stift.beginPath(); stift.rect(0, 0, BREITE * MINI, HOEHE * MINI); stift.clip(); stift.scale(MINI, MINI);
-  for (const [i, roh] of spiel.quellen.entries()) { if (roh.feld || roh.fisch) continue; const q = bekannteQuelle(roh, i); if (q && q.rest > 0) kreis(q.art === "holz" ? "#2c5e2b" : q.art === "stein" ? "#cfcac0" : q.art === "eisen" ? "#7fb4d8" : "#ff6d8d", q.x, q.y, q.art === "stein" || q.art === "eisen" ? 24 : 18); }
+  for (const [i, roh] of spiel.quellen.entries()) { if (roh.feld || roh.fisch) continue; const q = bekannteQuelle(roh, i); if (q && q.rest > 0) kreis(q.art === "holz" ? ["#2c5e2b", "#3a7a35", "#a8501f"][jahrDa()] : q.art === "stein" ? "#cfcac0" : q.art === "eisen" ? "#7fb4d8" : "#ff6d8d", q.x, q.y, q.art === "stein" || q.art === "eisen" ? 24 : 18); }
   for (const see of spiel.seen) kreis("#2f8fd0", see.x, see.y, see.r, see.r * SEE_Q);
   if (nebelBlatt && !nebel.aus) stift.drawImage(nebelBlatt, 0, 0, BREITE, HOEHE);
   for (const [i, roh] of spiel.kreise.entries()) { if (!warSchonDa(roh)) continue; const o = bekannterKreis(roh, i); kreis("#24150c", o.x, o.y, 62); kreis(o.seite === null ? "#efe6d0" : FARBE[o.seite].hell, o.x, o.y, 46); kreis(boden, o.x, o.y, 22); }

@@ -4262,7 +4262,7 @@ f+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl
 function passeFilterAn() {
   const f = welt3d.filter, g = welt3d.maler.getDrawingBufferSize(new THREE.Vector2());
   if (f) { f.bild.setSize(g.x, g.y); f.a.setSize(g.x >> 2, g.y >> 2); f.b.setSize(g.x >> 2, g.y >> 2); f.c.setSize(g.x >> 2, g.y >> 2); }
-  welt3d.spiegel.setSize(Math.max(256, g.x >> 1), Math.max(256, g.y >> 1));
+  welt3d.spiegel?.setSize(Math.max(256, g.x >> 1), Math.max(256, g.y >> 1));
 }
 function maleBild() {
   const { maler, szene, kamera, filter: f } = welt3d;

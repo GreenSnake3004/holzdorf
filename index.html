@@ -3996,7 +3996,8 @@ const STIMMUNG = {
 };
 const WASSERHOEHE = 2.6;
 // Werte, die sich alle Oberflächen teilen
-const luft = { tiefeAn: { value: 0 }, fein: { value: 1 }, schnee: { value: 0 }, uhr: { value: 0 }, rauschen: { value: null }, wolken: { value: STIMMUNG.wolkenschatten }, bodenkarte: { value: null }, kartenMass: { value: 1800 }, sichtkarte: { value: null }, sichtAn: { value: 0 }, wolkeHell: { value: new THREE.Color(.96, .92, .86) }, wolkeDunkel: { value: new THREE.Color(.5, .58, .72) }, wolkeLicht: { value: new THREE.Vector2(-.8, .5) }, wiesenkarte: { value: null }, rasenWeit: { value: 900 }, auge: { value: new THREE.Vector3() } };
+let nassUhr = 0;
+const luft = { nass: { value: 0 }, tiefeAn: { value: 0 }, fein: { value: 1 }, schnee: { value: 0 }, uhr: { value: 0 }, rauschen: { value: null }, wolken: { value: STIMMUNG.wolkenschatten }, bodenkarte: { value: null }, kartenMass: { value: 1800 }, sichtkarte: { value: null }, sichtAn: { value: 0 }, wolkeHell: { value: new THREE.Color(.96, .92, .86) }, wolkeDunkel: { value: new THREE.Color(.5, .58, .72) }, wolkeLicht: { value: new THREE.Vector2(-.8, .5) }, wiesenkarte: { value: null }, rasenWeit: { value: 900 }, auge: { value: new THREE.Vector3() } };
 
 // Weiches, nahtloses Rauschen: Grundlage für Wolken, Erde und Wasser
 function maleRauschen() {
@@ -4019,7 +4020,7 @@ function maleRauschen() {
 const WOLKENMEER = `float wDicht(vec2 p){vec2 v=texture2D(rauschen,p/1900.+vec2(uhr*.0011,-uhr*.0008)).rg-.5;float a=texture2D(rauschen,p/1400.+v*.10+vec2(uhr*.0016,uhr*.0006)).r,b=texture2D(rauschen,p.yx/590.+v*.22+vec2(-uhr*.0021,uhr*.0017)).r,c=texture2D(rauschen,p/210.-v*.35+vec2(uhr*.0042,uhr*.0026)).r;return a*.52+b*.33+c*.15;}
 vec3 wolkenmeer(vec2 p){float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.);vec3 dunkel=mix(wolkeDunkel,wolkeHell,.76)*vec3(.95,.99,1.07);vec3 c=mix(dunkel,wolkeHell*.89,smoothstep(.33,.62,d));c*=1.+clamp(l*2.,-.18,.06);return mix(c,wolkeHell*.94,smoothstep(1300.,3200.,distance(p,auge.xz))*.9);}
 `;
-const LUFT_KOPF = "uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
+const LUFT_KOPF = "uniform float nass;uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
 const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec3 sk=texture2D(sichtkarte,${weg ? "vWurz" : "vOrt.xz"}/kartenMass).rgb;float gr=dot(${f},vec3(.3,.59,.11));
 if(min(sk.g,sk.b)<.985){float wd=wDicht(${weg ? "vWurz" : "vOrt.xz"}),da=smoothstep(.30,.62,sk.g+(.5-wd)*.55*(1.-abs(sk.g*2.-1.)));
 ${f}=mix(mix(vec3(gr),${f},.45)*vec3(.62,.66,.74),${f},smoothstep(.15,.85,sk.r));
@@ -4154,6 +4155,7 @@ function stelleNiederschlag() {
     welt3d.regen = baue(THREE.LineSegments, { vertexShader: kopf + "attribute float ende;varying float vE;void main(){float hoch=mass*.62,fall=uhr*mass*.95,wx=uhr*mass*.12,wz=0.;" + rest + "q.y+=ende*mass*.028;q.x-=ende*mass*.0035;vE=ende;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}", fragmentShader: "uniform float kraft;varying float vE;void main(){gl_FragColor=vec4(.80,.87,.95,(.10+.26*vE)*kraft);}" }, g);
     welt3d.flocken = baue(THREE.Points, { vertexShader: kopf + "void main(){float hoch=mass*.62,fall=uhr*mass*.10,wx=sin(uhr*.7+position.y*20.)*mass*.03+uhr*mass*.03,wz=cos(uhr*.6+position.x*20.)*mass*.03;" + rest + "gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);gl_PointSize=2.5+position.x*position.z*5.;}", fragmentShader: "uniform float kraft;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.96,.98,1.,smoothstep(.5,.15,d)*.85*kraft);}" }, g2);
   }
+  { const kalt = spiel.land === "winter" || spiel.ereignis?.was === "frost", soll = kalt ? 0 : Math.min(1, wetter[1] * 1.4), dt = Math.min(.2, Math.abs(uhrzeit - (nassUhr || uhrzeit))); nassUhr = uhrzeit; luft.nass.value += (soll - luft.nass.value) * Math.min(1, dt * (soll > luft.nass.value ? .5 : .06)); }   // trocknet langsam
   const an = wetter[1] > .02 && welt3d.qualitaet > .5, winter = spiel.land === "winter" || spiel.ereignis?.was === "frost", u = welt3d.regen.material.uniforms; welt3d.regen.visible = an && !winter; welt3d.flocken.visible = an && winter; if (!an) return;
   u.kraft.value = wetter[1]; u.mass.value = Math.min(1500, sicht.weite * 1.7); u.mitte.value.set(sicht.x, hoehe(sicht.x, sicht.y), sicht.y);
 }
@@ -4237,7 +4239,7 @@ const mitFotoErde = (s, F) => {
   Object.assign(s.uniforms, F);
   // Unter dem Wolkenmeer ist das Gelände flach, sonst zeichnen sich ferne Bergkanten in den Wolken ab
   s.vertexShader = "varying float vHang;uniform sampler2D sichtkarte;uniform float sichtAn;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvHang=normal.y;if(sichtAn>.5)transformed.y*=smoothstep(.0,.30,texture2D(sichtkarte,(modelMatrix*vec4(transformed,1.)).xz/kartenMass).g);");
-  s.fragmentShader = "varying float vHang;uniform sampler2D wiesenkarte;uniform sampler2D tErde;uniform sampler2D tWald;uniform sampler2D tSand;uniform sampler2D tFels;\nvec3 lin(vec3 c){return c*(c*(c*.305306011+.682171111)+.012522878);}\n" + s.fragmentShader.replace("#include <map_fragment>", `
+  s.fragmentShader = "varying float vHang;uniform sampler2D wiesenkarte;uniform sampler2D tErde;uniform sampler2D tWald;uniform sampler2D tSand;uniform sampler2D tFels;\nfloat pfuetze=0.;\nvec3 lin(vec3 c){return c*(c*(c*.305306011+.682171111)+.012522878);}\n" + s.fragmentShader.replace("#include <map_fragment>", `
 vec4 bk=texture2D(bodenkarte,vOrt.xz/kartenMass);vec2 o=vOrt.xz;float weit=distance(auge,vOrt);
 float r1=texture2D(rauschen,o/760.).r,r2=texture2D(rauschen,o.yx/128.+.37).r,r3=texture2D(rauschen,o/27.).r;
 float fern=smoothstep(700.,2600.,weit);vec2 u1=o/104.,u2=vec2(o.x*.8-o.y*.6,o.x*.6+o.y*.8)/247.+.31;
@@ -4269,7 +4271,14 @@ float korn=texture2D(rauschen,o*.9).r*texture2D(rauschen,o.yx*1.31+auge.xz*.004)
 gr=mix(gr,sn,smoothstep(.04,.34,.44+(r2-.5)*.34+(r3-.5)*.34-bk.r*.35)*.98);}
 gr=mix(gr,er,smoothstep(.36,.58,bk.r+ze-schnee*.07));
 gr=mix(gr,fe,smoothstep(.90,.80,vHang+ze*.06));
+if(nass>.01){   // Regen: Der Boden wird dunkel, in Mulden und auf Wegen stehen Pfützen
+float offen=clamp(bk.r*1.1+wi.g*.35-.05,0.,1.),mulde=texture2D(rauschen,o/vec2(47.,58.)+.61).r*.60+texture2D(rauschen,o.yx/19.+.17).r*.22+r1*.18;
+pfuetze=smoothstep(.70-nass*.05-offen*.09,.735-nass*.05-offen*.08,mulde)*smoothstep(.25,.8,nass)*(.25+.75*offen)*smoothstep(.94,.985,vHang)*(1.-smoothstep(1100.,2200.,weit));
+gr*=mix(vec3(1.),vec3(.60,.62,.66),nass*(1.-schnee))*(1.-pfuetze*.62);}
 diffuseColor.rgb*=gr*mix(vec3(1.),vec3(.34,.36,.42),bk.a);`);
+  s.fragmentShader = s.fragmentShader.replace("gl_FragColor = vec4( outgoingLight, diffuseColor.a );", `gl_FragColor = vec4( outgoingLight, diffuseColor.a );
+if(pfuetze>.01){vec3 b=normalize(auge-vOrt);vec2 ri=vec2(texture2D(rauschen,vOrt.xz/19.+uhr*.11).r,texture2D(rauschen,vOrt.zx/17.-uhr*.13).r)-.5;float w=texture2D(rauschen,(vOrt.xz-b.xz*260.+ri*70.)/900.).r;
+gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(wolkeDunkel*.22,wolkeHell*.62,smoothstep(.36,.64,w+ri.x*.12)),pfuetze*(.20+.62*pow(1.-max(b.y,0.),2.2)));}`);
 };
 
 // --- Gras: steht fest auf der Karte und verschwindet auf Wegen und unter Häusern ---

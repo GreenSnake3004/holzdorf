@@ -3069,8 +3069,11 @@ const OBERFLAECHEN = {
     const w = wuerfel(64); for (let i = 0; i < 11; i++) { const x = 14 + w() * 100, y = 22 + w() * 60; linie("#5f7c38", 2, [[64 + (x - 64) * .5, 128], [x, y]]); for (let k = 0; k < 6; k++) kreis("#ffffff", x + Math.cos(k * 1.05) * 6, y + Math.sin(k * 1.05) * 6, 4.6); kreis("#f0b52e", x, y, 4); }
   }, false),
   wolke: () => oberflaeche(256, 256, () => { const w = wuerfel(88); for (let i = 0; i < 46; i++) { const a = w() * 6.28, d = Math.sqrt(w()) * 74, x = 128 + Math.cos(a) * d, y = 138 + Math.sin(a) * d * .62, r = 24 + w() * 30, v = stift.createRadialGradient(x, y - r * .2, 1, x, y, r), h = 200 + (1 - y / 256) * 90 | 0; v.addColorStop(0, `rgba(${Math.min(255, h)},${Math.min(255, h + 4)},${Math.min(255, h + 14)},.34)`); v.addColorStop(1, `rgba(${Math.min(255, h)},${Math.min(255, h + 4)},${Math.min(255, h + 14)},0)`); kasten(v, x - r, y - r, r * 2, r * 2); } }, false),
-  rauch: () => oberflaeche(64, 64, () => { const v = stift.createRadialGradient(32, 32, 2, 32, 32, 31); v.addColorStop(0, "rgba(255,255,255,.9)"); v.addColorStop(.5, "rgba(255,255,255,.4)"); v.addColorStop(1, "rgba(255,255,255,0)"); kasten(v, 0, 0, 64, 64); }, false),
-  flamme: () => oberflaeche(64, 128, () => { const v = stift.createRadialGradient(32, 88, 3, 32, 80, 46); v.addColorStop(0, "rgba(255,246,190,1)"); v.addColorStop(.35, "rgba(255,180,50,.95)"); v.addColorStop(.7, "rgba(226,80,20,.6)"); v.addColorStop(1, "rgba(180,40,10,0)"); stift.fillStyle = v; stift.beginPath(); stift.moveTo(32, 2); stift.bezierCurveTo(44, 40, 62, 62, 56, 96); stift.bezierCurveTo(50, 126, 14, 126, 8, 96); stift.bezierCurveTo(2, 62, 22, 44, 32, 2); stift.fill(); }, false),
+  rauch: () => oberflaeche(128, 128, () => {   // Ballen aus vielen weichen Bäuschen, heller auf der Sonnenseite
+    const w = wuerfel(77); for (let i = 0; i < 70; i++) { const a = w() * 6.283, d = Math.sqrt(w()) * 34, r = 10 + w() * 17, x = 64 + Math.cos(a) * d, y = 64 + Math.sin(a) * d, hell = 200 + (64 - y) * .9 + w() * 26 | 0, k = (1 - d / 48) * .24, v = stift.createRadialGradient(x, y, 0, x, y, r); v.addColorStop(0, `rgba(${hell},${hell},${hell},${k})`); v.addColorStop(1, `rgba(${hell},${hell},${hell},0)`); kasten(v, 0, 0, 128, 128); } }, false),
+  weich: () => oberflaeche(64, 64, () => { const v = stift.createRadialGradient(32, 32, 2, 32, 32, 31); v.addColorStop(0, "rgba(255,255,255,.9)"); v.addColorStop(.5, "rgba(255,255,255,.4)"); v.addColorStop(1, "rgba(255,255,255,0)"); kasten(v, 0, 0, 64, 64); }, false),
+  flamme: () => oberflaeche(128, 256, () => {   // Zungen aus vielen Glutbällen, unten breit und hell, oben spitz und rot
+    const w = wuerfel(31); stift.globalCompositeOperation = "lighter"; for (const [mx, hoch, br] of [[64, 238, 30], [42, 168, 20], [86, 186, 21], [56, 205, 16], [76, 140, 15]]) for (let i = 0; i < 46; i++) { const t = i / 46, y = 242 - t * hoch, x = mx + Math.sin(t * 6 + mx) * 9 * t + (w() - .5) * 5, r = br * (1 - t) ** .75 * (t < .12 ? .7 + t * 2.5 : 1) + 2, v = stift.createRadialGradient(x, y, 0, x, y, r); v.addColorStop(0, `rgba(255,${190 - t * 130 | 0},${70 - t * 65 | 0},.17)`); v.addColorStop(1, "rgba(150,30,0,0)"); kasten(v, 0, 0, 128, 256); } }, false),
   wiese: () => oberflaeche(1024, 1024, () => { stift.scale(1024 / KACHEL, 1024 / KACHEL); maleWiese(false); }),
 };
 
@@ -3407,7 +3410,7 @@ const MODELLE = {
   tor_2(b) { for (const s of [-1, 1]) { b.palisade(s * 14.4, 0, s * 10.6, 0, 17); b.balken("rinde", [s * 8.6, -2, 0], [s * 8.6, 26, 0], 2, { ecken: 8 }); b.kiste("brett", .9, 15, 8.6, s * 7.6, 0, s > 0 ? 5.2 : 5.2, { ry: s * .2 }); } b.balken("rinde", [-11, 24, 0], [11, 24, 0], 1.7); b.kiste("brett", 20, 2, 8, 0, 21, 0); b.kiste("tuch", 7, 6, .5, 0, 14.6, 4.2); },
   tor(b) { for (const s of [-1, 1]) { b.kiste("mauer", 9, 31, 13, s * 12, -3, 0); b.kiste("mauer", 10.4, 2.4, 14.6, s * 12, 27, 0); for (const z of [-5.6, 5.6]) for (const x of [-3, 3]) b.kiste("mauer", 3.2, 4.6, 3.2, s * 12 + x, 29, z); b.kiste("brett", .9, 16, 7.4, s * 7, 0, 9, { ry: s * .2 }); b.kiste("tuch", 5, 11, .5, s * 12, 11, 6.9); } b.kiste("mauer", 16, 10, 9, 0, 17, 0); for (const x of [-4.4, 0, 4.4]) b.kiste("mauer", 2.8, 4, 2.4, x, 27, 3.4); for (let i = 0; i < 5; i++) b.kiste("bunt", .8, 6, .8, -5.6 + i * 2.8, 13, 3, { farbe: "#33363a" }); },
   // Eisenader, Steinkreis
-  erz(b) { [[3, 0, -2.4, 0, 20, 18, 2.4], [0, 10, -1.6, 6, 14, 12, 4], [4, -11, -1.6, 4, 14, 13, 3], [2, 2, -1.4, -10, 12, 10, 1]].forEach(([n, x, y, z, breit, hoch, ry]) => b.nimm("moosfels", stueck(n, breit, hoch), x, y, z, { ry, farbe: "#a87f6c" })); const w = wuerfel(77); for (let i = 0; i < 26; i++) { const a = w() * 6.28, r = 5 + w() * 8; b.nimm("bunt", new THREE.OctahedronGeometry(1.1 + w() * 1.2), Math.cos(a) * r, 3 + w() * 8 - r * .3, Math.sin(a) * r, { rx: w() * 3, ry: w() * 3, farbe: ["#c4d3de", "#9fb4c4", "#d47a3a", "#e8f0f5"][i % 4] }); } },
+  erz(b) { [[3, 0, -2.4, 0, 20, 18, 2.4], [0, 10, -1.6, 6, 14, 12, 4], [4, -11, -1.6, 4, 14, 13, 3], [2, 2, -1.4, -10, 12, 10, 1]].forEach(([n, x, y, z, breit, hoch, ry]) => b.nimm("moosfels", stueck(n, breit, hoch), x, y, z, { ry, farbe: "#a87f6c" })); const w = wuerfel(77); for (let i = 0; i < 30; i++) { const a = w() * 6.28, r = 7 + w() * 9, d = .5 + w() * .7, l = 2 + w() * 3.4; b.nimm("bunt", new THREE.CylinderGeometry(d * .25, d, l, 6), Math.cos(a) * r, 2.2 + w() * 5 - r * .12, Math.sin(a) * r, { rx: Math.sin(a) * .8 + w() * .3, rz: -Math.cos(a) * .8, ry: w() * 3, farbe: ["#8296a6", "#6f7f8d", "#a3573a", "#b8c6cf", "#8c4a30"][i % 5] }); } },
   menhir(b) {
     for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, x = Math.cos(a) * 58, z = Math.sin(a) * 58, h = 26 + (i * 5 % 4) * 3; b.nimm("moosfels", stueck([3, 2, 0][i % 3], 12, h * 1.25), x, -3, z, { ry: Math.PI / 2 - a, rz: (i % 3 - 1) * .035, farbe: "#f4f2ec" }); b.nimm("moosfels", stueck(6 + i % 3, 5, 4), x * .9, -.8, z * .9, { ry: i, farbe: "#e8e6df" }); b.nimm("moosfels", stueck(6 + (i + 1) % 3, 6.5, 5), x * 1.12, -.8, z * 1.1, { ry: i * 2, farbe: "#e8e6df" }); }
     for (const i of [0, 2, 4, 6]) { const a = (i + .5) / 9 * 6.283; b.nimm("moosfels", stueck(1, 11, 14).scale(1, 1, 4.6), Math.cos(a) * 55, 25 + (i % 4), Math.sin(a) * 55, { ry: -a, farbe: "#f0eee8" }); } b.rolle("bunt", 9, 10.4, 4.4, 0, -.6, 0, { ecken: 9, farbe: "#8d8f84" }); b.kiste("bunt", 15, 3, 9, 0, 3.6, 0, { ry: .4, farbe: "#a3a598" }); b.steinkreis(0, 0, 22, 14, 1.7);
@@ -3590,7 +3593,6 @@ const MODELLE = {
   kreisel(b) { b.nimm("kreis", new THREE.RingGeometry(.93, 1, 40), 0, 0, 0, { rx: -Math.PI / 2 }); },
   welle(b) { b.nimm("ring", new THREE.RingGeometry(.86, 1, 26), 0, 0, 0, { rx: -Math.PI / 2 }); },
   // Menschen: jedes Teil hängt an seinem Gelenk (0,0,0)
-  tuchbahn(b) { b.kiste("tuch", 5, 8, .3, 2.5, 0, 0); },
 };
 // Modelle aus Blätterkarten: viele kleine Bilder kreuz und quer ergeben eine Krone
 function karten(stoff, mitten, proMitte, groesse, art, mitteY) {
@@ -3641,8 +3643,8 @@ function halme(nr, anzahl, breit, hoch, dick, fein) {
 function blumenstiele(nr) { return halme(nr, 9, 3.4, 7, .16, true); }
 // Hohes Gras mit Ähren
 function aehren(nr, anzahl, fein) {
-  const w = wuerfel(nr), g = halme(nr, anzahl, 5.5, 12, fein ? .2 : .42, fein), ort = [...g.attributes.position.array], normal = [...g.attributes.normal.array], uv = [...g.attributes.uv.array], farbe = [...g.attributes.color.array], je = fein ? 9 : 3;
-  for (let i = 0; i < anzahl; i++) { const k = (i * je + je - 1) * 3, [x, y, z] = ort.slice(k, k + 3), a = w() * 6.28, b = fein ? .42 : .6, h = 2.6 + w() * 1.4, c = Math.cos(a) * b, s = Math.sin(a) * b;
+  const w = wuerfel(nr), g = halme(nr, anzahl, 5.5, 12, fein ? .16 : .42, fein), ort = [...g.attributes.position.array], normal = [...g.attributes.normal.array], uv = [...g.attributes.uv.array], farbe = [...g.attributes.color.array], je = fein ? 9 : 3;
+  for (let i = 0; i < anzahl; i++) { const k = (i * je + je - 1) * 3, [x, y, z] = ort.slice(k, k + 3), a = w() * 6.28, b = fein ? .30 : .6, h = 2.6 + w() * 1.4, c = Math.cos(a) * b, s = Math.sin(a) * b;
     for (const [px, py, pz, f] of [[x - c, y - .6, z - s, 1], [x + c, y - .6, z + s, 1.1], [x + c * .6, y + h, z + s * .6, 1.5], ...(fein ? [[x - s, y - .4, z + c, .9], [x + s, y - .4, z - c, 1.2], [x + s * .5, y + h * .9, z - c * .5, 1.4]] : [])]) { ort.push(px, py, pz); normal.push(0, 1, .2); uv.push(.5, .5); farbe.push(f, f * .92, f * .75); } }
   return geometrie(ort, normal, uv, farbe);
 }
@@ -3663,7 +3665,7 @@ function blumenkoepfe(nr, grob) {
   return geometrie(ort, normal, uv, farbe);
 }
 function schilfhalme(b, nr) {
-  const w = wuerfel(nr); for (let i = 0; i < 3; i++) { const a = w() * 6.28, d = Math.sqrt(w()) * 4, x = Math.cos(a) * d, z = Math.sin(a) * d, h = 13 + w() * 7, nx = (w() - .5) * 4, nz = (w() - .5) * 4; b.balken("halm", [x, -2, z], [x + nx, h, z + nz], .2, { ecken: 3, farbe: "#7f8f45" }); b.rolle("halm", .5, .6, 3.4, x + nx, h - .6, z + nz, { ecken: 7, farbe: "#4f2d15" }); b.rolle("halm", .04, .12, 1.8, x + nx, h + 2.8, z + nz, { ecken: 4, farbe: "#a58b58" }); }
+  const w = wuerfel(nr); for (let i = 0; i < 3; i++) { const a = w() * 6.28, d = Math.sqrt(w()) * 4, x = Math.cos(a) * d, z = Math.sin(a) * d, h = 13 + w() * 7, nx = (w() - .5) * 4, nz = (w() - .5) * 4; b.balken("halm", [x, -2, z], [x + nx, h, z + nz], .2, { ecken: 3, farbe: "#7f8f45" }); b.rolle("halm", .5, .6, 3.4, x + nx, h - .6, z + nz, { ecken: 7, farbe: "#3a2413" }); b.rolle("halm", .04, .12, 1.8, x + nx, h + 2.8, z + nz, { ecken: 4, farbe: "#a58b58" }); }
 }
 function farnwedel() {
   const ort = [], normal = [], uv = [], farbe = [];
@@ -3985,7 +3987,7 @@ function maleRauschen() {
 
 // Gibt einer Oberfläche Wolkenschatten und Dunst. Mit "extra" kann sie noch mehr eigene Regeln bekommen.
 const WOLKENMEER = `float wDicht(vec2 p){vec2 v=texture2D(rauschen,p/1900.+vec2(uhr*.0011,-uhr*.0008)).rg-.5;float a=texture2D(rauschen,p/1400.+v*.10+vec2(uhr*.0016,uhr*.0006)).r,b=texture2D(rauschen,p.yx/590.+v*.22+vec2(-uhr*.0021,uhr*.0017)).r,c=texture2D(rauschen,p/210.-v*.35+vec2(uhr*.0042,uhr*.0026)).r;return a*.52+b*.33+c*.15;}
-vec3 wolkenmeer(vec2 p){float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.);vec3 dunkel=mix(wolkeDunkel,wolkeHell,.66);vec3 c=mix(dunkel,wolkeHell*.93,smoothstep(.30,.66,d));return c*(1.+clamp(l*1.5,-.16,.07));}
+vec3 wolkenmeer(vec2 p){float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.);vec3 dunkel=mix(wolkeDunkel,wolkeHell,.76);vec3 c=mix(dunkel,wolkeHell*.93,smoothstep(.30,.66,d));return c*(1.+clamp(l*1.5,-.16,.07));}
 `;
 const LUFT_KOPF = "uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
 const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec3 sk=texture2D(sichtkarte,vOrt.xz/kartenMass).rgb;float gr=dot(${f},vec3(.3,.59,.11));
@@ -4017,6 +4019,17 @@ const mitFuss = s => {
   s.fragmentShader = "varying float vFuss;varying float vOben;\n" + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(schnee>.5)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.35,.42,.54)*(.8+.4*texture2D(rauschen,vOrt.xz/11.).r),smoothstep(.3,.6,vOben+(texture2D(rauschen,vOrt.xz/23.).r-.5)*.5)*smoothstep(9.,16.,vFuss)*.92);diffuseColor.rgb*=mix(.5,1.,smoothstep(-3.,15.,vFuss));");
 };
 
+// Einfarbige Teile bekommen Maserung, Flecken und Schmutz, Stoffe zusätzlich Gewebe und Falten
+const mitGebrauch = tuch => s => {
+  s.vertexShader = "varying vec3 vLok;varying vec3 vLn;\n" + s.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\nvLok=position;vLn=abs(normal);");
+  s.fragmentShader = "varying vec3 vLok;varying vec3 vLn;\n" + s.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
+{vec2 q=vLn.y>.6?vLok.xz:vLn.x>vLn.z?vLok.zy:vLok.xy;float weit=smoothstep(.02,.5,length(fwidth(q)));float a=texture2D(rauschen,q/37.+vLok.y*.003).r,b=texture2D(rauschen,q.yx/${tuch ? "11." : "7."}).r;
+${tuch ? "float g=(sin(q.x*21.)*.5+sin(q.y*21.)*.5)*(1.-weit),falte=texture2D(rauschen,vec2(q.x/8.,q.y/60.)).r;diffuseColor.rgb*=(.66+.5*falte)*(.86+.28*a)*(1.+.10*g);" : "float m=texture2D(rauschen,vec2(q.x/2.1,q.y/34.)).r;diffuseColor.rgb*=(.70+.42*a)*(.84+.32*b)*(.88+.24*mix(m,.5,weit));diffuseColor.rgb*=mix(vec3(.62,.56,.48),vec3(1.),smoothstep(-2.,9.,vLok.y+a*5.));"}
+if(schnee>.5&&vLn.y>.6)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.45,.56),smoothstep(.35,.6,b)*smoothstep(8.,14.,vLok.y)*.8);}`);
+};
+// Fahnen wehen als ein Stück Stoff
+const mitWehen = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "float fx=position.x/20.,fw=uhr*4.6+instanceMatrix[3].x*.7+instanceMatrix[3].z*.4;vec3 transformed=position;transformed.z+=(sin(fw-fx*7.)*1.9+sin(fw*1.7-fx*12.+position.y*.3)*.7)*fx;transformed.y+=sin(fw*.8-fx*5.)*.9*fx-fx*fx*2.2;").replace("#include <beginnormal_vertex>", "float gx=position.x/20.,gw=uhr*4.6+instanceMatrix[3].x*.7+instanceMatrix[3].z*.4;vec3 objectNormal=normalize(vec3(-(cos(gw-gx*7.)*-7.*1.9+cos(gw*1.7-gx*12.)*-12.*.7)*gx/20.,0.,1.));"); if (!s.vertexShader.includes("uniform float uhr;")) s.vertexShader = "uniform float uhr;\n" + s.vertexShader; mitGebrauch(true)(s); };
+
 // Schnee auf Bäumen und Büschen
 const mitReif = s => { s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(schnee>.5){float re=texture2D(rauschen,vOrt.xz/17.+vOrt.y*.013).r;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.62,.52,.60),vec3(.46,.54,.66),smoothstep(.22,.62,re*.62+texture2D(rauschen,vOrt.xz/6.+vOrt.y*.05).r*.38)*.86);}"); };
 // Laubwolken: Schnee folgt den Blättern im Bild, sonst sähe man runde Scheiben
@@ -4047,9 +4060,10 @@ const TAGESZEITEN = [   // ab wann, Sonne, Kraft, Richtung, Himmelslicht, Bodenl
   [0, "#ffe2b6", 2.8, [-.8, .52, .42], "#a9c6f2", "#8a7654", .98, "#e6dcc6", "#5a90c8", "#f3e2c4", .9],
   [.22, "#fff1d8", 2.8, [-.58, .72, .46], "#aecaf4", "#8a7a56", 1.02, "#dfe0d6", "#4a86c8", "#e6e6da", .6],
   [.45, "#ffd498", 2.8, [.62, .6, .46], "#a6c4f2", "#8a7654", 1, "#e4d3b6", "#4f86c2", "#f1dcb8", .8],
-  [.62, "#ff9550", 2.7, [.8, .36, .42], "#9aa6e0", "#86665a", .95, "#e8b58c", "#5a6fae", "#f7b27a", 1.7],
-  [.72, "#93b0f5", .95, [.45, .74, .36], "#7f9bd8", "#4c5068", .86, "#4a5a7c", "#16244a", "#465c88", 2.5],
-  [.86, "#93b0f5", .95, [-.3, .8, .4], "#7f9bd8", "#4c5068", .86, "#4a5a7c", "#16244a", "#465c88", 2.5],
+  [.57, "#ffb566", 2.9, [.78, .42, .42], "#a0acdc", "#8a7058", .96, "#ecc49a", "#5877b4", "#f9c890", 1.3],
+  [.66, "#ff7a38", 2.7, [.86, .23, .42], "#8f92d2", "#7c5a58", .84, "#e79c7c", "#4a559c", "#ff9a66", 2.1],
+  [.745, "#8fb0ff", 1.0, [.45, .74, .36], "#6f8fe0", "#3a4068", .60, "#3c4d74", "#101d42", "#3c5486", 6],
+  [.86, "#8fb0ff", 1.0, [-.3, .8, .4], "#6f8fe0", "#3a4068", .60, "#3c4d74", "#101d42", "#3c5486", 6],
   [.94, "#ffab78", 2.1, [-.8, .38, .42], "#a4b2e4", "#7d6a58", .95, "#dcb8a4", "#5d7fb8", "#f3c3a0", 1.6]];
 let tageslicht = null;
 function wetterBei(zeit) {   // Antwort: [bedeckt, Niederschlag, Nebel] von 0 bis 1
@@ -4068,6 +4082,7 @@ function stelleStimmung(neutral = false) {
   if (wasser) { wasser.uniforms.dunst.value.copy(u.dunst.value); wasser.uniforms.himmelF.value.copy(u.oben.value).lerp(u.unten.value, .45); wasser.uniforms.licht.value = .42 + .58 * hell; }
   { const wh = luft.wolkeHell.value, wd = luft.wolkeDunkel.value, s = stelleStimmung.weiss ||= new THREE.Color("#fff8ee"), tag = Math.min(1, zahl(2) / 2.7); welt3d.nacht = Math.max(0, Math.min(1, (zahl(10) - .8) / 1.5)); wh.copy(u.unten.value).lerp(s, .72 * tag).lerp(_grau, triste * .5).multiplyScalar(.45 + .45 * tag); wd.copy(u.oben.value).lerp(u.unten.value, .55).lerp(_grau, triste * .5).multiplyScalar(.5 + .38 * tag); luft.wolkeLicht.value.set(welt3d.sonnenrichtung.x, welt3d.sonnenrichtung.z).normalize(); }
   luft.wolken.value = STIMMUNG.wolkenschatten * (1 - wolkig * .6); stoffe.licht.emissiveIntensity = zahl(10); welt3d.klar = 1 - dunstig * .55 - wetter[1] * .2;
+  const bl = welt3d.blitz || 0; if (bl > 0) { h.intensity += bl * 1.5; h.color.lerp(stelleStimmung.blau ||= new THREE.Color(.75, .85, 1), bl * .7); luft.wolkeHell.value.multiplyScalar(1 + bl * .7); luft.wolkeDunkel.value.multiplyScalar(1 + bl); }
 }
 // Regen oder Schnee: feste Zahl von Tropfen, die um die Bildmitte herum fallen
 function stelleNiederschlag() {
@@ -4386,7 +4401,7 @@ function packeAus(szene, FIGUREN, voll) {
     s.vertexShader = KNOCHEN_REGEL + "varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.vertexShader
       .replace("#include <color_vertex>", `vArt = art; vBind = position / 15000.; vSaat = takt.w; vColor = pow(color, vec3(2.2));
         #ifdef USE_INSTANCING_COLOR
-        if (abs(art - 1.) < .5) vColor *= instanceColor.xyz * 1.12;
+        if (abs(art - 1.) < .5) vColor *= mix(instanceColor.xyz, vec3(dot(instanceColor.xyz, vec3(.3, .6, .1))), .16) * (.78 + .22 * fract(takt.w * 4.3));
         #endif
         float zufallszahl = fract(takt.w * 7.31);
         if (abs(art - 2.) < .5) vColor *= zufallszahl < .3 ? vec3(.105, .048, .018) : zufallszahl < .55 ? vec3(.028, .016, .011) : zufallszahl < .8 ? vec3(.30, .15, .05) : vec3(.18, .06, .02);
@@ -4398,6 +4413,7 @@ function packeAus(szene, FIGUREN, voll) {
     s.fragmentShader = "varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.fragmentShader
       .replace("#include <color_fragment>", `#include <color_fragment>
         float fein = length(fwidth(vBind)); float nah = 1. - smoothstep(.004, .012, fein); float a = floor(vArt + .5);
+        if (a == 1. || a == 8. || a == 9. || a == 5. || a == 6.) { float wk = atan(vBind.x, vBind.z); float fa = texture2D(rauschen, vec2(wk * .55 + vSaat * .37, vBind.y * .32)).r, fl = texture2D(rauschen, vBind.xy * 1.7 + vSaat).r; diffuseColor.rgb *= mix(1., .52 + .95 * fa, .75) * (.84 + .32 * fl); if (a != 6.) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.35, .5, .15))) * vec3(1.04, 1., .92), .34) * .82; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.09, .065, .04), (1. - smoothstep(.02, .5, vBind.y)) * .55 * fl); }
         if (a == 1. || a == 8. || a == 9.) { float g = sin(vBind.x * 520.) * sin(vBind.y * 520.) + sin(vBind.z * 520.) * sin(vBind.y * 520.); diffuseColor.rgb *= 1. + .09 * g * nah; diffuseColor.rgb *= .95 + .1 * sin(vBind.y * 23. + vBind.x * 31. + sin(vBind.z * 40.)); }
         else if (a == 4.) { vec2 r = vec2(atan(vBind.z, vBind.x) * 26. + vBind.x * 30., vBind.y * 95.); r.x += .5 * mod(floor(r.y), 2.); vec2 q = fract(r) - .5; diffuseColor.rgb *= mix(.8, .45 + .85 * smoothstep(.12, .3, length(q)) * (1. - smoothstep(.42, .55, length(q)) * .6), nah); }
         else if (a == 5.) { float f = sin(vBind.x * 190. + sin(vBind.y * 60.) * 3.) * sin(vBind.y * 105. + sin(vBind.x * 90. + vBind.z * 70.) * 2.5); diffuseColor.rgb *= 1. + .24 * f * (1. - smoothstep(.01, .03, fein)); }
@@ -4478,8 +4494,8 @@ function baueBuehne() {
   const fest = (karte, hoch, o = {}) => mitSchnitt(new THREE.MeshPhongMaterial({ map: karte, ...(o.normalMap ? {} : { bumpMap: karte, bumpScale: hoch }), vertexColors: true, shininess: 6, specular: 0x15120e, side: THREE.DoubleSide, ...o }));
   welt3d.stoffe = {
     stroh: fest(tex.stroh, .9, relief("stroh")), fell: fest(tex.fell, .45), stamm: fest(tex.stamm, .9), brett: fest(tex.brett, .5, relief("brett")), dach: fest(tex.dach, .7, relief("dach")), mauer: fest(tex.mauer, .9, relief("mauer")), ziegel: fest(tex.ziegel, .8, relief("ziegel")), putz: fest(tex.putz, .25, relief("putz")), rinde: fest(tex.rinde, .8, relief("rinde")),
-    bunt: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 8, specular: 0x1a1712 })), tuch: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 4, specular: 0x0a0a0a, side: THREE.DoubleSide })), faerben: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: 0x16120e }),
-    licht: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, emissive: linear("#a5641e"), shininess: 90, specular: 0x667788 })), eisen: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 75, specular: 0x9aa6b0 }),
+    bunt: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 8, specular: 0x1a1712 })), tuch: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 4, specular: 0x0a0a0a, side: THREE.DoubleSide })), fahne: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 5, specular: 0x0c0c0c, side: THREE.DoubleSide }), faerben: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 12, specular: 0x16120e }),
+    licht: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, emissive: linear("#b5641a"), shininess: 90, specular: 0x667788 })), eisen: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 75, specular: 0x9aa6b0 }),
     ring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
     kreis: new THREE.MeshBasicMaterial({ color: 0xf2fbff, transparent: true, opacity: .3, side: THREE.DoubleSide, depthWrite: false }),
     teamring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .42, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
@@ -4488,19 +4504,20 @@ function baueBuehne() {
     laubwand: fest(fotoStoff("baum_eiche"), 0, { alphaTest: .36, bumpMap: null, color: new THREE.Color(1.5, 1.75, 1.9) }), eichenrinde: fest(fotoStoff("rinde_eiche"), .8, relief("rinde_eiche")), lindenrinde: fest(fotoStoff("rinde_linde"), .8, relief("rinde_linde")),
     laub: pflanze(fotoStoff('blatt_laub', 8) || tex.laub, .010, .34), nadel: pflanze(fotoStoff('blatt_tanne', 8) || tex.nadel, .006, .3), birke: pflanze(fotoStoff('blatt_birke', 8) || tex.laub, .013, .34), weizen: pflanze(tex.weizen, .035, .3), halm: pflanze(null, .018), bluete: pflanze(null, .03), stiel: pflanze(null, .03), wedel: pflanze(null, .03),
     fisch: (() => { const m = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x8a9aa0, side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = "uniform float wind;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.x+=sin(wind*6.+position.z*.42+instanceMatrix[3].x*.3)*(.14+.02*(5.-position.z)*(5.-position.z)*.32);"); }; return m; })(),
-    rauch: new THREE.MeshBasicMaterial({ map: tex.rauch, transparent: true, opacity: .38, depthWrite: false }), flamme: new THREE.MeshBasicMaterial({ map: tex.flamme, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+    rauch: new THREE.MeshBasicMaterial({ map: tex.rauch, transparent: true, opacity: .62, depthWrite: false }), flamme: new THREE.MeshBasicMaterial({ map: tex.flamme, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
     felswand: mitSchnitt(new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 6, specular: 0x15130f, ...(FOTO.fels ? { map: fotoStoff("fels"), bumpMap: fotoStoff("fels"), bumpScale: 1.4, color: new THREE.Color(2.7, 2.7, 2.7) } : {}) })),
-    fleck: new THREE.MeshBasicMaterial({ map: tex.rauch, color: 0x0b0d14, transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 }),
+    fleck: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0x0b0d14, transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -5 }),
     rasen: pflanze(null, .05), aehre: pflanze(null, .045), wildblume: pflanze(null, .03), kraut: pflanze(null, .03), falter: new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
     kies: new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 6, specular: 0x15130f }),
     wiese: new THREE.MeshLambertMaterial({ map: tex.wiese, color: linear("#cde2bd"), vertexColors: true }),
   };
   const rasenRegel = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 bk=texture2D(bodenkarte,instanceMatrix[3].xz/kartenMass);transformed*=(1.-smoothstep(.26,.46,bk.r))*(1.-.45*bk.g)*(1.-smoothstep(.3,.6,bk.b)*.8)*(1.-smoothstep(rasenWeit*.75,rasenWeit,distance(auge,instanceMatrix[3].xyz)));"); s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=.84+.5*smoothstep(.42,.74,texture2D(rauschen,vOrt.xz/520.+vec2(uhr*.045,uhr*.018)).r);"); };
-  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
+  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
   welt3d.stoffe.eiche.color.setRGB(1.35, 1.62, 1.75); welt3d.stoffe.linde.color.setRGB(1.75, 1.42, 1.3); welt3d.stoffe.tanne.color.setRGB(1.5, 1.6, 1.65); welt3d.stoffe.moosfels.color.setRGB(2, 2.05, 2.15);
+  welt3d.stoffe.tuch.color.setRGB(.8, .8, .82); welt3d.stoffe.fahne.color.setRGB(.8, .8, .82);
   welt3d.stoffe.weizen.color.setRGB(.86, .72, .46);
   if (FOTO.blatt_laub) { welt3d.stoffe.laub.color.setRGB(1.38, 1.72, 1.75); welt3d.stoffe.birke.color.setRGB(1.35, 1.6, 1.6); welt3d.stoffe.nadel.color.setRGB(1.35, 1.4, 1.5); } else welt3d.stoffe.laub.color.setRGB(1.12, 1.1, 1.05); welt3d.stoffe.rasen.color.setRGB(1.8, 1.8, 1.55); welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wedel.color.setRGB(.13, .27, .06);
-  Object.assign(welt3d.stoffe, { wolke: new THREE.MeshBasicMaterial({ map: tex.wolke, transparent: true, opacity: .5, depthWrite: false, toneMapped: false, fog: false }), schein: new THREE.MeshBasicMaterial({ map: tex.rauch, color: 0xff7d28, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7, fog: false }), funke: new THREE.MeshBasicMaterial({ map: tex.rauch, color: 0xffb04a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }) });
+  Object.assign(welt3d.stoffe, { wolke: new THREE.MeshBasicMaterial({ map: tex.wolke, transparent: true, opacity: .5, depthWrite: false, toneMapped: false, fog: false }), schein: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xff7d28, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7, fog: false }), funke: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xffb04a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }) });
   welt3d.wiesenformen = { hoch: { nah: aehren(4, 15, true), weit: aehren(4, 8, false) }, kopf: { nah: blumenkoepfe(6), weit: blumenkoepfe(6, true) }, stiel: { nah: blumenstiele(6), weit: halme(6, 4, 4, 6, .45, false) }, klee: { nah: kleeblatt(3, 16), weit: kleeblatt(3, 6) }, kies: { nah: kieselgruppe(2, 1), weit: kieselgruppe(2, 0) } };
   welt3d.stoffe.aehre.color.setRGB(.60, .42, .13); welt3d.stoffe.kraut.color.setRGB(.17, .36, .08); welt3d.stoffe.wildblume.color.setRGB(.95, .95, .95);
   welt3d.grasform = [1, 2].map(n => ({ nah: halme(n, 34, 7.5, 6.6, .3, true), weit: halme(n, 15, 7.5, 6.4, .6, false) }));
@@ -4508,11 +4525,11 @@ function baueBuehne() {
   welt3d.tex = tex;
 
   // Welche Modelle wie oft gleichzeitig vorkommen dürfen
-  const farbig = new Set(["teamring", "dach", "ziegel", "tuch", "faerben", "laub", "nadel", "birke", "bluete", "falter", ...KRONEN]);
+  const farbig = new Set(["teamring", "dach", "ziegel", "tuch", "faerben", "laub", "nadel", "birke", "bluete", "falter", "fahne", ...KRONEN]);
   const lege = (name, teile, anzahl, schatten = true) => { SCHAR[name] = teile.map(([stoff, g]) => {
     const m = new THREE.InstancedMesh(g, welt3d.stoffe[stoff], anzahl); m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     m.castShadow = schatten; m.receiveShadow = !["ring", "teamring", "kreis", "rauch", "flamme", "fleck", "wolke", "schein", "funke"].includes(stoff);
-    if (farbig.has(stoff) || name === "krume") m.setColorAt(0, new THREE.Color(1, 1, 1));
+    if (farbig.has(stoff) || name === "krume" || name === "rauch") m.setColorAt(0, new THREE.Color(1, 1, 1));
     m.count = 0;
     const s = m.material.onBeforeCompile && ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "rinde", "bunt", "tuch", "licht", "felswand", "moosfels", "laubwand"].includes(stoff) ? new THREE.InstancedBufferAttribute(new Float32Array(anzahl).fill(9999), 1) : null;
     if (s) { s.setUsage(THREE.DynamicDrawUsage); g.setAttribute("schnitt", s); }
@@ -4538,7 +4555,11 @@ function baueBuehne() {
   baue("haus", 90, true, stein); baue("feld", 90); baue("bauplatz", 24);
   baue("stamm", 1000); baue("birkenstamm", 420); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); lege("fisch", [["fisch", fischkoerper()]], 160, false);
   baue("stange", 700); baue("brettchen", 300); baue("pfeil", 260); baue("vogel", 12, false); baue("schwinge", 24, false); baue("krume", 260, false); baue("ring", 140, false); baue("kreisel", 120, false); baue("rand", 320, false); baue("welle", 60, false);
-  baue("tuchbahn", 160);
+  { // Banner mit hellem Saum und Schwalbenschwanz
+    const n = 16, m = 6, ort = [], normal = [], uv = [], farbe = [], punkt = (i, k) => { const u = i / n, v = k / m, x = u * 20 - (u > .72 ? (u - .72) / .28 * 5 * (1 - Math.abs(v * 2 - 1)) : 0), rand = k === 0 || k === m; ort.push(x, (v - .5) * (8.6 - u * 2.2), 0); normal.push(0, 0, 1); uv.push(u, v); farbe.push(...(rand ? [1.25, 1.2, 1.05] : [.82, .82, .82])); };
+    for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) punkt(i + a, k + b);
+    lege("banner", [["fahne", geometrie(ort, normal, uv, farbe)]], 90);
+  }
   baueFiguren(szene);
   // Durchsichtige Vorschau beim Bauen: grün = passt, rot = kein Platz
   welt3d.geist = [["ja", "#52e06a"], ["nein", "#ff4a38"]].map(([, f]) => new THREE.MeshPhongMaterial({ color: linear(f), emissive: linear(f), emissiveIntensity: .35, transparent: true, opacity: .55, depthWrite: true }));
@@ -4553,7 +4574,7 @@ lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11
   lege("blume", [["bluete", blumenkoepfe(3)], ["stiel", blumenstiele(3)]], 500, false); { const b = baukasten(); schilfhalme(b, 8); lege("schilfbueschel", [["halm", b.fertig()[0][1]], ["stiel", halme(9, 26, 5, 17, .42, true)]], 500, false); } lege("weizenreihe", [["weizen", kreuz(8, 13)]], 2400, false);
   const flach = (stoff) => { const g = new THREE.PlaneGeometry(1, 1); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); return [[stoff, g]]; };
   { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); lege("fleck", [["fleck", g]], 520, false); const g2 = g.clone(); lege("schein", [["schein", g2]], 260, false); }
-  lege("rauch", flach("rauch"), 320, false); lege("flamme", flach("flamme"), 200, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 260, false);
+  lege("rauch", flach("rauch"), 700, false); lege("flamme", flach("flamme"), 360, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 460, false);
   for (const n of ["leine", "handkarren", "heuhaufen", "laterne", "beet", "bank", "huhn"]) baue(n, n === "huhn" ? 160 : 90, n !== "huhn");
 }
 
@@ -4649,10 +4670,10 @@ function stelleKamera() {
   const { kamera, sonne } = welt3d, neigung = Math.max(.2, Math.min(1.5, grundNeigung() + sicht.kippen));
   const weit = sicht.weite / 360 * schirm.h / 2 / Math.tan(kamera.fov * Math.PI / 360), h = hoehe(sicht.x, sicht.y);
   kamera.aspect = schirm.b / schirm.h;
-  const c = Math.cos(neigung) * weit; kamera.position.set(sicht.x + Math.sin(sicht.dreh) * c, h + 8 + Math.sin(neigung) * weit, sicht.y + Math.cos(sicht.dreh) * c);
+  const c = Math.cos(neigung) * weit, ruck = beben * beben * weit * .006; kamera.position.set(sicht.x + Math.sin(sicht.dreh) * c, h + 8 + Math.sin(neigung) * weit, sicht.y + Math.cos(sicht.dreh) * c);
   kamera.position.y = Math.max(kamera.position.y, hoehe(kamera.position.x, kamera.position.z) + 25);
   kamera.near = Math.max(4, weit * .12); kamera.far = weit * 4 + 3500; { const klar = welt3d.klar ?? 1; welt3d.szene.fog.near = (weit * 1.5 + 300) * klar * klar; welt3d.szene.fog.far = (weit * 3.4 + 2300) * klar; }
-  kamera.lookAt(sicht.x, h + 8, sicht.y); kamera.updateProjectionMatrix(); kamera.updateMatrixWorld();
+  kamera.lookAt(sicht.x + Math.sin(uhrzeit * 71) * ruck, h + 8 + Math.sin(uhrzeit * 93 + 1) * ruck, sicht.y); kamera.updateProjectionMatrix(); kamera.updateMatrixWorld();
   sichtMatrix.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse);
   // Sonne wandert mit, damit die Schatten dort scharf sind, wo man hinschaut
   const r = Math.min(1500, Math.max(190, sicht.weite * Math.max(schirm.b, schirm.h * .95) / 360 * .95)), s = sonne.shadow.camera, raster = r * 2 / 1024, mx = Math.round(sicht.x / raster) * raster, my = Math.round(sicht.y / raster) * raster;
@@ -4712,8 +4733,8 @@ const alterVon = seite => gemerkt?.z || spiel.seiten[seite]?.zeitalter || 1;
 const modell = (typ, seite) => { const a = alterVon(seite), v = volkVon(seite), n = typ + "_" + a; return VOLKSBAU[v]?.[typ] ? volksModell(typ, v, typ === "zentrum" ? a : Math.max(a, AB_ZEITALTER[typ] || 1)) : SCHAR[n] ? n : typ; };
 const HOCH_SPAET = { haus: 53, zentrum: 96, burg: 92 };
 const hochVon = g => BAUZIER[modell(g.typ, g.seite)]?.hoch || HOCH_FRUEH[g.typ]?.[alterVon(g.seite) - 1] || alterVon(g.seite) > 3 && HOCH_SPAET[g.typ] || HOCH[g.typ];
-function stelleRauch(x, h, y) { if (gemerkt) return; for (let i = 0; i < 5; i++) { const t = (uhrzeit * .22 + i / 5) % 1; stelleBild("rauch", x + Math.sin(t * 5 + i) * 2.5 + t * 14, h + t * 34, y, 4 + t * 13); } }
-function stelleBild(name, x, h, y, b, hoch = b) { _m.compose(_p.set(x, h, y), welt3d.kamera.quaternion, _s.set(b, hoch, 1)); stelleAuf(name, _m); }
+function stelleRauch(x, h, y) { if (gemerkt) return; const n = sicht.weite < 420 ? 11 : 5; for (let i = 0; i < n; i++) { const t = (uhrzeit * .13 + i / n) % 1, g = t * 26; stelleBild("rauch", x + Math.sin(t * 5 + i * 1.7 + x) * (1 + t * 3) + g, h + 1 + t * 40 - t * t * 8, y + Math.cos(i * 2.3) * t * 4, (3.4 + t * 13) * Math.min(1, (1 - t) * 2.2) * Math.min(1, t * 8 + .3)); } }
+function stelleBild(name, x, h, y, b, hoch = b, farbe) { _m.compose(_p.set(x, h, y), welt3d.kamera.quaternion, _s.set(b, hoch, 1)); stelleAuf(name, _m, farbe); }
 // --- Dorfleben: Dinge rund um die Häuser. Nur fürs Auge, niemand wird davon aufgehalten. ---
 const dorfDeko = new Map(); let dekoStand = "";
 const DEKO = { haus: ["leine", "beet", "laterne"], muehle: ["heuhaufen", "handkarren", "laterne"], zentrum: ["laterne", "handkarren", "bank", "laterne"], lager: ["handkarren", "laterne"], markt: ["laterne", "handkarren", "bank"], schmiede: ["laterne", "handkarren"], kaserne: ["laterne", "laterne"], stall: ["heuhaufen", "heuhaufen", "laterne"], werkstatt: ["handkarren", "laterne"], steinlager: ["handkarren"], eisenlager: ["laterne"], burg: ["laterne", "laterne", "laterne", "laterne"], wunder: ["laterne", "laterne", "laterne", "laterne"], hafen: ["laterne"], feld: [] };
@@ -4760,7 +4781,7 @@ function stelleLuft() {
     const t = uhrzeit * .45 + i * 7, px = x + Math.sin(t) * 16 + Math.sin(t * 2.3 + i) * 7, py = y + Math.cos(t * .8 + i) * 16; if (erdeBei(x, y) > .5 || !imBild(px, py, 5, 5)) return;
     const vx = Math.cos(t) * 16 + Math.cos(t * 2.3 + i) * 16, vy = -Math.sin(t * .8 + i) * 12.8; stelleAuf("falter", _m.compose(_p.set(px, hoehe(px, py) + 8 + Math.sin(t * 3.1) * 2.5, py), _q.setFromAxisAngle(_achse, Math.atan2(vx, vy)), _s.set(.2 + .75 * Math.abs(Math.sin(uhrzeit * 13 + i)), .9, .9)), TEAM.falter[(s + i) % 4]);
   });
-  const s = welt3d.stoffe, nacht = welt3d.nacht || 0, k = luft.sichtkarte.value; s.schein.opacity = nacht * .34; s.wolke.color.copy(luft.wolkeHell.value).convertSRGBToLinear();
+  const s = welt3d.stoffe, nacht = welt3d.nacht || 0, k = luft.sichtkarte.value; s.schein.opacity = nacht * .62; s.rauch.color.copy(luft.wolkeHell.value).lerp(TEAM.weiss, .25).multiplyScalar(1 - nacht * .55); s.wolke.color.copy(luft.wolkeHell.value).convertSRGBToLinear();
   if (luft.sichtAn.value && k && welt3d.qualitaet > .7) {
     const raster = Math.max(62, sicht.weite * .2), d = k.image.data, weit = Math.min(8, Math.ceil(sicht.weite * 1.7 / raster)), mx = Math.round(sicht.x / raster), my = Math.round((sicht.y - sicht.weite * .25 * Math.cos(sicht.dreh)) / raster);
     for (let i = -weit; i <= weit; i++) for (let j = -weit; j <= weit; j++) {
@@ -4777,7 +4798,7 @@ function stelleLuft() {
 function stelleFeuer(x, h, y, g) { if (gemerkt || g < .05) return; for (let i = 0; i < 4; i++) { const t = (uhrzeit * .7 + i * .25 + x * .01) % 1; stelleBild("funke", x + Math.sin(t * 7 + i * 2) * 5 * g + t * 6, h + 8 * g + t * 34 * g, y + Math.cos(i * 3) * 3 * g, 1.7 * g * (1 - t) + .2); } if ((welt3d.nacht || 0) > .05) stelleAuf("schein", lage(x, h + 1.6, y, 0, 70 * g * (1 + Math.sin(uhrzeit * 9 + x) * .06))); for (let i = 0; i < 4; i++) { const f = 1 + Math.sin(uhrzeit * 11 + i * 2.1) * .22; stelleBild("flamme", x + (i - 1.5) * 5 * g, h + 7 * g * f, y + (i % 2) * 3, 9 * g, 16 * g * f); } stelleRauch(x, h + 14 * g, y); }
 function stelleFahne(x, h, y, farbe, g = 1) {
   _m.compose(_p.set(x, h, y), _q.identity(), _s.set(.55 * g, 22 * g, .55 * g)); stelleAuf("stange", _m);
-  let px = x, py = y; for (let i = 0; i < 4; i++) { const a = -.35 + Math.sin(uhrzeit * 4 - i * .9 + x) * (.16 + i * .1); _m.compose(_p.set(px, h + 13 * g, py), _q.setFromAxisAngle(_achse, a), _s.set(g, g * (1 - i * .08), g)); stelleAuf("tuchbahn", _m, farbe); px += Math.cos(a) * 5 * g; py -= Math.sin(a) * 5 * g; }
+  _m.compose(_p.set(x + .4 * g, h + 16.5 * g, y), _q.setFromAxisAngle(_achse, -.35 + Math.sin(uhrzeit * .35 + x) * .25), _s.set(g, g, g)); stelleAuf("banner", _m, farbe);
 }
 function stange(ax, ah, ay, bx, bh, by, dick) { const d = new THREE.Vector3(bx - ax, bh - ah, by - ay), l = d.length(); _m.compose(_p.set(ax, ah, ay), _q.setFromUnitVectors(_achse, d.normalize()), _s.set(dick, l, dick)); stelleAuf("stange", _m); }
 function stelleMauer(g, h, f, tuch) {
@@ -4785,7 +4806,7 @@ function stelleMauer(g, h, f, tuch) {
   if (g.bau >= BAUZEIT[g.typ]) { for (const d of [-l, l]) stange(g.x + c * d, h - 1, g.y + s * d, g.x + c * d, h + 9, g.y + s * d, .7); for (const y of [4, 7.5]) stange(g.x - c * l, h + y, g.y - s * l, g.x + c * l, h + y, g.y + s * l, .28); return; }
   const hoch = hochVon(g), anteil = g.bau > 0 ? 1 - g.bau / BAUZEIT[g.typ] : 1; dachTon = dachVon(g.typ, alterVon(g.seite), 0, volkVon(g.seite)); stelleAuf(modell(g.typ, g.seite), lage(g.x, h - 1, g.y, g.dreh || 0), tuch, g.bau > 0 ? 2 + (hoch + 6) * anteil : 9999);
   if (g.typ === "tor" && !g.bau) for (const d of [-12, 12]) stelleFahne(g.x + c * d, h + (alterVon(g.seite) < 3 ? 17 : 30), g.y + s * d, tuch, .6);
-  if (g.leben < vollesLeben(g) * .4 && !g.bau) stelleRauch(g.x, h + 8, g.y);
+  stelleBrand(g, h);
 }
 function stelleGebaeude(g) {
   const h = hoeheVon(g), f = TEAM.dach[g.seite], tuch = TEAM.tuch[g.seite];
@@ -4828,10 +4849,7 @@ function stelleGebaeude(g) {
   if (g.typ === "wunder") { for (const [x, z] of [[-46, 46], [46, 46], [-46, -46], [46, -46]]) { stelleFahne(g.x + x, h + 30, g.y + z, tuch, 1); stelleFeuer(g.x + x * .62, h + 14, g.y + z * .98, .7); } stelleFahne(g.x, h + 128, g.y, tuch, 1.1); }
   stelleSchaden(g, h);
 }
-function stelleSchaden(g, h) {
-  const leben = g.leben / vollesLeben(g);
-  if (leben < .6 && !spiel.ende) { stelleFeuer(g.x - GROESSE[g.typ] * .4, h + hochVon(g) * .4, g.y + 8, 1); if (leben < .3) stelleFeuer(g.x + GROESSE[g.typ] * .45, h + hochVon(g) * .3, g.y + 10, 1.4); }
-}
+function stelleSchaden(g, h) { if (!spiel.ende) stelleBrand(g, h); }
 
 // --- Menschen ---
 const letzterOrt = new Map(), tote = [], istReiter = p => p.typ === "reiter" || p.typ === "reitschuetze", faehrt = p => p.typ === "karren" || istBoot(p);
@@ -4947,18 +4965,68 @@ function stelleBeute(q, h) {   // erlegtes Tier, wird mit der Zeit kleiner
 }
 // Alte Steinkreise: Wem sie gehören, sieht man an Fahne und Feuer
 function stelleKreis(k) { const h = hoeheVon(k); if (!imBild(k.x, k.y, h + 10, 100)) return; stelleAuf("menhir", lage(k.x, h, k.y, 0)); if (k.seite === null) return; const f = TEAM.tuch[k.seite]; for (const a of [.5, 2.6, 4.7]) stelleFahne(k.x + Math.cos(a) * 44, h, k.y + Math.sin(a) * 44, f, 1.3); stelleFeuer(k.x, h + 6, k.y, .8); }
-// Pulverdampf, Mündungsfeuer und Einschläge
-const effekte = [];
+// Pulverdampf, Mündungsfeuer, Einschläge und ihre Spuren. Alles nur fürs Auge.
+const effekte = [], narben = [], funken = []; let beben = 0;
+const RAUCHTON = { hell: [1, 1, 1], pulver: [.72, .70, .67], dunkel: [.16, .145, .13], erde: [.42, .33, .23], sand: [.72, .60, .42] };
+function rauchTon(name) { const f = RAUCHTON[name]; return f.isColor ? f : RAUCHTON[name] = new THREE.Color(...f); }
+function bebe(ort, kraft) { if (!ruhig.matches) beben = Math.min(1.4, beben + kraft * Math.max(0, 1 - Math.hypot(ort.x - sicht.x, ort.y - sicht.y) / (sicht.weite * 1.1 + 60))); }
+function spruehe(x, y, h, anzahl, kraft, rest = .5) { for (let i = 0; i < anzahl && funken.length < 160; i++) { const a = Math.random() * 6.283, v = kraft * (.35 + Math.random()); funken.push({ x, y, h, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vh: kraft * (.3 + Math.random() * .9), rest: rest * (.5 + Math.random()), voll: rest }); } }
+function narbe(art, x, y, gross, dauer) { if (narben.length > 90) narben.shift(); narben.push({ art, x, y, gross, dauer, seit: uhrzeit, dreh: Math.random() * 6.28, kipp: .9 + Math.random() * .5 }); }
 function effekt(art, ort) {
-  if (art === "einschlag") { streueTeilchen(ort.x, ort.y, hoehe(ort.x, ort.y) + 3, "#7a5f40", 14); streueTeilchen(ort.x, ort.y, hoehe(ort.x, ort.y) + 5, "#ffb45a", 5); effekte.push({ x: ort.x, y: ort.y, h: 5, seit: uhrzeit, gross: 13, art }); return; }
-  const w = Math.atan2((ort.zielX ?? ort.x) - ort.x, (ort.zielY ?? ort.y + 1) - ort.y), l = art === "kanone" ? 17 : 16; effekte.push({ x: ort.x + Math.sin(w) * l, y: ort.y + Math.cos(w) * l, dx: Math.sin(w), dy: Math.cos(w), h: art === "kanone" ? 10 : 18, seit: uhrzeit, gross: art === "kanone" ? 17 : 7, art });
+  const { x, y } = ort, h = hoehe(x, y);
+  if (art === "treffer") { spruehe(x, y, h + 12, 2, 26, .25); if (Math.random() < .6 && !imWasser(ort, 0)) { const a = Math.random() * 6.28, d = 6 + Math.random() * 9; narbe("pfeil", x + Math.cos(a) * d, y + Math.sin(a) * d, 1, 22); } return; }
+  if (art === "einsturz") return bebe(ort, .9);
+  if (art === "einschlag") {
+    const nass = imWasser(ort, 0); bebe(ort, .8); for (const [ton, n] of nass ? [["#bcd6dc", 22]] : [["#4b3a27", 14], ["#7a5f40", 10], ["#8b857a", 5]]) streueTeilchen(x, y, h + 4, ton, n, 1.5); if (!nass) { spruehe(x, y, h + 4, 14, 62, .7); narbe("krater", x, y, 30, 90); }
+    effekte.push({ x, y, h: 5, seit: uhrzeit, gross: 13, art, nass }); return;
+  }
+  const w = Math.atan2((ort.zielX ?? x) - x, (ort.zielY ?? y + 1) - y), l = art === "kanone" ? 17 : 16; effekte.push({ x: x + Math.sin(w) * l, y: y + Math.cos(w) * l, dx: Math.sin(w), dy: Math.cos(w), h: art === "kanone" ? 10 : 18, seit: uhrzeit, gross: art === "kanone" ? 17 : 7, art });
+  if (art === "kanone") { bebe(ort, .45); spruehe(x + Math.sin(w) * l, y + Math.cos(w) * l, h + 10, 8, 45, .4); }
 }
 function stelleEffekte() {
-  for (let i = effekte.length; i--;) { const e = effekte[i], t = uhrzeit - e.seit, dauer = e.art === "buechse" ? 1.3 : 2.4; if (t > dauer || t < 0) { effekte.splice(i, 1); continue; }
-    const h = hoehe(e.x, e.y) + e.h, u = t / dauer; if (!imBild(e.x, e.y, h, 40)) continue; if (t < .13) stelleBild("flamme", e.x + (e.dx || 0) * 3, h, e.y + (e.dy || 0) * 3, e.gross * 1.3, e.gross * 1.3);
-    for (let k = 0; k < (e.art === "buechse" ? 2 : 5); k++) { const v = Math.min(1, u * 1.2 + .1), a = k * 2.4; stelleBild("rauch", e.x + (e.dx || 0) * v * e.gross * (.6 + k * .35) + Math.cos(a) * v * e.gross * .5, h + v * e.gross * (.4 + k * .2), e.y + (e.dy || 0) * v * e.gross * (.6 + k * .35) + Math.sin(a) * v * e.gross * .5, e.gross * (.6 + v) * (1 - u) + .1); } }
+  const sek = Math.min(.05, bildDauer); beben = Math.max(0, beben - bildDauer * 2.6);
+  for (let i = narben.length; i--;) { const n = narben[i], t = uhrzeit - n.seit; if (t > n.dauer || t < 0) { narben.splice(i, 1); continue; } const h = hoehe(n.x, n.y); if (sicht.weite > 520 || !imBild(n.x, n.y, h, 30)) continue;
+    if (n.art === "krater") { const g = n.gross * Math.min(1, (n.dauer - t) / 20); stelleFleck(n.x, h, n.y, g * 1.5); stelleFleck(n.x, h + .1, n.y, g); if (t < 14) stelleBild("rauch", n.x + Math.sin(t) * 1.5 + t % 3 * 2, h + 3 + t % 3 * 7, n.y, (3 + t % 3 * 4) * (1 - t / 14), undefined, rauchTon("dunkel")); }
+    else { _m.compose(_p.set(n.x, h + 3.6 - Math.max(0, t - n.dauer + 3) * 3, n.y), _q.setFromEuler(_e.set(n.kipp, n.dreh, 0, "YXZ")), _s.set(1, 1, 1)); stelleAuf("pfeil", _m); } }
+  for (let i = funken.length; i--;) { const f = funken[i]; f.rest -= sek; if (f.rest <= 0) { funken.splice(i, 1); continue; } f.x += f.vx * sek; f.y += f.vy * sek; f.h += f.vh * sek; f.vh -= 95 * sek; stelleBild("funke", f.x, f.h, f.y, .9 * Math.min(1, f.rest / f.voll * 2) + .25); }
+  for (let i = effekte.length; i--;) { const e = effekte[i], t = uhrzeit - e.seit, dauer = e.art === "buechse" ? 1.9 : e.art === "einschlag" ? 4.2 : 4.6; if (t > dauer || t < 0) { effekte.splice(i, 1); continue; }
+    const boden = hoehe(e.x, e.y), h = boden + e.h, u = t / dauer, schlag = e.art === "einschlag"; if (!imBild(e.x, e.y, h, 60)) continue;
+    if (t < .16 && !e.nass) { const g = e.gross * (1.1 - t * 4); stelleBild("flamme", e.x + (e.dx || 0) * 3, h, e.y + (e.dy || 0) * 3, g, g); stelleBild("funke", e.x + (e.dx || 0) * 4, h, e.y + (e.dy || 0) * 4, g * .8); stelleAuf("schein", lage(e.x, boden + 1.7, e.y, 0, e.gross * 8 * (1 - t * 5))); }
+    const auf = 1 - (1 - Math.min(1, t * 2.4)) ** 3, weg = Math.max(0, 1 - u) ** .7, n = e.art === "buechse" ? 3 : 9, ton = rauchTon(e.nass ? "hell" : schlag ? "erde" : "pulver");
+    for (let k = 0; k < n; k++) { const a = k * 2.4 + e.seit, v = auf * e.gross, s = v * (.3 + k * .22), breit = schlag ? .75 : .32; stelleBild("rauch", e.x + (e.dx || 0) * s + Math.cos(a) * v * breit + u * 9, h + (schlag ? auf * (4 + k * 3.1) : v * k * .05) + u * 11, e.y + (e.dy || 0) * s + Math.sin(a) * v * breit, e.gross * (.45 + auf * .75 + u * .8) * weg + .1, undefined, ton); } }
+  stelleGewitter();
 }
-// Weicher Schatten direkt unter Menschen und Tieren
+// Brennt ein schwer beschädigtes Haus, schlagen Flammen aus dem Dach
+function stelleBrand(g, h) {
+  const voll = vollesLeben(g), schlimm = 1 - g.leben / (voll * .55); if (schlimm <= 0 || g.bau || g.typ === "feld" || gemerkt || !imBild(g.x, g.y, h, 70)) return;
+  const r = GROESSE[g.typ], w = wuerfel(g.id + 3), n = 1 + schlimm * 4 | 0, dach = hochVon(g) * .62, dreh = g.dreh || 0;
+  for (let i = 0; i < n; i++) { const a = (w() - .5) * r * 1.05, b = (w() - .5) * r * .6, x = g.x + a * Math.cos(dreh) + b * Math.sin(dreh), y = g.y - a * Math.sin(dreh) + b * Math.cos(dreh), hh = h + dach * (.55 + w() * .5), k = .7 + schlimm * .8;
+    for (let f = 0; f < 3; f++) { const z = 1 + Math.sin(uhrzeit * 10 + f * 2.3 + i) * .24; stelleBild("flamme", x + (f - 1) * 4 * k, hh + 5 * k * z, y + f % 2 * 2, 8 * k, 14 * k * z); }
+    for (let f = 0; f < 10; f++) { const t = (uhrzeit * .2 + f / 10 + i * .17) % 1; stelleBild("rauch", x + t * 24 + Math.sin(t * 6 + i) * 3, hh + 8 + t * 62, y + Math.cos(f * 2.1) * t * 7, (8 + t * 24) * Math.min(1, (1 - t) * 2) * k, undefined, rauchTon("dunkel")); }
+    const t = (uhrzeit * .8 + i * .3) % 1; stelleBild("funke", x + Math.sin(t * 8 + i) * 5 + t * 9, hh + t * 36, y, 1.6 * (1 - t) + .2); }
+  if ((welt3d.nacht || 0) > .05) stelleAuf("schein", lage(g.x, h + 1.6, g.y, 0, r * 4.5 * (1 + Math.sin(uhrzeit * 8) * .06)));
+}
+// Gewitter: Bei starkem Regen leuchtet der Himmel auf, manchmal schlägt ein Blitz sichtbar ein
+const gewitter = { naechster: 0, seit: -9, donner: 0, ort: null };
+function stelleGewitter() {
+  const heftig = wetter[1] > .7 && spiel.land !== "winter" && spiel.ereignis?.was !== "frost" && welt3d.qualitaet > .5;
+  if (heftig && uhrzeit > gewitter.naechster) {
+    if (gewitter.naechster) { gewitter.seit = uhrzeit; const nah = Math.random() < .4; gewitter.donner = uhrzeit + (nah ? .25 : 1 + Math.random() * 1.5); gewitter.ort = null;
+      if (nah) { const a = Math.random() * 6.28, d = sicht.weite * (.35 + Math.random() * .5), o = { x: sicht.x + Math.cos(a) * d, y: sicht.y + Math.sin(a) * d }; gewitter.ort = o; formeBlitz(o); if (siehtOrt(o) && !imWasser(o, 0)) { spruehe(o.x, o.y, hoehe(o.x, o.y) + 2, 14, 50, .6); narbe("krater", o.x, o.y, 16, 60); } } }
+    gewitter.naechster = uhrzeit + 7 + Math.random() * 15;
+  }
+  if (!heftig) gewitter.naechster = uhrzeit + 4;
+  if (gewitter.donner && uhrzeit > gewitter.donner) { gewitter.donner = 0; klang("donner"); if (gewitter.ort) bebe(gewitter.ort, .5); }
+  const t = uhrzeit - gewitter.seit; welt3d.blitz = ruhig.matches || t > .7 || t < 0 ? 0 : t < .09 ? 1 : t < .16 ? .35 : Math.max(0, .8 * (1 - (t - .16) / .54)) ** 1.5;
+  if (welt3d.strahl) welt3d.strahl.visible = !!gewitter.ort && t >= 0 && t < .3;
+}
+function formeBlitz(o) {   // gezackte Bahn aus schmalen Flächen, mit Ästen
+  const ort = [], h0 = hoehe(o.x, o.y), kam = welt3d.kamera.position, seite = new THREE.Vector3(kam.z - o.y, 0, -(kam.x - o.x)).normalize(), g = Math.max(.6, sicht.weite / 260);
+  const bahn = (x, h, y, zu, dick, teile) => { const dh = (zu - h) / teile; for (let i = 0; i < teile; i++) { const q = (Math.random() - .5) * 26 * g, nx = i === teile - 1 && zu === h0 ? o.x : x + seite.x * q, ny = i === teile - 1 && zu === h0 ? o.y : y + seite.z * q, nh = h + dh, a = dick, b = dick * .9, X = seite.x, Z = seite.z; ort.push(x - X * a, h, y - Z * a, x + X * a, h, y + Z * a, nx + X * b, nh, ny + Z * b, x - X * a, h, y - Z * a, nx + X * b, nh, ny + Z * b, nx - X * b, nh, ny - Z * b); x = nx; y = ny; h = nh; dick = b; if (dick > .5 * g && Math.random() < .3) bahn(x, h, y, h - 60 * g * Math.random() - 20, dick * .45, 4); } };
+  bahn(o.x + (Math.random() - .5) * 90 * g, h0 + 420 * g, o.y, h0, 1.7 * g, 13);
+  const s = welt3d.strahl ||= (() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 5.6, 7), side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false })); m.frustumCulled = false; m.renderOrder = 9; welt3d.szene.add(m); return m; })();
+  s.geometry.dispose(); s.geometry = new THREE.BufferGeometry(); s.geometry.setAttribute("position", new THREE.Float32BufferAttribute(ort, 3));
+}
 function stelleFleck(x, h, y, gross) { if (sicht.weite < 420) stelleAuf("fleck", lage(x, h + .7, y, 0, gross)); }
 function stellePerson(p) {
   const h = hoehe(p.x, p.y), alt = letzterOrt.get(p.id) || { x: p.x, y: p.y, w: Math.random() * 6, phase: Math.random(), tempo: 0, uebergang: {} };
@@ -4973,7 +5041,7 @@ function stellePerson(p) {
   alt.tempo += ((bewegt ? Math.min(120, Math.hypot(dx, dy) / Math.max(.004, bildDauer)) : 0) - alt.tempo) * Math.min(1, bildDauer * 9);
   if (istReiter(p) || p.typ === "ramme" || p.typ === "kanone") {
     const vor = alt.phase; if (istReiter(p)) { alt.phase = (vor + bildDauer * .55) % 1; if (p.kaempft && !bogen && trifft("hieb", vor, alt.phase)) klang("schwert", p); if (alt.tempo > 20 && (vor * 4 | 0) !== (alt.phase * 4 | 0)) klang("schritt", p); if (sichtbar) stelleReiter(p, h, w, alt); } else stelleGeraet(p, h, w, alt, sichtbar);
-    Object.assign(alt, { x: p.x, y: p.y, w, p }); letzterOrt.set(p.id, alt); if (sichtbar) { stelleFleck(p.x, h, p.y, istReiter(p) ? 24 : 34); if (p.seite === DU && spiel.auswahl.includes(p.id)) stelleAuf("ring", lage(p.x, h + 1.2, p.y, 0, istReiter(p) ? 1.5 : 1.9)); } return;
+    Object.assign(alt, { x: p.x, y: p.y, w, p }); letzterOrt.set(p.id, alt); if (sichtbar) { if (alt.tempo > 22 && spiel.land !== "winter" && wetter[1] < .4 && sicht.weite < 480) for (let k = 0; k < 3; k++) { const t = (uhrzeit * 1.5 + k / 3 + p.id * .13) % 1, z = 9 + t * alt.tempo * .38; stelleBild("rauch", p.x - Math.sin(w) * z + Math.sin(k * 4 + p.id) * 3, h + 1.5 + t * 6, p.y - Math.cos(w) * z, (3 + t * 8) * (1 - t * t), undefined, rauchTon("sand")); } stelleFleck(p.x, h, p.y, istReiter(p) ? 24 : 34); if (p.seite === DU && spiel.auswahl.includes(p.id)) stelleAuf("ring", lage(p.x, h + 1.2, p.y, 0, istReiter(p) ? 1.5 : 1.9)); } return;
   }
   if (faehrt(p)) { stelleGefaehrt(p, istBoot(p) ? WASSERHOEHE - .3 : h, w, alt, sichtbar); Object.assign(alt, { x: p.x, y: p.y, w, p }); letzterOrt.set(p.id, alt); if (sichtbar && p.seite === DU && spiel.auswahl.includes(p.id)) stelleAuf("ring", lage(p.x, WASSERHOEHE + 1, p.y, 0, 2.6)); return; }
   p.werkzeug = jagt ? "speerwaffe" : hin ? "keule" : hammer ? "hammer" : holz ? "axt" : fels ? "hacke" : q && q.fisch ? "angel" : q && q.feld ? "sichel" : null; p.pflueckt = q && !p.werkzeug;
@@ -5013,7 +5081,7 @@ function stellePerson(p) {
 }
 // Gefallene stürzen, bleiben kurz liegen und versinken dann
 function stelleTote() {
-  if (letzteRunde !== spiel) { letzteRunde = spiel; letzterOrt.clear(); tierOrt.clear(); effekte.length = 0; tote.length = 0; }
+  if (letzteRunde !== spiel) { letzteRunde = spiel; letzterOrt.clear(); tierOrt.clear(); effekte.length = narben.length = funken.length = 0; tote.length = 0; }
   const da = { has: id => nachNummer.has(id) };
   for (const [id, o] of letzterOrt) if (!da.has(id)) { letzterOrt.delete(id); if (o.p.leben <= 0 && tote.length < 60) tote.push({ p: { ...o.p, werkzeug: null, traegt: 0, stufe: ruestung(o.p) }, x: o.x, y: o.y, w: o.w, seit: uhrzeit, uebergang: o.uebergang }); }
   for (let i = tote.length; i--;) {
@@ -5027,8 +5095,8 @@ function stelleTote() {
 }
 // Splitter, Funken und Spritzer: fliegen kurz und verschwinden
 let teilchen = [];
-function streueTeilchen(x, y, h, farbe, anzahl) { if (teilchen.length > 150) return; const f = TEAM[farbe] ||= linear(farbe); for (let i = 0; i < anzahl; i++) teilchen.push({ x, y, h, vx: (Math.random() - .5) * 42, vy: (Math.random() - .5) * 42, vh: 22 + Math.random() * 38, f, rest: .4 + Math.random() * .3 }); }
-function stelleTeilchen(sek) { for (const t of teilchen) { t.x += t.vx * sek; t.y += t.vy * sek; t.h += t.vh * sek; t.vh -= 150 * sek; t.rest -= sek; stelleAuf("krume", lage(t.x, t.h, t.y, t.rest * 9, .5), t.f); } teilchen = teilchen.filter(t => t.rest > 0); }
+function streueTeilchen(x, y, h, farbe, anzahl, kraft = 1) { if (teilchen.length > 150) return; const f = TEAM[farbe] ||= linear(farbe); for (let i = 0; i < anzahl; i++) teilchen.push({ x, y, h, vx: (Math.random() - .5) * 42 * kraft, vy: (Math.random() - .5) * 42 * kraft, vh: (22 + Math.random() * 38) * kraft, f, g: kraft > 1 ? .5 + Math.random() * 1.6 : 1, rest: (.4 + Math.random() * .3) * kraft }); }
+function stelleTeilchen(sek) { for (const t of teilchen) { t.x += t.vx * sek; t.y += t.vy * sek; t.h += t.vh * sek; t.vh -= 150 * sek; t.rest -= sek; stelleAuf("krume", lage(t.x, t.h, t.y, t.rest * 9, .5 * (t.g || 1)), t.f); } teilchen = teilchen.filter(t => t.rest > 0); }
 function stelleVoegel() {
   const weit = BREITE * 2, x = (uhrzeit * 40) % weit - 300, y = 300 + (Math.floor(uhrzeit * 40 / weit) * 517) % (HOEHE - 600) + x * .3;
   [[0, 0], [-16, 13], [-18, -12], [-34, 25], [-35, -22]].forEach(([dx, dy], i) => { const vx = x + dx, vy = y + dy, h = 105 + Math.sin(uhrzeit + i) * 4, f = Math.sin(uhrzeit * 9 + i * 1.3) * .7; if (!imBild(vx, vy, h, 30)) return; stelleAuf("vogel", lage(vx, h, vy, 1.28, 1.2)); for (const s of [1, -1]) { _m.compose(_p.set(vx, h, vy), _q.setFromEuler(_e.set(0, 1.28 + (s < 0 ? Math.PI : 0), f, "YXZ")), _s.set(1.2, 1.2, 1.2)); stelleAuf("schwinge", _m); } });
@@ -5465,6 +5533,7 @@ const TOENE = {
   soldat: z => { for (const w of [0, .13]) { note(z, 120, 62, .14, .6, w); geraeusch(z, 1900, .8, .07, .16, w); } note(z, 2600, 2550, .4, .06, .24, "triangle"); },
   einsturz: z => { geraeusch(z, 260, .6, 1.3, .9, 0, "lowpass", .02); for (let i = 0; i < 9; i++) { geraeusch(z, zufall(300, 1500), 1.4, .09, .3, zufall(0, .8)); note(z, zufall(130, 260), 70, .1, .25, zufall(0, .8), "triangle"); } },
   alarm: z => { horn(z, 220, .42, .22, 0); horn(z, 220, .3, .22, .46); horn(z, 293, .9, .24, .8); },
+  donner: z => { for (const [w, l, d] of [[0, .9, 1.4], [.35, .7, 1.8], [1.1, .5, 2.4]]) geraeusch(z, zufall(90, 170), .5, d, l, w, "lowpass", .06); geraeusch(z, 700, .5, .5, .22, 0, "lowpass", .02); },
   kanone: z => { geraeusch(z, 180, .6, .7, 1.1, 0, "lowpass", .003); note(z, 95, 34, .5, .9); geraeusch(z, 900, .7, .16, .5); geraeusch(z, 420, .5, 1.2, .25, .12, "lowpass", .1); },
   buechse: [z => { geraeusch(z, 1500, .6, .09, .7); geraeusch(z, 350, .7, .3, .5, .01, "lowpass"); note(z, 170, 60, .12, .4); }, z => { geraeusch(z, 1900, .6, .07, .6); geraeusch(z, 300, .7, .35, .5, .02, "lowpass"); }],
   einschlag: z => { geraeusch(z, 240, .7, .5, .8, 0, "lowpass", .004); note(z, 85, 38, .3, .6); for (let i = 0; i < 5; i++) geraeusch(z, zufall(600, 1800), 1.5, .05, .2, zufall(.05, .35)); },
@@ -5507,7 +5576,7 @@ function klang(name, ort) {
 // Was in den Regeln passiert ist, wird hier zu Tönen
 let naechsterVogel = 0, letzterAlarm = -99;
 function spieleEreignisse() {
-  for (const [name, ort] of ereignisse) { if (!siehtOrt(ort)) continue; klang(name, ort); if (name === "kanone" || name === "buechse" || name === "einschlag") effekt(name, ort); }
+  for (const [name, ort] of ereignisse) { if (!siehtOrt(ort)) continue; klang(name, ort); if (name === "kanone" || name === "buechse" || name === "einschlag" || name === "treffer" || name === "einsturz") effekt(name, ort); }
   ereignisse.length = 0;
   const seine = spiel.gebaeude.find(g => istFeind(g) && g.typ === "wunder" && g.bau && !g.gemeldet);
   if (seine && !spiel.ende) { klang("alarm"); melde(T().gegnerBaut(seitenName(seine.seite)), siehtHaus(seine) ? seine : null); meldungBis += 4000; seine.gemeldet = true; }

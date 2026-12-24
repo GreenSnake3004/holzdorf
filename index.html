@@ -2996,6 +2996,13 @@ const OBERFLAECHEN = {
     linie("rgba(46,27,14,.7)", 2, [[0, 128], [90, 121], [170, 133], [256, 128]]); for (let x = 5; x < 256; x += 13) linie("#d9c49b", 1.6, [[x, 121], [x + 4, 135]]);
     koernung(256, 256, 6000, w);
   }),
+  birkenrinde: () => oberflaeche(256, 512, () => {              // weiße Rinde mit dunklen Querrissen, unten rau und grau
+    kasten("#ddd8cc", 0, 0, 256, 512); const w = wuerfel(77);
+    for (let i = 0; i < 260; i++) { const x = w() * 256, y = w() * 512; kasten(["rgba(255,252,244,.35)", "rgba(176,166,148,.22)", "rgba(214,178,146,.20)", "rgba(120,116,108,.16)"][i % 4], x - 30, y, 20 + w() * 90, 2 + w() * 9); }
+    for (let i = 0; i < 190; i++) { const x = w() * 256, y = w() * 512, b = 5 + w() * w() * 46; for (const v of [0, -256]) { stift.globalAlpha = .45 + w() * .5; linie("#3a332d", .7 + w() * 1.8, [[x + v, y], [x + v + b * .5, y + w() * 2 - 1], [x + v + b, y + w() * 2 - 1]]); } }
+    for (let i = 0; i < 9; i++) { const x = w() * 256, y = w() * 512; stift.globalAlpha = .9; stift.fillStyle = "#26211d"; stift.beginPath(); stift.moveTo(x - 24, y + 9); stift.quadraticCurveTo(x, y - 18, x + 24, y + 9); stift.quadraticCurveTo(x, y + 1, x - 24, y + 9); stift.fill(); }
+    stift.globalAlpha = 1; koernung(256, 512, 900, w);
+  }),
   stamm: () => oberflaeche(512, 256, () => {                    // liegende Baumstämme
     const w = wuerfel(3);
     for (let i = 0; i < 4; i++) {
@@ -3586,7 +3593,6 @@ const MODELLE = {
   bauplatz(b) { for (const [x, z] of [[-1, 1], [1, 1], [1, -1], [-1, -1]]) { b.balken("bunt", [x * 20, 0, z * 16], [x * 20, 8, z * 16], .8, { farbe: "#c29662" }); b.kiste("tuch", 2, 2, 2, x * 20, 7, z * 16); } for (const [a, c] of [[[-20, 16], [20, 16]], [[20, 16], [20, -16]], [[20, -16], [-20, -16]], [[-20, -16], [-20, 16]]]) b.balken("bunt", [a[0], 6, a[1]], [c[0], 6, c[1]], .28, { farbe: "#efe6cc" }); b.stapel(-6, 0, .3, 3); b.sack(9, 4); b.sack(13, 0, .85); b.kiste("brett", 15, 1, 5, 6, 0, -8, { ry: .3 }); b.balken("bunt", [0, 0, 15], [0, 11, 15], .7, { farbe: "#7b5936" }); b.kiste("brett", 12, 7, 1, 0, 9, 15.6); },
   // Natur
   stamm(b) { rindenstamm(b, "rinde", 2.5, 1.2, 36, 5, 5, 3.1); const w = wuerfel(5); for (let i = 0; i < 6; i++) { const a = i * 1.05 + w() * .5, y = 15 + i * 2.6, l = 13 - i * .7, m = [Math.cos(a) * l * .5, y + 4.5, Math.sin(a) * l * .5]; b.balken("rinde", [0, y, 0], m, 1, { ecken: 7 }); b.balken("rinde", m, [Math.cos(a + .2) * l, y + 13, Math.sin(a + .2) * l], .6, { ecken: 5 }); } },
-  birkenstamm(b) { rindenstamm(b, "bunt", 1.45, .55, 50, 4, 9, 1.2, "#d9d2c4"); const w = wuerfel(12); for (let i = 0; i < 26; i++) { const y = 1.5 + i * 1.75, a = w() * 6.28, q = 1.5 - y * .018; b.kiste("bunt", .7 + w() * 1.3, .22 + w() * .4, .3, Math.cos(a) * q, y, Math.sin(a) * q, { ry: 1.57 - a, farbe: "#37302a" }); } for (let i = 0; i < 6; i++) b.balken("bunt", [0, 20 + i * 4, 0], [Math.cos(i * 1.7) * 7, 29 + i * 4.4, Math.sin(i * 1.7) * 7], .4, { farbe: "#a79f8e", ecken: 5 }); },
   tannenstamm(b) { rindenstamm(b, "rinde", 2.1, .35, 56, 5, 3, 1.9); },
   totholz(b) { b.nimm("totholz", stueck(0, 30, 6.4, "stammholz"), 0, -.4, 0, { farbe: "#ffffff" }); for (let i = 0; i < 5; i++) b.nimm("bunt", new THREE.SphereGeometry(1, 7, 4, 0, 6.3, 0, 1.6), -9 + i * 4.3, 3.6 + i % 2 * .9, 2.2 - i % 3 * .5, { mx: 1.3 + i % 2 * .5, my: .5, mz: 1.2, farbe: ["#7d8a3a", "#5e7030", "#b98a55"][i % 3] }); },
   stumpf(b) { b.nimm("stumpfholz", stueck(0, 17, 20, "stumpf"), 0, -1.6, 0, { farbe: "#ffffff" }); },
@@ -4066,21 +4072,21 @@ const mitKrone = s => { mitDeckung(s); s.fragmentShader = "float hs(vec2 p){vec3
 function baueHimmel() {
   const f = n => ({ value: new THREE.Color(n) });
   welt3d.sonnenrichtung = new THREE.Vector3(...STIMMUNG.sonnenrichtung).normalize();
-  const stoff = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { oben: f(STIMMUNG.himmelOben), unten: f(STIMMUNG.himmelUnten), dunst: f(STIMMUNG.dunst), sonne: { value: welt3d.sonnenrichtung }, uhr: luft.uhr, rauschen: luft.rauschen, tiefeAn: luft.tiefeAn, wolkeHell: luft.wolkeHell, schnee: luft.schnee, senke: { value: 0 }, wucht: { value: 1 }, nacht: { value: 0 } },
+  const stoff = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { oben: f(STIMMUNG.himmelOben), unten: f(STIMMUNG.himmelUnten), dunst: f(STIMMUNG.dunst), sonne: { value: welt3d.sonnenrichtung }, uhr: luft.uhr, rauschen: luft.rauschen, tiefeAn: luft.tiefeAn, wolkeHell: luft.wolkeHell, schnee: luft.schnee, senke: { value: 0 }, wucht: { value: 1 }, nacht: { value: 0 }, tFels: { value: fotoStoff("fels") } },
     vertexShader: "varying vec3 vR;void main(){vR=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.999999;}",
     // Ferne: drei Bergketten hintereinander, je weiter weg, desto blasser. Unten verschwinden sie im Dunst über dem Wolkenmeer
-    fragmentShader: `uniform float tiefeAn;uniform float schnee;uniform float senke;uniform float wucht;uniform float nacht;uniform vec3 oben;uniform vec3 unten;uniform vec3 dunst;uniform vec3 wolkeHell;uniform vec3 sonne;uniform float uhr;uniform sampler2D rauschen;varying vec3 vR;
+    fragmentShader: `uniform float tiefeAn;uniform float schnee;uniform float senke;uniform float wucht;uniform float nacht;uniform vec3 oben;uniform vec3 unten;uniform vec3 dunst;uniform vec3 wolkeHell;uniform vec3 sonne;uniform float uhr;uniform sampler2D rauschen;uniform sampler2D tFels;varying vec3 vR;
 float rs(vec2 p){return texture2D(rauschen,p).r;}
 float zack(vec2 p){float a=1.-abs(rs(p)*2.2-1.1);return a*a;}
 float kamm(vec2 d,float k){float a=rs(d*.21+k),b=zack(d*.46+k*1.7),c=zack(d*1.15+k*2.3),e=zack(d*2.9+k),g=zack(d*7.+k*3.);return .16+smoothstep(.15,.85,a)*.34+b*(.18+a*.22)+(c*.13+e*.055+g*.02)*(.5+a);}
 float rz(vec2 p){return texture2D(rauschen,p,-9.).r;}
 // Felsflanke als Höhenbild: Grate laufen vom Kamm schräg herab und verzweigen sich
-float flanke(vec2 p){vec2 w=vec2(rz(p*.5)-.5,rz(p*.5+.37)-.5);p+=w*.30;float a=1.-abs(rz(p*vec2(1.,.42))*2.4-1.2),b=1.-abs(rz(p*vec2(2.,1.1)+.21)*2.4-1.2),c=rz(p*vec2(5.,3.)+.6);return a*a*.6+b*b*(.12+a*.26)+c*.10;}
+float flanke(vec2 p){vec2 w=vec2(rz(p*.5)-.5,rz(p*.5+.37)-.5);p+=w*.13;float a=1.-abs(rz(p*vec2(1.,.42))*2.4-1.2),b=1.-abs(rz(p*vec2(2.3,1.2)+.21)*2.4-1.2),c=1.-abs(rz(p*vec2(5.3,3.1)+.6)*2.4-1.2),e=1.-abs(rz(p*vec2(12.,8.)+.13)*2.4-1.2);return a*a*.52+b*b*(.12+a*.26)+c*c*(.06+b*.10)+e*e*.055;}
 vec3 berge(vec3 f,vec3 r){vec2 d=normalize(r.xz),q=vec2(-d.y,d.x);float h=r.y+senke,az=atan(d.y,d.x)*.1591549,seite=dot(q,normalize(sonne.xz));
 for(int i=0;i<3;i++){float n=float(i),k=.13+n*.31,hoch=(.200-n*.052)*wucht,g=hoch*kamm(d,k);if(h>g+.002)continue;
 float rel=clamp(h/hoch,0.,1.),mass=18.-n*4.;vec2 P=vec2(az*mass+k,(h-g*.55)*mass*.26);
-float H=flanke(P),L=flanke(P+vec2(clamp(seite*4.,-1.,1.)*.016,.011)),fein=rz(P*vec2(9.,5.))-.5;
-float licht=clamp(.50+(H-L)*3.*(.35+abs(seite))+fein*.18,0.,1.);
+float H=flanke(P),L=flanke(P+vec2(clamp(seite*4.,-1.,1.)*.012,.009)),fein=texture2D(tFels,P*vec2(3.1,3.7)).g*1.5-.5+(rz(P*vec2(19.,13.))-.5)*.5;
+float licht=clamp(.50+(H-L)*3.6*(.35+abs(seite))+fein*.26,0.,1.);
 vec3 hell=mix(unten,vec3(max(unten.r,max(unten.g,unten.b))),.35),fels=mix(oben*.34+vec3(.015,.025,.04),hell*vec3(.72,.67,.61),licht*.82);
 float weiss=smoothstep(.46-schnee*.32,.56-schnee*.26,rel+fein*.14+(H-.45)*.55);fels=mix(fels,mix(mix(oben,dunst,.40)*.92,hell*1.0,smoothstep(.22,.72,licht)),weiss*.92);
 fels=mix(fels,mix(dunst,unten,.4),.16+.29*(2.-n));
@@ -4558,7 +4564,7 @@ function baueBuehne() {
     teamring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .42, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }),
     eiche: pflanze(fotoStoff("baum_eiche", 4), .010, .36), linde: pflanze(fotoStoff("baum_linde", 4), .012, .36), tanne: pflanze(fotoStoff("baum_tanne", 4), .006, .34),
     moosfels: fest(fotoStoff("rinde_fels1", 8), .8, relief("rinde_fels1")), stumpfholz: fest(fotoStoff("rinde_stumpf"), .8, relief("rinde_stumpf")), totholz: fest(fotoStoff("rinde_stammholz"), .8, relief("rinde_stammholz")),
-    laubwand: fest(fotoStoff("baum_eiche"), 0, { alphaTest: .36, bumpMap: null, color: new THREE.Color(1.5, 1.75, 1.9) }), eichenrinde: fest(fotoStoff("rinde_eiche"), .8, relief("rinde_eiche")), lindenrinde: fest(fotoStoff("rinde_linde"), .8, relief("rinde_linde")),
+    laubwand: fest(fotoStoff("baum_eiche"), 0, { alphaTest: .36, bumpMap: null, color: new THREE.Color(1.5, 1.75, 1.9) }), eichenrinde: fest(fotoStoff("rinde_eiche"), .8, relief("rinde_eiche")), lindenrinde: fest(fotoStoff("rinde_linde"), .8, relief("rinde_linde")), birkenrinde: fest(tex.birkenrinde, .5, { color: new THREE.Color(1.25, 1.25, 1.25) }),
     laub: pflanze(fotoStoff('blatt_laub', 8) || tex.laub, .010, .34), nadel: pflanze(fotoStoff('blatt_tanne', 8) || tex.nadel, .006, .3), birke: pflanze(fotoStoff('blatt_birke', 8) || tex.laub, .013, .34), weizen: pflanze(tex.weizen, .035, .3), halm: pflanze(null, .018), bluete: pflanze(null, .03), stiel: pflanze(null, .03), wedel: pflanze(null, .03),
     fisch: (() => { const m = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: 0x8a9aa0, side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = "uniform float wind;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.x+=sin(wind*6.+position.z*.42+instanceMatrix[3].x*.3)*(.14+.02*(5.-position.z)*(5.-position.z)*.32);"); }; return m; })(),
     rauch: new THREE.MeshBasicMaterial({ map: tex.rauch, transparent: true, opacity: .62, depthWrite: false }), flamme: new THREE.MeshBasicMaterial({ map: tex.flamme, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
@@ -4610,7 +4616,7 @@ function baueBuehne() {
   baue("ramme", 40); baue("rammbalken", 40); baue("kanone", 40); baue("lanze", 260); baue("buechse", 200); baue("kugel", 80);
   baue("speer", 200); baue("hafen", 20); baue("fischer", 60); baue("kriegsboot", 40); baue("karren", 40); baue("ladung", 40); baue("heilstab", 90); baue("posten", 6);
   baue("haus", 90, true, stein); baue("feld", 90); baue("bauplatz", 24);
-  baue("stamm", 1000); baue("birkenstamm", 420); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("totholz", 90); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); lege("fisch", [["fisch", fischkoerper()]], 160, false);
+  baue("stamm", 1000); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("totholz", 90); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); lege("fisch", [["fisch", fischkoerper()]], 160, false);
   baue("stange", 1400); baue("brettchen", 300); baue("pfeil", 260); baue("vogel", 12, false); baue("schwinge", 24, false); baue("krume", 260, false); baue("ring", 140, false); baue("kreisel", 120, false); baue("rand", 320, false); baue("welle", 60, false);
   { // Banner mit hellem Saum und Schwalbenschwanz
     const n = 16, m = 6, ort = [], normal = [], uv = [], farbe = [], punkt = (i, k) => { const u = i / n, v = k / m, x = u * 20 - (u > .72 ? (u - .72) / .28 * 5 * (1 - Math.abs(v * 2 - 1)) : 0), rand = k === 0 || k === m; ort.push(x, (v - .5) * (8.6 - u * 2.2), 0); normal.push(0, 0, 1); uv.push(u, v); farbe.push(...(rand ? [1.25, 1.2, 1.05] : [.82, .82, .82])); };
@@ -4624,7 +4630,7 @@ function baueBuehne() {
   const B = window.BAEUME, eiche = B.eiche.baeume[0], linde = B.linde.baeume[0];
   lege("eichenkrone", [["eiche", fotokrone(eiche, 62, 58)]], 1000); lege("eichenstamm", [["eichenrinde", fotostamm(eiche.stamm, 62, 58)]], 1000);
   lege("lindenkrone", [["linde", fotokrone(linde, 72, 62)]], 1000); lege("lindenstamm", [["lindenrinde", fotostamm(linde.stamm, 72, 62)]], 1000);
-  lege("birkenkrone", [["linde", fotokrone(linde, 66, 42, 1.1)]], 420);
+  lege("birkenstamm", [["birkenrinde", fotostamm(linde.stamm, 66, 42)]], 420); lege("birkenkrone", [["linde", fotokrone(linde, 66, 42, 1.1)]], 420);
   lege("tannenkrone", [["tanne", fotokrone(B.tanne.baeume[0], 74, 70, 1.2)]], 560); lege("tannejung", [["tanne", fotokrone(B.tanne.baeume[1], 62, 60, 1.2)]], 400);
   lege("farn", [["wedel", farnwedel()]], 700, false);
 lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11)]], 420);

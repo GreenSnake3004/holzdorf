@@ -4804,9 +4804,13 @@ float r=texture2D(rauschen,q/60.+uhr*.004).r,r2=texture2D(rauschen,q2/19.-uhr*.0
 float gischt=0.;if(vLauf.z>.5){vec2 z=vec2(vLauf.x-uhr*24.,vLauf.y);vec2 a=texture2D(wellen,z/vec2(150.,64.)).rg*2.-1.,b=texture2D(wellen,vec2(vLauf.x-uhr*33.,vLauf.y)/vec2(58.,27.)+.4).rg*2.-1.;n=n*.35+(a+b*.6)*.62;float st=texture2D(rauschen,vec2(vLauf.x-uhr*30.,vLauf.y*4.6)/150.).r,s2=texture2D(rauschen,vec2(vLauf.x-uhr*22.,vLauf.y*3.)/64.+.5).r;gischt=smoothstep(.60,.78,st*.62+s2*.42)*(.30+.5*smoothstep(.22,.02,vM))*(1.-fern);}
 vec3 N=normalize(vec3(n.x*.5,1.,n.y*.5)),V=normalize(cameraPosition-vOrt);
 float t=smoothstep(.0,.40,vM+(r-.5)*.10);vec3 f=mix(flach,tief,sqrt(t))*licht;
+{float kz=1.-smoothstep(.0,.075,abs(texture2D(rauschen,q/43.+vec2(uhr*.008,-uhr*.005)+n*.05).r-texture2D(rauschen,q2/39.-vec2(uhr*.007,uhr*.009)).r));f+=flach*licht*kz*.55*(1.-smoothstep(.05,.62,t))*(1.-fern);}   // Lichtnetz auf dem Grund
+vec2 fk=(texture2D(wellen,q/12.5+vec2(-uhr*.055,uhr*.047)).rg*2.-1.)*(1.-smoothstep(300.,900.,vTiefe));vec2 sl=normalize(sonne.xz+.0001);vec2 ab=normalize(vOrt.xz-cameraPosition.xz);
+f*=1.+clamp(dot(n+fk*.35,-sl)*.85,-.42,.65);f+=himmelF*licht*(smoothstep(.06,.62,dot(n+fk*.4,ab))*.26*(.35+.65*t));
+vec3 ht=himmelF/max(dot(himmelF,vec3(.3,.5,.2)),.02);f*=mix(vec3(1.),ht,.75);f+=himmelF*licht*smoothstep(1.15,1.7,ht.r)*(.10+.30*smoothstep(-.1,.5,dot(n+fk*.4,ab)));
 vec3 sp=mix(himmelF,texture2D(spiegel,clamp(vSp.xy/vSp.w+n*.05,.002,.998)).rgb,spiegelAn);
 float fr=.10+.90*pow(1.-max(dot(N,V),0.),4.);f=mix(f,sp,min(fr*1.25,.9));
-vec3 Ha=normalize(V+sonne);float gl=max(dot(N,Ha),0.);f+=vec3(1.,.88,.68)*(pow(gl,420.)*2.2+pow(gl,60.)*.10)*glanz*licht;
+vec3 Ha=normalize(V+sonne);float gl=max(dot(N,Ha),0.);float gf=max(dot(normalize(vec3(n.x*.62+fk.x*.62,1.,n.y*.62+fk.y*.62)),Ha),0.);f+=vec3(1.,.90,.72)*(pow(gl,420.)*2.2+pow(gl,60.)*.10+pow(gf,900.)*3.2*boe)*glanz*licht;
 float w=sin(vM*95.+uhr*1.1+r*9.);float s=smoothstep(.10,.0,vM)*smoothstep(.55,.97,w*.5+.5)*smoothstep(.4,.7,r2)*.45+smoothstep(.014+.012*r,.002,vM)*.5;
 f=mix(f,vec3(.93,.93,.88)*licht,clamp(s+gischt*.8,0.,.75));float eis=0.;if(schnee>.5){float ek=texture2D(rauschen,q/47.).r*.5+texture2D(rauschen,q2/13.).r*.18;eis=smoothstep(.05,.0,vM-ek*.62);float riss=smoothstep(.03,.0,abs(texture2D(rauschen,q/31.+.2).r-.5))*.5;vec3 ei=mix(vec3(.50,.64,.74),vec3(.80,.86,.92),clamp(texture2D(rauschen,q/21.).r*1.4-.2,0.,1.))+riss*.12;f=mix(f,mix(ei*licht,sp,.18)+vec3(1.,.92,.8)*pow(gl,90.)*.5*glanz,eis*.94);}
 float wk1=texture2D(rauschen,vOrt.xz/2900.+vec2(uhr*.0042,uhr*.0019)).r;f*=mix(vec3(1.),mix(vec3(.62,.70,.88),vec3(1.04,1.02,.98),smoothstep(.36,.60,wk1)),wolken);

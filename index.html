@@ -75,7 +75,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #ende{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 16px));max-height:calc(100% - 70px);overflow-y:auto;background:#24150cee;border:3px solid #b8392e;border-radius:12px;padding:12px 14px 16px;display:grid;gap:9px}
 #ende.sieg{border-color:#7fd0ff}#endeTitel{font-size:34px}#endeText{margin:0;text-align:center;font-size:16px;line-height:1.2;color:#e3d2bd}#ende h3{margin:9px 0 3px;font-size:15px;color:#f3c15c}
 #endeTabelle{display:grid;gap:4px 6px;font-size:16px;font-variant-numeric:tabular-nums}#endeTabelle span,#endeTabelle b{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#endeTabelle b{border-bottom:3px solid;padding-bottom:2px;font-size:15px}#endeTabelle em{font-style:normal;color:#e3d2bd}#endeTabelle .best{color:#ffd23e;font-weight:700}
-#endeBild{width:100%;height:110px;display:block}
+#endeUrteil{display:grid;gap:6px;margin-bottom:10px}#endeUrteil[hidden]{display:none}#endeUrteil p{margin:0;font-size:15px;line-height:1.25;background:#0000002e;border-left:3px solid #8fce6a;border-radius:0 7px 7px 0;padding:6px 10px 7px}#endeUrteil p+p{border-color:#e8803a}#endeUrteil b{color:#a9e285}#endeUrteil p+p b{color:#ffab6b}#endeBild{width:100%;height:110px;display:block}
 .vorbei #hinweis,.vorbei #reiter,.vorbei #seiten{display:none}
 .schub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;background:#24150cd0;border-radius:10px;padding:7px 7px 10px}
 #reiter{display:grid;grid-template-columns:1fr 1fr 1fr 46px;gap:6px}
@@ -387,7 +387,7 @@ const auftakt = stand => document.getElementById("auftakt")?.style.setProperty("
     <button id="raumVerlassen" class="leise"></button>
   </section>
 </div>
-<section id="ende" hidden><h2 id="endeTitel"></h2><p id="endeText"></p><div id="endeErfolge" hidden></div><div id="endeMehr"><div id="endeTabelle"></div><h3 data-t="staerkeVerlauf"></h3><canvas id="endeBild" aria-hidden="true"></canvas></div><div class="zwei"><button id="endeNeu"></button><button id="endeKarte" class="leise"></button></div></section>
+<section id="ende" hidden><h2 id="endeTitel"></h2><p id="endeText"></p><div id="endeErfolge" hidden></div><div id="endeMehr"><div id="endeUrteil" hidden></div><div id="endeTabelle"></div><h3 data-t="staerkeVerlauf"></h3><canvas id="endeBild" aria-hidden="true"></canvas></div><div class="zwei"><button id="endeNeu"></button><button id="endeKarte" class="leise"></button></div></section>
 <div id="netzBand" role="status" hidden><span id="netzText"></span><button id="nichtWarten" data-t="nichtWarten" hidden></button></div>
 
 <script src="three.min.js"></script><script>auftakt(0.08)</script>
@@ -646,6 +646,10 @@ const TEXTE = {
     ziel: "Bau ein Weltwunder und beschütze es 5 Minuten, halte alle Steinkreise 5 Minuten lang oder zerstöre alle feindlichen Dorfzentren. Du bist blau.",
     sammelNeu: "Sammelpunkt setzen", sammelWeg: "Sammelpunkt löschen", sammelWo: "Tippe auf die Stelle, zu der neue Kämpfer laufen sollen.", sammelSteht: "Neue Kämpfer laufen ab jetzt dorthin.",
     merke: n => `Merken ${n}`, gruppeNr: (n, z) => `Gruppe ${n}: ${z}`, gruppeGemerkt: n => `Gruppe ${n} ist gemerkt. Ein Tipp auf den Knopf wählt sie wieder aus.`,
+    urteil: {
+      gut: "Gut", schwach: "Schwach",
+      sauber: (a, b) => `Sauber gekämpft: ${a} besiegt, nur ${b} verloren.`, reich: (a, b) => `Starke Wirtschaft: ${a} Rohstoffe geholt, der beste Gegner ${b}.`, sparsam: a => `Kaum gehortet: Nur ${a} % deiner Rohstoffe blieben liegen.`, abriss: a => `Hart zugeschlagen: ${a} Gebäude zerstört.`, schnell: a => `Schneller Sieg nach ${a} Minuten.`, steht: "Dein Dorf steht, und der Sieg gehört dir.", gehalten: a => `${a} Minuten durchgehalten.`,
+      gehortet: (a, b) => `Zu viel gehortet: ${a} Rohstoffe lagen am Ende herum, das sind ${b} %. Bilde damit früher Kämpfer aus.`, verluste: (a, b) => `Viele Verluste: ${a} verloren, ${b} besiegt. Nimm Heiler mit und verbessere die Rüstung.`, spaet: a => `Lange zu schwach: In Minute ${a} hatte ein Gegner ein viel größeres Heer. Bilde früher Kämpfer aus.`, einbruch: a => `Einbruch in Minute ${a}: Da ging die halbe Truppe verloren. Zieh dich früher zurück.`, arm: (a, b) => `Zu wenig Wirtschaft: ${a} Rohstoffe geholt, der beste Gegner ${b}. Bilde am Anfang ständig Bewohner aus.`, alt: "Spät aufgestiegen: Ein Gegner war im höheren Zeitalter.", nichts: hoch => "Kein grober Fehler." + (hoch ? " Stark gespielt!" : " Versuch die nächste Stufe."), knapp: "Der Gegner war am Ende stärker. Mauern und Türme verschaffen dir Zeit." },
     nochEineRunde: "Noch eine Runde", karteAnsehen: "Karte ansehen", auswertung: "Auswertung", staerkeVerlauf: "Stärke der Dörfer im Lauf der Runde", bilanz: { geholt: "Rohstoffe", ausgebildet: "Leute", besiegt: "Besiegt", verloren: "Verloren", gebaut: "Gebaut", zerstoert: "Zerstört" }, du: "Du",
     hafen: "Hafen", heiler: "Heiler", boote: "Boote", arbeitetSelbst: "Händler und Fischer arbeiten von selbst.", bootSchuetzen: "Boote erreichst du nur mit Schützen, Türmen oder eigenen Booten.",
     schatz: (n, was) => `Schatz gefunden: +${n} ${was}!`, befreit: n => `${n} Gefangene befreit! Sie gehören jetzt zu dir.`, hort: n => `Der große Hort gehört dir: +${n} von allem!`, ruineHort: "Ein riesiger Leitwolf bewacht hier einen Hort! Komm mit mindestens 8 Kämpfern wieder.", ruineTruhe: "Alte Ruine entdeckt! Schick jemanden hin und hol dir die Truhe.", ruineLeute: "In der Ruine sitzen Gefangene! Schick jemanden hin und befreie sie.",
@@ -778,6 +782,10 @@ const TEXTE = {
     ziel: "Zbuduj cud świata i broń go przez 5 minut, utrzymaj wszystkie kamienne kręgi przez 5 minut albo zniszcz wszystkie wrogie centra wiosek. Ty jesteś niebieski.",
     sammelNeu: "Ustaw punkt zbiórki", sammelWeg: "Usuń punkt zbiórki", sammelWo: "Dotknij miejsca, do którego mają iść nowi wojownicy.", sammelSteht: "Nowi wojownicy będą szli tam.",
     merke: n => `Zapisz ${n}`, gruppeNr: (n, z) => `Grupa ${n}: ${z}`, gruppeGemerkt: n => `Grupa ${n} zapisana. Dotknij przycisku, aby znów ją wybrać.`,
+    urteil: {
+      gut: "Dobrze", schwach: "Słabo",
+      sauber: (a, b) => `Czysta walka: ${a} pokonanych, tylko ${b} strat.`, reich: (a, b) => `Mocna gospodarka: ${a} surowców, najlepszy przeciwnik ${b}.`, sparsam: a => `Prawie nic się nie marnowało: zostało tylko ${a} % surowców.`, abriss: a => `Mocne uderzenie: zburzone budynki: ${a}.`, schnell: a => `Szybkie zwycięstwo, czas w minutach: ${a}.`, steht: "Twoja wioska stoi, a zwycięstwo jest twoje.", gehalten: a => `Wytrzymane minuty: ${a}.`,
+      gehortet: (a, b) => `Za duże zapasy: na końcu leżało ${a} surowców, czyli ${b} %. Szkol za nie wcześniej wojowników.`, verluste: (a, b) => `Duże straty: ${a} straconych, ${b} pokonanych. Zabierz uzdrowicieli i ulepsz pancerze.`, spaet: a => `Długo za słabo: w ${a}. minucie przeciwnik miał dużo większą armię. Szkol wojowników wcześniej.`, einbruch: a => `Załamanie w ${a}. minucie: przepadła połowa armii. Wycofuj się wcześniej.`, arm: (a, b) => `Za słaba gospodarka: ${a} surowców, najlepszy przeciwnik ${b}. Na początku stale szkol osadników.`, alt: "Późny awans: przeciwnik był w wyższej epoce.", nichts: hoch => "Bez większych błędów." + (hoch ? " Świetna gra!" : " Spróbuj trudniejszego poziomu."), knapp: "Przeciwnik był na końcu silniejszy. Mury i wieże dają ci czas." },
     nochEineRunde: "Jeszcze jedna gra", karteAnsehen: "Zobacz mapę", auswertung: "Podsumowanie", staerkeVerlauf: "Siła wiosek w czasie gry", bilanz: { geholt: "Surowce", ausgebildet: "Ludzie", besiegt: "Pokonani", verloren: "Straty", gebaut: "Budynki", zerstoert: "Zburzone" }, du: "Ty",
     hafen: "Przystań", heiler: "Uzdrowiciele", boote: "Łodzie", arbeitetSelbst: "Kupcy i rybacy pracują sami.", bootSchuetzen: "Łodzie dosięgniesz tylko łucznikami, wieżami lub własnymi okrętami.",
     schatz: (n, was) => `Znaleziony skarb: +${n} ${was}!`, befreit: n => `Uwolnieni jeńcy: ${n}! Teraz należą do ciebie.`, hort: n => `Wielki skarb jest twój: +${n} wszystkiego!`, ruineHort: "Olbrzymi wilk strzeże tu wielkiego skarbu! Wróć z co najmniej 8 wojownikami.", ruineTruhe: "Odkryto stare ruiny! Wyślij kogoś po skrzynię.", ruineLeute: "W ruinach siedzą jeńcy! Wyślij kogoś i uwolnij ich.",
@@ -3131,6 +3139,17 @@ function starteAllein(auftrag = null) {
 let endeBild = "", endeKlein = false;
 $("endeNeu").addEventListener("click", () => { klang("klick"); if (!spiel.netz) { const n = spiel.auftrag?.nr; return n === undefined ? starteAllein() : gewonnen() && n + 1 < AUFTRAEGE.length ? zeigeAuftrag(n + 1) : starteAllein(n); } zeigeSeite("seiteRaum"); if (netz?.gastgeber) $("raumStart").click(); });
 $("endeKarte").addEventListener("click", () => { klang("klick"); endeKlein = !endeKlein; endeBild = ""; });
+// Ehrliche Beurteilung der Runde: das Beste und das Schwächste in je einem Satz
+function beurteile() {
+  const u = T().urteil, ich = spiel.seiten[DU], b = ich.bilanz, sieg = gewonnen(), feinde = spiel.seiten.map((s, i) => i).filter(i => i !== DU && gegner(i, DU)), v = spiel.verlauf, min = Math.round(spiel.zeit / 60);
+  const beste = Math.max(0, ...feinde.map(i => spiel.seiten[i].bilanz.geholt)), rest = Math.round(ich.holz + ich.nahrung + ich.stein + ich.eisen), teil = Math.min(99, Math.round(rest / Math.max(1, b.geholt, rest) * 100));
+  const gut = [[b.besiegt >= 12 && b.besiegt / Math.max(1, b.verloren) / 2, () => u.sauber(b.besiegt, b.verloren)], [beste > 0 && b.geholt > 3000 && b.geholt / beste / 1.5, () => u.reich(b.geholt, beste)], [b.geholt > 6000 && teil <= 12 && 1.3, () => u.sparsam(teil)], [b.zerstoert >= 12 && b.zerstoert / 16, () => u.abriss(b.zerstoert)], [sieg && !spiel.auftrag && min <= 18 && 1.4, () => u.schnell(min)]];
+  let tief = 0, wann = 0; for (let i = 4; i < v.length - 2; i++) { const hoch = v[i - 4][DU], q = hoch > 150 ? 1 - v[i][DU] / hoch : 0; if (q > tief) { tief = q; wann = Math.round(i / 3); } }
+  const acht = v[Math.min(24, v.length - 1)] || [], stark = Math.max(0, ...feinde.map(i => acht[i] || 0));
+  const schwach = [[rest > 1500 && teil / 25, () => u.gehortet(rest, teil)], [b.verloren >= 20 && b.verloren / Math.max(1, b.besiegt) / .75, () => u.verluste(b.verloren, b.besiegt)], [stark > 60 && stark / Math.max(20, acht[DU]) / 1.8, () => u.spaet(Math.round(Math.min(24, v.length - 1) / 3))], [tief > .5 && tief * 1.7, () => u.einbruch(wann)], [beste > 2000 && beste / Math.max(1, b.geholt) / 1.2, () => u.arm(b.geholt, beste)], [feinde.some(i => spiel.seiten[i].zeitalter > ich.zeitalter) && 1.2, () => u.alt]];
+  const wahl = (liste, sonst) => { const l = liste.filter(([k]) => k >= 1).sort((a, c) => c[0] - a[0])[0]; return l ? l[1]() : sonst; };
+  return [wahl(gut, sieg ? u.steht : u.gehalten(min)), wahl(schwach, sieg ? u.nichts(!!spiel.auftrag || !!spiel.netz || spiel.stufe === Object.keys(STUFEN).pop()) : u.knapp)];
+}
 function zeigeEnde() {
   const an = !!spiel.ende && $("wahl").hidden && !(feier?.kreist && uhrzeit < feier.von + 6.5); $("ende").hidden = !an; document.body.classList.toggle("vorbei", an); if (!an) { endeBild = ""; if (!spiel.ende) endeKlein = false; return; }
   const bild = [spiel.runde, sprache, endeKlein, schirm.b].join(); if (bild === endeBild) return; endeBild = bild;
@@ -3141,6 +3160,7 @@ function zeigeEnde() {
   $("endeTabelle").style.gridTemplateColumns = `minmax(0,1.3fr) repeat(${spiel.seiten.length},minmax(0,1fr))`;
   const namen = spiel.seiten.map((s, i) => { const e = zelle(i === DU ? t.du : seitenName(i), "b"); e.style.borderColor = FARBE[i].hell; return e; });
   $("endeTabelle").replaceChildren(zelle(""), ...namen, ...spalten.flatMap(was => { const werte = spiel.seiten.map(s => s.bilanz[was]), best = (was === "verloren" ? Math.min : Math.max)(...werte); return [zelle(t.bilanz[was], "em"), ...werte.map(w => { const e = zelle(w > 9999 ? (w / 1000).toFixed(1) + "k" : String(w)); if (w === best) e.className = "best"; return e; })]; }));
+  { const u = $("endeUrteil"); u.hidden = spiel.zeit < 240 || spiel.lehrgang != null; if (!u.hidden) u.replaceChildren(...beurteile().map((text, i) => { const p = zelle("", "p"); p.append(zelle(i ? t.urteil.schwach : t.urteil.gut, "b"), " " + text); return p; })); }
   const c = $("endeBild"), b = c.clientWidth || 300, h = 110; c.width = b * 2; c.height = h * 2; const st = c.getContext("2d"); st.scale(2, 2);
   const v = spiel.verlauf, max = Math.max(10, ...v.flat()), X = i => 4 + (b - 8) * i / Math.max(1, v.length - 1), Y = w => h - 16 - (h - 24) * w / max;
   st.strokeStyle = "#ffffff30"; st.lineWidth = 1; for (const k of [0, .5, 1]) { st.beginPath(); st.moveTo(4, Y(max * k)); st.lineTo(b - 4, Y(max * k)); st.stroke(); }
@@ -3950,7 +3970,7 @@ const MODELLE = {
   bauplatz(b) { for (const [x, z] of [[-1, 1], [1, 1], [1, -1], [-1, -1]]) { b.balken("bunt", [x * 20, 0, z * 16], [x * 20, 8, z * 16], .8, { farbe: "#c29662" }); b.kiste("tuch", 2, 2, 2, x * 20, 7, z * 16); } for (const [a, c] of [[[-20, 16], [20, 16]], [[20, 16], [20, -16]], [[20, -16], [-20, -16]], [[-20, -16], [-20, 16]]]) b.balken("bunt", [a[0], 6, a[1]], [c[0], 6, c[1]], .28, { farbe: "#efe6cc" }); b.stapel(-6, 0, .3, 3); b.sack(9, 4); b.sack(13, 0, .85); b.kiste("brett", 15, 1, 5, 6, 0, -8, { ry: .3 }); b.balken("bunt", [0, 0, 15], [0, 11, 15], .7, { farbe: "#7b5936" }); b.kiste("brett", 12, 7, 1, 0, 9, 15.6); },
   // Natur
   stamm(b) { rindenstamm(b, "rinde", 2.5, 1.2, 36, 5, 5, 3.1); const w = wuerfel(5); for (let i = 0; i < 6; i++) { const a = i * 1.05 + w() * .5, y = 15 + i * 2.6, l = 13 - i * .7, m = [Math.cos(a) * l * .5, y + 4.5, Math.sin(a) * l * .5]; b.balken("rinde", [0, y, 0], m, 1, { ecken: 7 }); b.balken("rinde", m, [Math.cos(a + .2) * l, y + 13, Math.sin(a + .2) * l], .6, { ecken: 5 }); } },
-  tannenstamm(b) { rindenstamm(b, "rinde", 2.1, .35, 56, 5, 3, 1.9); },
+  tannenstamm(b) { rindenstamm(b, "rinde", 1.75, .12, 40, 5, 3, 1.9, "#bdb6aa"); },
   totholz(b) { b.nimm("totholz", stueck(0, 30, 6.4, "stammholz"), 0, -.4, 0, { farbe: "#ffffff" }); for (let i = 0; i < 5; i++) b.nimm("bunt", new THREE.SphereGeometry(1, 7, 4, 0, 6.3, 0, 1.6), -9 + i * 4.3, 3.6 + i % 2 * .9, 2.2 - i % 3 * .5, { mx: 1.3 + i % 2 * .5, my: .5, mz: 1.2, farbe: ["#7d8a3a", "#5e7030", "#b98a55"][i % 3] }); },
   stumpf(b) {   // frisch gefällt: helle Schnittfläche mit Jahresringen
     rindenstamm(b, "rinde", 3.1, 2.75, 7.4, 5, 5, 3.1); const y = 5.35, x = Math.sin(8) * 1.05, z = Math.cos(9) * .93;

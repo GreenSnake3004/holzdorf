@@ -114,6 +114,13 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Der Himmel meldet als Tiefe 60000. Die Nachbearbeitung (`baueFilter`) behandelt alles unter 30000 als Landschaft mit Dunst.
 - Leistung: Schatten und Spiegelung werden im Wechsel gemalt (`schattenDran`), die Schattenkarte misst höchstens 2560. Größere Werte haben das iPhone überlastet. Der Besitzer will nicht, dass das Spiel die Qualität von allein senkt: Schärfe und Grafikstufe ändert nur der Spieler im Menü.
 - Instanzen immer über `schreibe()` und `sendeAnGrafik()` füllen, nie `needsUpdate` für ganze Puffer. Sonst gehen je Bild mehrere MB an die Grafik.
+- Kein `discard` in dichten Stoffen, sonst kann die Grafik Verdecktes nicht überspringen. Baustellen und Durchscheinendes haben dafür einen eigenen Zwilling (`zwilling`, `SCHNITT`), Unentdecktes verschiebt `SCHLEIER_DING` aus dem Bild.
+- Schatten sind geteilt (`teileSchatten`): Häuser und Bäume alle halbe Sekunde, Leute (`BEWEGT`) laufend darüber. Wer die Sonne für ein Foto umstellt, ruft `schattenVergessen()` auf.
+- Ab `BAUMBILD.ab` sind Bäume fertige Bilder, gemalt aus den echten Bäumen (`maleBaumbilder`). Die Schatten werfen weiter die echten.
+- Spiegelung (`maleSpiegel`) nur für den Ausschnitt mit entdecktem Wasser (`wasserAusschnitt`), ohne Kleinkram (`OHNE_SPIEGEL`).
+- Weiches Licht (`rechneInnenlicht`): Je Bauart einmal berechnet, wie viel Himmel eine Stelle sieht, verteilt über viele Bilder. Neue Gebäudearten in `LICHTBAU` eintragen.
+- Dächer bestehen aus einzelnen Schindeln (`schindelreihe`, `schindelkegel`) und Strohbündeln (`strohreihe`, `strohmantel`).
+- Fotos fürs Menü immer in ein Zielbild mit sRGB malen und den Nebel nur wegrücken. Sonst bereitet die Grafik jeden Stoff doppelt vor und der Start dauert länger.
 - Gras (`zeigeGras`): feine Halme nur nah an der Kamera, unter den Wolken gar keins. Neue Pflanzen auf Dreiecke prüfen, der schwerste Fall ist nah heran (`sicht.weite` unter 260).
 - `waermeVor()` malt im Ladebildschirm alle Oberflächen einmal, damit es später nicht stockt.
 - Verliert das Gerät die Grafik, sichert `grafikVerloren` die Runde und lädt neu, die Grafikstufe bleibt.

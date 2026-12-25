@@ -512,7 +512,7 @@ const FRUEH_AM_ZENTRUM = .25; // Im ersten Zeitalter schaffen Kämpfer am Dorfze
 const TURM_REICHWEITE = 133, TURM_WEITER = 12, TURM_SCHADEN = 9, TURM_PAUSE = 1;   // Reichweite ab der Wand, so viel mehr je Verbesserung, ein Schuss pro Sekunde
 // Wild: Fleisch pro Tier. Wölfe greifen an, wer ihnen zu nahe kommt.
 const FLEISCH = { reh: 100, hirsch: 150, wolf: 40 }, JAGD_WEIT = 78, JAGD_SCHADEN = 5, JAEGER_PRO_TIER = 5;
-const WOLF = { weit: 90, revier: 230, schaden: 6, tempo: 78 };
+const WOLF = { weit: 90, revier: 230, schaden: 6, tempo: 78, leitwolf: 420, biss: 3 };   // der Leitwolf bewacht den großen Hort
 // Alte Steinkreise: Wer als Einziger Kämpfer darin hat, bekommt so viele Rohstoffe pro Sekunde
 const KREIS = { r: 62, gabe: 1, sieg: 300, ab: 3 };   // sieg: so viele Sekunden muss man alle Steinkreise halten, ab: ab diesem Zeitalter zählt es
 // Räuber kommen bei einem Ereignis von außen und überfallen jedes Dorf
@@ -623,7 +623,7 @@ const TEXTE = {
     merke: n => `Merken ${n}`, gruppeNr: (n, z) => `Gruppe ${n}: ${z}`, gruppeGemerkt: n => `Gruppe ${n} ist gemerkt. Ein Tipp auf den Knopf wählt sie wieder aus.`,
     nochEineRunde: "Noch eine Runde", karteAnsehen: "Karte ansehen", auswertung: "Auswertung", staerkeVerlauf: "Stärke der Dörfer im Lauf der Runde", bilanz: { geholt: "Rohstoffe", ausgebildet: "Leute", besiegt: "Besiegt", verloren: "Verloren", gebaut: "Gebaut", zerstoert: "Zerstört" }, du: "Du",
     hafen: "Hafen", heiler: "Heiler", boote: "Boote", arbeitetSelbst: "Händler und Fischer arbeiten von selbst.", bootSchuetzen: "Boote erreichst du nur mit Schützen, Türmen oder eigenen Booten.",
-    schatz: (n, was) => `Schatz gefunden: +${n} ${was}!`, befreit: n => `${n} Gefangene befreit! Sie gehören jetzt zu dir.`, ruineTruhe: "Alte Ruine entdeckt! Schick jemanden hin und hol dir die Truhe.", ruineLeute: "In der Ruine sitzen Gefangene! Schick jemanden hin und befreie sie.",
+    schatz: (n, was) => `Schatz gefunden: +${n} ${was}!`, befreit: n => `${n} Gefangene befreit! Sie gehören jetzt zu dir.`, hort: n => `Der große Hort gehört dir: +${n} von allem!`, ruineHort: "Ein riesiger Leitwolf bewacht hier einen Hort! Komm mit mindestens 8 Kämpfern wieder.", ruineTruhe: "Alte Ruine entdeckt! Schick jemanden hin und hol dir die Truhe.", ruineLeute: "In der Ruine sitzen Gefangene! Schick jemanden hin und befreie sie.",
     beuteDu: (n, was) => `Karren überfallen: +${n} ${was}!`, beuteWeg: wer => `${wer} hat einen deiner Karren überfallen!`,
     frageLand: "Landschaft", land: { wiese: "Sommer", wald: "Herbstwald", see: "Frühling", winter: "Winter" }, frageVolk: "Dein Volk", volk: { wald: "Waldvolk", berg: "Bergvolk", steppe: "Steppenvolk" },
     volkText: { wald: "Holzhütten und spitze Dächer, grüne Umhänge. Fällt Holz 20 % schneller. Eigene Einheit: Waldläufer, ein schneller Schütze mit großer Reichweite.", berg: "Dicke Steinmauern, Mäntel aus Fell. Baut Stein und Eisen 25 % schneller ab, Gebäude halten 15 % mehr aus. Eigene Einheit: Axtkämpfer, zäh und gut gegen Gebäude.", steppe: "Runde Zelte und Kuppeln, lange Mäntel. Sammelt Nahrung 15 % schneller. Eigene Einheit: berittener Schütze." },
@@ -755,7 +755,7 @@ const TEXTE = {
     merke: n => `Zapisz ${n}`, gruppeNr: (n, z) => `Grupa ${n}: ${z}`, gruppeGemerkt: n => `Grupa ${n} zapisana. Dotknij przycisku, aby znów ją wybrać.`,
     nochEineRunde: "Jeszcze jedna gra", karteAnsehen: "Zobacz mapę", auswertung: "Podsumowanie", staerkeVerlauf: "Siła wiosek w czasie gry", bilanz: { geholt: "Surowce", ausgebildet: "Ludzie", besiegt: "Pokonani", verloren: "Straty", gebaut: "Budynki", zerstoert: "Zburzone" }, du: "Ty",
     hafen: "Przystań", heiler: "Uzdrowiciele", boote: "Łodzie", arbeitetSelbst: "Kupcy i rybacy pracują sami.", bootSchuetzen: "Łodzie dosięgniesz tylko łucznikami, wieżami lub własnymi okrętami.",
-    schatz: (n, was) => `Znaleziony skarb: +${n} ${was}!`, befreit: n => `Uwolnieni jeńcy: ${n}! Teraz należą do ciebie.`, ruineTruhe: "Odkryto stare ruiny! Wyślij kogoś po skrzynię.", ruineLeute: "W ruinach siedzą jeńcy! Wyślij kogoś i uwolnij ich.",
+    schatz: (n, was) => `Znaleziony skarb: +${n} ${was}!`, befreit: n => `Uwolnieni jeńcy: ${n}! Teraz należą do ciebie.`, hort: n => `Wielki skarb jest twój: +${n} wszystkiego!`, ruineHort: "Olbrzymi wilk strzeże tu wielkiego skarbu! Wróć z co najmniej 8 wojownikami.", ruineTruhe: "Odkryto stare ruiny! Wyślij kogoś po skrzynię.", ruineLeute: "W ruinach siedzą jeńcy! Wyślij kogoś i uwolnij ich.",
     beuteDu: (n, was) => `Wóz złupiony: +${n} ${was}!`, beuteWeg: wer => `${wer} napada na twój wóz!`,
     frageLand: "Kraina", land: { wiese: "Lato", wald: "Jesienny las", see: "Wiosna", winter: "Zima" }, frageVolk: "Twój lud", volk: { wald: "Lud lasu", berg: "Lud gór", steppe: "Lud stepu" },
     volkText: { wald: "Drewniane domy i strome dachy, zielone peleryny. Ścina drewno o 20% szybciej. Własna jednostka: tropiciel, szybki strzelec o dużym zasięgu.", berg: "Grube kamienne mury, futrzane płaszcze. Wydobywa kamień i żelazo o 25% szybciej, budynki są o 15% trwalsze. Własna jednostka: topornik, wytrzymały i dobry na budynki.", steppe: "Okrągłe namioty i kopuły, długie płaszcze. Zbiera żywność o 15% szybciej. Własna jednostka: konny łucznik." },
@@ -1002,14 +1002,17 @@ function verteileWild() {
   const einsam = p => aufKarte(p.x, p.y, 120) && !imWasser(p, 50) && spiel.berge.every(b => abstand(b, p) > b.r + 45) && [...spiel.kreise, ...spiel.posten, ...spiel.schaetze].every(k => abstand(k, p) > 170);
   for (const o of ORT) for (let i = 0; i < 2; i++) for (let v = 0; v < 160; v++) { const w = Math.random() * 6.28, d = 330 + Math.random() * 190, p = { x: o.x + cos(w) * d, y: o.y + sin(w) * d }; if (!frei(p.x, p.y, 310, 80) || !einsam(p)) continue; ruine(p, i ? "leute" : Math.random() < .5 ? "holz" : "nahrung", i ? 2 : SCHATZ.nah); break; }
   for (let i = 0, n = Math.round(BREITE * HOEHE / 2.4e6) + 1; i < n; i++) { const p = suche(560, 300, einsam); if (!p) continue; ruine(p, ["stein", "eisen", "leute"][i % 3], i % 3 === 2 ? 3 : SCHATZ.fern); rudel("wolf", { x: p.x + 30, y: p.y + 24 }, 3); }
+  // Der große Hort: möglichst gleich weit weg von allen, bewacht vom Leitwolf und seinem Rudel
+  let hort = null, wert = 1e9; for (let v = 0; v < 300; v++) { const p = suche(470, 12, einsam); if (!p) continue; const d = ORT.map(o => abstand(o, p)).sort((a, b) => a - b), w = d[1] - d[0] + abstand(p, { x: BREITE / 2, y: HOEHE / 2 }) * .3; if (w < wert) { wert = w; hort = p; } }
+  if (hort) { ruine(hort, "hort", SCHATZ.hort); spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf" || abstand(t, hort) > 260); rudel("wolf", { x: hort.x + 34, y: hort.y + 30 }, 5); const a = spiel.tiere[spiel.tiere.length - 5]; a.alfa = true; a.leben = WOLF.leitwolf; }
 }
 // Wer zuerst an einer Ruine ankommt, findet dort Vorräte oder befreit Gefangene
-const SCHATZ = { nah: 150, fern: 180, r: 34 };
+const SCHATZ = { nah: 150, fern: 180, hort: 250, r: 34 }, bewacht = o => o.was === "hort" && spiel.tiere.some(t => t.alfa && abstand(t, o) < 420);
 function pruefeSchaetze(sekunden) {
   if ((spiel.schatzUhr = (spiel.schatzUhr || 0) + sekunden) < .5) return; spiel.schatzUhr = 0;
   for (const o of spiel.schaetze) {
-    if (o.weg !== null) continue; const p = spiel.leute.find(p => abstand(p, o) < SCHATZ.r && !p.drin && p.leben > 0); if (!p) continue;
-    o.weg = spiel.zeit; const ich = spiel.seiten[p.seite]; if (o.was === "leute") for (let i = 0; i < o.menge; i++) neueEinheitBei(p.seite, "bewohner", { x: o.x - 12 + i * 12, y: o.y + 14 }); else ich[o.was] += o.menge;
+    if (o.weg !== null || bewacht(o)) continue; const p = spiel.leute.find(p => abstand(p, o) < SCHATZ.r && !p.drin && p.leben > 0); if (!p) continue;
+    o.weg = spiel.zeit; const ich = spiel.seiten[p.seite]; if (o.was === "leute") for (let i = 0; i < o.menge; i++) neueEinheitBei(p.seite, "bewohner", { x: o.x - 12 + i * 12, y: o.y + 14 }); else if (o.was === "hort") for (const k of STOFFE) ich[k] += o.menge; else ich[o.was] += o.menge;
     spiel.nachrichten.push({ art: "schatz", seite: p.seite, was: o.was, menge: o.menge, ort: { x: o.x, y: o.y } });
   }
 }
@@ -1187,7 +1190,7 @@ const wurfweite = p => p.typ === "bogen" && !stufeVon(p.seite, "bogen") && spiel
 const istWall = g => g.typ === "mauer" || g.typ === "tor";
 // Erfahrung: Kämpfer, die genug Feinde besiegt haben, steigen auf und werden zäher und stärker
 const RANG = { ab: [3, 7], kraft: [1, 1.12, 1.25] };
-const vollesLeben = d => LEBEN[d.typ] * RANG.kraft[d.rang || 0] * (!EINHEIT[d.typ] && d.seite !== undefined && VOLK[spiel.seiten[d.seite].volk]?.haus || 1) * (EINHEIT[d.typ] ? d.typ === "bewohner" ? 1 : mal(d.seite, EINHEIT[d.typ].linie) : d.typ === "turm" ? mal(d.seite, "turm") : istWall(d) && spiel.seiten[d.seite].zeitalter > 2 ? STEINMAUER : 1);
+const vollesLeben = d => (d.alfa ? WOLF.leitwolf : LEBEN[d.typ]) * RANG.kraft[d.rang || 0] * (!EINHEIT[d.typ] && d.seite !== undefined && VOLK[spiel.seiten[d.seite].volk]?.haus || 1) * (EINHEIT[d.typ] ? d.typ === "bewohner" ? 1 : mal(d.seite, EINHEIT[d.typ].linie) : d.typ === "turm" ? mal(d.seite, "turm") : istWall(d) && spiel.seiten[d.seite].zeitalter > 2 ? STEINMAUER : 1);
 const istKaempfer = d => !!d.typ && !!EINHEIT[d.typ]?.gruppe;
 const istMensch = d => !!EINHEIT[d.typ];
 // Was der Held für die Leute in seiner Nähe tut
@@ -2000,7 +2003,7 @@ function bewegeTier(t, sekunden) {
     }
     if (o && !o.drin) {
       const d = abstand(o, t); t.w = atan2(o.y - t.y, o.x - t.x);
-      if (d > 13) { t.tut = "lauf"; laufe(t.w, Math.min(WOLF.tempo, (d - 12) / sekunden)); } else { t.tut = "biss"; o.leben -= WOLF.schaden * sekunden; meldeAlarm(o); }
+      if (d > 13) { t.tut = "lauf"; laufe(t.w, Math.min(WOLF.tempo, (d - 12) / sekunden)); } else { t.tut = "biss"; o.leben -= WOLF.schaden * (t.alfa ? WOLF.biss : 1) * sekunden; meldeAlarm(o); }
       return;
     }
     if (hypot(t.x - t.hx, t.y - t.hy) > 25) { t.w = atan2(t.hy - t.y, t.hx - t.x); t.tut = "geh"; laufe(t.w, 30); if (t.leben < LEBEN.wolf) t.leben = Math.min(LEBEN.wolf, t.leben + 3 * sekunden); } else t.tut = t.id % 3 ? "ruhe" : "friss";
@@ -2261,6 +2264,9 @@ function denke(seite, stufe) {
     else if (andere !== null && spiel.zeit > stufe.friede && spiel.zeit > ich.angriffAb && daheim.length >= Math.min(ich.welle, sollArmee * .85) && (!stufe.konter || staerke(daheim) > geschaetzt(ich, andere) * (stufe.spieler ? .7 : .95))) {
       const bleiben = stufe.konter ? Math.floor(daheim.length * .25) : 0; los(daheim.slice(bleiben)); ich.welle += stufe.mehr; ich.angriffAb = spiel.zeit + ruhe * (ich.krieger ? .8 : 1.2); if (feinde.length > 1) ich.wechsel = true;
     } else if (andere !== null && stufe.raub && spiel.zeit > (stufe.stich || 240) + 120 && spiel.zeit > (ich.raubAb || 0) && daheim.length > 13) { ich.raubAb = spiel.zeit + stufe.raub * (.8 + losen() * .5); ueberfalle();
+    } else if (stufe.konter && daheim.length > 4 && spiel.zeit > (ich.schatzZeit || 240) && spiel.schaetze.some(o => o.weg === null && kennt(ich, o) && (o.was !== "hort" || daheim.length > 11))) {   // alte Ruinen plündern
+      ich.schatzZeit = spiel.zeit + 50; const o = naechstes(heim, spiel.schaetze.filter(o => o.weg === null && kennt(ich, o) && (o.was !== "hort" || daheim.length > 11)));
+      daheim.filter(p => EINHEIT[p.typ].gruppe !== "belagerung").slice(0, o.was === "hort" ? 12 : 4).forEach((p, i) => { p.angriff = true; p.befehl = null; p.rueckzug = false; p.ort = { x: o.x + i % 4 * 12 - 18, y: o.y + 12 + (i / 4 | 0) * 12 }; });
     } else if (stufe.konter && spiel.kreise.some(k => kennt(ich, k)) && daheim.length > 11 && spiel.zeit > 200) {   // drei Leute halten den nächsten Steinkreis
       const k = naechstes(heim, spiel.kreise.filter(k => kennt(ich, k))), wache = kaempfer.filter(p => p.kreis); if (wache.length < 3 && k.seite !== seite) { const p = daheim.find(p => !p.kreis && EINHEIT[p.typ].gruppe !== "belagerung"); if (p) { p.kreis = true; p.angriff = true; p.befehl = null; p.ort = { x: k.x + p.id % 3 * 16 - 16, y: k.y }; } }
     }
@@ -4908,7 +4914,7 @@ function packeAus(szene, FIGUREN, voll) {
   const bild = new THREE.DataTexture(posen, FIGUREN.knochen * 3, FIGUREN.bilder, THREE.RGBAFormat, THREE.FloatType); bild.needsUpdate = true;
   const stoff = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 42, specular: 0x9aa6b0, side: THREE.DoubleSide });
   mitLuft(stoff, s => {
-    s.uniforms.posen = { value: bild }; s.uniforms.pferd = { value: FIGUREN === window.TIERE?.pferd ? 1 : 0 };
+    s.uniforms.posen = { value: bild }; s.uniforms.pferd = { value: FIGUREN === window.TIERE?.pferd ? 1 : 0 }; s.uniforms.fell = { value: FIGUREN === window.TIERE?.wolf ? 2 : FIGUREN === window.TIERE?.reh || FIGUREN === window.TIERE?.hirsch ? 1 : 0 };
     s.vertexShader = KNOCHEN_REGEL + "uniform float pferd; varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.vertexShader
       .replace("#include <color_vertex>", `vArt = art; vBind = position / 15000.; vSaat = takt.w; vColor = pow(color, vec3(2.2));
         if (pferd > .5 && art > 5.5) {   // Brauner, Fuchs, Schimmel, Rappe, Falbe: Fell erkennt man am Farbverhältnis, Leder ist röter
@@ -4931,7 +4937,7 @@ function packeAus(szene, FIGUREN, voll) {
         if (abs(art - 5.) < .5 && takt.w >= 1.) vColor *= takt.w >= 2. ? vec3(1.35, 1.1, .82) : vec3(.62, .64, .70);`)
       .replace("#include <beginnormal_vertex>", "vec3 objectNormal = mat3(figurLage()) * normal;").replace("#include <begin_vertex>", FORM);
     // Stoffmuster: Gewebe, Kettenringe, Fell. In der Ferne blenden sie aus, damit nichts flimmert.
-    s.fragmentShader = "uniform float pferd; varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.fragmentShader
+    s.fragmentShader = "uniform float pferd; uniform float fell; varying float vArt; varying vec3 vBind; varying float vSaat;\n" + s.fragmentShader
       .replace("#include <color_fragment>", `#include <color_fragment>
         float fein = length(fwidth(vBind)); float nah = 1. - smoothstep(.004, .012, fein); float a = floor(vArt + .5);
         if (a == 1. || a == 8. || a == 9. || a == 5. || a == 6.) { float wk = atan(vBind.x, vBind.z); float fa = texture2D(rauschen, vec2(wk * .55 + vSaat * .37, vBind.y * .32)).r, fl = texture2D(rauschen, vBind.xy * 1.7 + vSaat).r; diffuseColor.rgb *= mix(1., .52 + .95 * fa, .75) * (.84 + .32 * fl); if (a != 6.) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.35, .5, .15))) * vec3(1.04, 1., .92), .34) * .82; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.09, .065, .04), (1. - smoothstep(.02, .5, vBind.y)) * .55 * fl); }
@@ -4940,6 +4946,10 @@ function packeAus(szene, FIGUREN, voll) {
         else if (a == 5.) { float f = sin(vBind.x * 190. + sin(vBind.y * 60.) * 3.) * sin(vBind.y * 105. + sin(vBind.x * 90. + vBind.z * 70.) * 2.5); diffuseColor.rgb *= 1. + .24 * f * (1. - smoothstep(.01, .03, fein)); }
         else if (a == 6.) diffuseColor.rgb *= (.80 + .40 * texture2D(rauschen, vBind.xy * vec2(1.1, 2.3) + vBind.z * .7).r) * (1. + .16 * (texture2D(rauschen, vec2(vBind.x * 9. + vBind.z * 7., vBind.y * 1.6)).r - .5) * nah) * .93 + .06 * sin(vBind.x * 70. + sin(vBind.y * 55.) * 2.) * sin(vBind.y * 48. + vBind.z * 60.);
         if (pferd > .5 && a == 6.) { float haar = texture2D(rauschen, vec2(vBind.z * 5. + vBind.y * 1.4, vBind.y * .8 - vBind.z * .5 + vBind.x)).r, strich = texture2D(rauschen, vec2(vBind.z * 21. + vBind.y * 6., vBind.y * 2.6 - vBind.z * 2.)).r; diffuseColor.rgb *= (.80 + .40 * haar) * (1. + .55 * (strich - .5) * nah); float z = fract(vSaat * 9.73); if (z > .56 && z <= .74) diffuseColor.rgb *= .80 + .34 * smoothstep(.40, .62, texture2D(rauschen, vBind.zy * 1.9 + vBind.x).r); }   // Schimmel haben Apfelflecken
+        if (fell > .5) {   // Fell von Wolf, Reh und Hirsch: Haare entlang des Körpers, Wölfe mit dunklem Rücken und hellem Bauch
+          float st = texture2D(rauschen, vec2(vBind.y * .62 + vSaat, vBind.z * 2.3 + vBind.x * 1.7)).r, fs = texture2D(rauschen, vec2(vBind.y * 1.9, vBind.z * 7.1 + vBind.x * 5.3)).r, gr2 = texture2D(rauschen, vBind.yz * .45 + vSaat * 3.).r;
+          diffuseColor.rgb *= (.66 + .30 * st + .42 * fs) * (.80 + .40 * gr2);
+          if (fell > 1.5) { float oben = smoothstep(-.15, .75, vBind.z + (st - .5) * .5); diffuseColor.rgb = mix(diffuseColor.rgb * vec3(1.28, 1.20, 1.06), diffuseColor.rgb * vec3(.50, .46, .43), oben); } }
         if (a == 2.) { float w = atan(vBind.x, vBind.z + .02); vec2 zug = vec2(w * 1.35 + sin(vBind.y * 9.) * .05 + vSaat, vBind.y * .55);   // Haare: Strähnen, dunkle Ansätze und ein Glanzband
           float grob = texture2D(rauschen, zug).r, fein2 = texture2D(rauschen, zug * vec2(3.7, 1.6)).r, faser = texture2D(rauschen, zug * vec2(11., 2.2)).r;
           diffuseColor.rgb *= (.34 + 1.25 * smoothstep(.22, .78, grob)) * (.62 + .76 * fein2) * (1. + .9 * (faser - .5) * nah); diffuseColor.rgb += diffuseColor.rgb * vec3(1.5, 1.35, 1.2) * smoothstep(.55, .85, fein2) * smoothstep(.10, .0, abs(fract(vBind.y * 3.1 + grob * .22) - .5)) * .8; }
@@ -5089,7 +5099,7 @@ function baueBuehne() {
   baue("lager_4", 24, true, { dach: "ziegel" }, "lager"); baue("turm_4", 24, true, { dach: "ziegel" }, "turm");
   baue("mauer", 420); baue("mauer_2", 420); baue("tor", 40); baue("tor_2", 40); baue("felsen", 80); baue("erz", 60); baue("menhir", 6);
   baue("ramme", 40); baue("rammbalken", 40); baue("kanone", 40); baue("lanze", 260); baue("buechse", 200); baue("kugel", 80);
-  baue("speer", 200); baue("hafen", 20); baue("fischer", 60); baue("kriegsboot", 40); baue("karren", 40); baue("ladung", 40); baue("heilstab", 90); baue("posten", 6); baue("ruine", 14); baue("truhe", 14); baue("kaefig", 14); baue("heldbanner", 8); for (const n of ["klippe0", "klippe1", "klippe2"]) baue(n, 90); baue("holzbruecke", 12); baue("steinbruecke", 12);
+  baue("speer", 200); baue("hafen", 20); baue("fischer", 60); baue("kriegsboot", 40); baue("karren", 40); baue("ladung", 40); baue("heilstab", 90); baue("posten", 6); baue("ruine", 14); baue("truhe", 20); baue("kaefig", 14); baue("heldbanner", 8); for (const n of ["klippe0", "klippe1", "klippe2"]) baue(n, 90); baue("holzbruecke", 12); baue("steinbruecke", 12);
   baue("haus", 90, true, stein); baue("feld", 90); baue("bauplatz", 24);
   baue("stamm", 1000); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("totholz", 90); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); baue("laubblatt", 260, false); lege("fisch", [["fisch", fischkoerper()]], 160, false);
   baue("stange", 1400); baue("brettchen", 300); baue("pfeil", 260); baue("vogel", 12, false); baue("schwinge", 24, false); baue("krume", 260, false); baue("ring", 140, false); baue("kreisel", 120, false); baue("rand", 320, false); baue("welle", 60, false);
@@ -5515,7 +5525,7 @@ function stelleLuft() {
     const blink = nacht > .4 ? Math.max(0, Math.sin(uhrzeit * 1.6 + z)) ** 2 * 2.6 : .55 + .35 * Math.sin(uhrzeit * 2 + z); if (blink > .1) stelleBild("funke", x, hoehe(x, y) + 7 + i % 9 * 3 + Math.sin(uhrzeit + z) * 3, y, blink);
   }
 }
-function stelleFeuer(x, h, y, g) { if (gemerkt || g < .05) return; for (let i = 0; i < 4; i++) { const t = (uhrzeit * .7 + i * .25 + x * .01) % 1; stelleBild("funke", x + Math.sin(t * 7 + i * 2) * 5 * g + t * 6, h + 8 * g + t * 34 * g, y + Math.cos(i * 3) * 3 * g, 1.7 * g * (1 - t) + .2); } if ((welt3d.nacht || 0) > .05) stelleAuf("schein", lage(x, h + 1.6, y, 0, 70 * g * (1 + Math.sin(uhrzeit * 9 + x) * .06))); for (let i = 0; i < 4; i++) { const f = 1 + Math.sin(uhrzeit * 11 + i * 2.1) * .22; stelleBild("flamme", x + (i - 1.5) * 5 * g, h + 7 * g * f, y + (i % 2) * 3, 9 * g, 16 * g * f); } stelleRauch(x, h + 14 * g, y); }
+function stelleFeuer(x, h, y, g) { if (gemerkt || g < .05) return; for (let i = 0; i < 4; i++) { const t = (uhrzeit * .7 + i * .25 + x * .01) % 1; stelleBild("funke", x + Math.sin(t * 7 + i * 2) * 5 * g + t * 6, h + 8 * g + t * 34 * g, y + Math.cos(i * 3) * 3 * g, 1.7 * g * (1 - t) + .2); } if ((welt3d.nacht || 0) > .05) stelleAuf("schein", lage(x, h + 1.6, y, 0, 70 * g * (1 + Math.sin(uhrzeit * 9 + x) * .06))); for (let i = 0; i < 4; i++) { const f = 1 + Math.sin(uhrzeit * (7 + i * 1.7) + i * 2.1 + x) * .16, m = [.72, 1.3, .9, .6][i]; stelleBild("flamme", x + [-4.2, -.4, 3.8, 1.4][i] * g + Math.sin(uhrzeit * 5 + i) * .5 * g, h + 7.4 * g * f * m, y + [1, 0, .6, 2.4][i] * g, 11 * g * (.6 + m * .45), 17 * g * f * m); } stelleRauch(x, h + 14 * g, y); }
 function stelleFahne(x, h, y, farbe, g = 1) {
   _m.compose(_p.set(x, h, y), _q.identity(), _s.set(.55 * g, 22 * g, .55 * g)); stelleAuf("stange", _m);
   _m.compose(_p.set(x + .4 * g, h + 16.5 * g, y), _q.setFromAxisAngle(_achse, -.35 + Math.sin(uhrzeit * .35 + x) * .25), _s.set(g, g, g)); stelleAuf("banner", _m, farbe);
@@ -5664,7 +5674,7 @@ function stelleGefaehrt(p, h, w, alt, sichtbar) {
 function stelleRuine(o) {   // alte Ruine mit Truhe oder Käfig, geplündert bleibt nur das Gemäuer
   const h = hoeheVon(o); if (!imBild(o.x, o.y, h + 15, 70)) return; const dreh = (o.x * 7 + o.y) % 10 * .06 - .3; stelleAuf("ruine", lage(o.x, h, o.y, dreh, 1.25)); if (o.weg !== null) return;
   if (o.was === "leute") { stelleAuf("kaefig", lage(o.x, h + .4, o.y + 1, dreh, 1.12)); for (let i = 0; i < Math.min(3, o.menge); i++) { koerper.compose(_p.set(o.x - 6 + i * 6, h + 1.4, o.y + 1), _q.setFromAxisAngle(_achse, i * .5 - .3), _s.setScalar(1)); stelleFigur(i % 2 ? "frau" : "mann", koerper, TEAM.lumpen ||= linear("#8a7a62"), taktBei("schau", (uhrzeit * .2 + i * .3) % 1), i * .31 + .2); } }
-  else stelleAuf("truhe", lage(o.x, h + .6, o.y + 3, dreh, 1.35)); const z = uhrzeit * .8; for (let i = 0; i < 4; i++) { const t = (z + i * .25) % 1; stelleBild("funke", o.x + Math.cos(i * 1.7 + z) * 9, h + 5 + t * 16, o.y + Math.sin(i * 1.7 + z) * 7, 1.6 * Math.sin(t * 3.14)); }
+  else { stelleAuf("truhe", lage(o.x, h + .6, o.y + 3, dreh, o.was === "hort" ? 1.6 : 1.35)); if (o.was === "hort") { stelleAuf("truhe", lage(o.x - 15, h + .5, o.y - 4, dreh + .5, 1.1)); stelleAuf("truhe", lage(o.x + 15, h + .5, o.y - 3, dreh - .6, 1.15)); stelleFeuer(o.x - 31, h + 2, o.y + 22, .7); stelleFeuer(o.x + 31, h + 2, o.y + 22, .7); } } const z = uhrzeit * .8; for (let i = 0; i < 4; i++) { const t = (z + i * .25) % 1; stelleBild("funke", o.x + Math.cos(i * 1.7 + z) * 9, h + 5 + t * 16, o.y + Math.sin(i * 1.7 + z) * 7, 1.6 * Math.sin(t * 3.14)); }
 }
 function stellePosten(o) {   // Handelsplatz in der Wildnis
   const h = hoeheVon(o); if (!imBild(o.x, o.y, h + 15, 80)) return; stelleAuf("posten", lage(o.x, h, o.y, .25)); stelleFeuer(o.x + 26, h + 2, o.y + 14, .6); stelleFahne(o.x - 24, h, o.y + 16, TEAM.posten ||= linear("#e0a83a"), 1.1);
@@ -5689,7 +5699,7 @@ function stelleRaeuber(t) {
 function stelleTier(t) { if (t.typ === "raeuber") return stelleRaeuber(t);
   const d = window.TIERE?.[t.typ]; if (!d) return; const h = bodenHoehe(t); if (!imBild(t.x, t.y, h + 6, 30)) return;
   const alt = tierOrt.get(t.id) || { w: t.w || t.id, phase: Math.random(), name: "", u: {} }; tierOrt.set(t.id, alt); if (t.w !== undefined && t.tut !== "friss" && t.tut !== "ruhe") { let k = Math.PI / 2 - t.w - alt.w; k = Math.atan2(Math.sin(k), Math.cos(k)); alt.w += k * Math.min(1, bildDauer * 7); }
-  stelleFleck(t.x, h, t.y, t.typ === "hirsch" ? 22 : 17); const name = d.clips[t.tut] ? t.tut : "ruhe"; alt.phase = (alt.phase + bildDauer / d.clips[name][2]) % 1; koerper.compose(_p.set(t.x, h, t.y), _q.setFromAxisAngle(_achse, alt.w), _s.setScalar(1)); stelleFigur(t.typ, koerper, null, taktBei(name, alt.phase, d), t.id * .37 % 1);
+  stelleFleck(t.x, h, t.y, t.alfa ? 30 : t.typ === "hirsch" ? 22 : 17); const name = d.clips[t.tut] ? t.tut : "ruhe"; alt.phase = (alt.phase + bildDauer / d.clips[name][2]) % 1; koerper.compose(_p.set(t.x, h, t.y), _q.setFromAxisAngle(_achse, alt.w), _s.setScalar(t.alfa ? 1.75 : 1)); stelleFigur(t.typ, koerper, null, taktBei(name, alt.phase, d), t.id * .37 % 1);
 }
 function stelleBeute(q, h) {   // erlegtes Tier, wird mit der Zeit kleiner
   const d = window.TIERE?.[q.fleisch], alt = tierOrt.get(q.vonTier); if (!d) return; koerper.compose(_p.set(q.x, h - (1 - q.rest / q.voll) * 3, q.y), _q.setFromAxisAngle(_achse, alt ? alt.w : Math.PI / 2 - q.w), _s.setScalar(1)); stelleFigur(q.fleisch, koerper, null, taktBei("tod", Math.min(.99, Math.max(0, spiel.zeit - q.seit) / d.clips.tod[2]), d), q.vonTier * .37 % 1);
@@ -6085,7 +6095,7 @@ function zeichneUebersicht() {
   for (const see of spiel.seen) kreis("#2f8fd0", see.x, see.y, see.r, see.r * SEE_Q);
   if (nebelBlatt && !nebel.aus) stift.drawImage(nebelBlatt, 0, 0, BREITE, HOEHE);
   for (const [i, roh] of spiel.kreise.entries()) { if (!warSchonDa(roh)) continue; const o = bekannterKreis(roh, i); kreis("#24150c", o.x, o.y, 62); kreis(o.seite === null ? "#efe6d0" : FARBE[o.seite].hell, o.x, o.y, 46); kreis(boden, o.x, o.y, 22); }
-  for (const o of spiel.schaetze) if (o.weg === null && warSchonDa(o)) { stift.save(); stift.translate(o.x, o.y); stift.rotate(.785); k("#24150c", -42, -42, 84, 84); k("#ffe27a", -28, -28, 56, 56); stift.restore(); }
+  for (const o of spiel.schaetze) if (o.weg === null && warSchonDa(o)) { stift.save(); stift.translate(o.x, o.y); stift.rotate(.785); k("#24150c", -42, -42, 84, 84); k(o.was === "hort" ? "#ff9a3a" : "#ffe27a", -28, -28, 56, 56); stift.restore(); }
   for (const o of spiel.posten) if (warSchonDa(o)) { kreis("#24150c", o.x, o.y, 50); kreis("#f0b53a", o.x, o.y, 36); }
   for (const g of bekannteHaeuser()) { const r = istWall(g) ? 15 : g.typ === "wunder" ? 95 : g.typ === "zentrum" || g.typ === "burg" ? 75 : g.typ === "haus" || g.typ === "feld" ? 28 : 44; k(FARBE[g.seite].dunkel, g.x - r, g.y - r, 2 * r, 2 * r); }
   for (const o of auftragsOrte()) { const r = 58 + Math.sin(performance.now() / 260) * 16; stift.beginPath(); stift.arc(o.x, o.y, r, 0, 7); stift.strokeStyle = "#24150c"; stift.lineWidth = 34; stift.stroke(); stift.strokeStyle = "#ffd451"; stift.lineWidth = 20; stift.stroke(); kreis("#ffd451", o.x, o.y, 18); }
@@ -6399,8 +6409,8 @@ function spieleEreignisse() {
   const seine = spiel.gebaeude.find(g => istFeind(g) && g.typ === "wunder" && g.bau && !g.gemeldet);
   if (seine && !spiel.ende) { klang("alarm"); melde(T().gegnerBaut(seitenName(seine.seite)), siehtHaus(seine) ? seine : null); meldungBis += 4000; seine.gemeldet = true; }
   const neu = performance.now() > meldungBis - 1500 && spiel.nachrichten.shift();
-  if (!neu && !spiel.ende && !spiel.kulisse && spiel.laeuft && performance.now() > meldungBis) { const o = spiel.schaetze.find(o => o.weg === null && !ruinenGemeldet.has(spiel.runde + "_" + o.x + "_" + o.y) && siehtOrt(o)); if (o) { ruinenGemeldet.add(spiel.runde + "_" + o.x + "_" + o.y); klang("fertig"); melde(o.was === "leute" ? T().ruineLeute : T().ruineTruhe, o); } }
-  if (neu?.art === "schatz") { if (!spiel.ende && neu.seite === DU) { klang("sieg"); melde(neu.was === "leute" ? T().befreit(neu.menge) : T().schatz(neu.menge, T()[neu.was]), neu.ort); meldungBis += 2000; } }
+  if (!neu && !spiel.ende && !spiel.kulisse && spiel.laeuft && performance.now() > meldungBis) { const o = spiel.schaetze.find(o => o.weg === null && !ruinenGemeldet.has(spiel.runde + "_" + o.x + "_" + o.y) && siehtOrt(o)); if (o) { ruinenGemeldet.add(spiel.runde + "_" + o.x + "_" + o.y); klang("fertig"); melde(o.was === "hort" ? T().ruineHort : o.was === "leute" ? T().ruineLeute : T().ruineTruhe, o); if (o.was === "hort") meldungBis += 3000; } }
+  if (neu?.art === "schatz") { if (!spiel.ende && neu.seite === DU) { klang("sieg"); melde(neu.was === "hort" ? T().hort(neu.menge) : neu.was === "leute" ? T().befreit(neu.menge) : T().schatz(neu.menge, T()[neu.was]), neu.ort); meldungBis += 2000; } }
   else if (neu?.art === "beute") { if (!spiel.ende && (neu.seite === DU || neu.opfer === DU)) { klang(neu.seite === DU ? "befehl" : "alarm"); melde(neu.seite === DU ? T().beuteDu(neu.menge, T()[neu.stoff]) : T().beuteWeg(seitenName(neu.seite)), neu.ort); } }
   else if (neu?.art === "held") { if (!spiel.ende) { klang(neu.seite === DU ? "alarm" : "sieg"); melde(neu.seite === DU ? T().heldTotDu : T().heldTotVon(seitenName(neu.seite)), siehtOrt(neu.ort) ? neu.ort : null); meldungBis += 2500; } }
   else if (neu?.art === "heilen") { if (!spiel.ende && neu.seite === DU) { klang("befehl"); melde(T().heilen, neu.ort); } }
@@ -6523,7 +6533,7 @@ window.addEventListener("pagehide", speichere);
 // ===== 11. MIT FREUNDEN: Mehrere Geräte spielen dieselbe Runde =====
 // Einer ist der Gastgeber. Jedes Gerät rechnet die ganze Runde mit, übertragen werden nur die Befehle.
 // Der Gastgeber sagt an, welcher Befehl in welchem Takt gilt. Weicht ein Gerät ab, bekommt es den ganzen Stand neu.
-const FASSUNG = 12;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
+const FASSUNG = 13;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
 const TAKT = .05;                        // So viele Sekunden dauert ein Rechenschritt
 const WARTEN_AUF = 60;                   // So lange wartet die Runde auf jemanden, der weg ist. Dann übernimmt der Computer.
 const SEITE_IM_NETZ = "https://greensnake3004.github.io/holzdorf/";

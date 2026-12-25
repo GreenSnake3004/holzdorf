@@ -216,6 +216,9 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
 #mauerLeiste{padding-right:0}
 /* --- Startmenü über dem lebendigen Dorf --- */
 #wahl{background:#1d120bd9;transition:background .5s}
+#endeErfolge{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 2px}#endeErfolge[hidden]{display:none}
+#endeErfolge span{background:linear-gradient(#ffd982,#d99a35);color:#2b1a0c;font-weight:700;font-size:13.5px;padding:4px 12px 5px;border-radius:99px;box-shadow:0 2px 0 #7c4f14,0 0 14px #ffce6a55;animation:auszeichnung .5s cubic-bezier(.2,1.5,.4,1) both}#endeErfolge span::before{content:"★ "}
+@keyframes auszeichnung{from{opacity:0;transform:scale(.5)}}@media(prefers-reduced-motion:reduce){#endeErfolge span{animation:none}}
 #wahl[data-seite=seiteStart],#wahl[data-seite=seiteSprache]{background:linear-gradient(#1d120b00 0,#1d120b00 38%,#1d120be0 78%)}
 .menue #oben,.menue #linksoben,.menue #unten,.menue #karte,.menue #zeichen{visibility:hidden}
 #seiteStart,#seiteSprache{margin:auto auto 0!important;padding-bottom:env(safe-area-inset-bottom)}
@@ -362,7 +365,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
     <button id="raumVerlassen" class="leise"></button>
   </section>
 </div>
-<section id="ende" hidden><h2 id="endeTitel"></h2><p id="endeText"></p><div id="endeMehr"><div id="endeTabelle"></div><h3 data-t="staerkeVerlauf"></h3><canvas id="endeBild" aria-hidden="true"></canvas></div><div class="zwei"><button id="endeNeu"></button><button id="endeKarte" class="leise"></button></div></section>
+<section id="ende" hidden><h2 id="endeTitel"></h2><p id="endeText"></p><div id="endeErfolge" hidden></div><div id="endeMehr"><div id="endeTabelle"></div><h3 data-t="staerkeVerlauf"></h3><canvas id="endeBild" aria-hidden="true"></canvas></div><div class="zwei"><button id="endeNeu"></button><button id="endeKarte" class="leise"></button></div></section>
 <div id="netzBand" role="status" hidden><span id="netzText"></span><button id="nichtWarten" data-t="nichtWarten" hidden></button></div>
 
 <script src="three.min.js"></script>
@@ -3109,7 +3112,7 @@ function zeigeEnde() {
   const an = !!spiel.ende && $("wahl").hidden && !(feier?.kreist && uhrzeit < feier.von + 6.5); $("ende").hidden = !an; document.body.classList.toggle("vorbei", an); if (!an) { endeBild = ""; if (!spiel.ende) endeKlein = false; return; }
   const bild = [spiel.runde, sprache, endeKlein, schirm.b].join(); if (bild === endeBild) return; endeBild = bild;
   const t = T(), sieg = gewonnen(), team = spiel.netz && spiel.seiten.some((s, i) => i !== DU && !gegner(i, DU)); $("ende").classList.toggle("sieg", sieg);
-  setze($("endeTitel"), sieg ? team ? t.siegTeam : t.gewonnen : t.verloren); setze($("endeText"), [hinweis()[0], ...neueErfolge.map(n => t.neuerErfolg(t.erfolg[n][0]) + ".")].join(" ")); $("endeMehr").hidden = endeKlein; setze($("endeKarte"), endeKlein ? t.auswertung : t.karteAnsehen); setze($("endeNeu"), !spiel.auftrag ? t.nochEineRunde : sieg && spiel.auftrag.nr + 1 < AUFTRAEGE.length ? t.naechsterAuftrag : t.nochmalAuftrag);
+  setze($("endeTitel"), sieg ? team ? t.siegTeam : t.gewonnen : t.verloren); setze($("endeText"), hinweis()[0]); const eStand = sprache + neueErfolge.join(); if ($("endeErfolge").dataset.stand !== eStand) { $("endeErfolge").dataset.stand = eStand; $("endeErfolge").replaceChildren(...neueErfolge.map((n, i) => { const e = document.createElement("span"); e.textContent = t.erfolg[n][0]; e.style.animationDelay = .5 + i * .25 + "s"; e.setAttribute("aria-label", t.neuerErfolg(t.erfolg[n][0])); return e; })); } $("endeErfolge").hidden = endeKlein || !neueErfolge.length; $("endeMehr").hidden = endeKlein; setze($("endeKarte"), endeKlein ? t.auswertung : t.karteAnsehen); setze($("endeNeu"), !spiel.auftrag ? t.nochEineRunde : sieg && spiel.auftrag.nr + 1 < AUFTRAEGE.length ? t.naechsterAuftrag : t.nochmalAuftrag);
   if (endeKlein) return;
   const spalten = Object.keys(t.bilanz), zelle = (text, art = "span") => { const e = document.createElement(art); e.textContent = text; return e; };
   $("endeTabelle").style.gridTemplateColumns = `minmax(0,1.3fr) repeat(${spiel.seiten.length},minmax(0,1fr))`;
@@ -4572,7 +4575,7 @@ function wetterBei(zeit) {   // Antwort: [bedeckt, Niederschlag, Nebel] von 0 bi
 let wetter = [0, 0, 0];
 function stelleStimmung(neutral = false) {
   const F = tageslicht ||= TAGESZEITEN.map(z => z.map((w, i) => typeof w === "string" ? i === 7 || i === 8 || i === 9 ? new THREE.Color(w) : linear(w) : Array.isArray(w) ? new THREE.Vector3(...w) : w));
-  let t = neutral || spiel.lehrgang !== null ? .45 : (spiel.zeit / TAG_LANG + .08) % 1; if (abendrot > 0 && !neutral) t = (t + ((.655 - t + 1) % 1) * (abendrot * abendrot * (3 - 2 * abendrot))) % 1; let i = F.length - 1; while (F[i][0] > t) i--; const a = F[i], b = F[(i + 1) % F.length], ende = i + 1 < F.length ? b[0] : 1; let k = (t - a[0]) / (ende - a[0]); k = k * k * (3 - 2 * k);
+  let t = neutral || spiel.lehrgang !== null ? .45 : (spiel.zeit / TAG_LANG + .08) % 1; if (abendrot > 0 && !neutral) t = (t + ((.628 - t + 1) % 1) * (abendrot * abendrot * (3 - 2 * abendrot))) % 1; let i = F.length - 1; while (F[i][0] > t) i--; const a = F[i], b = F[(i + 1) % F.length], ende = i + 1 < F.length ? b[0] : 1; let k = (t - a[0]) / (ende - a[0]); k = k * k * (3 - 2 * k);
   wetter = neutral || spiel.lehrgang !== null ? [0, 0, 0] : spiel.ereignis?.was === "frost" ? [.6, .8 * Math.min(1, (spiel.ereignis.bis - spiel.zeit) / 6, (EREIGNIS.frost.dauer + spiel.zeit - spiel.ereignis.bis) / 6), .15] : wetterBei(spiel.zeit).map(w => w * (1 - abendrot)); const [wolkig, , dunstig] = wetter, zahl = n => a[n] + (b[n] - a[n]) * k, { sonne, himmelslicht: h, szene, himmel, wasser, stoffe } = welt3d, grau = stelleStimmung.grau ||= new THREE.Color("#a9b0b8"), hell = Math.min(1, zahl(2) / 1.9);
   sonne.color.copy(a[1]).lerp(b[1], k); sonne.intensity = zahl(2) * (1 - wolkig * .42 - dunstig * .15); welt3d.sonnenrichtung.copy(a[3]).lerp(b[3], k).normalize();
   h.color.copy(a[4]).lerp(b[4], k); h.groundColor.copy(a[5]).lerp(b[5], k); h.intensity = zahl(6) * (1 + wolkig * .1);
@@ -5913,14 +5916,16 @@ function zuende(x, y, ziel, weit, farbe) {
   for (let i = 0; i < 10; i++) funkeln(w, x, y, ziel, wild(20), wild(20), wild(20), [1, .95, .85], jetzt + steig, .22, 0, 34);
   for (const k in w.o) w.o[k].needsUpdate = true; w.bis = jetzt + 5; setTimeout(() => klang("feuerwerk", { x, y }), steig * 1000);
 }
-function feiere(ort, buehne) { if (!welt3d || spiel.kulisse) return; feier = { x: ort.x, y: ort.y, von: uhrzeit, bis: uhrzeit + (buehne ? 60 : 3.4), naechste: uhrzeit + (buehne ? 1.6 : 0), nr: Math.random() * 6 | 0, buehne, kreist: buehne && !ruhig.matches }; if (feier.kreist) { anflug = null; fliege(ort); flug.weite = 330; flugPfeil = null; } }
+function feiere(ort, buehne) { if (!welt3d || spiel.kulisse) return; feier = { x: ort.x, y: ort.y, von: uhrzeit, bis: uhrzeit + (buehne ? 60 : 3.4), naechste: uhrzeit + (buehne ? 1.6 : 0), nr: Math.random() * 6 | 0, buehne, kreist: buehne && !ruhig.matches }; if (feier.kreist) { anflug = null; fliege(ort); flug.weite = 300; flugPfeil = null; } }
 function stelleFeier() {
   const w = welt3d.feuerwerk, sek = Math.min(.05, bildDauer); if (feier?.buehne && !spiel.ende) feier = null;
   abendrot = Math.max(0, Math.min(1, abendrot + (feier?.buehne ? sek / 4 : -sek))); if (!feier?.buehne && !spiel.ende) abendrot = 0;
   if (feier) {
     if (uhrzeit > feier.bis) feier = feier.buehne ? { ...feier, naechste: 1e9, bis: 1e9 } : null;
     else if (uhrzeit > feier.naechste) { const b = feier.buehne, a = Math.random() * 6.28, d = 30 + Math.random() * (b ? 130 : 60); feier.naechste = uhrzeit + (b ? (feier.nr % 7 > 4 ? .16 : .55 + Math.random() * .7) : .42); zuende(feier.x + Math.cos(a) * d, feier.y + Math.sin(a) * d * .8, b ? 120 + Math.random() * 75 : 78 + Math.random() * 34, b ? 48 + Math.random() * 30 : 34, feier.nr++); }
-    if (feier?.kreist) { sicht.dreh += sek * .10; sicht.kippen += (-.42 - sicht.kippen) * sek * .9; }
+    if (feier?.kreist) {   // das Dorf steht im oberen Drittel, unten liegt die Auswertung
+      sicht.dreh += sek * .10; sicht.kippen += (-.24 - sicht.kippen) * sek * .9; const vor = sicht.weite * .92, x = feier.x + Math.sin(sicht.dreh) * vor, y = feier.y + Math.cos(sicht.dreh) * vor, t = Math.min(1, sek * 5);
+      if (flug) { flug.x = x; flug.y = y; } else zeige({ x: sicht.x + (x - sicht.x) * t, y: sicht.y + (y - sicht.y) * t }); }
   }
   if (w) { w.m.visible = uhrzeit < w.bis; w.m.material.uniforms.uhr.value = uhrzeit; w.m.material.uniforms.bild.value = welt3d.maler.domElement.height * .62; }
 }
@@ -6198,7 +6203,7 @@ function zeichne() {
     const p = projiziere(l.x, l.y, bodenHoehe(l) + (istReiter(l) ? 38 : l.typ === "kriegsboot" ? 44 : 27)); if (!drin(p)) continue;
     if (verletzt) balken(!istFeind(l) ? "#7fd0ff" : "#ff8a70", p, 18 * gross, l.leben / vollesLeben(l));
     if (rang) for (let i = 0; i < l.rang; i++) stern(p.x + (i - (l.rang - 1) / 2) * 9 * gross, p.y - 6 * gross, 4.6 * gross);
-    if (frei) { const y = p.y - 9 + Math.sin(uhrzeit * 4) * 1.5, r = 5.4 * Math.min(1.3, gross); kreis("rgba(28,16,8,.8)", p.x, y, r + 1.4); kreis("#fff3dc", p.x, y, r); kasten("#b8392e", p.x - r * .16, y - r * .62, r * .34, r * .78); kasten("#b8392e", p.x - r * .16, y + r * .32, r * .34, r * .32); }
+    if (frei && !spiel.ende) { const y = p.y - 9 + Math.sin(uhrzeit * 4) * 1.5, r = 5.4 * Math.min(1.3, gross); kreis("rgba(28,16,8,.8)", p.x, y, r + 1.4); kreis("#fff3dc", p.x, y, r); kasten("#b8392e", p.x - r * .16, y - r * .62, r * .34, r * .78); kasten("#b8392e", p.x - r * .16, y + r * .32, r * .34, r * .32); }
   }
   const pfeilZu = flugPfeil && performance.now() < flugPfeil.bis ? flugPfeil.ort : zeigePfeil;
   if (pfeilZu) {   // Hüpfender Pfeil für Tutorial und Hinweise

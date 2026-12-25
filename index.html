@@ -4440,6 +4440,15 @@ float f=(1.-abs(x)/max(w,.02))*.95+(n2-.5)*2.4*(.25+u.y)+(n3-.5)*1.3*u.y-u.y*.34
 feuerDeckung=smoothstep(.02,.24,f);vec3 fc=mix(vec3(.30,.022,.001),vec3(.62,.115,.004),smoothstep(.06,.34,f));fc=mix(fc,vec3(.92,.36,.035),smoothstep(.34,.72,f));fc=mix(fc,vec3(1.05,.62,.17),smoothstep(.72,1.15,f));
 diffuseColor=vec4(fc,1.);if(feuerDeckung<.01)discard;}`).replace("#include <premultiplied_alpha_fragment>", "gl_FragColor.rgb*=feuerDeckung;gl_FragColor.a=feuerDeckung*.72;");
 };
+// Feuer: Zungen aus aufsteigendem Rauschen, innen weiß-gelb, außen dunkelrot. Jede Flamme hat ihren eigenen Takt
+const mitSamen = s => { s.vertexShader = "varying float vSamen;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n#ifdef USE_INSTANCING\nvSamen=fract(dot(floor(instanceMatrix[3].xz*.5),vec2(.317,.713)));\n#endif"); s.fragmentShader = "varying float vSamen;\n" + s.fragmentShader; };
+const mitFlamme = s => { mitSamen(s); s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", `{vec2 u=vUv;float z=uhr;float a1=texture2D(rauschen,vec2(u.x*.30+vSamen,u.y*.24-z*.42)).r,a2=texture2D(rauschen,vec2(u.x*.75-vSamen*3.,u.y*.50-z*.80)).r,a3=texture2D(rauschen,vec2(u.x*1.7+vSamen*7.,u.y*1.0-z*1.35)).r;
+float n=a1*.50+a2*.32+a3*.18,x=(u.x-.5)*2.+(a1-.5)*1.7*u.y+(a2-.5)*.7*u.y;float breit=.80*sqrt(max(0.,1.-u.y))*(1.-u.y*.35)+.03;
+float glut=(1.-abs(x)/breit)*.62+(n-.5)*2.1*(.35+u.y)-u.y*.42+.34;glut*=smoothstep(.0,.10,u.y)*smoothstep(.0,.08,1.-u.y)*smoothstep(1.,.86,abs(u.x-.5)*2.);float deck=smoothstep(.10,.34,glut);
+vec3 fa=mix(vec3(.10,.006,.001),vec3(.46,.060,.004),smoothstep(.12,.48,glut));fa=mix(fa,vec3(.80,.24,.022),smoothstep(.44,.74,glut));fa=mix(fa,vec3(.95,.58,.16),smoothstep(.76,1.05,glut));diffuseColor=vec4(fa*deck,deck*.72);}`); };
+// Rauch: vom Rauschen zerfressene Ballen statt runder Scheiben, unten dunkler
+const mitQualm = s => { mitSamen(s); s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", `#include <map_fragment>
+{float q1=texture2D(rauschen,vUv*.34+vec2(vSamen,vSamen*2.3-uhr*.02)).r,q2=texture2D(rauschen,vUv*.95-vec2(vSamen*4.,uhr*.05)).r,q=q1*.6+q2*.4,ab=length(vUv-.5)*2.;diffuseColor.a*=smoothstep(.30,.66,q+(1.-ab)*.52-.12)*1.25;diffuseColor.rgb*=(.62+.62*smoothstep(.30,.72,q1*.45+q2*.25+vUv.y*.30))*1.02;}`); };
 // Schnee auf Bäumen und Büschen
 const mitReif = s => { s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\nif(schnee>.5){float re=texture2D(rauschen,vOrt.xz/17.+vOrt.y*.013).r;diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.62,.52,.60),vec3(.46,.54,.66),smoothstep(.22,.62,re*.62+texture2D(rauschen,vOrt.xz/6.+vOrt.y*.05).r*.38)*.86);}"); };
 // Laubwolken: Schnee folgt den Blättern im Bild, sonst sähe man runde Scheiben
@@ -4999,7 +5008,7 @@ function baueBuehne() {
     wiese: new THREE.MeshLambertMaterial({ map: tex.wiese, color: linear("#cde2bd"), vertexColors: true }),
   };
   const rasenRegel = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 bk=texture2D(bodenkarte,instanceMatrix[3].xz/kartenMass);transformed*=(1.-smoothstep(.26,.46,bk.r))*(1.-.45*bk.g)*(1.-smoothstep(.3,.6,bk.b)*.8)*(1.-smoothstep(rasenWeit*.75,rasenWeit,distance(auge,instanceMatrix[3].xyz)));"); s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=.84+.5*smoothstep(.42,.74,texture2D(rauschen,vOrt.xz/520.+vec2(uhr*.045,uhr*.018)).r);"); };
-  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : n === "putz" ? mitPutz(false) : n === "mauer" ? mitPutz(true) : n === "glas" ? mitGlas : n === "flamme" ? mitFeuer : ["dach", "ziegel", "stroh"].includes(n) ? mitDach : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
+  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : n === "flamme" ? mitFlamme : n === "rauch" ? mitQualm : n === "putz" ? mitPutz(false) : n === "mauer" ? mitPutz(true) : n === "glas" ? mitGlas : n === "flamme" ? mitFeuer : ["dach", "ziegel", "stroh"].includes(n) ? mitDach : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
   welt3d.stoffe.eiche.color.setRGB(1.35, 1.62, 1.75); welt3d.stoffe.linde.color.setRGB(1.75, 1.42, 1.3); welt3d.stoffe.tanne.color.setRGB(1.5, 1.6, 1.65); welt3d.stoffe.moosfels.color.setRGB(2, 2.05, 2.15);
   welt3d.stoffe.tuch.color.setRGB(.8, .8, .82); welt3d.stoffe.fahne.color.setRGB(.8, .8, .82);
   welt3d.stoffe.korn.color.setRGB(.43, .275, .062);
@@ -5267,14 +5276,14 @@ function merkeVerdeckte() {
 function durchsicht(x, y, nr) {
   const k = welt3d.kamera.position; let dx = x - k.x, dy = y - k.z; const l = Math.hypot(dx, dy) || 1, lang = Math.min(95, 95 * l / Math.max(60, k.y)); dx /= l; dy /= l; let zu = false;
   if (DURCH.zellen.size) for (let d = .12; d < 1 && !zu; d += .29) zu = DURCH.zellen.has(((x + dx * d * lang) / DURCH_FELD | 0) * 1000 + ((y + dy * d * lang) / DURCH_FELD | 0));
-  const alt = DURCH.wert.get(nr) ?? 1, ziel = zu ? .17 : 1; if (alt === ziel) return ziel; const neu = Math.abs(ziel - alt) < .03 ? ziel : alt + (ziel - alt) * Math.min(1, DURCH.dt * 5); if (neu === 1) DURCH.wert.delete(nr); else DURCH.wert.set(nr, neu); return neu;
+  const alt = DURCH.wert.get(nr) ?? 1, ziel = zu ? 0 : 1; if (alt === ziel) return ziel; const neu = Math.abs(ziel - alt) < .03 ? ziel : alt + (ziel - alt) * Math.min(1, DURCH.dt * 5); if (neu === 1) DURCH.wert.delete(nr); else DURCH.wert.set(nr, neu); return neu;
 }
 function stelleBaum(x, y, h, nr, g = 1, durch = 9999) {
   if (luft.jahr.value > .5 && sicht.weite < 430 && g > .7 && welt3d.qualitaet > .5) for (let i = 0; i < 3; i++) {   // fallende Blätter
     const t = (uhrzeit * (.10 + i * .017) + nr * .37 + i * .33) % 1, a = nr * 1.9 + i * 2.1, d = 7 + i * 4, s = Math.sin(uhrzeit * 1.7 + nr + i * 2); if (t > .96) continue;
     _m.compose(_p.set(x + Math.cos(a) * d + s * 3.5 + t * 14, h + 34 * (1 - t) + .4, y + Math.sin(a) * d + Math.cos(uhrzeit * 1.3 + nr) * 3), _q.setFromEuler(_e.set(s * 1.2, a + uhrzeit, uhrzeit * 1.6 + i, "YXZ")), _s.set(1, 1, 1)); stelleAuf("laubblatt", _m, TEAM.fall[luft.jahr.value > 1.5 ? (nr + i) % 3 : 3]); }
   const art = (nr * 5 + (nr >> 2) * 3) % 7, dreh = nr * 2.399, gross = g * (.98 + (nr * 37 % 100) / 100 * .42);
-  lage(x, h, y, dreh, gross); const stamm = durch < 1 ? -durch : 9999; const krone = (name, farbe, d) => { const f = name + "_fein", t = SCHAR[f][0]; stelleAuf(sicht.weite < 460 && g > .5 && grafikStufe > 0 && t.m.count < t.voll ? f : name, _m, farbe, d); };
+  lage(x, h, y, dreh, gross); const stamm = 9999; const krone = (name, farbe, d) => { const f = name + "_fein", t = SCHAR[f][0]; stelleAuf(sicht.weite < 460 && g > .5 && grafikStufe > 0 && t.m.count < t.voll ? f : name, _m, farbe, d); };
   if (art === 1 || art === 4) { stelleAuf("tannenstamm", _m, undefined, stamm); krone(nr % 3 ? "tannenkrone" : "tannejung", TEAM.laub[art === 1 ? 0 : 5], durch); }
   else if (art === 3) { stelleAuf("birkenstamm", _m, undefined, stamm); krone("birkenkrone", TEAM.birke, durch); }
   else { const eiche = art === 2 || art === 5; stelleAuf(eiche ? "eichenstamm" : "lindenstamm", _m, undefined, stamm); krone(eiche ? "eichenkrone" : "lindenkrone", TEAM.laub[(nr * 3 + art) % 5], durch); }
@@ -5782,7 +5791,7 @@ function stellePerson(p) {
     if ((p.typ === "bogen" || p.typ === "waldlaeufer" || p.typ === "heldwald") && !urig) stelleSehne(bild, name === "spannen" && jetzt > .42);
     if (q && q.fisch) { punktAn(HAND_R, [-.795, 1.437, 1.9], bild, _a).applyMatrix4(koerper); stange(_a.x, _a.y, _a.z, q.fx, 3, q.fy, .1); }   // Schnur bis zu den Fischen
   }
-  if (p.seite === DU && spiel.auswahl.includes(p.id)) stelleAuf("ring", lage(p.x, h + 1.2, p.y, 0, 1));
+  if (p.seite === DU && spiel.auswahl.includes(p.id)) stelleAuf("ring", lage(p.x, h + 1.2, p.y, 0, istKaempfer(p) && spiel.auswahl.length > 1 && !["reiter", "reitschuetze", "ramme", "kanone"].includes(p.typ) ? .62 : 1));
 }
 // Gefallene stürzen, bleiben kurz liegen und versinken dann
 function stelleTote() {

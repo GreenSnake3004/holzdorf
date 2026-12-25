@@ -4135,6 +4135,19 @@ function fischkoerper() {
   return geometrie(ort, normal, uv, farbe);
 }
 function geometrie(ort, normal, uv, farbe) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(ort, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(farbe, 3)); return g; }
+// Fasst völlig gleiche Ecken zusammen, damit jede nur einmal berechnet wird. Am Aussehen ändert das nichts.
+function verschmelze(g) {
+  if (g.index) return g; const namen = Object.keys(g.attributes), teile = namen.map(n => g.attributes[n]), zahl = teile[0].count; if (zahl < 24 || teile.some(a => !(a.array instanceof Float32Array) || a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute)) return g;
+  const bits = teile.map(a => new Uint32Array(a.array.buffer, a.array.byteOffset, a.array.length)), je = teile.map(a => a.itemSize); let gross = 64; while (gross < zahl * 2) gross *= 2;
+  const fach = new Int32Array(gross).fill(-1), nr = new Uint32Array(zahl), erste = new Uint32Array(zahl); let n = 0;
+  for (let i = 0; i < zahl; i++) {
+    let h = 2166136261; for (let t = 0; t < bits.length; t++) { const b = bits[t], k = je[t]; for (let j = i * k, e = j + k; j < e; j++) { h = Math.imul(h ^ b[j], 16777619); h ^= h >>> 15; } } h &= gross - 1;
+    such: for (;;) { const alt = fach[h]; if (alt < 0) { fach[h] = n; erste[n] = i; nr[i] = n++; break; } const a = erste[alt]; let gleich = true; for (let t = 0; gleich && t < bits.length; t++) { const b = bits[t], k = je[t]; for (let j = 0; j < k; j++) if (b[a * k + j] !== b[i * k + j]) { gleich = false; break; } } if (gleich) { nr[i] = alt; break such; } h = h + 1 & gross - 1; }
+  }
+  if (n > zahl * .9) return g;
+  const neu = new THREE.BufferGeometry(); namen.forEach((name, t) => { const k = je[t], von = teile[t].array, a = new Float32Array(n * k); for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) a[i * k + j] = von[erste[i] * k + j]; neu.setAttribute(name, new THREE.BufferAttribute(a, k)); });
+  neu.setIndex(new THREE.BufferAttribute(n < 65536 ? new Uint16Array(nr) : nr, 1)); neu.userData = g.userData; return neu;
+}
 // Echte Bäume (baeume.js): Der Stamm ist ein Modell, die Krone besteht aus Foto-Zweigen auf gekreuzten Flächen
 const lies = (text, Art) => { const roh = atob(text), b = new Uint8Array(roh.length); for (let i = 0; i < b.length; i++) b[i] = roh.charCodeAt(i); return new Art(b.buffer); };
 function fotokrone(baum, hoch, breit, dicht = 1.15, wahl = null, tafeln = 128) {
@@ -4474,13 +4487,22 @@ float li=dot(normalize(vec3(-g.x*2.1,1.,-g.y*2.1)),normalize(vec3(wolkeLicht.x,.
 vec3 schatt=mix(wolkeDunkel,wolkeHell,.30)*vec3(.94,.99,1.06);schatt=mix(schatt,vec3(dot(schatt,vec3(.3,.5,.2)))*vec3(.70,.72,1.18),smoothstep(1.02,1.35,wolkeHell.r/max(wolkeHell.b,.01))*.85);float s1=smoothstep(.22,.98,li)*(.30+.70*tal);vec3 c=mix(schatt,wolkeHell*1.13,s1);c*=(.90+.14*grob)*mix(vec3(1.),vec3(.74,.84,.99),schnee);return mix(c,wolkeHell*mix(vec3(.94),vec3(.74,.82,.95),schnee),smoothstep(900.,2800.,weitW)*.92);}
 `;
 const LUFT_KOPF = "uniform float jahr;uniform float nass;uniform float reif;uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
-const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec2 sP=${weg ? "vWurz" : "vOrt.xz"},sK=clamp(sP,0.,kartenMass);vec3 sk=texture2D(sichtkarte,sK/kartenMass).rgb;float sR=length(sP-sK);
+const SCHLEIER = f => `if(sichtAn>.5){vec2 sP=vOrt.xz,sK=clamp(sP,0.,kartenMass);vec3 sk=texture2D(sichtkarte,sK/kartenMass).rgb;float sR=length(sP-sK);
 if(sR>1.){vec2 sQ=(abs(sP.x-sK.x)>abs(sP.y-sK.y)?vec2(0.,1.):vec2(1.,0.))*sR*sR/115.;sk=min(sk,min(texture2D(sichtkarte,(sK+sQ)/kartenMass).rgb,texture2D(sichtkarte,(sK-sQ)/kartenMass).rgb));}   // außerhalb der Karte läuft das Land im Wolkenmeer rund aus
 float gr=dot(${f},vec3(.3,.59,.11));
-if(min(sk.g,sk.b)<.985){float wd=wDicht(${weg ? "vWurz" : "vOrt.xz"}),da=smoothstep(.30,.62,sk.g+(.5-wd)*.55*(1.-abs(sk.g*2.-1.)));
+if(min(sk.g,sk.b)<.985){float wd=wDicht(vOrt.xz),da=smoothstep(.30,.62,sk.g+(.5-wd)*.55*(1.-abs(sk.g*2.-1.)));
 ${f}=mix(mix(vec3(gr),${f},.45)*vec3(.62,.66,.74),${f},smoothstep(.15,.85,sk.r));
 ${f}=mix(${f},wolkeHell*.92,(1.-smoothstep(.5,.98,sk.b))*smoothstep(.40,.66,wd)*.55);
-${weg?"if(da<.72)discard;":""}if(da<.999)${f}=mix(wolkenmeer(vOrt.xz),${f},da);}else ${f}=mix(mix(vec3(gr),${f},.45)*vec3(.62,.66,.74),${f},smoothstep(.15,.85,sk.r));}\n`;   // grau, wo gerade niemand ist. Wo noch niemand war, ist es dunkel, am Rand ziehen Nebelschwaden
+if(da<.999)${f}=mix(wolkenmeer(vOrt.xz),${f},da);}else ${f}=mix(mix(vec3(gr),${f},.45)*vec3(.62,.66,.74),${f},smoothstep(.15,.85,sk.r));}\n`;   // grau, wo gerade niemand ist. Wo noch niemand war, ist es dunkel, am Rand ziehen Nebelschwaden
+// Für alles außer Boden und Wasser entscheidet schon die Lage des Dings, ob es unter den Wolken liegt. So muss kein Bildpunkt verworfen werden,
+// und Handys können Verdecktes überspringen. vSchleier: gerade zu sehen, Deckung, Nebelschwaden, Grau an.
+const SCHLEIER_DING = `vSchleier=vec4(1.,1.,0.,0.);if(sichtAn>.5){vec2 sP=vWurz,sK=clamp(sP,0.,kartenMass);vec3 sk=texture2D(sichtkarte,sK/kartenMass).rgb;float sR=length(sP-sK);
+if(sR>1.){vec2 sQ=(abs(sP.x-sK.x)>abs(sP.y-sK.y)?vec2(0.,1.):vec2(1.,0.))*sR*sR/115.;sk=min(sk,min(texture2D(sichtkarte,(sK+sQ)/kartenMass).rgb,texture2D(sichtkarte,(sK-sQ)/kartenMass).rgb));}
+vSchleier=vec4(sk.r,1.,0.,1.);if(min(sk.g,sk.b)<.985){float wd=wDicht(sP);vSchleier.y=smoothstep(.30,.62,sk.g+(.5-wd)*.55*(1.-abs(sk.g*2.-1.)));vSchleier.z=(1.-smoothstep(.5,.98,sk.b))*smoothstep(.40,.66,wd)*.55;
+#ifdef USE_INSTANCING
+if(vSchleier.y<.72)gl_Position=vec4(2.,2.,2.,1.);
+#endif
+}}\n`, SCHLEIER_FARBE = f => `if(vSchleier.w>.001){float gr=dot(${f},vec3(.3,.59,.11));${f}=mix(${f},mix(mix(vec3(gr),${f},.45)*vec3(.62,.66,.74),${f},smoothstep(.15,.85,vSchleier.x)),vSchleier.w);${f}=mix(${f},wolkeHell*.92,vSchleier.z);if(vSchleier.y<.999)${f}=mix(wolkenmeer(vOrt.xz),${f},vSchleier.y);}\n`;
 const WOLKENSCHATTEN = "float wk1=texture2D(rauschen,vOrt.xz/2900.+vec2(uhr*.0042,uhr*.0019)).r;gl_FragColor.rgb*=mix(vec3(1.),mix(vec3(.62,.70,.88),vec3(1.04,1.02,.98),smoothstep(.36,.60,wk1)),wolken);\n";
 let stoffNr = 0;
 // Durchsichtiges darf die gemerkte Entfernung (im vierten Farbwert des Bildes) nicht überschreiben
@@ -4492,8 +4514,8 @@ function mitLuft(stoff, extra, boden) {
   const vorher = stoff.onBeforeCompile, nr = "stoff" + ++stoffNr;
   stoff.onBeforeCompile = s => {
     vorher?.call(stoff, s); Object.assign(s.uniforms, luft);
-    s.vertexShader = "varying vec2 vWurz;uniform float rasenWeit;uniform vec3 auge;uniform sampler2D bodenkarte;uniform float kartenMass;varying vec3 vOrt;\n" + s.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\nvec4 ort4=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nort4=instanceMatrix*ort4;\n#endif\nvOrt=(modelMatrix*ort4).xyz;vWurz=vOrt.xz;\n#ifdef USE_INSTANCING\nvWurz=instanceMatrix[3].xz;\n#endif\n");
-    s.fragmentShader = "varying vec2 vWurz;" + LUFT_KOPF + s.fragmentShader.replace("#include <fog_fragment>", (stoff.userData.reif ? `if(reif>.01){float rl=dot(gl_FragColor.rgb,vec3(.3,.59,.11)),rn=texture2D(rauschen,vec2(vOrt.x*.8-vOrt.z*.6,vOrt.x*.6+vOrt.z*.8)/171.+vOrt.y*.009).r*.45+texture2D(rauschen,vec2(vOrt.x*.5+vOrt.z*.87,vOrt.z*.5-vOrt.x*.87)/47.).r*.30+texture2D(rauschen,vOrt.xz/11.+vOrt.y*.03).r*.25;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.80,.90,1.04)*(rl*1.55+.10),smoothstep(.66-reif*.50,.92-reif*.42,rn)*reif*${stoff.userData.reif.toFixed(2)});}\n` : "") + WOLKENSCHATTEN + "#include <fog_fragment>\n" + SCHLEIER("gl_FragColor.rgb", !boden) + (stoff.transparent ? "" : "if(tiefeAn>.5)gl_FragColor.a=1./gl_FragCoord.w;\n"));
+    s.vertexShader = (boden ? "" : "varying vec4 vSchleier;uniform sampler2D sichtkarte;uniform float sichtAn;uniform sampler2D rauschen;uniform float uhr;\n" + WOLKENMEER.slice(0, WOLKENMEER.indexOf("\n") + 1)) + "varying vec2 vWurz;uniform float rasenWeit;uniform vec3 auge;uniform sampler2D bodenkarte;uniform float kartenMass;varying vec3 vOrt;\n" + s.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\nvec4 ort4=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nort4=instanceMatrix*ort4;\n#endif\nvOrt=(modelMatrix*ort4).xyz;vWurz=vOrt.xz;\n#ifdef USE_INSTANCING\nvWurz=instanceMatrix[3].xz;\n#endif\n" + (boden ? "" : SCHLEIER_DING));
+    s.fragmentShader = "varying vec2 vWurz;" + (boden ? "" : "varying vec4 vSchleier;") + LUFT_KOPF + s.fragmentShader.replace("#include <fog_fragment>", (stoff.userData.reif ? `if(reif>.01){float rl=dot(gl_FragColor.rgb,vec3(.3,.59,.11)),rn=texture2D(rauschen,vec2(vOrt.x*.8-vOrt.z*.6,vOrt.x*.6+vOrt.z*.8)/171.+vOrt.y*.009).r*.45+texture2D(rauschen,vec2(vOrt.x*.5+vOrt.z*.87,vOrt.z*.5-vOrt.x*.87)/47.).r*.30+texture2D(rauschen,vOrt.xz/11.+vOrt.y*.03).r*.25;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.80,.90,1.04)*(rl*1.55+.10),smoothstep(.66-reif*.50,.92-reif*.42,rn)*reif*${stoff.userData.reif.toFixed(2)});}\n` : "") + WOLKENSCHATTEN + "#include <fog_fragment>\n" + (boden ? SCHLEIER("gl_FragColor.rgb") : SCHLEIER_FARBE("gl_FragColor.rgb")) + (stoff.transparent ? "" : "if(tiefeAn>.5)gl_FragColor.a=1./gl_FragCoord.w;\n"));
     extra?.(s);
   };
   stoff.customProgramCacheKey = () => nr;   // jede Oberfläche behält ihre eigenen Regeln
@@ -4961,12 +4983,30 @@ function passeFilterAn() {
   welt3d.spiegel?.setSize(Math.max(256, g.x >> 1), Math.max(256, g.y >> 1));
 }
 // Schatten und Spiegelung brauchen je einen eigenen Durchgang. Sie wechseln sich ab: Jedes Bild malt nur eins von beiden neu.
-// Springt die Kamera, wird der Schatten sofort erneuert.
-let bildNr = 0, schattenOrt = null;
+// Die Schatten von allem Festen (Bäume, Häuser, Felsen) werden aufgehoben und nur zweimal pro Sekunde neu gemalt, oder wenn man weit genug schiebt.
+// Dazwischen kommen nur die Schatten der Leute, Tiere und Karren dazu. Die Sonne steht so lange still.
+let bildNr = 0, schattenFest = null, schattenVorrat = null, randMehr = 0;   // schattenFest: wofür der Vorrat gilt
+const BEWEGT = /^(figur_|w_|fluegel|ramm|kanone|lanze|buechse|kugel|speer|fischer|kriegsboot|karren|ladung|heilstab|heldbanner|pfeil|banner|stange|brettchen|baustoff)/;
+function schattenVergessen() { schattenFest = null; randMehr = 0; }
+function stelleSonne(mx, my, r) { const { sonne } = welt3d, s = sonne.shadow.camera; sonne.target.position.set(mx, 0, my); sonne.position.copy(welt3d.sonnenrichtung).multiplyScalar(2000).add(sonne.target.position); s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 100; s.far = 4200; s.updateProjectionMatrix(); sonne.target.updateMatrixWorld(); }
+function planeSchatten() {   // vor dem Aufstellen: Muss der Vorrat in diesem Bild neu werden?
+  const [x, y, r] = sicht.sonne, f = schattenFest; randMehr = 0; if (f) f.neu = false; if (welt3d.schattenEinfach) return stelleSonne(x, y, r);
+  if (f && uhrzeit - f.seit < .55 && uhrzeit >= f.seit && Math.max(Math.abs(x - f.x), Math.abs(y - f.y)) < f.r * .1 && r <= f.r * 1.03 && r > f.r * .8) return;
+  schattenFest = { x, y, r, seit: uhrzeit, neu: true }; randMehr = r * .13; stelleSonne(x, y, r * 1.1);
+}
+function teileSchatten(maler) {
+  const karte = maler.shadowMap, malen = karte.render, gl = maler.getContext(), nur = (szene, fest) => { const weg = []; for (const o of szene.children) if (o.castShadow && !!o.userData.fest !== fest) { o.castShadow = false; weg.push(o); } return () => { for (const o of weg) o.castShadow = true; }; };
+  karte.render = function (lichter, szene, kamera) {
+    const f = schattenFest; if (!karte.autoUpdate || !f || szene !== welt3d.szene || welt3d.schattenEinfach) return malen.call(karte, lichter, szene, kamera);
+    const s = welt3d.sonne.shadow, unser = s.map;
+    if (f.neu || !schattenVorrat) { const zurueck = nur(szene, true); s.map = schattenVorrat; malen.call(karte, lichter, szene, kamera); schattenVorrat = s.map; s.map = unser; zurueck(); f.neu = false; }
+    const zurueck = nur(szene, false), leeren = maler.clear;
+    maler.clear = () => { const von = maler.properties.get(schattenVorrat).__webglFramebuffer, zu = maler.properties.get(s.map).__webglFramebuffer, n = s.map.width; gl.bindFramebuffer(gl.READ_FRAMEBUFFER, von); gl.blitFramebuffer(0, 0, n, n, 0, 0, n, n, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, zu); if (!teileSchatten.ok) { teileSchatten.ok = true; if (gl.getError()) { welt3d.schattenEinfach = true; leeren.call(maler); } } };
+    try { malen.call(karte, lichter, szene, kamera); } finally { maler.clear = leeren; zurueck(); }
+  };
+}
 function schattenDran() {
-  const s = welt3d.sonne, z = s.target.position; bildNr++;
-  if (s.shadow.map && schattenOrt && bildNr % 2 && Math.hypot(z.x - schattenOrt[0], z.z - schattenOrt[1]) < sicht.weite * .12 && Math.abs(s.shadow.camera.right - schattenOrt[2]) < schattenOrt[2] * .1) return false;
-  schattenOrt = [z.x, z.z, s.shadow.camera.right]; return true;
+  bildNr++; return !welt3d.sonne.shadow.map || !schattenFest || schattenFest.neu || bildNr % 2 === 0;
 }
 function maleBild() {
   const { maler, szene, kamera, filter: f } = welt3d;
@@ -5127,7 +5167,7 @@ const AKZENT = {
 function baueBuehne() {
   const maler = new THREE.WebGLRenderer({ canvas: $("welt"), antialias: !window.WebGL2RenderingContext, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: false }); $("welt").addEventListener("webglcontextlost", grafikVerloren);
   maler.outputEncoding = THREE.sRGBEncoding; maler.toneMapping = THREE.ACESFilmicToneMapping; maler.toneMappingExposure = .95;
-  maler.shadowMap.enabled = true; maler.shadowMap.type = THREE.PCFSoftShadowMap;
+  maler.shadowMap.enabled = true; maler.shadowMap.type = THREE.PCFSoftShadowMap; teileSchatten(maler);
   const szene = new THREE.Scene(); szene.background = new THREE.Color(STIMMUNG.dunst); szene.fog = new THREE.Fog(new THREE.Color(STIMMUNG.dunst), 1500, 5200);
   const kamera = new THREE.PerspectiveCamera(34, 1, 12, 7000);
   const himmel = new THREE.HemisphereLight(linear(STIMMUNG.himmelslicht), linear(STIMMUNG.bodenlicht), STIMMUNG.himmelskraft), sonne = new THREE.DirectionalLight(linear(STIMMUNG.sonne), STIMMUNG.sonnenkraft);
@@ -5145,7 +5185,7 @@ shadow=sA.y*(sA.x*texture2DCompare(shadowMap,sM-sT,sZ)+sB.x*texture2DCompare(sha
   luft.rauschen.value = maleRauschen(); baueHimmel(); baueFilter();
   const tex = {}; for (const [n, f] of Object.entries(OBERFLAECHEN)) tex[n] = fotoStoff(n) || f();
   // Gebäude im Bau: Alles über der Bauhöhe wird weggelassen
-  const mitSchnitt = m => { m.userData.schnitt = true; m.onBeforeCompile = s => { s.vertexShader = "attribute float schnitt;varying float vS;varying float vDurch;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvS=schnitt<0.?1.:schnitt-transformed.y;vDurch=schnitt<0.?-schnitt:1.;"); s.fragmentShader = "varying float vS;varying float vDurch;\n" + s.fragmentShader.replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif(vS<0.)discard;if(vDurch<.99&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>vDurch)discard;"); }; return m; };
+  const mitSchnitt = m => { m.userData.schnitt = true; m.onBeforeCompile = s => { s.vertexShader = "#ifdef SCHNITT\nattribute float schnitt;varying float vS;varying float vDurch;\n#endif\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n#ifdef SCHNITT\nvS=schnitt<0.?1.:schnitt-transformed.y;vDurch=schnitt<0.?-schnitt:1.;\n#endif"); s.fragmentShader = "#ifdef SCHNITT\nvarying float vS;varying float vDurch;\n#endif\n" + s.fragmentShader.replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\n#ifdef SCHNITT\nif(vS<0.)discard;if(vDurch<.99&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>vDurch)discard;\n#endif"); }; return m; };
   // Pflanzen: wiegen sich im Wind und werden von beiden Seiten gleich beleuchtet
   const pflanze = (karte, kraft, grenze = .42) => { const gemalt = !!karte?.image?.getContext; const m = new THREE.MeshLambertMaterial({ map: karte, alphaTest: karte ? grenze : 0, side: THREE.DoubleSide, vertexColors: true }); m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = "uniform float wind;\n" + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat wk=wind+instanceMatrix[3].x*.031+instanceMatrix[3].z*.023;transformed.x+=sin(wk*1.3+position.y*.09)*position.y*${kraft};transformed.z+=cos(wk*1.1+position.x*.1)*position.y*${kraft * .6};\n#endif`).replace("#include <lights_lambert_vertex>", THREE.ShaderChunk.lights_lambert_vertex.replaceAll("saturate( dotNL ) *", "saturate( dotNL * .62 + .38 ) *").replaceAll("vLightBack += saturate( - dotNL ) * directLightColor_Diffuse;", "")); s.fragmentShader = s.fragmentShader.replaceAll("( gl_FrontFacing ) ? vLightFront : vLightBack", "vLightFront").replaceAll("( gl_FrontFacing ) ? vIndirectFront : vIndirectBack", "vIndirectFront"); if (gemalt) s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb/=clamp(diffuseColor.a,.35,1.);"); }; return m; };
   const relief = n => { const t = fotoStoff(n + "_r"); return t ? { normalMap: t, normalScale: new THREE.Vector2(1.25, 1.25) } : {}; };
@@ -5179,24 +5219,25 @@ shadow=sA.y*(sA.x*texture2DCompare(shadowMap,sM-sT,sZ)+sB.x*texture2DCompare(sha
   if (FOTO.blatt_laub) { welt3d.stoffe.laub.color.setRGB(1.38, 1.72, 1.75); welt3d.stoffe.birke.color.setRGB(1.35, 1.6, 1.6); welt3d.stoffe.nadel.color.setRGB(1.35, 1.4, 1.5); } else welt3d.stoffe.laub.color.setRGB(1.12, 1.1, 1.05); welt3d.stoffe.rasen.color.setRGB(1.8, 1.8, 1.55); welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wedel.color.setRGB(.13, .27, .06);
   welt3d.stoffe.glanz = new THREE.MeshBasicMaterial({ map: tex.weich, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7 });
   Object.assign(welt3d.stoffe, { wolke: new THREE.MeshBasicMaterial({ map: tex.wolke, transparent: true, opacity: .5, depthWrite: false, toneMapped: false, fog: false }), schein: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xff7d28, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7, fog: false }), funke: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xffb04a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }) });
-  welt3d.wiesenformen = { hoch: { nah: aehren(4, 15, true), weit: aehren(4, 8, false) }, kopf: { nah: blumenkoepfe(6), weit: blumenkoepfe(6, true) }, stiel: { nah: blumenstiele(6), weit: halme(6, 4, 4, 6, .45, false) }, klee: { nah: kleeblatt(3, 20), weit: kleeblatt(3, 6) }, kies: { nah: kieselgruppe(2, 1), weit: kieselgruppe(2, 0) } };
+  welt3d.wiesenformen = { hoch: { nah: aehren(4, 15, true), weit: aehren(4, 8, false) }, kopf: { nah: blumenkoepfe(6), weit: blumenkoepfe(6, true) }, stiel: { nah: blumenstiele(6), weit: halme(6, 4, 4, 6, .45, false) }, klee: { nah: kleeblatt(3, 20), weit: kleeblatt(3, 6) }, kies: { nah: kieselgruppe(2, 1), weit: kieselgruppe(2, 0) } }; for (const f of Object.values(welt3d.wiesenformen)) { f.nah = verschmelze(f.nah); f.weit = verschmelze(f.weit); }
   welt3d.stoffe.aehre.color.setRGB(.60, .42, .13); welt3d.stoffe.kraut.color.setRGB(.17, .36, .08); welt3d.stoffe.wildblume.color.setRGB(.95, .95, .95);
-  welt3d.grasform = [1, 2].map(n => ({ nah: halme(n, 34, 7.5, 6.6, .3, true), weit: halme(n, 15, 7.5, 6.4, .6, false) }));
+  welt3d.grasform = [1, 2].map(n => ({ nah: verschmelze(halme(n, 34, 7.5, 6.6, .3, true)), weit: halme(n, 15, 7.5, 6.4, .6, false) }));
   tex.wiese.repeat.set(1, 1); tex.wiese.anisotropy = 8;
   welt3d.tex = tex;
 
   // Welche Modelle wie oft gleichzeitig vorkommen dürfen
   const farbig = new Set(["teamring", "dach", "ziegel", "tuch", "faerben", "laub", "nadel", "birke", "bluete", "falter", "fahne", ...KRONEN]);
-  const lege = (name, teile, anzahl, schatten = true) => { SCHAR[name] = teile.map(([stoff, g]) => {
+  const geteilt = new Set(), lege = (name, teile, anzahl, schatten = true) => { SCHAR[name] = teile.map(([stoff, g]) => { g = verschmelze(g);
     const m = new THREE.InstancedMesh(g, welt3d.stoffe[stoff], anzahl); m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    m.castShadow = schatten; m.receiveShadow = !["ring", "teamring", "kreis", "rauch", "flamme", "fleck", "wolke", "schein", "glanz", "funke"].includes(stoff);
+    m.castShadow = schatten; m.userData.fest = !BEWEGT.test(name); m.receiveShadow = !["ring", "teamring", "kreis", "rauch", "flamme", "fleck", "wolke", "schein", "glanz", "funke"].includes(stoff);
     if (farbig.has(stoff) || name === "krume" || name === "rauch" || stoff === "glanz") m.setColorAt(0, new THREE.Color(1, 1, 1));
     m.count = 0;
-    const s = m.material.userData.schnitt || KRONEN.includes(stoff) ? new THREE.InstancedBufferAttribute(new Float32Array(anzahl).fill(9999), 1) : null;
+    const s = KRONEN.includes(stoff) ? new THREE.InstancedBufferAttribute(new Float32Array(anzahl).fill(9999), 1) : null;
     if (s) { s.setUsage(THREE.DynamicDrawUsage); g.setAttribute("schnitt", s); }
     if (["laub", "nadel", "birke", "laubwand", ...KRONEN].includes(stoff)) m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: m.material.map, alphaTest: .3 }); if (stoff === "laub" || stoff === "birke") m.customDepthMaterial.onBeforeCompile = LAUBDREHUNG;
     if (["ring", "rauch", "flamme", "funke", "glanz"].includes(stoff)) m.renderOrder = 5; if (stoff === "wolke") m.renderOrder = 6; if (stoff === "fleck") m.renderOrder = 1; if (stoff === "schein") m.renderOrder = 2;
-    szene.add(m); return { m, s, voll: anzahl, dach: stoff === "dach" || stoff === "ziegel" };
+    if (m.material.alphaTest > 0) m.renderOrder = .4;   // Laub nach allem Festen: So bleibt dahinter Verstecktes unberechnet
+    const t = { m, s, voll: anzahl, dach: stoff === "dach" || stoff === "ziegel" }; szene.add(m); if (m.material.userData.schnitt && !geteilt.has(stoff)) { geteilt.add(stoff); zwilling(t); } return t;
   }); };
   welt3d.lege = lege;
   const baue = (name, anzahl, schatten, tausch, basis = name) => { const b = baukasten(); b.wappen = "wald"; b.tausch = tausch || FRUEH_ANDERS[name]?.tausch; b.ton = FRUEH_ANDERS[name]?.ton; MODELLE[basis](b); const [grund, z] = name.split("_"); AKZENT[grund]?.(b, Number(z) || 3); lege(name, b.fertig(), anzahl, schatten); };
@@ -5242,6 +5283,13 @@ lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11
   for (const n of ["leine", "handkarren", "heuhaufen", "laterne", "beet", "bank", "huhn"]) baue(n, n === "huhn" ? 160 : 90, n !== "huhn"); for (const n of ["ente", "entenfrau"]) baue(n, 40, false); baue("festschmuck", 12);
 }
 
+// Nur was gerade gebaut wird oder durchscheint, braucht die Regel zum Weglassen. Dafür hat jedes Teil einen Zwilling, der bei Bedarf entsteht.
+function zwilling(t) {
+  if (t.k) return t.k; const alt = t.m.geometry, g = new THREE.BufferGeometry(), von = t.m.material, voll = Math.min(60, t.voll); for (const n in alt.attributes) if (n !== "schnitt") g.setAttribute(n, alt.attributes[n]); g.setIndex(alt.index); g.boundingSphere = alt.boundingSphere;
+  let stoff = von.userData.halb; if (!stoff) { stoff = von.clone(); stoff.defines = { ...von.defines, SCHNITT: 1 }; stoff.onBeforeCompile = von.onBeforeCompile; const nr = von.customProgramCacheKey() + "halb"; stoff.customProgramCacheKey = () => nr; for (const f of ["color", "emissive", "specular", "normalScale"]) if (von[f]) stoff[f] = von[f]; Object.defineProperty(von.userData, "halb", { value: stoff, enumerable: false }); }
+  const s = new THREE.InstancedBufferAttribute(new Float32Array(voll).fill(9999), 1), m = new THREE.InstancedMesh(g, stoff, voll); s.setUsage(THREE.DynamicDrawUsage); g.setAttribute("schnitt", s); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.castShadow = t.m.castShadow; m.userData.fest = t.m.userData.fest; m.receiveShadow = t.m.receiveShadow; m.renderOrder = .4; if (t.m.instanceColor) m.setColorAt(0, new THREE.Color(1, 1, 1)); m.count = 0; welt3d.szene.add(m);
+  return t.k = { m, s, voll, dach: t.dach };
+}
 // Durchsichtige Vorschau eines Modells, wird erst beim ersten Gebrauch gebaut
 function stelleGeist(name, k, lage) {
   const n = "geist" + k + name; SCHAR[n] ||= SCHAR[name].map(t => { const viele = name.startsWith("mauer") ? 90 : 4, g = t.m.geometry, m = new THREE.InstancedMesh(g, welt3d.geist[k], viele); m.frustumCulled = false; m.count = 0; m.renderOrder = 6; welt3d.szene.add(m); return { m, s: null, voll: viele }; });
@@ -5267,7 +5315,8 @@ function sendeAnGrafik(a) {
   u.offset = a.ab; u.count = a.bis - a.ab; a.ab = a.bis = undefined; a.needsUpdate = true;
 }
 function stelleAuf(name, lage, farbe, schnitt = 9999) {
-  for (const t of SCHAR[name]) {
+  for (let t of SCHAR[name]) {
+    if (schnitt !== 9999 && !t.s && t.m.material.userData.schnitt) t = zwilling(t);
     const n = t.m.count;
     if (n >= t.voll) continue;
     schreibe(t.m.instanceMatrix, n, lage.elements, 16);
@@ -5276,8 +5325,9 @@ function stelleAuf(name, lage, farbe, schnitt = 9999) {
     t.m.count = n + 1;
   }
 }
-function leereSzene() { for (const n in SCHAR) for (const t of SCHAR[n]) t.m.count = 0; }
-function fuelleSzene() { for (const n in SCHAR) for (const t of SCHAR[n]) { t.m.visible = t.m.count > 0; if (!t.m.count) continue; sendeAnGrafik(t.m.instanceMatrix); if (t.m.instanceColor) sendeAnGrafik(t.m.instanceColor); if (t.s) sendeAnGrafik(t.s); if (t.takt) sendeAnGrafik(t.takt); } }
+function leereSzene() { for (const n in SCHAR) for (const t of SCHAR[n]) { t.m.count = 0; if (t.k) t.k.m.count = 0; } }
+function fuelleTeil(t) { t.m.visible = t.m.count > 0; if (!t.m.count) return; sendeAnGrafik(t.m.instanceMatrix); if (t.m.instanceColor) sendeAnGrafik(t.m.instanceColor); if (t.s) sendeAnGrafik(t.s); if (t.takt) sendeAnGrafik(t.takt); }
+function fuelleSzene() { for (const n in SCHAR) for (const t of SCHAR[n]) { fuelleTeil(t); if (t.k) fuelleTeil(t.k); } }
 // Lage im Raum: Ort, Höhe, Drehung um die Hochachse, Größe
 let _p, _q, _s, _e, _m, _achse;
 function lage(x, h, y, dreh = 0, gross = 1, hoch = gross, ziel = _m) { return ziel.compose(_p.set(x, h, y), _q.setFromAxisAngle(_achse, dreh), _s.set(gross, hoch, gross)); }
@@ -5335,7 +5385,7 @@ function baueBerge() {   // eigene, feinere Netze, damit Grate und Rinnen zu seh
     for (let i = 0; i < o.count; i++) { const x = o.getX(i), y = o.getZ(i), b = bergHoehe(x, y), h = hoehe(x, y); hoch[i] = b; o.setY(i, h); uv.setXY(i, x / 210, -y / 210); const k = 1 - Math.min(.28, b / 420); fa.set([k, k * .985, k * .95], i * 3); }
     g.setAttribute("color", new THREE.BufferAttribute(fa, 3)); g.computeVertexNormals();
     const alt = g.index.array, neu = []; for (let i = 0; i < alt.length; i += 3) if (hoch[alt[i]] > 0 || hoch[alt[i + 1]] > 0 || hoch[alt[i + 2]] > 0) neu.push(alt[i], alt[i + 1], alt[i + 2]); g.setIndex(neu);
-    const m = new THREE.Mesh(g, welt3d.stoffe.wiese); m.receiveShadow = m.castShadow = true; welt3d.szene.add(m); welt3d.huegel.push(m);
+    const m = new THREE.Mesh(g, welt3d.stoffe.wiese); m.receiveShadow = m.castShadow = true; m.userData.fest = true; welt3d.szene.add(m); welt3d.huegel.push(m);
     // Tannen an den flachen Hängen, Felsbrocken am Fuß
     for (let i = 0, v = 0; i < zug.length * 11 && v < 400; v++) { const x = x1 + w() * (x2 - x1), y = y1 + w() * (y2 - y1), b = bergHoehe(x, y); if (b < 4 || b > 62) continue; const steil = Math.hypot(hoehe(x + 4, y) - hoehe(x - 4, y), hoehe(x, y + 4) - hoehe(x, y - 4)) / 8; if (steil > 1.15 || welt3d.bergwald.some(t => Math.abs(t.x - x) + Math.abs(t.y - y) < 17)) continue; welt3d.bergwald.push({ x, y, art: "baum", nr: [1, 4, 8, 11, 3, 15, 18][w() * 7 | 0] + (w() * 40 | 0) * 28, g: .62 + w() * .4 }); i++; }
     // Klippen aus eingescannten Felsen wachsen aus dem Hang
@@ -5408,7 +5458,7 @@ let sichtMatrix = null;
 const grundNeigung = () => .47 + .55 * Math.min(1, Math.max(0, (Math.log(sicht.weite) - Math.log(95)) / 2.5));   // je weiter weg, desto steiler von oben
 function kippe(um) { sicht.kippen = Math.max(.2 - grundNeigung(), Math.min(1.5 - grundNeigung(), sicht.kippen + um)); }
 function stelleKamera() {
-  const { kamera, sonne } = welt3d, neigung = Math.max(.2, Math.min(1.5, grundNeigung() + sicht.kippen));
+  const { kamera } = welt3d, neigung = Math.max(.2, Math.min(1.5, grundNeigung() + sicht.kippen));
   const weit = sicht.weite / 360 * schirm.h / 2 / Math.tan(kamera.fov * Math.PI / 360), h = hoehe(sicht.x, sicht.y);
   kamera.aspect = schirm.b / schirm.h;
   const c = Math.cos(neigung) * weit, ruck = beben * beben * weit * .006; kamera.position.set(sicht.x + Math.sin(sicht.dreh) * c, h + 8 + Math.sin(neigung) * weit, sicht.y + Math.cos(sicht.dreh) * c);
@@ -5417,12 +5467,12 @@ function stelleKamera() {
   kamera.lookAt(sicht.x + Math.sin(uhrzeit * 71) * ruck, h + 8 + Math.sin(uhrzeit * 93 + 1) * ruck, sicht.y); kamera.updateProjectionMatrix(); kamera.updateMatrixWorld();
   sichtMatrix.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse);
   // Sonne wandert mit, damit die Schatten dort scharf sind, wo man hinschaut
-  const r = Math.min(1500, Math.max(190, sicht.weite * Math.max(schirm.b, schirm.h * .95) / 360 * .95)), s = sonne.shadow.camera, raster = r * 2 / 1024, vor = r * .24, mx = Math.round((sicht.x - Math.sin(sicht.dreh) * vor) / raster) * raster, my = Math.round((sicht.y - Math.cos(sicht.dreh) * vor) / raster) * raster;   // hinten sieht man weiter als vorne
-  sonne.target.position.set(mx, 0, my); sonne.position.copy(welt3d.sonnenrichtung).multiplyScalar(2000).add(sonne.target.position); s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 100; s.far = 4200; s.updateProjectionMatrix(); sonne.target.updateMatrixWorld();
+  const r = Math.min(1500, Math.max(190, sicht.weite * Math.max(schirm.b, schirm.h * .95) / 360 * .95)), raster = r * 2 / 1024, vor = r * .24, mx = Math.round((sicht.x - Math.sin(sicht.dreh) * vor) / raster) * raster, my = Math.round((sicht.y - Math.cos(sicht.dreh) * vor) / raster) * raster;   // hinten sieht man weiter als vorne
+  sicht.sonne = [mx, my, r]; if (!schattenFest) stelleSonne(mx, my, r);
 }
 // Karte -> Bildpunkt
 function projiziere(x, y, h) { const e = sichtMatrix.elements, w = e[3] * x + e[7] * h + e[11] * y + e[15]; return { x: ((e[0] * x + e[4] * h + e[8] * y + e[12]) / w + 1) / 2 * schirm.b, y: (1 - (e[1] * x + e[5] * h + e[9] * y + e[13]) / w) / 2 * schirm.h, da: w > 0 }; }
-function imBild(x, y, h, rand) { const p = projiziere(x, y, h), r = rand * 360 / sicht.weite; return p.da && p.x > -r && p.x < schirm.b + r && p.y > -r && p.y < schirm.h + r; }
+function imBild(x, y, h, rand) { const p = projiziere(x, y, h), r = (rand + randMehr) * 360 / sicht.weite; return p.da && p.x > -r && p.x < schirm.b + r && p.y > -r && p.y < schirm.h + r; }
 // Bildpunkt -> Stelle am Boden
 function aufBoden(px, py) {
   const k = welt3d.kamera, r = new THREE.Vector3(px / schirm.b * 2 - 1, 1 - py / schirm.h * 2, .5).unproject(k).sub(k.position).normalize();
@@ -5538,7 +5588,7 @@ function zerlege(name) {
   if (bruchstuecke.has(name)) return bruchstuecke.get(name);
   const stuecke = [], netze = []; let kleine = 0;
   for (const t of SCHAR[name]) {
-    const g = t.m.geometry, P = g.attributes.position.array, N = g.attributes.normal.array, U = g.attributes.uv.array, F = g.attributes.color.array, starts = g.userData.stuecke, s = t.m.material;
+    const g = t.m.geometry.index ? t.m.geometry.toNonIndexed() : t.m.geometry, P = g.attributes.position.array, N = g.attributes.normal.array, U = g.attributes.uv.array, F = g.attributes.color.array, starts = t.m.geometry.userData.stuecke, s = t.m.material;
     if (!starts || s === welt3d.stoffe.glas || s === welt3d.stoffe.licht) continue;
     const netz = { stoff: s, dach: t.dach, ort: [], normal: [], uv: [], farbe: [] }, nr = netze.length;
     const neues = (ecken, klotz) => {   // ecken: Liste aus [ort, normal, uv, farbe]
@@ -5576,7 +5626,7 @@ function lasseFallen(o, h) {   // o: Ort, Art und Seite des gefallenen Gebäudes
   const f = zerlege(modell(o.typ, o.seite)); if (!f.stuecke.length) return null;
   const w = Math.random, wohin = w() * 6.283, kippt = o.typ === "turm" ? .95 : o.typ === "burg" || o.typ === "wunder" || o.typ === "muehle" ? .32 : wall ? .8 : .12, farbe = TEAM.tuch[o.seite], dach = dachVon(o.typ, alterVon(o.seite), o.typ === "haus" ? o.nr : 0, volkVon(o.seite));
   const netze = f.netze.map(n => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n.ort.length), 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(n.ort.length), 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute("uv", n.uv); g.setAttribute("color", n.farbe);
-    if (n.stoff.userData.schnitt) g.setAttribute("schnitt", new THREE.InstancedBufferAttribute(new Float32Array([9999]), 1)); const m = new THREE.InstancedMesh(g, n.stoff, 1); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.setMatrixAt(0, lage(o.x, h, o.y, o.dreh || 0)); if (n.dach || n.stoff === welt3d.stoffe.tuch || n.stoff === welt3d.stoffe.fahne) m.setColorAt(0, n.dach ? dach : farbe); welt3d.szene.add(m); return { m, ort: n.ort, normal: n.normal }; });
+    const m = new THREE.InstancedMesh(g, n.stoff, 1); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.setMatrixAt(0, lage(o.x, h, o.y, o.dreh || 0)); if (n.dach || n.stoff === welt3d.stoffe.tuch || n.stoff === welt3d.stoffe.fahne) m.setColorAt(0, n.dach ? dach : farbe); welt3d.szene.add(m); return { m, ort: n.ort, normal: n.normal }; });
   const dx = Math.cos(wohin), dz = Math.sin(wohin), weg = .2, stuecke = f.stuecke.map(s => { const hoch = s.c[1] / f.hoch; return { ...s, p: [...s.c], v: [0, 0, 0], q: new THREE.Quaternion(), d: [0, 0, 0], los: weg + (kippt > .5 ? hoch * .5 + w() * .35 : w() * .55 + (1 - hoch) * .25), ruht: false, frei: false }; });
   const s = { netze, stuecke, o, h, kippt, achse: new THREE.Vector3(dz, 0, -dx), dx, dz, haufen: new Map(), t: 0, ruhe: false, r: GROESSE[o.typ], dreh: o.dreh || 0 }; stuerze.push(s); return s;
 }
@@ -6064,7 +6114,7 @@ function stelleSeeRand() {
 function zeichneWelt() {
   schaueUm(); maleNebel(Math.min(.1, bildDauer)); const haeuser = bekannteHaeuser();
   if (welt3d.seen !== spiel.seen) baueBoden();
-  _grau ||= new THREE.Color(); stelleStimmung(); stelleKamera(); stelleNiederschlag(); leereSzene(); wind.value = uhrzeit;
+  _grau ||= new THREE.Color(); stelleStimmung(); stelleKamera(); planeSchatten(); stelleNiederschlag(); leereSzene(); wind.value = uhrzeit;
   luft.uhr.value = uhrzeit; nutzeBoden(Math.min(.1, bildDauer), false, haeuser); zeigeGras();
   merkeVerdeckte();
   spiel.quellen.forEach((q, i) => { if (!q.feld && (q = bekannteQuelle(q, i))) stelleQuelle(q, i); });
@@ -6094,6 +6144,7 @@ function zeichneWelt() {
 // Nie gröber als ein normaler Bildschirm
 // Alle Oberflächen einmal unsichtbar klein malen, solange der Ladebildschirm steht. Sonst stockt das Spiel, sobald etwas zum ersten Mal ins Bild kommt.
 function waermeVor() {
+  schattenVergessen();
   const { szene, maler, kamera, filter: f } = welt3d, um = new Map(), null0 = new THREE.Matrix4().makeScale(0, 0, 0), alt = [];
   szene.traverse(o => { if (o.material && !o.visible) for (const m of [].concat(o.material)) if (!um.has(m.uuid + !!o.isInstancedMesh + !!o.instanceColor + o.castShadow)) um.set(m.uuid + !!o.isInstancedMesh + !!o.instanceColor + o.castShadow, o); });
   for (const o of um.values()) { alt.push([o, o.count]); o.visible = true; if (o.isInstancedMesh && !o.count) { schreibe(o.instanceMatrix, 0, null0.elements, 16); sendeAnGrafik(o.instanceMatrix); o.count = 1; } }
@@ -6118,7 +6169,7 @@ function maleBilder() {
   const foto = (blatt, breite, hoch, hintergrund, weit, hMitte, neigung, aufstellen) => {
     blatt.width = breite * 2; blatt.height = hoch * 2; schirm.b = breite; schirm.h = hoch; leereSzene(); szene.background = null; maler.setClearColor(0, 0);
     kamera.aspect = breite / hoch; kamera.near = 10; kamera.far = 3000; const d = weit / 2 / Math.tan(kamera.fov * Math.PI / 360); kamera.position.set(ORT[0].x + d * .25, hMitte + Math.sin(neigung) * d, ORT[0].y + Math.cos(neigung) * d); kamera.lookAt(ORT[0].x, hMitte, ORT[0].y); kamera.updateProjectionMatrix(); kamera.updateMatrixWorld(); sichtMatrix.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse);
-    const s = sonne.shadow.camera, r = weit; sonne.target.position.set(ORT[0].x, 0, ORT[0].y); sonne.position.set(ORT[0].x - 640, 980, ORT[0].y + 420); s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 100; s.far = 2600; s.updateProjectionMatrix(); sonne.target.updateMatrixWorld();
+    schattenVergessen(); const s = sonne.shadow.camera, r = weit; sonne.target.position.set(ORT[0].x, 0, ORT[0].y); sonne.position.set(ORT[0].x - 640, 980, ORT[0].y + 420); s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 100; s.far = 2600; s.updateProjectionMatrix(); sonne.target.updateMatrixWorld();
     aufstellen(ORT[0].x, ORT[0].y); fuelleSzene(); maler.setPixelRatio(2); maler.setSize(breite, hoch, false); maler.render(szene, kamera); const c = blatt.getContext("2d"); if (hintergrund) { c.fillStyle = hintergrund; c.fillRect(0, 0, blatt.width, blatt.height); } c.drawImage(maler.domElement, 0, 0);
   };
   const f = TEAM.dach[0], person = (x, y, w, p) => { koerper.compose(_p.set(x, 0, y), _q.setFromAxisAngle(_achse, w), _s.set(1, 1, 1)); p = { seite: 0, aufgabe: "", stufe: 1, ...p }; const [n, s] = p.kaempft ? ["spannen", .95] : p.werkzeug === "axt" ? ["faellen", .95] : p.werkzeug === "hammer" ? ["hammer", .3] : p.werkzeug === "angel" ? ["angeln", 0] : ["steh", p.id * .2 % 1], bild = stelleMensch(p, n, s); if (p.typ === "bogen") stelleSehne(bild, p.kaempft); };
@@ -6169,7 +6220,7 @@ function fotografiere(typ, alter) {
     _grau ||= new THREE.Color(); stelleStimmung(true); ich.zeitalter = alter; schirm.b = b; schirm.h = h; sicht.weite = 200; szene.background = null; luft.sichtAn.value = 0; luft.wolken.value = 0; weg.forEach(m => { m.visible = false; }); szene.fog.near = 1e6; szene.fog.far = 2e6; leereSzene();
     const oben = mensch ? hoch : istWall({ typ }) ? 14 : hochVon({ typ, seite: DU }) * .47, weit = Math.max(gross, mensch ? 0 : hochVon({ typ, seite: DU }) * 1.3), d = weit / 2 / Math.tan(kamera.fov * Math.PI / 360) * 1.02;
     kamera.aspect = b / h; kamera.near = 10; kamera.far = 4000; kamera.position.set(o.x + d * .3, oben + d * .42, o.y + d * .9); kamera.lookAt(o.x, oben, o.y); kamera.updateProjectionMatrix(); kamera.updateMatrixWorld(); sichtMatrix.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse);
-    const s = sonne.shadow.camera, r = weit; sonne.target.position.set(o.x, 0, o.y); sonne.position.set(o.x - 640, 980, o.y + 620); s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 100; s.far = 2600; s.updateProjectionMatrix(); sonne.target.updateMatrixWorld();
+    schattenVergessen(); const s = sonne.shadow.camera, r = weit; sonne.target.position.set(o.x, 0, o.y); sonne.position.set(o.x - 640, 980, o.y + 620); s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 100; s.far = 2600; s.updateProjectionMatrix(); sonne.target.updateMatrixWorld();
     if (!mensch) { if (istWall({ typ })) for (let i = -1; i < 2; i++) stelleAuf(modell(i ? "mauer" : typ, DU), lage(o.x + i * (typ === "tor" ? 24 : 16), 0, o.y, 0), TEAM.tuch[DU]); else stelleGebaeude({ id: 0, typ, seite: DU, x: o.x, y: o.y, bau: 0, leben: 1e9, uhr: 0 }); }
     else stelleProbe(typ, o.x, o.y);
     fuelleSzene(); maler.setRenderTarget(fotoZiel); maler.setClearColor(0, 0); maler.clear(); maler.render(szene, kamera);
@@ -6600,7 +6651,7 @@ const GRAFIKNAMEN = ["fluessig", "schoen", "sehrschoen"];
 let grafikStufe = 2; try { const n = GRAFIKNAMEN.indexOf(localStorage.getItem("holzdorf-grafikstufe")); grafikStufe = n >= 0 ? n : localStorage.getItem("holzdorf-grafik") === "fluessig" ? 0 : 2; } catch {}
 function stelleGrafik() {
   if (!welt3d) return; const { sonne } = welt3d, n = Math.min([1024, 2048, 2560][grafikStufe], welt3d.maler.capabilities.maxTextureSize); welt3d.qualitaet = grafikStufe ? 1 : .7; luft.fein.value = grafikStufe ? 1 : 0; sonne.castShadow = true;
-  if (sonne.shadow.mapSize.x !== n) { sonne.shadow.mapSize.set(n, n); sonne.shadow.map?.dispose(); sonne.shadow.map = null; }
+  if (sonne.shadow.mapSize.x !== n) { sonne.shadow.mapSize.set(n, n); sonne.shadow.map?.dispose(); sonne.shadow.map = null; schattenVorrat?.dispose(); schattenVorrat = null; schattenVergessen(); }
   setzeGroesse();
 }
 $("grafik").addEventListener("click", () => { grafikStufe = (grafikStufe + 2) % 3; try { localStorage.setItem("holzdorf-grafikstufe", GRAFIKNAMEN[grafikStufe]); } catch {} stelleGrafik(); zeigeTonknopf(); });

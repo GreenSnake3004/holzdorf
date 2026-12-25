@@ -4874,10 +4874,10 @@ if(eckeAn>.5){vec3 n=(texture2D(bild,vUv+vec2(pixel.x,0.)).rgb+texture2D(bild,vU
 f=max(f+clamp(f-n,-.12,.12)*.45,0.);
 float o=texture2D(ecke,vUv).r;f*=mix(vec3(.16,.18,.25),vec3(1.),pow(o,1.25));
 vec3 W=(lage*vec4((vUv*2.-1.)*feld*z,-z,1.)).xyz;
-if(z<30000.){float weit=1.-exp(-max(z-mitte*.75,0.)/(mix(2600.,900.,dunstig)*max(1.,mitte/1500.)));
+if(z<30000.){float weit=1.-exp(-max(z-mitte*1.05,0.)/(mix(2600.,900.,dunstig)*max(1.,mitte/1500.)));
 float t=texture2D(rauschen,W.xz/620.+uhr*vec2(.004,.0017)).r*.65+texture2D(rauschen,W.zx/190.-uhr*.0052).r*.35;
 float tal=dunstig*smoothstep(.30,.72,t)*exp(-max(W.y-2.,0.)/16.)*(1.-exp(-z/420.));
-f=mix(f,dunst,clamp(weit*.6+tal*.62,0.,.9));}
+f=mix(f,dunst,clamp(weit*.6+tal*mix(.30,.62,smoothstep(.12,.5,dunstig)),0.,.9));}
 float u=z<30000.?clamp(max((z-mitte*1.35)/(mitte*1.3),(mitte*.62-z)/(mitte*.42)),0.,1.)*linse:linse*.12;f=mix(f,texture2D(unscharf,vUv).rgb,u);}
 f+=texture2D(schein,vUv).rgb*leuchten;
 if(strahl>.01){vec2 q=vUv-.5;float laengs=dot(q,sonne.xy),quer=dot(q,vec2(-sonne.y,sonne.x));float st=texture2D(rauschen,vec2(quer*.42+uhr*.0021,laengs*.022+uhr*.0009)).r*.6+texture2D(rauschen,vec2(quer*1.1-uhr*.003,.37+laengs*.03)).r*.4;f+=vec3(1.,.84,.60)*smoothstep(.50,.80,st)*smoothstep(-.35,.6,laengs)*strahl;}

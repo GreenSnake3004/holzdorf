@@ -4744,10 +4744,10 @@ function saeeGras() {
       const f = flecken(x, y), k = wuchs(x, y), ort = (art, gross, hoch, farbe) => { if (!imWasser({ x, y }, landDaten().an ? 12 : 7)) menge[art].push([x, y, dreh, gross, gross * hoch, farbe]); };
       if (winter) { if (g < .03) ort("rasen0", .5 + ton * .4, 1, c.copy(satt).lerp(hell, ton).clone()); else if (k.trocken > .5 && g > .985) ort("kies", .6 + ton * .8, 1, stroh); continue; }
       if (g < k.gold * .34) ort("hoch", .62 + k.gold * .3 + ton * .35, .85 + ton * .4, c.copy(ocker).lerp(stroh, ton).clone());
-      else if (g > 1 - k.blumen * [.17, .30, .06][jahrDa()]) { const s = ton < .2 ? 1 : Math.min(5, Math.max(0, (k.sorte - .26) / .48 * 6 | 0)); ort("blume", .7 + ton * .5, .9 + ton * .5, toene[s]); if (g > .996 && welt3d.falter.length < 260) welt3d.falter.push({ x, y, s }); }
+      else if (g > 1 - k.blumen * [.24, .40, .08][jahrDa()]) { const s = ton < .2 ? 1 : Math.min(5, Math.max(0, (k.sorte - .26) / .48 * 6 | 0)); ort("blume", .44 + ton * .36, 1 + ton * .55, toene[s]); if (g > .996 && welt3d.falter.length < 260) welt3d.falter.push({ x, y, s }); }
       else if (g > .74 && g < .74 + k.trocken * .022) ort("kies", .5 + ton * ton * 1.5, .8, stroh);
       else if (g > .5 && g < .5 + k.klee * .2) ort("klee", .7 + ton * .6, 1, c.copy(satt).lerp(stroh, ton * .5).clone());
-      else if (w() < (.12 + Math.max(0, f - .4) * 1.5) * (1 - k.trocken * .75) * (1 - k.gold * .55)) ort(i & 1 ? "rasen1" : "rasen0", .42 + f * .42 + ton * .26, .8 + ton * .5, c.copy(dunkel).lerp(satt, f).lerp(hell, ton * ton * .7).clone());
+      else if (w() < (.36 + Math.max(0, f - .45) * 1.35) * (1 - k.trocken * .7) * (1 - k.gold * .55)) ort(i & 1 ? "rasen1" : "rasen0", .42 + f * .42 + ton * .26, .8 + ton * .5, c.copy(dunkel).lerp(satt, f).lerp(hell, ton * ton * .7).clone());
     }
     const lege = (orte, form, stoff, bunt = true) => { if (!orte.length) return;
       const m = new THREE.InstancedMesh(form.weit, welt3d.stoffe[stoff], orte.length); m.form = form; m.frustumCulled = false; m.receiveShadow = true;

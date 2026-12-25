@@ -162,3 +162,11 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Passen alte Spielstände nicht mehr, nur `SPIELSTAND` in `index.html` erhöhen, nie die Zahl einzeln suchen. Danach Speichern und Laden testen.
 - Kein Funktionsname darf in `index.html` zweimal vorkommen: Der zweite überschreibt den ersten ohne Meldung. Vor dem Hochladen prüfen.
 - „Keine Fehlermeldung“ reicht nicht als Test. `werkstatt/befehle.js` und `werkstatt/knoepfe.js` prüfen, ob Sammeln, Bauen, Ausbilden, Laufen und Angreifen wirklich wirken. Das Tutorial muss den Schritt `schluss` erreichen.
+
+## Stand 25. Dezember, abends
+- **Leistungstest:** `PROBEN`, `probe`, `starteProbe()`. Schaltet einzelne Teile des Bildes kurz ab, misst und stellt alles wieder her. Start: Anzeige „Bilder pro Sekunde“ antippen. `tempoVerlauf` merkt sich alle 10 Sekunden die Werte der Runde. Nicht in Online-Runden.
+- **Geschütze:** `schleuder` (3. Zeitalter) und `geschuetz` (4.) treffen Truppen, `ramme` und `kanone` Gebäude. `istGeraet`, `brichtHaeuser`. Flächenschaden kommt aus `EINHEIT[pfeil.womit]`.
+- **Belagerung im Trupp:** Beginnt unterwegs ein Kampf, rücken Geschütze auf Schussweite nach, der Rammbock bleibt dicht hinter der Truppe (`folgeTrupp`).
+- **Lager von selbst:** `baueLagerSelbst`, `LAGERBAU`. Gilt für Menschen und Computergegner gleich, außer bei Gegnern auf „Leicht“. Hatten es nur Menschen, gewann der Testspieler auf „Mittel“ immer. Abschaltbar im Startmenü (`lagerbauAn`, Befehl `lagerbau`).
+- **Wälder:** `wald()` in `verteileNatur` setzt dichte Haine statt einzelner Baumgruppen.
+- **Aufgeben:** Knopf im Startmenü, zweimal tippen, Befehl `aufgeben`, Endgrund `aufgabe`. Online kann man danach zuschauen.

@@ -83,7 +83,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:430px){#oben em{display:block;font-size:12px;line-height:1;margin:0 0 1px}#oben i{width:23px;height:23px;margin-right:3px}#oben{gap:8px}#oben b{font-size:18px}}
 @media(min-width:652px){#menueWeg{right:calc(50% - 320px)}}
 #tempo{position:fixed;left:50%;transform:translateX(-62%);top:calc(env(safe-area-inset-top) + 64px);z-index:9;padding:2px 9px;border-radius:9px;background:#0008;color:#e9f5d8;font:600 11px/1.35 system-ui,sans-serif;white-space:pre;text-align:center;border:0}
-#probe{position:fixed;inset:0;z-index:60;background:#17110cf5;color:#f3e9d6;overflow:auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px)}#probe pre{margin:0;font:600 12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}#probe p{display:flex;gap:10px;margin:14px 0 0}#probe button{flex:1;min-height:48px;border:0;border-radius:12px;background:#5d4a3a;color:#fff3dc;font:inherit}#tempo:empty,.menue #tempo{display:none}#mehr #tempoKnopf{grid-column:1/-1;min-height:36px!important;font-size:14px!important}
+#probe{position:fixed;inset:0;z-index:60;background:#17110cf5;color:#f3e9d6;overflow:auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px)}#probe pre{margin:0;font:600 12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}#probe p{display:flex;gap:10px;margin:14px 0 0}#probe button{flex:1;min-height:48px;border:0;border-radius:12px;background:#5d4a3a;color:#fff3dc;font:inherit}#tempo:empty,.menue #tempo{display:none}#mehr #tempoKnopf{grid-column:span 2;min-height:36px!important;font-size:14px!important}
 #foto{position:fixed;right:60px;bottom:6px;width:46px;padding:0;background:#24150ccc;box-shadow:none;display:grid;place-items:center}#foto[hidden]{display:none}#foto svg{width:24px;height:24px}@media(min-width:652px){#foto{right:calc(50% - 266px)}}
 #blitz{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}#blitz.an{animation:blitz .45s ease-out}@keyframes blitz{0%{opacity:.85}100%{opacity:0}}
 #menueWeg span{display:block;width:20px;height:12px;margin:auto;border:2.5px solid #fff3dc;border-radius:60%/80%;position:relative}
@@ -226,7 +226,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
 #seiteStart h2,#seiteSprache h2{text-shadow:0 2px 14px #000c}
 #titelbild{display:none}
 #wahl #seiteStart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#seiteStart>h2,#seiteStart>#weiter,#seiteStart>#schnell,#seiteStart>#mehr{grid-column:1/-1}#seiteStart>button{background:#4b3626e6}#seiteStart>#weiter,#seiteStart>#schnell{background:#e8a93a}#seiteStart #mehr{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#seiteStart #mehr button{background:#24150cb8;box-shadow:none;min-height:42px;font-size:14.5px}#seiteStart .gross,#seiteSprache .gross{font-size:60px;margin-bottom:4px}
-#seiteStart>#gruss{grid-column:1/-1;margin:-8px 0 4px;text-align:center;color:#ffd98a;font-weight:700;text-shadow:0 2px 8px #000c}
+#seiteStart>#aufgeben{grid-column:1/-1;min-height:42px;padding:6px;font-size:15.5px;background:#5a2a20d9;box-shadow:none}#seiteStart>#mehr{margin-bottom:8px}#seiteStart>#gruss{grid-column:1/-1;margin:-8px 0 4px;text-align:center;color:#ffd98a;font-weight:700;text-shadow:0 2px 8px #000c}
 #weiter{box-shadow:0 4px 0 #a06d17,0 6px 22px #0008}
 #stoerung { position: fixed; inset: 0; z-index: 99; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; padding: 28px; background: rgba(18, 22, 20, .92); color: #f6ecd8; text-align: center; font-size: 17px; line-height: 1.45; }
 #stoerung p { max-width: 22em; margin: 0 0 6px; } #stoerung button { font: inherit; padding: 12px 20px; border: 0; border-radius: 12px; background: #d98a35; color: #1d150b; font-weight: 700; } #stoerung button + button { background: #3a4540; color: #f6ecd8; }
@@ -295,7 +295,7 @@ const auftakt = stand => document.getElementById("auftakt")?.style.setProperty("
   <button id="hinweis" aria-live="polite"></button>
   <div class="schub" id="schubArmee" hidden><button id="alleFrei"></button><button id="alleHolz"></button><button id="alleNahrung"></button><button id="alleStein"></button><button id="alleEisen"></button><button id="rahmen" data-t="rahmenLang"></button></div>
   <div class="karteien" id="karteien" hidden></div>
-  <div class="schub" id="schubLeute" hidden><button id="bewohner"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="soldat"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="bogen"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="lanze"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="reiter_"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="ramme"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="buechse"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="kanone"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="waldlaeufer"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="axtmann"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="reitschuetze"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="heiler"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="karren"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="fischer"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="kriegsboot"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="heldwald"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="heldberg"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="heldsteppe"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button></div>
+  <div class="schub" id="schubLeute" hidden><button id="bewohner"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="soldat"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="bogen"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="lanze"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="reiter_"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="ramme"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="buechse"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="kanone"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="schleuder"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="geschuetz"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="waldlaeufer"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="axtmann"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="reitschuetze"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="heiler"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="karren"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="fischer"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="kriegsboot"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="heldwald"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="heldberg"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button><button id="heldsteppe"><span></span><small></small><b class="zahl" hidden></b><b class="laden"></b></button></div>
   <div class="schub" id="schubBauen" hidden><button id="hafen"><span data-t="hafen"></span><small></small></button><button id="haus"><span data-t="haus"></span><small></small></button><button id="lager"><span data-t="lager"></span><small></small></button><button id="muehle"><span data-t="muehle"></span><small></small></button><button id="feld"><span data-t="feld"></span><small></small></button><button id="kaserne"><span data-t="kaserne"></span><small></small></button><button id="turm"><span data-t="turm"></span><small></small></button><button id="steinlager"><span data-t="steinlager"></span><small></small></button><button id="mauer"><span data-t="mauer"></span><small></small></button><button id="stall"><span data-t="stall"></span><small></small></button><button id="schmiede"><span data-t="schmiede"></span><small></small></button><button id="eisenlager"><span data-t="eisenlager"></span><small></small></button><button id="markt_"><span data-t="markt"></span><small></small></button><button id="werkstatt"><span data-t="werkstatt"></span><small></small></button><button id="zentrum"><span data-t="zentrum"></span><small></small></button><button id="burg"><span data-t="burg"></span><small></small></button><button id="wunder"><span data-t="wunder"></span><small></small></button></div>
   <div class="schub" id="schubHaus" hidden><p id="hausName"></p><button id="aufstieg"><span></span><small></small></button><div id="schlange"></div><div id="bilden"></div><button id="sammelpunkt"></button><button id="v_soldat"><span data-t="v_soldat"></span><small></small></button><button id="v_bogen"><span data-t="v_bogen"></span><small></small></button><button id="v_reiter"><span data-t="v_reiter"></span><small></small></button><button id="v_belagerung"><span data-t="v_belagerung"></span><small></small></button><button id="v_turm"><span data-t="v_turm"></span><small></small></button><button id="v_nahrung"><span data-t="v_nahrung"></span><small></small></button><button id="v_holz"><span data-t="v_holz"></span><small></small></button><button id="v_stein"><span data-t="v_stein"></span><small></small></button><button id="v_eisen"><span data-t="v_eisen"></span><small></small></button><button id="v_fleiss"><span data-t="v_fleiss"></span><small></small></button><div id="markt" hidden></div><button id="neueArbeit"></button><button id="hinein" data-t="hineinKnopf"></button><button id="reparieren" data-t="reparierenKnopf"></button><button id="heraus" data-t="herausKnopf"></button><button id="zumTor"><span data-t="zumTor"></span><small></small></button><button id="abreissen"></button></div>
   <div id="mauerLeiste" hidden><button id="mauerWeg" data-t="abbrechen"></button><button id="mauerZurueck" data-t="mauerZurueck"></button><button id="mauerBauen"><span></span><small></small></button></div>
@@ -327,7 +327,8 @@ const auftakt = stand => document.getElementById("auftakt")?.style.setProperty("
     <button id="feldzug"><span data-t="feldzug"></span><small id="feldzugStand"></small></button>
     <button id="mitFreunden"><span data-t="mitFreunden"></span><small data-t="mitFreundenInfo"></small></button>
     <button id="tutorial"><span data-t="tutorial"></span><small data-t="tutorialInfo"></small></button>
-    <div id="mehr"><button id="zurAnleitung" data-t="anleitung">Anleitung</button><button id="zurSprache" data-t="sprache">Sprache</button><button id="zuErfolgen" data-t="erfolge"></button><button id="ton">Ton: an</button><button id="musik">Musik: an</button><button id="grafik"></button><button id="tempoKnopf"></button></div>
+    <button id="aufgeben" class="leise" hidden></button>
+    <div id="mehr"><button id="zurAnleitung" data-t="anleitung">Anleitung</button><button id="zurSprache" data-t="sprache">Sprache</button><button id="zuErfolgen" data-t="erfolge"></button><button id="ton">Ton: an</button><button id="musik">Musik: an</button><button id="grafik"></button><button id="lagerbau"></button><button id="tempoKnopf"></button></div>
   </section>
   <section id="seiteStufe" hidden>
     <h2 data-t="neueRunde">Neue Runde</h2>
@@ -438,7 +439,10 @@ const EINHEIT = {
   reiter:   { ort: "stall",     ab: 2, preis: { nahrung: 60, holz: 20 },   zeit: 26, leben: 95,  schaden: 12, haus: 4, tempo: 1.7, gruppe: "reiter", linie: "reiter" },
   ramme:    { ort: "werkstatt", ab: 3, preis: { holz: 140, eisen: 20 },    zeit: 35, leben: 260, schaden: 0,  haus: 45, tempo: .6, gruppe: "belagerung", linie: "belagerung" },
   buechse:  { ort: "kaserne",   ab: 4, preis: { nahrung: 40, eisen: 25 },  zeit: 28, leben: 55,  schuss: 34, pause: 2.3, haus: 6, weit: 150, tempo: 1, gruppe: "fern", linie: "bogen" },
-  kanone:   { ort: "werkstatt", ab: 4, preis: { holz: 120, eisen: 80 },    zeit: 40, leben: 130, schuss: 24, pause: 5, haus: 125, weit: 215, flaeche: 26, tempo: .5, gruppe: "belagerung", linie: "belagerung" },
+  kanone:   { ort: "werkstatt", ab: 4, preis: { holz: 120, eisen: 80 },    zeit: 40, leben: 130, schuss: 16, pause: 5, haus: 125, weit: 215, flaeche: 26, tempo: .5, gruppe: "belagerung", linie: "belagerung" },
+  // Geschütze gegen Truppen: treffen mehrere auf einmal, richten an Gebäuden aber wenig aus
+  schleuder:  { ort: "werkstatt", ab: 3, preis: { holz: 110, eisen: 25 },  zeit: 30, leben: 110, schuss: 36, pause: 3, haus: 9, weit: 195, flaeche: 17, tempo: .68, gruppe: "belagerung", linie: "belagerung" },
+  geschuetz:  { ort: "werkstatt", ab: 4, preis: { holz: 100, eisen: 60 },  zeit: 34, leben: 120, schuss: 28, pause: 3.6, haus: 16, weit: 180, flaeche: 33, tempo: .75, gruppe: "belagerung", linie: "belagerung" },
   // Jedes Volk hat eine eigene Einheit, die nur es selbst ausbilden kann
   waldlaeufer:  { ort: "kaserne", ab: 2, volk: "wald",   preis: { nahrung: 25, holz: 25 }, zeit: 20, leben: 48, schuss: 13, pause: 1.3, haus: 2, weit: 152, tempo: 1.25, gruppe: "fern", linie: "bogen" },
   axtmann:      { ort: "kaserne", ab: 2, volk: "berg",   preis: { nahrung: 30, holz: 20 }, zeit: 20, leben: 90, schaden: 14, haus: 12, tempo: .95, gruppe: "nah", linie: "soldat" },
@@ -453,10 +457,11 @@ const EINHEIT = {
   fischer:      { ort: "hafen", ab: 2, boot: true, preis: { holz: 60 }, zeit: 18, leben: 60, schaden: 0, haus: 0, tempo: .8, linie: "fleiss" },
   kriegsboot:   { ort: "hafen", ab: 3, boot: true, preis: { holz: 140, eisen: 30 }, zeit: 32, leben: 220, schuss: 26, pause: 1.8, haus: 22, weit: 185, tempo: 1, gruppe: "boot", linie: "bogen" },
 };
+const istGeraet = typ => typ === "ramme" || typ === "kanone" || typ === "schleuder" || typ === "geschuetz", brichtHaeuser = typ => typ === "ramme" || typ === "kanone";
 // Wer ist gegen wen stark? 1.6 = 60 % mehr Schaden. "geruestet" sind Nahkämpfer und Reiter ab der zweiten Waffenstufe.
 const VORTEIL = {
-  soldat: { lanze: 1.6 }, lanze: { reiter: 2.5, reitschuetze: 2, heldsteppe: 1.6 }, reiter: { bogen: 1.7, waldlaeufer: 1.7, buechse: 1.7, kanone: 1.7, heiler: 1.5, bewohner: 1.3 }, heldsteppe: { bogen: 1.5, waldlaeufer: 1.5, buechse: 1.5, kanone: 1.5 }, axtmann: { lanze: 1.4 },
-  bogen: { soldat: 1.5, axtmann: 1.4, lanze: 1.2, reitschuetze: 1.3, ramme: .3 }, waldlaeufer: { soldat: 1.3, axtmann: 1.3, reitschuetze: 1.3, ramme: .3 }, reitschuetze: { soldat: 1.3, axtmann: 1.3, ramme: .3 }, buechse: { geruestet: 1.7, kanone: 1.5, ramme: .5 }, kanone: { ramme: 1.5 },
+  soldat: { lanze: 1.6 }, lanze: { reiter: 2.5, reitschuetze: 2, heldsteppe: 1.6 }, reiter: { bogen: 1.7, waldlaeufer: 1.7, buechse: 1.7, kanone: 1.7, schleuder: 1.7, geschuetz: 1.7, heiler: 1.5, bewohner: 1.3 }, heldsteppe: { bogen: 1.5, waldlaeufer: 1.5, buechse: 1.5, kanone: 1.5, schleuder: 1.5, geschuetz: 1.5 }, axtmann: { lanze: 1.4 },
+  bogen: { soldat: 1.5, axtmann: 1.4, lanze: 1.2, reitschuetze: 1.3, ramme: .3 }, waldlaeufer: { soldat: 1.3, axtmann: 1.3, reitschuetze: 1.3, ramme: .3 }, reitschuetze: { soldat: 1.3, axtmann: 1.3, ramme: .3 }, buechse: { geruestet: 1.7, kanone: 1.5, geschuetz: 1.5, schleuder: 1.5, ramme: .5 }, kanone: { ramme: 1.5 }, schleuder: { ramme: .5 }, geschuetz: { ramme: .7 },
 };
 // Helden: pause = so lange bis zur nächsten Kraft, weg = Wartezeit nach dem Tod, mut = so viel stärker kämpfen Leute in seiner Nähe
 const HELD = { pause: 75, weg: 120, nah: 130, mut: 1.12, heilt: 1.6, ab: { leicht: 780, mittel: 420, schwer: 300, sehrschwer: 240 },
@@ -570,8 +575,8 @@ const TEXTE = {
     erfolge: "Erfolge", erfolgeZahl: (n, m) => `${n} von ${m} erreicht. Sie werden nur auf diesem Gerät gespeichert.`, bestenliste: "Bestenliste", nochLeer: "Noch kein Sieg. Gewinn eine Runde allein, dann steht sie hier.", neuerErfolg: n => `Neuer Erfolg: ${n}`,
     erfolg: { sieg: ["Erster Sieg", "Gewinne eine Runde."], mittel: ["Fordernd", "Gewinne auf „Mittel“."], schwer: ["Harter Brocken", "Gewinne auf „Schwer“."], sehrschwer: ["Meister", "Gewinne auf „Sehr schwer“."], wunder: ["Baumeister", "Gewinne mit einem Weltwunder."], kreise: ["Hüter der Kreise", "Gewinne mit den Steinkreisen."], blitz: ["Blitzsieg", "Gewinne in weniger als 15 Minuten."], sauber: ["Sauberer Sieg", "Gewinne und verliere dabei weniger als 10 Leute."], alle: ["Vier auf einen Streich", "Gewinne gegen 4 Gegner."], reich: ["Goldene Hände", "Sammle 40.000 Rohstoffe in einer Runde."], voelker: ["Alle Völker", "Gewinne mit jedem der drei Völker."], freunde: ["Unter Freunden", "Gewinne eine Runde mit Freunden."], feldzug: ["Feldherr", "Schaff alle zwölf Aufträge."] },
     holz: "Holz", nahrung: "Nahrung", zeit: "Zeit", menue: "Menü", leute: "Leute", soldaten: "Armee", bau: "Bau", frei: "Frei", stein: "Stein", v_stein: "Stein", eisen: "Eisen", v_eisen: "Eisen",
-    zeitalterName: ["Steinzeit", "Frühes Mittelalter", "Hochmittelalter", "Spätmittelalter"], einheit: { bewohner: ["Bewohner"], soldat: ["Keulen\u00adkämpfer", "Krieger", "Schwert\u00adkämpfer", "Ritter zu Fuß"], bogen: ["Speer\u00adwerfer", "Bogen\u00adschütze", "Langbogen\u00adschütze", "Meister\u00adschütze"], lanze: ["Lanzen\u00adträger"], reiter: ["Reiter", "Reiter", "Ritter", "Schwerer Ritter"], ramme: ["Rammbock"], buechse: ["Büchsen\u00adschütze"], kanone: ["Kanone"], waldlaeufer: ["Wald\u00adläufer"], axtmann: ["Axt\u00adkämpfer"], reitschuetze: ["Berittener Schütze"], heiler: ["Heiler"], karren: ["Händler"], fischer: ["Fischer\u00adboot"], kriegsboot: ["Kriegs\u00adboot"], heldwald: ["Heldin Alva"], heldberg: ["Held Torgrim"], heldsteppe: ["Heldin Aruna"] },
-    starkGegen: { bewohner: "sammelt, baut und jagt", soldat: "stark gegen Lanzenträger", bogen: "stark gegen Nahkämpfer", lanze: "stark gegen Reiter", reiter: "schnell, stark gegen Schützen", ramme: "nur gegen Gebäude", buechse: "stark gegen Gerüstete", kanone: "gegen Gebäude und Gruppen", waldlaeufer: "schnell, schießt und sieht weit", axtmann: "zäh, auch gut gegen Gebäude", reitschuetze: "schnell, schießt aus der Ferne", heiler: "läuft mit und versorgt Verletzte", karren: "holt von selbst Waren vom Handelsplatz", fischer: "fischt von selbst", kriegsboot: "schießt vom See aus", heldwald: "Pfeilregen, macht alle in der Nähe stärker", heldberg: "Schildwall, macht alle in der Nähe stärker", heldsteppe: "Sturmritt, macht alle in der Nähe stärker" },
+    zeitalterName: ["Steinzeit", "Frühes Mittelalter", "Hochmittelalter", "Spätmittelalter"], einheit: { bewohner: ["Bewohner"], soldat: ["Keulen\u00adkämpfer", "Krieger", "Schwert\u00adkämpfer", "Ritter zu Fuß"], bogen: ["Speer\u00adwerfer", "Bogen\u00adschütze", "Langbogen\u00adschütze", "Meister\u00adschütze"], lanze: ["Lanzen\u00adträger"], reiter: ["Reiter", "Reiter", "Ritter", "Schwerer Ritter"], ramme: ["Rammbock"], buechse: ["Büchsen\u00adschütze"], kanone: ["Kanone"], schleuder: ["Speer\u00adschleuder"], geschuetz: ["Leichtes Geschütz"], waldlaeufer: ["Wald\u00adläufer"], axtmann: ["Axt\u00adkämpfer"], reitschuetze: ["Berittener Schütze"], heiler: ["Heiler"], karren: ["Händler"], fischer: ["Fischer\u00adboot"], kriegsboot: ["Kriegs\u00adboot"], heldwald: ["Heldin Alva"], heldberg: ["Held Torgrim"], heldsteppe: ["Heldin Aruna"] },
+    starkGegen: { bewohner: "sammelt, baut und jagt", soldat: "stark gegen Lanzenträger", bogen: "stark gegen Nahkämpfer", lanze: "stark gegen Reiter", reiter: "schnell, stark gegen Schützen", ramme: "nur gegen Gebäude", buechse: "stark gegen Gerüstete", kanone: "stark gegen Gebäude", schleuder: "stark gegen Truppen, schwach gegen Gebäude", geschuetz: "trifft ganze Gruppen, schwach gegen Gebäude", waldlaeufer: "schnell, schießt und sieht weit", axtmann: "zäh, auch gut gegen Gebäude", reitschuetze: "schnell, schießt aus der Ferne", heiler: "läuft mit und versorgt Verletzte", karren: "holt von selbst Waren vom Handelsplatz", fischer: "fischt von selbst", kriegsboot: "schießt vom See aus", heldwald: "Pfeilregen, macht alle in der Nähe stärker", heldberg: "Schildwall, macht alle in der Nähe stärker", heldsteppe: "Sturmritt, macht alle in der Nähe stärker" },
     kraft: { heldwald: "Pfeilregen", heldberg: "Schildwall", heldsteppe: "Sturmritt" }, kraftText: { heldwald: "Pfeilregen auf die Feinde!", heldberg: "Schildwall! Deine Leute beim Helden halten doppelt so viel aus.", heldsteppe: "Sturmritt! Deine Leute bei der Heldin sind schneller und stärker." }, kraftBald: n => `Die Kraft ist in ${n} Sekunden wieder bereit.`, kraftFern: "Kein Feind ist nah genug.", heldDa: "ist im Dorf", heldBald: n => `zurück in ${n} s`, heldTotDu: "Dein Held ist gefallen. In 2 Minuten kannst du ihn wieder rufen.", heldTotVon: wer => `Der Held von ${wer} ist gefallen!`,
     aufsteigen: name => `Aufsteigen: ${name}`, nochZeit: z => `noch ${z}`, abZeitalter: n => `ab Zeitalter ${n}`, zeitalterKurz: n => `Zeitalter ${n}`, aufstiegLaeuft: "Dein Dorf entwickelt sich weiter. Das dauert einen Moment.", aufstiegMoeglich: "Du kannst ins nächste Zeitalter aufsteigen! Tippe auf dein Dorfzentrum.",
     steinSpaeter: { stein: "Stein kannst du erst ab dem zweiten Zeitalter abbauen.", eisen: "Eisen kannst du erst ab dem dritten Zeitalter abbauen." }, ergibtVon: wer => `${wer} ergibt sich in`, ergibtDu: "Dein Dorf ergibt sich in",
@@ -643,6 +648,7 @@ const TEXTE = {
     },
     versteckt: "Versteckt", verstecktHinweis: n => `${n} ${n === 1 ? "Bewohner bringt" : "Bewohner bringen"} sich in Sicherheit. Vertreibe die Angreifer.`, herausgerufen: "Alle kommen heraus.",
     freie: "Freie wählen", schubLeute: "Ausbilden", schubBauen: "Bauen", grafikZurueck: "Dem Gerät fehlte kurz Grafikspeicher. Deine Runde läuft weiter. Passiert das öfter, stell die Grafik im Menü niedriger.", kein3d: "Dieses Gerät kann die 3D-Grafik leider nicht anzeigen.", ladeFehler: "Das Spiel wurde nicht vollständig geladen. Prüfe deine Internetverbindung und lade die Seite neu.", startFehler: "Das Spiel konnte nicht starten. Schließ andere Tabs und lade die Seite neu.", grafikWeg: "Dein Gerät hat die Grafik angehalten, wahrscheinlich war der Speicher voll. Deine Runde ist gespeichert.", neuLaden: "Neu laden", einfacherLaden: "Mit einfacherer Grafik laden",
+    lagerbau: was => `Der Weg war zu weit: Bewohner bauen selbst (${was}).`, lagerbauAn: "Lager selbst bauen: an", lagerbauAus: "Lager selbst bauen: aus", aufgeben: "Aufgeben", aufgebenSicher: "Wirklich aufgeben? Noch einmal tippen", pechAufgabe: t => `Du hast nach ${t} Minuten aufgegeben.`, siegAufgabe: "Die Gegner haben aufgegeben!",
     heilen: "Bewohner reparieren die Schäden.", schonDa: n => `${n} vorhanden`,
     repariert: "Wird repariert. 10 Leben kosten 1 Holz.", kaputt: "Ein Gebäude ist beschädigt. Schick Bewohner hin, um es zu reparieren.",
     wirdGebaut: "im Bau", imBau: p => `im Bau: ${p} %`, gegnerBaut: wer => `${wer} baut ein Weltwunder! Finde und zerstöre es.`,
@@ -675,7 +681,7 @@ const TEXTE = {
       ["Heiler und Händler", "Heiler laufen mit und versorgen Verletzte. Händler vom Markt fahren von selbst zum Handelsplatz und bringen, was dir fehlt. Überfällst du fremde Karren, bekommst du die Ladung."],
       ["Boote", "Bau einen Hafen am Ufer. Fischerboote arbeiten von selbst, Kriegsboote schießen ans Ufer. Boote bleiben auf ihrem See."],
       ["Neue Runde", "Du wählst Schwierigkeit, 1 bis 4 Gegner und die Karte. Ereignisse wie Räuber, Frost oder reiche Ernte treffen alle gleich, du kannst sie abschalten. Droht jemand zu gewinnen, verbünden sich die Computergegner gegen ihn."],
-      ["Rohstoffe", "Holz gibt es an Bäumen, Stein ab dem 2., Eisen ab dem 3. Zeitalter. Jeder Rohstoff hat sein eigenes Lager. Das Dorfzentrum nimmt alles."],
+      ["Rohstoffe", "Holz gibt es an Bäumen, Stein ab dem 2., Eisen ab dem 3. Zeitalter. Jeder Rohstoff hat sein eigenes Lager, das Dorfzentrum nimmt alles. Ist der Weg zu weit, bauen Sammler selbst ein Lager. Im Startmenü kannst du das abschalten."],
       ["Nahrung", "Tippe auf Beeren, Fische am See oder Felder. Eine Mühle daneben spart Wege."],
       ["Mehr Leute", "Jede Ausbildung dauert. Bis zu 15 Leute warten in der Schlange eines Gebäudes. Mehrere Kasernen teilen sich die Arbeit von selbst. Häuser schaffen Platz, höchstens für 100."],
       ["Bauen", "Zieh das Gebäude am gelben Griff an seinen Platz und tippe auf „Bauen“, so oft du willst. „Abbrechen“ beendet es. Leute kommen von selbst zur Baustelle und gehen danach zurück an ihre Arbeit. Lager, Mühle und Feld bauen nur Leute, die diesen Rohstoff schon sammeln, oder Freie."],
@@ -684,7 +690,7 @@ const TEXTE = {
       ["Zeitalter", "Am Dorfzentrum steigst du auf. Jedes der 4 Zeitalter bringt neue Gebäude, Einheiten und Verbesserungen. Ab dem 3. kannst du ein zweites Dorfzentrum bauen. Besiegt ist erst, wer kein fertiges mehr hat."],
       ["Auswahl", "„Armee“ wählt alle Kämpfer. Tippst du unten auf ein Bild, bleibt nur diese Art. „Bewohner“ zeigt, wer was sammelt, und den Rahmen. „Merken“ speichert eine Gruppe. Wählst du sie wieder aus, kannst du sie auflösen."],
       ["Karte", "Ein Finger schiebt. Zwei Finger zoomen, drehen und kippen. Zeichen am linken Rand melden, was zu tun ist: Antippen springt hin."],
-      ["Wer schlägt wen?", "Lanzen schlagen Reiter, Reiter schlagen Schützen, Schützen schlagen Nahkämpfer, Nahkämpfer schlagen Lanzen. Rammbock und Kanone zerstören Gebäude."],
+      ["Wer schlägt wen?", "Lanzen schlagen Reiter, Reiter schlagen Schützen, Schützen schlagen Nahkämpfer, Nahkämpfer schlagen Lanzen. Rammbock und Kanone zerstören Gebäude, Speerschleuder und leichtes Geschütz treffen Truppen."],
       ["Erfahrung", "Kämpfer lernen dazu: Nach 3 Siegen bekommen sie einen Stern, nach 7 den zweiten. Jeder Stern macht sie zäher und stärker und heilt sie ein wenig. Es lohnt sich also, alte Kämpfer zurückzuziehen."],
       ["Mauern", "Tippe Anfang und Ende an und zieh an den gelben Griffen. Bäume und Felsen bleiben stehen, die Mauer schließt sie dicht mit ein. Lange Mauern bekommen ein Tor, durch das nur deine Leute gehen."],
       ["Jagd", "Schick Bewohner zu Rehen, das Fleisch ist Nahrung. Wölfe greifen an: Ab drei Bewohnern wehren sie sich gemeinsam."],
@@ -708,8 +714,8 @@ const TEXTE = {
     erfolge: "Osiągnięcia", erfolgeZahl: (n, m) => `Zdobyte: ${n} z ${m}. Są zapisane tylko na tym urządzeniu.`, bestenliste: "Najlepsze wyniki", nochLeer: "Jeszcze bez wygranej. Wygraj grę samodzielnie, a pojawi się tutaj.", neuerErfolg: n => `Nowe osiągnięcie: ${n}`,
     erfolg: { sieg: ["Pierwsza wygrana", "Wygraj grę."], mittel: ["Wyzwanie", "Wygraj na poziomie „Średni”."], schwer: ["Twardy orzech", "Wygraj na poziomie „Trudny”."], sehrschwer: ["Mistrz", "Wygraj na poziomie „Bardzo trudny”."], wunder: ["Budowniczy", "Wygraj dzięki cudowi świata."], kreise: ["Strażnik kręgów", "Wygraj dzięki kamiennym kręgom."], blitz: ["Błyskawica", "Wygraj w mniej niż 15 minut."], sauber: ["Czysta wygrana", "Wygraj i strać mniej niż 10 ludzi."], alle: ["Czterech naraz", "Wygraj z 4 wrogami."], reich: ["Złote ręce", "Zbierz 40 000 surowców w jednej grze."], voelker: ["Wszystkie ludy", "Wygraj każdym z trzech ludów."], freunde: ["Wśród przyjaciół", "Wygraj grę z przyjaciółmi."], feldzug: ["Wódz", "Ukończ wszystkie dwanaście zadań."] },
     holz: "Drewno", nahrung: "Żywność", zeit: "Czas", menue: "Menu", leute: "Ludzie", soldaten: "Wojsko", bau: "Budowa", frei: "Wolni", stein: "Kamień", v_stein: "Kamień", eisen: "Żelazo", v_eisen: "Żelazo",
-    zeitalterName: ["Epoka kamienia", "Wczesne średniowiecze", "Pełne średniowiecze", "Późne średniowiecze"], einheit: { bewohner: ["Osadnik"], soldat: ["Maczugnik", "Wojownik", "Miecznik", "Pieszy rycerz"], bogen: ["Oszczepnik", "Łucznik", "Długi łuk", "Mistrz łuku"], lanze: ["Włócznik"], reiter: ["Jeździec", "Jeździec", "Rycerz", "Ciężki rycerz"], ramme: ["Taran"], buechse: ["Strzelec"], kanone: ["Armata"], waldlaeufer: ["Tropiciel"], axtmann: ["Topornik"], reitschuetze: ["Konny łucznik"], heiler: ["Uzdro\u00adwiciel"], karren: ["Kupiec"], fischer: ["Łódź rybacka"], kriegsboot: ["Okręt wojenny"], heldwald: ["Bohaterka Alva"], heldberg: ["Bohater Torgrim"], heldsteppe: ["Bohaterka Aruna"] },
-    starkGegen: { bewohner: "zbiera, buduje i poluje", soldat: "silny przeciw włócznikom", bogen: "silny przeciw piechocie", lanze: "silny przeciw jeźdźcom", reiter: "szybki, silny przeciw łucznikom", ramme: "tylko na budynki", buechse: "silny przeciw opancerzonym", kanone: "na budynki i grupy", waldlaeufer: "szybki, strzela i widzi daleko", axtmann: "wytrzymały, dobry też na budynki", reitschuetze: "szybki, strzela z daleka", heiler: "idzie z oddziałem i leczy rannych", karren: "sam przywozi towary z placu handlowego", fischer: "łowi sam", kriegsboot: "strzela z jeziora", heldwald: "deszcz strzał, wzmacnia ludzi w pobliżu", heldberg: "mur tarcz, wzmacnia ludzi w pobliżu", heldsteppe: "szarża, wzmacnia ludzi w pobliżu" },
+    zeitalterName: ["Epoka kamienia", "Wczesne średniowiecze", "Pełne średniowiecze", "Późne średniowiecze"], einheit: { bewohner: ["Osadnik"], soldat: ["Maczugnik", "Wojownik", "Miecznik", "Pieszy rycerz"], bogen: ["Oszczepnik", "Łucznik", "Długi łuk", "Mistrz łuku"], lanze: ["Włócznik"], reiter: ["Jeździec", "Jeździec", "Rycerz", "Ciężki rycerz"], ramme: ["Taran"], buechse: ["Strzelec"], kanone: ["Armata"], schleuder: ["Balista"], geschuetz: ["Lekkie działo"], waldlaeufer: ["Tropiciel"], axtmann: ["Topornik"], reitschuetze: ["Konny łucznik"], heiler: ["Uzdro\u00adwiciel"], karren: ["Kupiec"], fischer: ["Łódź rybacka"], kriegsboot: ["Okręt wojenny"], heldwald: ["Bohaterka Alva"], heldberg: ["Bohater Torgrim"], heldsteppe: ["Bohaterka Aruna"] },
+    starkGegen: { bewohner: "zbiera, buduje i poluje", soldat: "silny przeciw włócznikom", bogen: "silny przeciw piechocie", lanze: "silny przeciw jeźdźcom", reiter: "szybki, silny przeciw łucznikom", ramme: "tylko na budynki", buechse: "silny przeciw opancerzonym", kanone: "silna przeciw budynkom", schleuder: "silna przeciw oddziałom, słaba na budynki", geschuetz: "trafia całe grupy, słabe na budynki", waldlaeufer: "szybki, strzela i widzi daleko", axtmann: "wytrzymały, dobry też na budynki", reitschuetze: "szybki, strzela z daleka", heiler: "idzie z oddziałem i leczy rannych", karren: "sam przywozi towary z placu handlowego", fischer: "łowi sam", kriegsboot: "strzela z jeziora", heldwald: "deszcz strzał, wzmacnia ludzi w pobliżu", heldberg: "mur tarcz, wzmacnia ludzi w pobliżu", heldsteppe: "szarża, wzmacnia ludzi w pobliżu" },
     kraft: { heldwald: "Deszcz strzał", heldberg: "Mur tarcz", heldsteppe: "Szarża" }, kraftText: { heldwald: "Deszcz strzał na wrogów!", heldberg: "Mur tarcz! Ludzie przy bohaterze wytrzymują dwa razy więcej.", heldsteppe: "Szarża! Ludzie przy bohaterce są szybsi i silniejsi." }, kraftBald: n => `Moc będzie gotowa za ${n} s.`, kraftFern: "Żaden wróg nie jest dość blisko.", heldDa: "jest w wiosce", heldBald: n => `wróci za ${n} s`, heldTotDu: "Twój bohater poległ. Za 2 minuty możesz wezwać go znowu.", heldTotVon: wer => `Bohater gracza ${wer} poległ!`,
     aufsteigen: name => `Awans: ${name}`, nochZeit: z => `jeszcze ${z}`, abZeitalter: n => `od epoki ${n}`, zeitalterKurz: n => `Epoka ${n}`, aufstiegLaeuft: "Twoja wioska się rozwija. To chwilę potrwa.", aufstiegMoeglich: "Możesz przejść do następnej epoki! Dotknij centrum wioski.",
     steinSpaeter: { stein: "Kamień można wydobywać dopiero od drugiej epoki.", eisen: "Żelazo można wydobywać dopiero od trzeciej epoki." }, ergibtVon: wer => `${wer} podda się za`, ergibtDu: "Twoja wioska podda się za",
@@ -781,6 +787,7 @@ const TEXTE = {
     },
     versteckt: "Ukryci", verstecktHinweis: n => `Osadnicy w ukryciu: ${n}. Przepędź napastników.`, herausgerufen: "Wszyscy wychodzą.",
     freie: "Wybierz wolnych", schubLeute: "Szkolenie", schubBauen: "Budowa", grafikZurueck: "Urządzeniu na chwilę zabrakło pamięci graficznej. Gra toczy się dalej. Jeśli to się powtarza, obniż grafikę w menu.", kein3d: "To urządzenie nie obsługuje grafiki 3D.", ladeFehler: "Gra nie została wczytana w całości. Sprawdź połączenie z internetem i odśwież stronę.", startFehler: "Nie udało się uruchomić gry. Zamknij inne karty i odśwież stronę.", grafikWeg: "Urządzenie zatrzymało grafikę, prawdopodobnie zabrakło pamięci. Twoja gra jest zapisana.", neuLaden: "Odśwież", einfacherLaden: "Wczytaj z prostszą grafiką",
+    lagerbau: was => `Droga była za długa: osadnicy budują sami (${was}).`, lagerbauAn: "Składy budują sami: wł.", lagerbauAus: "Składy budują sami: wył.", aufgeben: "Poddaj się", aufgebenSicher: "Na pewno? Dotknij jeszcze raz", pechAufgabe: t => `Poddałeś się po ${t} min.`, siegAufgabe: "Przeciwnicy się poddali!",
     heilen: "Osadnicy naprawiają szkody.", schonDa: n => `Masz: ${n}`,
     repariert: "Trwa naprawa. 10 punktów życia kosztuje 1 drewno.", kaputt: "Budynek jest uszkodzony. Wyślij osadników, aby go naprawili.",
     wirdGebaut: "w budowie", imBau: p => `w budowie: ${p}%`, gegnerBaut: wer => `${wer} buduje cud świata! Znajdź go i zniszcz.`,
@@ -813,7 +820,7 @@ const TEXTE = {
       ["Uzdrowiciele i kupcy", "Uzdrowiciele idą z oddziałem i leczą rannych. Kupcy z targu sami jeżdżą na plac handlowy i przywożą to, czego ci brakuje. Za napad na obcy wóz dostajesz jego ładunek."],
       ["Łodzie", "Zbuduj przystań na brzegu. Łodzie rybackie pracują same, okręty strzelają na brzeg. Łodzie nie opuszczają swojego jeziora."],
       ["Nowa gra", "Wybierasz poziom trudności, od 1 do 4 wrogów i mapę. Zdarzenia, jak bandyci, mróz czy obfite zbiory, dotyczą wszystkich, możesz je wyłączyć. Gdy ktoś jest bliski wygranej, wrogowie komputerowi łączą się przeciw niemu."],
-      ["Surowce", "Drewno jest z drzew, kamień od 2. epoki, żelazo od 3. Każdy surowiec ma własny skład. Centrum wioski przyjmuje wszystko."],
+      ["Surowce", "Drewno jest z drzew, kamień od 2. epoki, żelazo od 3. Każdy surowiec ma własny skład, centrum wioski przyjmuje wszystko. Gdy droga jest za długa, zbieracze sami budują skład. Możesz to wyłączyć w menu startowym."],
       ["Żywność", "Dotknij jagód, ryb w jeziorze lub pola. Młyn obok skraca drogę."],
       ["Więcej ludzi", "Szkolenie trwa. W kolejce budynku mieści się do 15 osób. Kilka koszar samo dzieli się pracą. Domy dają miejsce, najwyżej dla 100 osób."],
       ["Budowa", "Przesuń budynek żółtym uchwytem i wybierz „Buduj”, ile razy chcesz. „Anuluj” kończy. Ludzie sami przychodzą budować i wracają do swojej pracy. Składy, młyn i pole budują tylko ci, którzy zbierają ten surowiec, albo wolni."],
@@ -822,7 +829,7 @@ const TEXTE = {
       ["Epoki", "W centrum wioski przechodzisz dalej. Każda z 4 epok daje nowe budynki, jednostki i ulepszenia. Od 3. możesz zbudować drugie centrum wioski. Przegrywa dopiero ten, kto nie ma już żadnego gotowego."],
       ["Wybór", "„Wojsko” wybiera wszystkich wojowników. Dotknij obrazka na dole, a zostanie tylko ten rodzaj. „Osadnicy” pokazuje, kto co zbiera, i ramkę. „Zapisz” zapamiętuje grupę. Gdy ją znów wybierzesz, możesz ją rozwiązać."],
       ["Mapa", "Jeden palec przesuwa. Dwa palce przybliżają, obracają i pochylają. Znaki po lewej mówią, co trzeba zrobić: dotknij, aby tam przejść."],
-      ["Kto kogo bije?", "Włócznicy biją jeźdźców, jeźdźcy strzelców, strzelcy piechotę, a piechota włóczników. Taran i armata niszczą budynki."],
+      ["Kto kogo bije?", "Włócznicy biją jeźdźców, jeźdźcy strzelców, strzelcy piechotę, a piechota włóczników. Taran i armata niszczą budynki, balista i lekkie działo trafiają oddziały."],
       ["Doświadczenie", "Wojownicy uczą się w walce: po 3 zwycięstwach dostają gwiazdkę, po 7 drugą. Każda gwiazdka wzmacnia ich i trochę leczy. Warto więc wycofywać starych wojowników."],
       ["Mury", "Dotknij początku i końca, popraw żółte uchwyty i wybierz „Buduj mur”. Drzewa i skały zostają, mur szczelnie je obejmuje. Długi mur dostaje bramę, przez którą przechodzą tylko twoi ludzie."],
       ["Polowanie", "Wyślij osadników na sarny, mięso to żywność. Wilki atakują: od trzech osadników bronią się razem."],
@@ -840,7 +847,7 @@ const hypot = (x, y) => Math.sqrt(x * x + y * y), sin = w => Math.fround(Math.si
 const losen = () => (spiel.saat = spiel.saat * 16807 % 2147483647) / 2147483647;
 // Kartengrößen. Jede ist ein Vorschlag für so viele Gegner, wählen darf man aber jede Mischung.
 const KARTEN = { klein: { kante: 1800, fuer: 1 }, mittel: { kante: 2300, fuer: 2 }, gross: { kante: 2800, fuer: 3 }, riesig: { kante: 3300, fuer: 4 } };
-const SPIELSTAND = 22;   // erhöhen, wenn alte Spielstände nicht mehr passen
+const SPIELSTAND = 23;   // erhöhen, wenn alte Spielstände nicht mehr passen
 const MAX_GEGNER = 4, RASTER = 20;   // RASTER: in so vielen Feldern merkt sich ein Computergegner, was er kennt
 // Feldzug: zwölf Aufträge in drei Kapiteln, jeder schaltet den nächsten frei. frist: Sekunden, ziel: was zu tun ist, id: Name im Speicher (nie ändern)
 const AUFTRAEGE = [
@@ -1002,12 +1009,14 @@ function verteileNatur() {
     for (const o of BAEUME) { const p = stelle(seite, o); neu(p.x, p.y, "holz", 20); }
     for (const o of STRAEUCHER) { const p = stelle(seite, o); neu(p.x, p.y, "nahrung", 20); }
   });
-  const gruppe = (x, y, art, anzahl) => { for (let n = 0, v = 0; n < anzahl && v < 90; v++) { const w = Math.random() * 6.28, d = Math.sqrt(Math.random()) * (art === "holz" ? 76 : 50); if (neu(x + cos(w) * d, y + sin(w) * d, art, 34)) n++; } };
+  const gruppe = (x, y, art, anzahl) => { for (let n = 0, v = 0; n < anzahl && v < 90; v++) { const w = Math.random() * 6.28, d = Math.sqrt(Math.random()) * 50; if (neu(x + cos(w) * d, y + sin(w) * d, art, 34)) n++; } };
+  // Ein Wald: länglich, innen dicht, am Rand lockerer. Truppen und Bewohner laufen hindurch.
+  const wald = (x, y, anzahl) => { const dreh = Math.random() * 3.14, lang = 15.5 * Math.sqrt(anzahl) * (1.1 + Math.random() * .35), breit = 240 * anzahl / lang; for (let n = 0, v = 0; n < anzahl && v < anzahl * 14; v++) { const w = Math.random() * 6.28, d = Math.random() ** .62, a = cos(w) * d * lang, b = sin(w) * d * breit; if (neu(x + a * cos(dreh) - b * sin(dreh), y + a * sin(dreh) + b * cos(dreh), "holz", d < .7 ? 20 : 26)) n++; } };
   const frei = (x, y, dorf) => aufKarte(x, y, 60) && !imWasser({ x, y }, 40) && ORT.every(o => abstand(o, { x, y }) > dorf);
-  const nahe = (o, art, zahl, wie) => { for (let n = 0, v = 0; n < zahl && v < 80; v++) { const w = Math.random() * 6.28, d = 420 + Math.random() * 230, x = o.x + cos(w) * d, y = o.y + sin(w) * d; if (frei(x, y, 330)) { gruppe(x, y, art, wie); n++; } } };
-  for (const o of ORT) { nahe(o, "holz", Math.round(4 * land.baeume), 8); nahe(o, "nahrung", land.beeren ? 1 : 2, 5); }
+  const nahe = (o, art, zahl, wie) => { for (let n = 0, v = 0; n < zahl && v < 80; v++) { const w = Math.random() * 6.28, d = 420 + Math.random() * 230, x = o.x + cos(w) * d, y = o.y + sin(w) * d; if (frei(x, y, 330)) { art === "holz" ? wald(x, y, wie) : gruppe(x, y, art, wie); n++; } } };
+  for (const o of ORT) { nahe(o, "holz", 2, Math.round(20 * land.baeume)); nahe(o, "nahrung", land.beeren ? 1 : 2, 5); }
   const flaeche = BREITE * HOEHE;
-  for (let n = 0, v = 0; n < flaeche / 3.6e5 * land.baeume && v < 900; v++) { const x = Math.random() * BREITE, y = Math.random() * HOEHE; if (frei(x, y, 380)) { gruppe(x, y, "holz", 6 + Math.random() * 4 | 0); n++; } }
+  for (let n = 0, v = 0; n < flaeche / 8.2e5 * land.baeume && v < 900; v++) { const x = Math.random() * BREITE, y = Math.random() * HOEHE; if (frei(x, y, 380)) { wald(x, y, 17 + Math.random() * 14 | 0); n++; } }
   for (let n = 0, v = 0; n < flaeche / 9e5 * (land.beeren || 1) && v < 300; v++) { const x = Math.random() * BREITE, y = Math.random() * HOEHE; if (frei(x, y, 400)) { gruppe(x, y, "nahrung", 5); n++; } }
 }
 
@@ -1170,7 +1179,7 @@ function verliereZentrum(g) {   // Steht noch ein fertiges Dorfzentrum? Dann geh
   if (g.leben > 0) { g.leben = 0; passiert("einsturz", g); } ich.heim = { x: rest.x, y: rest.y }; ich.entdeckt = true;
   spiel.nachrichten.push({ art: "zentrumweg", seite: g.seite, ort: { x: rest.x, y: rest.y } });
 }
-function scheideAus(seite, ort) {
+function scheideAus(seite, ort, grund = "zentrum") {
   if (spiel.seiten[seite].raus) return;
   spiel.seiten[seite].raus = true;
   for (const g of spiel.gebaeude) if (g.seite === seite) passiert("einsturz", g);
@@ -1178,8 +1187,8 @@ function scheideAus(seite, ort) {
   spiel.gebaeude = spiel.gebaeude.filter(g => g.seite !== seite); gitterNeu = true;
   // Vorbei ist es, wenn nur noch ein Team steht oder kein Mensch mehr mitspielt
   const da = spiel.seiten.map((s, i) => i).filter(i => !spiel.seiten[i].raus), teams = new Set(da.map(i => spiel.seiten[i].team)), menschen = da.some(i => spiel.seiten[i].mensch);
-  if (spiel.auftrag && !seite) { beende(da[0] ?? 0, "zentrum", ort); spiel.ende.verloren = true; }
-  else if (teams.size < 2 || !menschen) beende(menschen ? da.find(i => spiel.seiten[i].mensch) : da[0] ?? 0, "zentrum", ort); else spiel.besiegt = { seite, uebrig: da.filter(i => gegner(i, DU)).length, ort: { x: ort.x, y: ort.y } };
+  if (spiel.auftrag && !seite) { beende(da[0] ?? 0, grund, ort); spiel.ende.verloren = true; }
+  else if (teams.size < 2 || !menschen) beende(menschen ? da.find(i => spiel.seiten[i].mensch) : da[0] ?? 0, grund, ort); else spiel.besiegt = { seite, grund, uebrig: da.filter(i => gegner(i, DU)).length, ort: { x: ort.x, y: ort.y } };
 }
 
 // --- Boote: Jedes gehört zu einem See und verlässt ihn nie ---
@@ -1604,6 +1613,25 @@ function repariereVonSelbst(seite) {
     if (kommt && spiel.zeit > (spiel.seiten[seite].heilMeld || 0)) spiel.seiten[seite].heilMeld = spiel.zeit + 60, spiel.nachrichten.push({ art: "heilen", seite, ort: { x: g.x, y: g.y } });
   }
 }
+// Ist der Weg zum Lager weit, bauen die Sammler selbst eins: nur für zwei oder mehr Leute an einer ergiebigen Stelle und nie bei Feinden
+const LAGERBAU = { weg: 215, um: 130, leute: 2, vorrat: 150, feind: 330, alle: 4, pause: 30 };
+function baueLagerSelbst(seite) {
+  const ich = spiel.seiten[seite]; if (ich.ohneLager || spiel.zeit < (ich.lagerUhr || 0)) return; ich.lagerUhr = spiel.zeit + LAGERBAU.alle;
+  const da = spiel.leute.filter(p => p.seite === seite && p.typ === "bewohner" && !p.drin && (p.aufgabe === "sammeln" || p.aufgabe === "hingehen" || p.aufgabe === "zurueck") && spiel.quellen[p.quelle]?.rest > 0 && !spiel.quellen[p.quelle].fleisch), haeuser = spiel.gebaeude.filter(g => g.seite === seite);
+  for (const art of STOFFE) {
+    const typ = ANNAHME[art]; if (ich.zeitalter < STOFF_AB[art] || ich.zeitalter < (AB_ZEITALTER[typ] || 1) || !kannKaufen(seite, typ) || haeuser.some(g => g.typ === typ && g.bau > 0) || spiel.zeit < (ich.lagerAb?.[art] || 0)) continue;
+    const nimmt = haeuser.filter(g => g.typ === "zentrum" && !g.bau || g.typ === typ), fern = da.filter(p => { const q = spiel.quellen[p.quelle]; return q.art === art && nimmt.every(g => abstand(g, q) - GROESSE[g.typ] > LAGERBAU.weg); });
+    for (const p of fern) {
+      const q = spiel.quellen[p.quelle], mit = fern.filter(o => abstand(spiel.quellen[o.quelle], q) < LAGERBAU.um); if (mit.length < LAGERBAU.leute) continue;
+      const stellen = spiel.quellen.filter(o => o.art === art && o.rest > 0 && !o.fleisch && !o.fisch && abstand(o, q) < LAGERBAU.um); if (!q.fisch && !q.feld && stellen.reduce((n, o) => n + o.rest, 0) < LAGERBAU.vorrat) continue;
+      if (feindNahe(q, seite, LAGERBAU.feind) || wolfNahe(q, LAGERBAU.feind) || spiel.gebaeude.some(g => gegner(g.seite, seite) && abstand(g, q) < LAGERBAU.feind + 60)) continue;
+      const n = stellen.length || 1, mitte = stellen.length ? { x: stellen.reduce((m, o) => m + o.x, 0) / n, y: stellen.reduce((m, o) => m + o.y, 0) / n } : q, ort = freieStelle(mitte, typ, 0, LAGERBAU.um);
+      (ich.lagerAb ||= {})[art] = spiel.zeit + LAGERBAU.pause; if (!ort) break;
+      const vorher = spiel.nummer; if (!kaufe(seite, typ, ort)) break; const g = spiel.gebaeude.find(g => g.id > vorher && g.typ === typ && g.seite === seite); if (!g) break;
+      mit.sort((a, b) => abstand(a, g) - abstand(b, g) || a.id - b.id).slice(0, 2).forEach(o => schickeBauen(o, g)); spiel.nachrichten.push({ art: "lagerbau", seite, typ, ort: { x: g.x, y: g.y } }); return;   // die Bauleute sammeln jetzt nicht mehr, also neu zählen
+    }
+  }
+}
 function nachDemBauen(person, g) {
   person.amBau = false;
   // Erst Baustellen gleich nebenan fertig machen, höchstens drei Häuser weit weg
@@ -1817,9 +1845,9 @@ function greifeAn(p, ziel, sekunden, geradeaus) {
   p.kaempft = true; p.zielX = ziel.x; p.zielY = ziel.y;
   if (e.schuss) {
     if (p.uhr > 0) return;                 // noch am Nachladen
-    p.uhr = e.pause; const d = abstand(p, ziel), art = p.typ === "kanone" ? "kugel" : p.typ === "buechse" ? "schrot" : wurfweite(p) === SPEER_REICHWEITE ? "speer" : "pfeil";
-    spiel.pfeile.push({ x: p.x, y: p.y, h0: p.typ === "kanone" ? 9 : 15, art, weit: d + 1, rest: d, ziel: ziel.id, zx: ziel.x, zy: ziel.y, seite: p.seite, von: p.id, richtung: 0, schaden: schaden(p, ziel), flaeche: e.flaeche, w: atan2(ziel.y - p.y, ziel.x - p.x) });
-    passiert(p.typ === "kanone" ? "kanone" : p.typ === "buechse" ? "buechse" : "sehne", p);
+    p.uhr = e.pause; const d = abstand(p, ziel), art = p.typ === "kanone" || p.typ === "geschuetz" ? "kugel" : p.typ === "schleuder" ? "bolzen" : p.typ === "buechse" ? "schrot" : wurfweite(p) === SPEER_REICHWEITE ? "speer" : "pfeil";
+    spiel.pfeile.push({ x: p.x, y: p.y, h0: istGeraet(p.typ) ? 9 : 15, art, weit: d + 1, rest: d, ziel: ziel.id, zx: ziel.x, zy: ziel.y, seite: p.seite, von: p.id, richtung: 0, schaden: schaden(p, ziel), flaeche: e.flaeche, womit: p.typ, w: atan2(ziel.y - p.y, ziel.x - p.x) });
+    passiert(p.typ === "kanone" || p.typ === "geschuetz" ? "kanone" : p.typ === "buechse" ? "buechse" : "sehne", p);
     return;
   }
   p.uhr += sekunden;
@@ -1913,7 +1941,8 @@ function folgeTrupp(p, sekunden) {   // false: kein Trupp mehr, jeder handelt wi
   if (!t.jagt) {
     if (p.typ !== "heiler" && !(spiel.zeit < p.blick)) { p.blick = spiel.zeit + .22 + p.id % 5 * .02; p.nah = umsehen(p, null)?.id; }
     const nah = p.typ !== "heiler" && p.nah && finde(p.nah); if (nah && !nah.drin) { t.feind = { x: nah.x, y: nah.y }; greifeAn(p, nah, sekunden); return true; }
-    if (t.feind && EINHEIT[p.typ].gruppe !== "belagerung" && p.typ !== "heiler") { geheZu(p, t.feind, 45, sekunden); return true; }   // den anderen helfen
+    // Den anderen helfen. Geschütze rücken auf Schussweite nach, der Rammbock bleibt dicht hinter der Truppe
+    if (t.feind && p.typ !== "heiler") { geheZu(p, t.feind, p.typ === "ramme" ? 80 : istGeraet(p.typ) ? EINHEIT[p.typ].weit * .8 : 45, sekunden); return true; }
   }
   const o = marschZiele.get(p.id) || marschPlatz(t, p.platz), weg = abstand(p, o); if (weg < .5) return true;
   // Schneller als nötig läuft nur, wer aufholen muss. Das verhindert Vor und Zurück.
@@ -1992,7 +2021,7 @@ function schiesse(haus, sekunden) {
     spiel.pfeile.push({ ...ort, seite: haus.seite, art: "pfeil", h0: SCHUSSHOEHE[haus.typ], weit: abstand(ort, ziel) + 1, rest: abstand(ort, ziel), ziel: ziel.id, richtung: 0, schaden: TURM_SCHADEN * kraft / zahl * (ziel.typ === "ramme" ? .4 : 1) });
   }
 }
-const FLUGTEMPO = { pfeil: 260, speer: 220, schrot: 600, kugel: 330 };
+const FLUGTEMPO = { bolzen: 380, pfeil: 260, speer: 220, schrot: 600, kugel: 330 };
 function bewegePfeil(pfeil, sekunden) {
   let ziel = finde(pfeil.ziel);
   if (pfeil.flaeche) { if (ziel && !ziel.drin && !lebt(ziel)) { pfeil.zx = ziel.x; pfeil.zy = ziel.y; } }   // Kanonenkugeln fliegen dorthin, wo das Ziel beim Schuss stand
@@ -2003,9 +2032,9 @@ function bewegePfeil(pfeil, sekunden) {
   if (d > schritt + 4) { pfeil.x += (ort.x - pfeil.x) / d * schritt; pfeil.y += (ort.y - pfeil.y) / d * schritt; return; }
   pfeil.weg = true;
   if (pfeil.flaeche) {   // Einschlag: trifft alle Feinde ringsum, am Rand schwächer
-    for (const p of spiel.leute) if (!p.drin && gegner(p.seite, pfeil.seite)) { const w = abstand(p, ort); if (w < pfeil.flaeche) { p.leben -= EINHEIT.kanone.schuss * mal(pfeil.seite, "belagerung") * (1 - w / pfeil.flaeche * .6) * vorteil("kanone", p) * schutz(p); p.von = pfeil.seite; p.wer = pfeil.von; meldeAlarm(p); } }
+    for (const p of spiel.leute) if (!p.drin && gegner(p.seite, pfeil.seite)) { const w = abstand(p, ort); if (w < pfeil.flaeche) { p.leben -= EINHEIT[pfeil.womit].schuss * mal(pfeil.seite, "belagerung") * (1 - w / pfeil.flaeche * .6) * vorteil(pfeil.womit, p) * schutz(p); p.von = pfeil.seite; p.wer = pfeil.von; meldeAlarm(p); } }
     if (ziel && !lebt(ziel)) { ziel.leben -= pfeil.schaden; ziel.von = pfeil.seite; ziel.wer = pfeil.von; meldeAlarm(ziel); }
-    passiert("einschlag", ort); return;
+    passiert(pfeil.art === "bolzen" ? "treffer" : "einschlag", ort); return;
   }
   ziel.leben -= pfeil.schaden * schutz(ziel); ziel.von = pfeil.seite; ziel.wer = pfeil.von; if (ziel.tier) erschrecke(ziel, finde(pfeil.von) || pfeil);
   passiert("treffer", ziel); meldeAlarm(ziel);
@@ -2085,7 +2114,7 @@ function freieStelle(um, typ, von, bis = 330) {
     }
   return null;
 }
-const KRAFT = { waldlaeufer: 1.2, axtmann: 1.3, reitschuetze: 1.6, heiler: .8, heldwald: 5, heldberg: 6, heldsteppe: 6, karren: 0, fischer: 0, kriegsboot: 3, bewohner: .2, soldat: 1, bogen: 1, lanze: 1, reiter: 1.8, ramme: .6, buechse: 1.8, kanone: 2.4 };   // grober Wert, um Truppen zu vergleichen
+const KRAFT = { waldlaeufer: 1.2, axtmann: 1.3, reitschuetze: 1.6, heiler: .8, heldwald: 5, heldberg: 6, heldsteppe: 6, karren: 0, fischer: 0, kriegsboot: 3, bewohner: .2, soldat: 1, bogen: 1, lanze: 1, reiter: 1.8, ramme: .6, buechse: 1.8, kanone: 2, schleuder: 1.9, geschuetz: 2.5 };   // grober Wert, um Truppen zu vergleichen
 const staerke = leute => leute.reduce((n, p) => n + KRAFT[p.typ] * (EINHEIT[p.typ].gruppe ? mal(p.seite, EINHEIT[p.typ].linie) ** 2 : 1), 0);
 
 // Welche Kämpfer soll er ausbilden? Kluge Gegner schauen, was die andere Seite hat.
@@ -2093,7 +2122,7 @@ function waehleKaempfer(seite, gegen, stufe) {
   const ich = spiel.seiten[seite], hat = t => einheiten(seite, t).length + inAusbildung(seite, t), er = t => gesehen(ich, gegen, t), alle = Math.max(1, LEUTE.reduce((n, t) => n + (EINHEIT[t].gruppe ? er(t) : 0), 0));
   const wunsch = { soldat: 3, bogen: 2.6, lanze: 1.2, reiter: 2.2, buechse: 3, waldlaeufer: 2.8, axtmann: 2.6, reitschuetze: 2.2, heiler: stufe.konter ? .9 : .4 };
   if (stufe.konter) {
-    wunsch.lanze += (er("reiter") + er("reitschuetze")) / alle * 8; wunsch.reiter += (er("bogen") + er("waldlaeufer") + er("buechse")) / alle * 4 + er("kanone") / alle * 6;
+    wunsch.lanze += (er("reiter") + er("reitschuetze")) / alle * 8; wunsch.reiter += (er("bogen") + er("waldlaeufer") + er("buechse")) / alle * 4 + (er("kanone") + er("schleuder") + er("geschuetz")) / alle * 6;
     wunsch.bogen += er("soldat") / alle * 3; wunsch.soldat += er("lanze") / alle * 3; if (gegen !== null && stufeVon(gegen, "soldat") > 1) wunsch.buechse += 3;
   }
   if (ich.zeitalter > 3) wunsch.bogen *= .4;
@@ -2211,7 +2240,10 @@ function denke(seite, stufe) {
     if (typ && bau.schlange.length < 2 && uebrig(EINHEIT[typ].preis, spart && !gefahr)) bilde(seite, typ);
     // Reich, aber zu wenig Kämpfer: mehrere auf einmal ausbilden
     if (!stufe.spieler && stufe.konter && ich.nahrung > 700 && ich.holz > 300 && armeeBald < sollArmee * .7) for (let i = 0; i < 2; i++) { const t = waehleKaempfer(seite, andere, stufe), b = t && freieSchlange(seite, t); if (t && b?.schlange.length < 3 && uebrig(EINHEIT[t].preis, spart && !gefahr)) bilde(seite, t); }
-    const schwer = z > 3 ? "kanone" : "ramme"; if (z > 2 && fertig("werkstatt") && gruppe(seite, "belagerung").length + inAusbildung(seite, schwer) < (z > 3 ? 4 : 2) && kaempfer.length > 6 && uebrig(EINHEIT[schwer].preis)) bilde(seite, schwer);
+    if (z > 2 && fertig("werkstatt")) {   // erst etwas gegen Gebäude, dann etwas gegen Truppen
+      const zahl = (...typen) => typen.reduce((n, t) => n + einheiten(seite, t).length + inAusbildung(seite, t), 0), schwer = z > 3 ? "kanone" : "ramme", leicht = z > 3 ? "geschuetz" : "schleuder";
+      if (zahl("ramme", "kanone") < (z > 3 ? 3 : 2) && kaempfer.length > 6 && uebrig(EINHEIT[schwer].preis)) bilde(seite, schwer); else if (zahl("schleuder", "geschuetz") < (z > 3 ? 3 : 2) && kaempfer.length > 8 && uebrig(EINHEIT[leicht].preis)) bilde(seite, leicht);
+    }
   }
   if (fertig("hafen") && !gefahr) {
     if (inAusbildung(seite, "fischer") < 1 && einheiten(seite, "fischer").length < 3 && uebrig(PREIS.fischer)) bilde(seite, "fischer");
@@ -2259,7 +2291,7 @@ function denke(seite, stufe) {
     const leuteDort = stufe.jagt && (von.zange || von.raub || losen() < .5) ? einheiten(andere, "bewohner").filter(p => !p.drin && jetzt[feldNr(p.x, p.y)]) : [];
     return naechstes(von, leuteDort.length ? leuteDort : spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g) && kennt(ich, g)));
   };
-  const los = trupp => { const o = trupp.length && beute(trupp[0]); if (!o) return; for (const p of trupp) { p.angriff = true; p.rueckzug = false; p.ort = null; p.befehl = p.typ === "ramme" || p.typ === "kanone" ? naechstes(p, spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g)))?.id : o.id; } zange(trupp, o); };
+  const los = trupp => { const o = trupp.length && beute(trupp[0]); if (!o) return; for (const p of trupp) { p.angriff = true; p.rueckzug = false; p.ort = null; p.befehl = brichtHaeuser(p.typ) ? naechstes(p, spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g)))?.id : o.id; } zange(trupp, o); };
   // Zangenangriff: Die Schnellsten laufen einen Bogen und kommen von der Seite, dort wo gesammelt wird
   const zange = (trupp, o) => {
     if (!stufe.zange || trupp.length < 12) return; const schnell = trupp.filter(p => EINHEIT[p.typ].gruppe !== "belagerung" && p.typ !== "heiler").sort((a, b) => EINHEIT[b.typ].tempo - EINHEIT[a.typ].tempo || a.id - b.id).slice(0, Math.round(trupp.length * .3));
@@ -2314,7 +2346,7 @@ function denke(seite, stufe) {
       const k = naechstes(heim, spiel.kreise.filter(k => kennt(ich, k))), wache = kaempfer.filter(p => p.kreis); if (wache.length < 3 && k.seite !== seite) { const p = daheim.find(p => !p.kreis && EINHEIT[p.typ].gruppe !== "belagerung"); if (p) { p.kreis = true; p.angriff = true; p.befehl = null; p.ort = { x: k.x + p.id % 3 * 16 - 16, y: k.y }; } }
     }
     // Wer unterwegs sein Ziel erledigt hat, sucht sich das nächste
-    let suche = 0; for (const p of weg) if (!p.kreis && !p.ort && (!finde(p.befehl) || finde(p.befehl).drin) && suche++ < 12) { const o = p.typ === "ramme" || p.typ === "kanone" ? naechstes(p, spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g))) : beute(p); p.befehl = o ? o.id : null; }
+    let suche = 0; for (const p of weg) if (!p.kreis && !p.ort && (!finde(p.befehl) || finde(p.befehl).drin) && suche++ < 12) { const o = brichtHaeuser(p.typ) ? naechstes(p, spiel.gebaeude.filter(g => g.seite === andere && g.typ !== "feld" && !istWall(g))) : beute(p); p.befehl = o ? o.id : null; }
     if (ich.wechsel && !weg.some(p => !p.kreis)) { ich.wechsel = false; ich.feind = null; }
   }
 }
@@ -2337,7 +2369,7 @@ function schritt(sekunden) {
   for (const k of spiel.kreise) pruefeKreis(k, sekunden);
   pruefeKreisSieg(); pruefeEreignis(); pruefeSchaetze(sekunden);
   const droht = spiel.gebaeude.find(g => g.typ === "wunder" && !g.bau); spiel.bund = droht ? droht.seite : spiel.kreisUhr ? spiel.kreisUhr.seite : null;
-  if (spiel.lehrgang === null && (spiel.heilUhr = (spiel.heilUhr || 0) + sekunden) >= 1) { spiel.heilUhr = 0; spiel.seiten.forEach((s, i) => { if (s.mensch && !s.raus) repariereVonSelbst(i); }); }
+  if (spiel.lehrgang === null && (spiel.heilUhr = (spiel.heilUhr || 0) + sekunden) >= 1) { spiel.heilUhr = 0; spiel.seiten.forEach((s, i) => { if (s.mensch && !s.raus) repariereVonSelbst(i); if (!s.raus && (s.mensch || spiel.stufe !== "leicht")) baueLagerSelbst(i); }); }
   // Gefällte Bäume wachsen nach, außer es steht inzwischen ein Gebäude dort
   for (const q of spiel.quellen) if (q.art === "holz" && q.rest <= 0 && spiel.zeit - q.leer > BAUM_RUHE + BAUM_WACHSEN) {
     if (spiel.gebaeude.some(g => abstand(g, q) < GROESSE[g.typ] + 10)) q.leer = spiel.zeit; else q.rest = HOLZ_PRO_BAUM;
@@ -2377,7 +2409,7 @@ const ortOk = o => !!o && Number.isFinite(o.x) && Number.isFinite(o.y);
 const BEFEHLE = {
   jagen(seite, ids, ziel) { const t = finde(ziel); if (t?.tier) meineLeute(seite, ids, "bewohner").forEach(p => { p.mutig = spiel.zeit + 4; schickeJagen(p, t); }); },
   kaempfen(seite, ids, ziel) { const z = finde(ziel); if (z && (z.tier || gegner(z.seite, seite))) if (!istBoot(z)) meineLeute(seite, ids, "bewohner").forEach(p => { p.mutig = spiel.zeit + 4; schickeKaempfen(p, z); }); },
-  angriff(seite, ids, ziel) { const z = finde(ziel); if (z && (z.tier || gegner(z.seite, seite))) { const wer = meineLeute(seite, ids, "kampf"); wer.forEach(p => { p.befehl = z.id; p.fest = true; p.ort = null; p.rueckzug = false; }); schickeTrupp(seite, wer.filter(p => !istBoot(p) && (!istBoot(z) || EINHEIT[p.typ].schuss)), z, z.id); } },
+  angriff(seite, ids, ziel) { const z = finde(ziel); if (z && (z.tier || gegner(z.seite, seite))) { const wer = meineLeute(seite, ids, "kampf"); wer.forEach(p => { const mit = p.typ === "ramme" && lebt(z); p.befehl = mit ? null : z.id; p.fest = !mit; p.ort = mit ? { x: z.x, y: z.y } : null; p.rueckzug = false; }); schickeTrupp(seite, wer.filter(p => !istBoot(p) && (!istBoot(z) || EINHEIT[p.typ].schuss)), z, z.id); } },
   bauen(seite, ids, haeuser) { const g = (Array.isArray(haeuser) ? haeuser.slice(0, 400) : []).map(id => meinHaus(seite, id)).filter(Boolean); if (g.length) meineLeute(seite, ids, "bewohner").forEach((p, i) => { p.mutig = spiel.zeit + 4; schickeBauen(p, g[i % g.length]); }); },
   sammeln(seite, ids, nr) {   // Auf ein Feld passt nur einer, die anderen suchen sich Nahrung in der Nähe
     const q = Number.isInteger(nr) && spiel.quellen[nr]; if (!q) return;
@@ -2408,6 +2440,8 @@ const BEFEHLE = {
   neueArbeit(seite, was) { spiel.seiten[seite].neueArbeit = STOFFE.includes(was) ? was : null; },
   sammel(seite, ort) { spiel.seiten[seite].sammel = ortOk(ort) ? { ...ansUfer({ x: Math.max(40, Math.min(BREITE - 40, ort.x)), y: Math.max(40, Math.min(HOEHE - 90, ort.y)) }, 12), nr: 0 } : null; },
   tor(seite, haus) { const g = meinHaus(seite, haus); return !!g && !g.bau && !!macheTor(g); },
+  aufgeben(seite) { const g = gebaeude(seite, "zentrum")[0] || spiel.gebaeude.find(g => g.seite === seite) || ORT[seite]; scheideAus(seite, { x: g.x, y: g.y }, "aufgabe"); },
+  lagerbau(seite, an) { spiel.seiten[seite].ohneLager = !an; },
   abreissen(seite, haus) { const g = meinHaus(seite, haus); if (g) reisseAb(g); },
   mauer(seite, punkte) {
     if (spiel.ende || !Array.isArray(punkte) || punkte.length < 2 || punkte.length > 40 || !punkte.every(p => ortOk(p) && p.x >= 0 && p.y >= 0 && p.x <= BREITE && p.y <= HOEHE) || spiel.seiten[seite].zeitalter < AB_ZEITALTER.mauer) return false;
@@ -2417,6 +2451,7 @@ const BEFEHLE = {
 // Gibt den eigenen Leuten einen Befehl. Allein sofort, mit Freunden über den Gastgeber.
 function befehl(name, ...dazu) {
   if (spiel.ende || spiel.seiten[DU].raus) return false;
+  if (name !== "lagerbau" && !!spiel.seiten[DU].ohneLager === lagerbauAn) befehl("lagerbau", lagerbauAn);   // die eigene Einstellung gilt in jeder Runde
   if (netz && netz.laeuft) { sendeBefehl(name, dazu); return true; }
   spiel.laeuft = true; return BEFEHLE[name](DU, ...dazu);
 }
@@ -2494,7 +2529,8 @@ function schaueUm() {   // fünfmal pro Sekunde
 }
 let nebelBlatt = null;
 function maleNebel(sekunden) {   // weicher Übergang, dann ab auf die Grafikkarte und in die Übersicht
-  luft.sichtAn.value = nebel.aus ? 0 : 1; if (nebel.aus) return; const n = SICHTFELD ** 2, { soll: ziel, weich } = nebel, k = nebel.frisch ? 1 : Math.min(1, sekunden * 5); let neu = nebel.frisch; nebel.frisch = false;
+  luft.sichtAn.value = nebel.aus ? 0 : 1; if (nebel.aus) return; if (!nebel.frisch && (nebel.warte = (nebel.warte || 0) + sekunden) < .06) return; sekunden = nebel.warte || sekunden; nebel.warte = 0;   // rund 15-mal pro Sekunde reicht
+  const n = SICHTFELD ** 2, { soll: ziel, weich } = nebel, k = nebel.frisch ? 1 : Math.min(1, sekunden * 5); let neu = nebel.frisch; nebel.frisch = false;
   if (!luft.sichtkarte.value) { const t = luft.sichtkarte.value = new THREE.DataTexture(new Uint8Array(n * 4), SICHTFELD, SICHTFELD, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; nebelBlatt = document.createElement("canvas"); nebelBlatt.width = nebelBlatt.height = SICHTFELD; neu = true; }
   const d = luft.sichtkarte.value.image.data;
   for (let i = 0; i < n; i++) for (let c = 0; c < 2; c++) { const j = i * 2 + c, soll = ziel[j], ist = weich[j]; if (ist === soll && !neu) continue; weich[j] = Math.abs(soll - ist) < .01 ? soll : ist + (soll - ist) * k; d[i * 4 + c] = weich[j] * 255; nebel.geaendert = true; }
@@ -2905,7 +2941,7 @@ function zeigeSchub(name) {
   $("schubHaus").hidden = schub !== "Haus"; $("schubArmee").hidden = schub !== "Armee"; $("reiterVolk").setAttribute("aria-expanded", String(schub === "Armee"));
 }
 // Reiter in den Menüs. Solange wenig zur Wahl steht (Steinzeit), gibt es keine: Das spart einen Tipp.
-const REITER = { Bauen: { dorf: ["haus", "markt", "hafen", "zentrum", "wunder"], rohstoffe: ["lager", "muehle", "feld", "steinlager", "eisenlager"], militaer: ["kaserne", "turm", "stall", "schmiede", "mauer", "werkstatt", "burg"] }, Leute: { kaempfer: ["bewohner", "heldwald", "heldberg", "heldsteppe", "soldat", "bogen", "lanze", "reiter", "waldlaeufer", "axtmann", "reitschuetze", "buechse", "ramme", "kanone"], dorf: ["bewohner", "heiler", "karren", "fischer", "kriegsboot"] } };
+const REITER = { Bauen: { dorf: ["haus", "markt", "hafen", "zentrum", "wunder"], rohstoffe: ["lager", "muehle", "feld", "steinlager", "eisenlager"], militaer: ["kaserne", "turm", "stall", "schmiede", "mauer", "werkstatt", "burg"] }, Leute: { kaempfer: ["bewohner", "heldwald", "heldberg", "heldsteppe", "soldat", "bogen", "lanze", "reiter", "waldlaeufer", "axtmann", "reitschuetze", "buechse", "ramme", "schleuder", "kanone", "geschuetz"], dorf: ["bewohner", "heiler", "karren", "fischer", "kriegsboot"] } };
 let bauReiter = "dorf", leuteReiter = "kaempfer";
 const mitReitern = () => spiel.seiten[DU].zeitalter > 1, imReiter = was => !mitReitern() || REITER[schub][schub === "Bauen" ? bauReiter : leuteReiter].includes(was);
 function zeigeReiter() {
@@ -3017,12 +3053,13 @@ $("lehrWeiter").addEventListener("click", () => { spiel.lehrgang = Math.min(LEHR
 
 // Vor dem Spiel: erst Sprache, dann Anleitung, dann Schwierigkeit.
 // Solange eine dieser Seiten offen ist, steht das Spiel still.
+let aufgabeBis = 0, lagerbauAn = true; try { lagerbauAn = localStorage.getItem("holzdorf-lagerbau") !== "aus"; } catch {}
 let rundeOffen = false;   // läuft gerade eine Runde, zu der man aus dem Menü zurück kann?
 function zeigeSeite(name) {   // "seiteSprache", "seiteAnleitung", "seiteStufe" oder null
   $("wahl").hidden = !name; document.body.classList.toggle("menue", !!name); $("wahl").dataset.seite = name || "";
   for (const seite of ["seiteSprache", "seiteAnleitung", "seiteStart", "seiteStufe", "seiteFreunde", "seiteRaum", "seiteFeldzug", "seiteAuftrag", "seiteErfolge"]) $(seite).hidden = seite !== name;
   if (name === "seiteStart" || name === "seiteRaum") $(name).append($("mehr"));
-  $("weiter").hidden = !rundeOffen || !!spiel.ende; $("schnell").hidden = !$("weiter").hidden;   // Schnellstart würde die laufende Runde beenden
+  $("weiter").hidden = !rundeOffen || !!spiel.ende; $("aufgeben").hidden = $("weiter").hidden || spiel.lehrgang !== null || !!spiel.seiten[DU]?.raus || !!spiel.kulisse; $("aufgeben").textContent = T().aufgeben; aufgabeBis = 0; $("schnell").hidden = !$("weiter").hidden;   // Schnellstart würde die laufende Runde beenden
   $("wahl").scrollTop = 0;
 }
 { const d = new Date(); $("gruss").hidden = !(d.getMonth() === 11 && d.getDate() > 23 && d.getDate() < 27); }
@@ -3046,6 +3083,11 @@ $("zurSprache").addEventListener("click", () => zeigeSeite("seiteSprache"));
 $("neu").addEventListener("click", () => zeigeSeite(netz ? "seiteRaum" : "seiteStart"));
 $("allein").addEventListener("click", () => zeigeSeite("seiteStufe")); $("stufeZurueck").addEventListener("click", () => zeigeSeite("seiteStart")); $("schnell").addEventListener("click", () => starteAllein());
 $("weiter").addEventListener("click", () => zeigeSeite(null));
+$("aufgeben").addEventListener("click", () => {   // erst beim zweiten Tippen, damit es nicht aus Versehen passiert
+  if (performance.now() > aufgabeBis) { aufgabeBis = performance.now() + 4000; $("aufgeben").textContent = T().aufgebenSicher; setTimeout(() => { if (performance.now() >= aufgabeBis) $("aufgeben").textContent = T().aufgeben; }, 4100); return; }
+  aufgabeBis = 0; zeigeSeite(null); befehl("aufgeben");
+});
+$("lagerbau").addEventListener("click", () => { lagerbauAn = !lagerbauAn; try { localStorage.setItem("holzdorf-lagerbau", lagerbauAn ? "an" : "aus"); } catch {} zeigeTonknopf(); });
 const merker = { feldzug: {}, erfolge: {}, voelker: {}, beste: [] };
 try { const m = JSON.parse(localStorage.getItem("holzdorf-merker")); if (m) for (const k of ["feldzug", "erfolge", "voelker"]) if (m[k] && typeof m[k] === "object") merker[k] = m[k]; if (Array.isArray(m?.beste)) merker.beste = m.beste.filter(b => b && STUFEN[b.stufe] && b.zeit > 0); } catch {}
 // Rundeneinstellung: Schwierigkeit, Gegner und Karte. Die Karte folgt dem Vorschlag, bis man selbst eine wählt.
@@ -3897,6 +3939,21 @@ const MODELLE = {
   kanone(b) {
     const o = { rx: Math.PI / 2 - .12, mitte: true, ecken: 14 }; b.rolle("bunt", 1.9, 2.9, 20, 0, 8.4, 3, { ...o, farbe: "#9a7434" }); for (const [z, y, r] of [[12.6, 9.6, 2.5], [5, 8.7, 2.9], [-3, 7.7, 3.2], [-6.6, 7.2, 3.3]]) b.rolle("bunt", r, r, 1.1, 0, y, z, { ...o, farbe: "#b98f45" }); b.kugel("bunt", 1.6, 0, 7, -8.6, { farbe: "#b98f45" }); b.rolle("bunt", 1.3, 1.3, .3, 0, 9.7, 13.2, { ...o, farbe: "#120d09" });
     for (const s of [-1, 1]) { b.balken("bunt", [s * 3.2, 7, 4], [s * 2, 1, -15], 1.2, { farbe: "#6b4427", ecken: 5 }); b.nimm("bunt", new THREE.TorusGeometry(5.6, .8, 6, 18), s * 5.6, 6, 1, { ry: Math.PI / 2, farbe: "#5d3a20" }); for (let i = 0; i < 4; i++) { const a = i * .785; b.balken("bunt", [s * 5.6, 6 + Math.sin(a) * 5.4, 1 + Math.cos(a) * 5.4], [s * 5.6, 6 - Math.sin(a) * 5.4, 1 - Math.cos(a) * 5.4], .4, { farbe: "#7b5936" }); } b.rolle("bunt", 1.4, 1.4, 1.6, s * 5.8, 6, 1, { rz: Math.PI / 2, mitte: true, farbe: "#33363a" }); } b.balken("bunt", [-6, 6, 1], [6, 6, 1], .8, { farbe: "#33363a" }); b.kiste("tuch", 4, 3, 1, 0, 2.4, -9); for (const [x, z] of [[9, -8], [11, -7], [10, -10]]) b.kugel("bunt", 1.2, x, 1.2, z, { farbe: "#24262a", ecken: 8 });
+  },
+  schleuder(b) {   // Speerschleuder: ein großer Bogen aus Stahl auf einem fahrbaren Gestell
+    for (const s of [-1, 1]) { b.rad(5.2, s * 6.4, 5.1, -1, { ry: Math.PI / 2 }); b.balken("bunt", [s * 3.6, 5, 9], [s * 2.4, 2, -15], 1.1, { farbe: "#6b4427", ecken: 6 }); b.balken("bunt", [s * 3.6, 5, 6], [s * 2.2, 12, 6], .9, { farbe: "#7b5030", ecken: 6 }); b.balken("bunt", [s * 3.2, 4, -9], [s * 1.6, 10.6, -4], .7, { farbe: "#7b5030", ecken: 6 }); }
+    b.balken("bunt", [-6.4, 5.1, -1], [6.4, 5.1, -1], .9, { farbe: "#33363a" }); b.kiste("brett", 3, 1.7, 30, 0, 10.6, -1); for (const s of [-1, 1]) b.kiste("bunt", .7, 1, 28, s * 1.2, 12.2, -1, { farbe: "#5d3a20" });
+    const bogen = [[0, 11.6, 13], [4, 11.9, 12.6], [8, 12.1, 10.8], [11.4, 12.2, 7.6], [13.4, 12.2, 3.6]]; for (const s of [-1, 1]) for (let i = 1; i < bogen.length; i++) b.balken("bunt", [s * bogen[i - 1][0], bogen[i - 1][1], bogen[i - 1][2]], [s * bogen[i][0], bogen[i][1], bogen[i][2]], 1.15 - i * .14, { farbe: "#8d979e", ecken: 7 });
+    for (const s of [-1, 1]) { b.balken("bunt", [s * 13.4, 12.2, 3.6], [0, 12.7, -9], .22, { farbe: "#e2d3ae" }); b.kiste("bunt", 2.2, 5.4, 3, s * 2.2, 9.6, 12, { farbe: "#4b3020" }); b.rolle("bunt", 1, 1, .8, s * 2.6, 11, -14, { rz: Math.PI / 2, mitte: true, ecken: 10, farbe: "#33363a" }); }
+    b.rolle("bunt", .55, .5, 21, 0, 13, 1, { rx: Math.PI / 2, mitte: true, ecken: 7, farbe: "#a57c4c" }); b.nimm("bunt", new THREE.ConeGeometry(1.2, 4.6, 4), 0, 13, 13.6, { rx: Math.PI / 2, mx: .6, farbe: "#c9d1d6" }); for (const w of [0, 2.09, 4.19]) b.kiste("bunt", .2, 2.2, 4, Math.sin(w) * .9, 13 + Math.cos(w) * .9 - 1, -8, { rz: -w, farbe: "#efe6d0" });
+    b.balken("bunt", [-4.4, 12, -14], [4.4, 10, -14], .35, { farbe: "#7b5936" }); b.kiste("tuch", .4, 4.6, 6, 3.4, 5.6, -5, { rz: .1 }); b.kiste("tuch", .4, 4.6, 6, -3.4, 5.6, -5, { rz: -.1 });
+    b.kiste("brett", 6, 3.4, 4, 9.6, 0, -11, { ry: .3 }); for (let i = 0; i < 5; i++) b.balken("bunt", [8 + i * .8, 2, -12 + i % 2], [9 + i * .8, 11, -14 + i % 2 * 1.4], .3, { farbe: "#a57c4c" });
+  },
+  geschuetz(b) {   // leichtes Feldgeschütz: kurzes Eisenrohr zwischen zwei großen Rädern
+    const o = { rx: Math.PI / 2 - .08, mitte: true, ecken: 14 }; b.rolle("bunt", 1.35, 2, 16, 0, 8.6, 4, { ...o, farbe: "#4a5057" }); for (const [z, y, dick] of [[11.6, 9.2, 1.8], [6, 8.8, 1.95], [0, 8.3, 2.25], [-3.4, 8, 2.4]]) b.rolle("bunt", dick, dick, .9, 0, y, z, { ...o, farbe: "#6b7279" }); b.kugel("bunt", 1.1, 0, 7.9, -5, { farbe: "#6b7279" }); b.rolle("bunt", .9, .9, .3, 0, 9.3, 12.2, { ...o, farbe: "#0e0c0a" });
+    for (const s of [-1, 1]) { b.rad(6.6, s * 5.4, 6.5, 1, { ry: Math.PI / 2 }); b.balken("bunt", [s * 2.4, 7.4, 3], [s * 1.2, .8, -17], 1, { farbe: "#7a4a2a", ecken: 6 }); b.kiste("bunt", .9, 2.6, 7, s * 2.6, 6, 1, { farbe: "#6b4427" }); b.kiste("tuch", 3.4, 8, .5, s * 3.7, 5.4, 4.6); }
+    b.balken("bunt", [-5.6, 6.5, 1], [5.6, 6.5, 1], .75, { farbe: "#33363a" }); b.kiste("bunt", 4.4, 1, 1.6, 0, .6, -17, { farbe: "#33363a" }); b.kiste("brett", 5.4, 3.6, 4, 9.4, 0, -10, { ry: -.3 }); b.kiste("bunt", 5.8, .7, 4.4, 9.4, 3.4, -10, { ry: -.3, farbe: "#5d3a20" }); for (const [x, y, z] of [[8.6, 4.8, -10.4], [10.2, 4.8, -9.6], [9.6, 4.8, -11.2], [9.4, 6, -10.4]]) b.kugel("bunt", .85, x, y, z, { farbe: "#24262a", ecken: 8 });
+    b.balken("bunt", [-8, .6, -4], [-8.6, 12, -8], .3, { farbe: "#a57c4c" }); b.rolle("bunt", .9, .9, 2, -8.7, 12, -8.2, { ecken: 8, farbe: "#d9d2c0" });
   },
   lanze(b) { b.rolle("bunt", .34, .4, 30, 0, -10, 0, { ecken: 6, farbe: "#8a6a45" }); b.nimm("eisen", new THREE.ConeGeometry(.95, 4.4, 4), 0, 22, 0, { mz: .45, farbe: "#dfe5e9" }); b.kiste("tuch", 3.6, 2.6, .2, 2, 16, 0); },
   buechse(b) { b.rolle("eisen", .42, .5, 14, 0, -1, .3, { ecken: 7, farbe: "#6d757c" }); b.kiste("bunt", .8, 9, 1.1, 0, -3, -.3, { farbe: "#6b4427" }); b.kiste("bunt", .9, 5, 2, 0, -7.4, -.7, { rx: .22, farbe: "#7d5030" }); b.kiste("eisen", .5, 1.4, .8, .6, 1, .2, { farbe: "#aab2b8" }); },
@@ -5042,7 +5099,7 @@ function passeFilterAn() {
 // Die Schatten von allem Festen (Bäume, Häuser, Felsen) werden aufgehoben und nur zweimal pro Sekunde neu gemalt, oder wenn man weit genug schiebt.
 // Dazwischen kommen nur die Schatten der Leute, Tiere und Karren dazu. Die Sonne steht so lange still.
 let bildNr = 0, schattenFest = null, schattenVorrat = null, randMehr = 0;   // schattenFest: wofür der Vorrat gilt
-const BEWEGT = /^(figur_|w_|fluegel|ramm|kanone|lanze|buechse|kugel|speer|fischer|kriegsboot|karren|ladung|heilstab|heldbanner|pfeil|banner|stange|brettchen|baustoff)/;
+const BEWEGT = /^(figur_|w_|fluegel|ramm|kanone|schleuder|geschuetz|lanze|buechse|kugel|speer|fischer|kriegsboot|karren|ladung|heilstab|heldbanner|pfeil|banner|stange|brettchen|baustoff)/;
 function schattenVergessen() { schattenFest = null; randMehr = 0; }
 function stelleSonne(mx, my, r) { const { sonne } = welt3d, s = sonne.shadow.camera; sonne.target.position.set(mx, 0, my); sonne.position.copy(welt3d.sonnenrichtung).multiplyScalar(2000).add(sonne.target.position); s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 100; s.far = 4200; s.updateProjectionMatrix(); sonne.target.updateMatrixWorld(); }
 function planeSchatten() {   // vor dem Aufstellen: Muss der Vorrat in diesem Bild neu werden?
@@ -5312,7 +5369,7 @@ shadow=sA.y*(sA.x*texture2DCompare(shadowMap,sM-sT,sZ)+sB.x*texture2DCompare(sha
   for (const n of ["haus", "zentrum", "muehle", "kaserne", "burg"]) baue(n + "_4", n === "haus" ? 90 : 24, true, { dach: "ziegel" });
   baue("lager_4", 24, true, { dach: "ziegel" }, "lager"); baue("turm_4", 24, true, { dach: "ziegel" }, "turm");
   baue("mauer", 420); baue("mauer_2", 420); baue("tor", 40); baue("tor_2", 40); baue("felsen", 80); baue("erz", 60); baue("menhir", 6);
-  baue("ramme", 40); baue("rammbalken", 40); baue("kanone", 40); baue("lanze", 260); baue("buechse", 200); baue("kugel", 80);
+  baue("ramme", 40); baue("rammbalken", 40); baue("kanone", 40); baue("schleuder", 40); baue("geschuetz", 40); baue("lanze", 260); baue("buechse", 200); baue("kugel", 80);
   baue("speer", 200); baue("hafen", 20); baue("fischer", 60); baue("kriegsboot", 40); baue("karren", 40); baue("ladung", 40); baue("heilstab", 90); baue("posten", 6); baue("ruine", 14); baue("truhe", 20); baue("kaefig", 14); baue("heldbanner", 8); for (const n of ["klippe0", "klippe1", "klippe2"]) baue(n, 90); baue("holzbruecke", 12); baue("steinbruecke", 12);
   baue("haus", 90, true, stein); baue("feld", 90); baue("bauplatz", 24);
   baue("stamm", 1000); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("totholz", 90); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); baue("laubblatt", 260, false); lege("fisch", [["fisch", fischkoerper()]], 160, false);
@@ -5892,7 +5949,7 @@ function stelleSchaden(g, h) { if (!spiel.ende) stelleBrand(g, h); }
 const letzterOrt = new Map(), tote = [], istReiter = p => p.typ === "reiter" || p.typ === "reitschuetze" || p.typ === "heldsteppe", faehrt = p => p.typ === "karren" || istBoot(p);
 let koerper, letzteRunde = null;
 const KLEIDUNG = {   // je Stufe eine Ausrüstung, Bewohner in mehreren Spielarten
-  soldat: ["keule", "krieger", "schwert", "ritter"], bogen: ["speer", "bogner", "langbogner", "langbogner"], lanze: ["krieger", "krieger", "schwert", "ritter"], reiter: ["krieger", "schwert", "ritter", "ritter"], buechse: ["langbogner", "langbogner", "schwert", "schwert"], ramme: ["krieger", "krieger", "krieger", "krieger"], kanone: ["langbogner", "langbogner", "langbogner", "langbogner"],
+  soldat: ["keule", "krieger", "schwert", "ritter"], bogen: ["speer", "bogner", "langbogner", "langbogner"], lanze: ["krieger", "krieger", "schwert", "ritter"], reiter: ["krieger", "schwert", "ritter", "ritter"], buechse: ["langbogner", "langbogner", "schwert", "schwert"], ramme: ["krieger", "krieger", "krieger", "krieger"], kanone: ["langbogner", "langbogner", "langbogner", "langbogner"], schleuder: ["bogner", "bogner", "bogner", "bogner"], geschuetz: ["schwert", "schwert", "schwert", "schwert"],
   waldlaeufer: ["bogner", "bogner", "langbogner", "langbogner"], axtmann: ["krieger", "schwert", "ritter", "ritter"], reitschuetze: ["bogner", "langbogner", "langbogner", "langbogner"], heiler: ["mann_bart", "mann_bart", "mann_bart", "mann_bart"], karren: ["mann", "mann", "mann", "mann"], fischer: ["mann_bart", "mann_bart", "mann_bart", "mann_bart"], kriegsboot: ["bogner", "langbogner", "langbogner", "langbogner"],
   heldwald: ["langbogner", "langbogner", "langbogner", "langbogner"], heldberg: ["schwert", "ritter", "ritter", "ritter"], heldsteppe: ["schwert", "ritter", "ritter", "ritter"],
   mann: [["mann_ur"], ["mann", "mann_bart"]], frau: [["frau_ur"], ["frau"]],
@@ -5917,7 +5974,7 @@ function ausruestung(p) {
   if (p.typ === "waldlaeufer" || p.typ === "heldwald" || p.typ === "reitschuetze") return ["w_bogen"]; if (p.typ === "axtmann") return ["w_streitaxt"]; if (p.typ === "heldberg") return ["w_streitaxt", "w_schild"];
   if (p.typ === "heiler" || p.typ === "karren" || p.typ === "fischer" || p.typ === "kriegsboot") return p.werkzeug ? ["w_" + p.werkzeug] : [];
   if (p.typ === "reiter" || p.typ === "heldsteppe") return ["w_schwert", "w_schild"];
-  if (p.typ === "buechse" || p.typ === "ramme" || p.typ === "kanone") return [];
+  if (p.typ === "buechse" || istGeraet(p.typ)) return [];
   if (p.werkzeug === "speerwaffe") return p.ohneSpeer ? [] : ["w_speerwaffe"];
   if (p.typ === "bogen") return ruestung(p) ? ["w_bogen"] : p.ohneSpeer ? [] : ["w_speerwaffe"];
   if (p.werkzeug) return ["w_" + p.werkzeug];
@@ -5986,7 +6043,7 @@ function stelleGeraet(p, h, w, alt, sichtbar) {
   if (p.typ === "ramme") {
     const vor = alt.phase, neu = (vor + bildDauer * .75) % 1; alt.phase = neu; if (p.kaempft && vor < .5 && neu >= .5) { klang("hacken", p); if (sichtbar) { const [x, y] = an(0, 22); streueTeilchen(x, y, h + 9, "#b9a17c", 7); } }
     if (!sichtbar) return; stelleAuf("ramme", lage(p.x, h, p.y, w), f); const [bx, by] = an(0, p.kaempft ? Math.sin(neu * 6.283) * -6 : 0); stelleAuf("rammbalken", lage(bx, h, by, w));
-  } else if (sichtbar) { const zurueck = p.kaempft ? Math.max(0, 1 - (EINHEIT.kanone.pause - p.uhr) * 1.6) * 6 : 0, [x, y] = an(0, -zurueck); stelleAuf("kanone", lage(x, h, y, w), f); }
+  } else if (sichtbar) { const zurueck = p.kaempft ? Math.max(0, 1 - (EINHEIT[p.typ].pause - p.uhr) * 1.6) * (p.typ === "schleuder" ? 1.5 : 6) : 0, [x, y] = an(0, -zurueck); stelleAuf(p.typ, lage(x, h, y, w), f); }
   if (!sichtbar) return;
   for (const [u, v] of p.typ === "ramme" && sicht.weite > 170 ? [[-3.6, -10], [3.6, -10]] : p.typ === "ramme" ? [[-3.6, -10], [3.6, -10], [-3.6, 1], [3.6, 1]] : [[-5, -17], [5, -17]]) { const [x, y] = an(u, v); koerper.compose(_p.set(x, h, y), _q.setFromAxisAngle(_achse, w), _s.setScalar(.95)); stelleMensch({ id: p.id * 7 + u * 3 + v | 0, seite: p.seite, typ: p.typ, stufe: 1 }, rollt ? "schub" : p.kaempft && p.typ === "ramme" ? "schub" : "steh", rollt ? (uhrzeit * .9 + u * .1) % 1 : p.typ === "ramme" ? .3 : (uhrzeit * .4 + u) % 1 + (u < 0 ? 0 : 0)); }
 }
@@ -6101,14 +6158,14 @@ function stellePerson(p) {
   const h = bodenHoehe(p), alt = letzterOrt.get(p.id) || { x: p.x, y: p.y, w: Math.random() * 6, phase: Math.random(), tempo: 0, uebergang: {} };
   const sichtbar = imBild(p.x, p.y, h + 10, 30), dx = p.x - alt.x, dy = p.y - alt.y, bewegt = Math.hypot(dx, dy) > .05, bogen = !!EINHEIT[p.typ].schuss || p.aufgabe === "jagen", kampf = istKaempfer(p);
   const arbeitet = p.aufgabe === "sammeln", q = arbeitet && spiel.quellen[p.quelle], hammer = p.aufgabe === "bauen" && p.amBau, bau = hammer && finde(p.baustelle);
-  if (sichtbar && !istReiter(p) && p.typ !== "ramme" && p.typ !== "kanone") stelleFleck(p.x, h, p.y, 14);
+  if (sichtbar && !istReiter(p) && !istGeraet(p.typ)) stelleFleck(p.x, h, p.y, 14);
   // Wohin schaut die Person? Zum Ziel oder in Laufrichtung, mit sanfter Drehung.
   let w = alt.w, zx, zy;
   if (p.kaempft) { zx = p.zielX - p.x; zy = p.zielY - p.y; } else if (q && !q.feld) { zx = (q.fx || q.x) - p.x; zy = (q.fy || q.y) - p.y; } else if (bau) { zx = bau.x - p.x; zy = bau.y - p.y; } else if (bewegt) { zx = dx; zy = dy; }
   if (zx || zy) { let d = Math.atan2(zx, zy) - w; d = Math.atan2(Math.sin(d), Math.cos(d)); w += d * Math.min(1, bildDauer * 11); }
   const holz = q && q.art === "holz", fels = q && (q.art === "stein" || q.art === "eisen"), jagt = p.aufgabe === "jagen", lange = p.typ === "lanze", buechse = p.typ === "buechse", hin = !istKaempfer(p) && p.aufgabe === "kampf";
   alt.tempo += ((bewegt ? Math.min(120, Math.hypot(dx, dy) / Math.max(.004, bildDauer)) : 0) - alt.tempo) * Math.min(1, bildDauer * 9);
-  if (istReiter(p) || p.typ === "ramme" || p.typ === "kanone") {
+  if (istReiter(p) || istGeraet(p.typ)) {
     const vor = alt.phase; if (istReiter(p)) { alt.phase = (vor + bildDauer * .55) % 1; if (p.kaempft && !bogen && trifft("hieb", vor, alt.phase)) klang("schwert", p); if (alt.tempo > 20 && (vor * 4 | 0) !== (alt.phase * 4 | 0)) klang("schritt", p); if (sichtbar) stelleReiter(p, h, w, alt); } else stelleGeraet(p, h, w, alt, sichtbar);
     Object.assign(alt, { x: p.x, y: p.y, w, p }); letzterOrt.set(p.id, alt); if (sichtbar) { if (alt.tempo > 22 && spiel.land !== "winter" && wetter[1] < .4 && sicht.weite < 480) for (let k = 0; k < 3; k++) { const t = (uhrzeit * 1.5 + k / 3 + p.id * .13) % 1, z = 9 + t * alt.tempo * .38; stelleBild("rauch", p.x - Math.sin(w) * z + Math.sin(k * 4 + p.id) * 3, h + 1.5 + t * 6, p.y - Math.cos(w) * z, (3 + t * 8) * (1 - t * t), undefined, rauchTon("sand")); } stelleFleck(p.x, h, p.y, istReiter(p) ? 24 : 34); if (p.seite === DU && spiel.auswahl.includes(p.id)) stelleAuf("ring", lage(p.x, h + 1.2, p.y, 0, istReiter(p) ? 1.5 : 1.9)); } return;
   }
@@ -6149,7 +6206,7 @@ function stellePerson(p) {
     if ((p.typ === "bogen" || p.typ === "waldlaeufer" || p.typ === "heldwald") && !urig) stelleSehne(bild, name === "spannen" && jetzt > .42);
     if (q && q.fisch) { punktAn(HAND_R, [-.795, 1.437, 1.9], bild, _a).applyMatrix4(koerper); stange(_a.x, _a.y, _a.z, q.fx, 3, q.fy, .1); }   // Schnur bis zu den Fischen
   }
-  if (p.seite === DU && spiel.auswahl.includes(p.id)) stelleAuf("ring", lage(p.x, h + 1.2, p.y, 0, istKaempfer(p) && spiel.auswahl.length > 1 && !["reiter", "reitschuetze", "ramme", "kanone"].includes(p.typ) ? .62 : 1));
+  if (p.seite === DU && spiel.auswahl.includes(p.id)) stelleAuf("ring", lage(p.x, h + 1.2, p.y, 0, istKaempfer(p) && spiel.auswahl.length > 1 && !["reiter", "reitschuetze"].includes(p.typ) && !istGeraet(p.typ) ? .62 : 1));
 }
 // Gefallene stürzen, bleiben kurz liegen und versinken dann
 function stelleTote() {
@@ -6161,7 +6218,7 @@ function stelleTote() {
     const h = bodenHoehe(o); if (!imBild(o.x, o.y, h, 30)) continue;
     koerper.compose(_p.set(o.x, h - Math.max(0, t - 6) * 2.4, o.y), _q.setFromAxisAngle(_achse, o.w), _s.setScalar(1)); if (istReiter(o.p)) { stelleReiter({ ...o.p, x: o.x, y: o.y }, h - Math.max(0, t - 6) * 3, o.w, o, t / 2); continue; }
     if (faehrt(o.p)) { if (t < 6) { _m.compose(_p.set(o.x, (istBoot(o.p) ? WASSERHOEHE : h) - t * 2.6, o.y), _q.setFromEuler(_e.set(istBoot(o.p) ? t * .08 : 0, o.w, Math.min(.6, t * .5), "YXZ")), _s.set(1, 1, 1)); stelleAuf(o.p.typ, _m, TEAM.tuch[o.p.seite]); if (t < .1) streueTeilchen(o.x, o.y, h + 8, "#8a643f", 8); } continue; }
-    if (o.p.typ === "ramme" || o.p.typ === "kanone") { if (t < 5) { _m.compose(_p.set(o.x, h - t * 1.6, o.y), _q.setFromEuler(_e.set(0, o.w, Math.min(.5, t), "YXZ")), _s.set(1, 1, 1)); stelleAuf(o.p.typ, _m, TEAM.tuch[o.p.seite]); if (t < .1) streueTeilchen(o.x, o.y, h + 8, "#8a643f", 6); if (t < 3) stelleFeuer(o.x, h, o.y, .6); } continue; }
+    if (istGeraet(o.p.typ)) { if (t < 5) { _m.compose(_p.set(o.x, h - t * 1.6, o.y), _q.setFromEuler(_e.set(0, o.w, Math.min(.5, t), "YXZ")), _s.set(1, 1, 1)); stelleAuf(o.p.typ, _m, TEAM.tuch[o.p.seite]); if (t < .1) streueTeilchen(o.x, o.y, h + 8, "#8a643f", 6); if (t < 3) stelleFeuer(o.x, h, o.y, .6); } continue; }
     stelleMensch(o.p, o.p.id % 2 ? "tod1" : "tod2", t / 2.2, o.uebergang);
   }
 }
@@ -6259,7 +6316,7 @@ function zeichneWelt() {
   }
   const treff = !spiel.ende && spiel.seiten[DU].sammel; if (treff) { const h = hoehe(treff.x, treff.y); stelleFahne(treff.x, h, treff.y, TEAM.tuch[DU], .95); stelleAuf("welle", lage(treff.x, h + 1.4, treff.y, 0, 15)); }
   for (const g of haeuser) { gemerkt = g.z ? g : null; stelleGebaeude(g); } gemerkt = null; stelleDorfleben(haeuser); stelleEinstuerze(); stelleLuft(); spiel.leute.forEach(p => { if (p.drin || !sieht(p)) letzterOrt.delete(p.id); else stellePerson(p); }); stelleTote();
-  for (const p of spiel.pfeile) { if (!siehtOrt(p)) continue; const t = 1 - Math.min(1, p.rest / p.weit), hh = (n = t) => p.h0 * (1 - n) + 11 * n + Math.sin(n * Math.PI) * p.weit * (p.art === "schrot" ? 0 : p.art === "kugel" ? .13 : .09), h = hh(), n = hh(Math.min(1, t + .04)); _m.compose(_p.set(p.x, hoehe(p.x, p.y) + h, p.y), _q.setFromEuler(_e.set(-Math.atan2(n - h, p.weit * .04), Math.PI / 2 - p.richtung, 0, "YXZ")), _s.set(1, 1, 1)); stelleAuf(p.art === "speer" ? "speer" : p.art === "kugel" ? "kugel" : "pfeil", _m); }
+  for (const p of spiel.pfeile) { if (!siehtOrt(p)) continue; const t = 1 - Math.min(1, p.rest / p.weit), hh = (n = t) => p.h0 * (1 - n) + 11 * n + Math.sin(n * Math.PI) * p.weit * (p.art === "schrot" ? 0 : p.art === "kugel" ? .13 : .09), h = hh(), n = hh(Math.min(1, t + .04)); _m.compose(_p.set(p.x, hoehe(p.x, p.y) + h, p.y), _q.setFromEuler(_e.set(-Math.atan2(n - h, p.weit * .04), Math.PI / 2 - p.richtung, 0, "YXZ")), _s.set(1, 1, 1)); stelleAuf(p.art === "speer" || p.art === "bolzen" ? "speer" : p.art === "kugel" ? "kugel" : "pfeil", _m); }
   stelleHelden(); stelleFeier(); stelleEffekte(); stelleTeilchen(Math.min(.05, bildDauer)); stelleVoegel(); stelleZier(); stelleSeeRand(); stelleFluss(); stelleBerge();
   fuelleSzene(); rechneLicht(); const weg = versteckeFuerProbe(); maleBild(); for (const m of weg) m.visible = true;
 }
@@ -6341,7 +6398,7 @@ function fotografiere(typ, alter) {
   const { maler, szene, kamera, sonne } = welt3d, b = 300, h = 240, blatt = document.createElement("canvas"); blatt.width = b; blatt.height = h;
   fotoZiel ||= new THREE.WebGLRenderTarget(b, h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false }); fotoZiel.texture.encoding = THREE.sRGBEncoding;
   for (const m of [welt3d.regen, welt3d.flocken]) if (m) m.visible = false; const merke = { ...schirm }, weite = sicht.weite, grund = szene.background, an = luft.sichtAn.value, wolken = luft.wolken.value, o = ORT[DU], ich = spiel.seiten[DU], echt = ich.zeitalter, hell = [sonne.intensity], weg = [welt3d.himmel, welt3d.boden, ...welt3d.huegel, ...welt3d.gewaesser, ...welt3d.rasen], vorher = weg.map(m => m.visible), ausZustand = maler.getClearAlpha();
-  const mensch = !!EINHEIT[typ], gross = mensch ? { reiter: 52, reitschuetze: 52, heldsteppe: 52, ramme: 62, kanone: 60, karren: 84, fischer: 54, kriegsboot: 86 }[typ] || 32 : istWall({ typ }) ? 62 : Math.max(GROESSE[typ] * 2.9, 0), hoch = mensch ? gross * .36 : null;
+  const mensch = !!EINHEIT[typ], gross = mensch ? { reiter: 52, reitschuetze: 52, heldsteppe: 52, ramme: 62, kanone: 60, schleuder: 56, geschuetz: 54, karren: 84, fischer: 54, kriegsboot: 86 }[typ] || 32 : istWall({ typ }) ? 62 : Math.max(GROESSE[typ] * 2.9, 0), hoch = mensch ? gross * .36 : null;
   try {
     _grau ||= new THREE.Color(); stelleStimmung(true); ich.zeitalter = alter; schirm.b = b; schirm.h = h; sicht.weite = 200; szene.background = null; luft.sichtAn.value = 0; luft.wolken.value = 0; weg.forEach(m => { m.visible = false; }); szene.fog.near = 1e6; szene.fog.far = 2e6; leereSzene();
     const oben = mensch ? hoch : istWall({ typ }) ? 14 : hochVon({ typ, seite: DU }) * .47, weit = Math.max(gross, mensch ? 0 : hochVon({ typ, seite: DU }) * 1.3), d = weit / 2 / Math.tan(kamera.fov * Math.PI / 360) * 1.02;
@@ -6356,7 +6413,7 @@ function fotografiere(typ, alter) {
 }
 function stelleProbe(typ, x, y) {   // eine Person oder ein Gerät für das Bild
   const p = { id: 4, seite: DU, typ, x, y, aufgabe: "", werkzeug: typ === "bewohner" ? "axt" : null }, w = .35; koerper.compose(_p.set(x, 0, y), _q.setFromAxisAngle(_achse, w), _s.setScalar(1));
-  if (istReiter(p)) return stelleReiter(p, 0, .8, { tempo: 0, phase: .2 }); if (faehrt(p)) return stelleGefaehrt(p, 0, 1.05, { tempo: 0 }, true); if (typ === "ramme" || typ === "kanone") return stelleGeraet({ ...p, uhr: 0 }, 0, .8, { tempo: 0, phase: .2 }, true);
+  if (istReiter(p)) return stelleReiter(p, 0, .8, { tempo: 0, phase: .2 }); if (faehrt(p)) return stelleGefaehrt(p, 0, 1.05, { tempo: 0 }, true); if (istGeraet(typ)) return stelleGeraet({ ...p, uhr: 0 }, 0, .8, { tempo: 0, phase: .2 }, true);
   const lange = typ === "lanze" || typ === "buechse", bild = stelleMensch(p, lange ? "wache" : "steh", .2); if (lange) stelleStab(typ, bild, w, typ === "lanze" ? .06 : -.35, 0, TEAM.tuch[DU]); if (typ === "bogen" && ruestung(p) || typ === "waldlaeufer" || typ === "heldwald") stelleSehne(bild, false); if (typ === "heiler") stelleStab("heilstab", bild, w, .08, 0, TEAM.tuch[DU]);
 }
 
@@ -6372,10 +6429,10 @@ function hinweis() {
   const t = T(), meine = einheiten(DU, "bewohner");
   if (spiel.ende) {
     const { sieger, grund } = spiel.ende, zeit = alsUhr(spiel.zeit), orte = [spiel.ende.ort];
-    if (spiel.netz) { const sieg = gewonnen(); return [`${sieg ? (grund === "wunder" ? (sieger === DU ? t.siegWunder : t.siegWunderTeam) : grund === "kreise" ? t.siegKreise : t.siegZentrum) : t.siegVon(seitenName(sieger))} ${t.dauerNetz(zeit)}`, orte]; }
+    if (spiel.netz) { const sieg = gewonnen(); return [`${sieg ? (grund === "wunder" ? (sieger === DU ? t.siegWunder : t.siegWunderTeam) : grund === "kreise" ? t.siegKreise : grund === "aufgabe" ? t.siegAufgabe : t.siegZentrum) : t.siegVon(seitenName(sieger))} ${t.dauerNetz(zeit)}`, orte]; }
     if (spiel.auftrag && gewonnen()) return [t.auftragGeschafft(zeit), orte]; if (grund === "frist") return [t.auftragZeit, orte]; if (grund === "held") return [t.auftragHeld, orte];
-    if (gewonnen()) return [`${grund === "wunder" ? t.siegWunder : grund === "kreise" ? t.siegKreise : t.siegZentrum} ${t.zeiten(zeit, t.stufen[spiel.stufe], alsUhr(besteZeit() || spiel.zeit))}`, orte];
-    return [grund === "wunder" ? t.pechWunder(zeit) : grund === "kreise" ? t.pechKreise(zeit) : t.pechZentrum(zeit), orte];
+    if (gewonnen()) return [`${grund === "wunder" ? t.siegWunder : grund === "kreise" ? t.siegKreise : grund === "aufgabe" ? t.siegAufgabe : t.siegZentrum} ${t.zeiten(zeit, t.stufen[spiel.stufe], alsUhr(besteZeit() || spiel.zeit))}`, orte];
+    return [grund === "wunder" ? t.pechWunder(zeit) : grund === "kreise" ? t.pechKreise(zeit) : grund === "aufgabe" ? t.pechAufgabe(zeit) : t.pechZentrum(zeit), orte];
   }
   if (performance.now() < meldungBis) return [meldung, meldungOrt ? [meldungOrt] : []];
   if (spiel.bauen === "mauer") return [!mauerPunkte.length ? t.mauerStart : mauerPunkte.length < 2 ? t.mauerEnde : !mauerPlan?.preis ? t.keinPlatz : spiel.seiten[DU][mauerPlan.stoff] < mauerPlan.preis ? t.mauerTeuer(mauerPlan.preis, t[mauerPlan.stoff]) : t.mauerWeiter, []];
@@ -6729,6 +6786,7 @@ function spieleEreignisse() {
   if (neu?.art === "schatz") { if (!spiel.ende && neu.seite === DU) { klang("sieg"); melde(neu.was === "hort" ? T().hort(neu.menge) : neu.was === "leute" ? T().befreit(neu.menge) : T().schatz(neu.menge, T()[neu.was]), neu.ort); meldungBis += 2000; } }
   else if (neu?.art === "beute") { if (!spiel.ende && (neu.seite === DU || neu.opfer === DU)) { klang(neu.seite === DU ? "befehl" : "alarm"); melde(neu.seite === DU ? T().beuteDu(neu.menge, T()[neu.stoff]) : T().beuteWeg(seitenName(neu.seite)), neu.ort); } }
   else if (neu?.art === "held") { if (!spiel.ende) { klang(neu.seite === DU ? "alarm" : "sieg"); melde(neu.seite === DU ? T().heldTotDu : T().heldTotVon(seitenName(neu.seite)), siehtOrt(neu.ort) ? neu.ort : null); meldungBis += 2500; } }
+  else if (neu?.art === "lagerbau") { if (!spiel.ende && neu.seite === DU) { klang("befehl"); melde(T().lagerbau(T()[neu.typ]), neu.ort); } }
   else if (neu?.art === "heilen") { if (!spiel.ende && neu.seite === DU) { klang("befehl"); melde(T().heilen, neu.ort); } }
   else if (neu?.art === "ereignis") { if (!spiel.ende) { klang(neu.was === "raeuber" ? "alarm" : "befehl"); melde(T().ereignis[neu.was], neu.ort && warSchonDa(neu.ort) ? neu.ort : null); meldungBis += 3500; } }
   else if (neu?.art === "zentrumweg") { if (!spiel.ende) { const fremd = gegner(neu.seite, DU); klang(fremd ? "sieg" : "alarm"); melde(neu.seite === DU ? T().zentrumWegDu : T().zentrumWegVon(seitenName(neu.seite)), neu.ort); meldungBis += 3500; } }
@@ -6782,7 +6840,7 @@ function stelleGrafik() {
 }
 $("grafik").addEventListener("click", () => { grafikStufe = (grafikStufe + 2) % 3; try { localStorage.setItem("holzdorf-grafikstufe", GRAFIKNAMEN[grafikStufe]); } catch {} stelleGrafik(); zeigeTonknopf(); });
 function zeigeTonknopf() {
-  $("grafik").textContent = T().grafik[grafikStufe]; $("tempoKnopf").textContent = tempoAn ? T().tempoAn : T().tempoAus; $("tempo").hidden = !tempoAn;
+  $("grafik").textContent = T().grafik[grafikStufe]; $("lagerbau").textContent = lagerbauAn ? T().lagerbauAn : T().lagerbauAus; $("tempoKnopf").textContent = tempoAn ? T().tempoAn : T().tempoAus; $("tempo").hidden = !tempoAn;
   $("musik").textContent = musikAn ? T().musikAn : T().musikAus; $("ton").textContent = tonAn ? T().tonAn : T().tonAus; $("ton").setAttribute("aria-pressed", String(tonAn)); }
 // Kleine Anzeige, wie flüssig das Spiel läuft
 let tempoAn = false; try { tempoAn = localStorage.getItem("holzdorf-tempo") === "an"; } catch {}
@@ -6884,7 +6942,7 @@ window.addEventListener("pagehide", speichere);
 // ===== 11. MIT FREUNDEN: Mehrere Geräte spielen dieselbe Runde =====
 // Einer ist der Gastgeber. Jedes Gerät rechnet die ganze Runde mit, übertragen werden nur die Befehle.
 // Der Gastgeber sagt an, welcher Befehl in welchem Takt gilt. Weicht ein Gerät ab, bekommt es den ganzen Stand neu.
-const FASSUNG = 14;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
+const FASSUNG = 15;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
 const TAKT = .05;                        // So viele Sekunden dauert ein Rechenschritt
 const WARTEN_AUF = 60;                   // So lange wartet die Runde auf jemanden, der weg ist. Dann übernimmt der Computer.
 const SEITE_IM_NETZ = "https://greensnake3004.github.io/holzdorf/";

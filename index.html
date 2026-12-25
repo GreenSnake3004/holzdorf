@@ -4427,7 +4427,9 @@ float li=dot(normalize(vec3(-g.x*2.1,1.,-g.y*2.1)),normalize(vec3(wolkeLicht.x,.
 vec3 schatt=mix(wolkeDunkel,wolkeHell,.30)*vec3(.94,.99,1.06);schatt=mix(schatt,vec3(dot(schatt,vec3(.3,.5,.2)))*vec3(.70,.72,1.18),smoothstep(1.02,1.35,wolkeHell.r/max(wolkeHell.b,.01))*.85);float s1=smoothstep(.22,.98,li)*(.30+.70*tal);vec3 c=mix(schatt,wolkeHell*1.13,s1);c*=(.90+.14*grob)*mix(vec3(1.),vec3(.74,.84,.99),schnee);return mix(c,wolkeHell*mix(vec3(.94),vec3(.74,.82,.95),schnee),smoothstep(900.,2800.,weitW)*.75);}
 `;
 const LUFT_KOPF = "uniform float jahr;uniform float nass;uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
-const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec3 sk=texture2D(sichtkarte,${weg ? "vWurz" : "vOrt.xz"}/kartenMass).rgb;float gr=dot(${f},vec3(.3,.59,.11));
+const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec2 sP=${weg ? "vWurz" : "vOrt.xz"},sK=clamp(sP,0.,kartenMass);vec3 sk=texture2D(sichtkarte,sK/kartenMass).rgb;float sR=length(sP-sK);
+if(sR>1.){vec2 sQ=(abs(sP.x-sK.x)>abs(sP.y-sK.y)?vec2(0.,1.):vec2(1.,0.))*sR*sR/115.;sk=min(sk,min(texture2D(sichtkarte,(sK+sQ)/kartenMass).rgb,texture2D(sichtkarte,(sK-sQ)/kartenMass).rgb));}   // außerhalb der Karte läuft das Land im Wolkenmeer rund aus
+float gr=dot(${f},vec3(.3,.59,.11));
 if(min(sk.g,sk.b)<.985){float wd=wDicht(${weg ? "vWurz" : "vOrt.xz"}),da=smoothstep(.30,.62,sk.g+(.5-wd)*.55*(1.-abs(sk.g*2.-1.)));
 ${f}=mix(mix(vec3(gr),${f},.45)*vec3(.62,.66,.74),${f},smoothstep(.15,.85,sk.r));
 ${f}=mix(${f},wolkeHell*.92,(1.-smoothstep(.5,.98,sk.b))*smoothstep(.40,.66,wd)*.55);
@@ -4549,7 +4551,7 @@ if(nacht>.02){vec3 g=r*190.,z=floor(g);float zu=fract(sin(dot(z,vec3(12.99,78.23
 f=berge(f,r);
 {vec2 d=r.xz/max(length(r.xz),1e-4);float D=min((d.x>0.?rand.y:rand.x)/(abs(d.x)<1e-4?1e-4:d.x),(d.y>0.?rand.w:rand.z)/(abs(d.y)<1e-4?1e-4:d.y)),t=r.y/max(length(r.xz),1e-4)+hochAuge/max(D,1.);   // Dunst am Rand der Welt
 vec2 q=vec2(atan(d.y,d.x)*1.9,t*3.4);float n=rs(q+vec2(uhr*.0012,-uhr*.0006))*.62+rs(q*2.7-vec2(uhr*.0019,0.))*.38;f=mix(wolkeHell*(.912+n*.05),f,smoothstep(.0,.085,t-(n-.42)*.15));}
-gl_FragColor=vec4(mix(wolkeHell*.94,f,smoothstep(-.06,.004,r.y+senke)),tiefeAn>.5?6000.:1.);}` });
+gl_FragColor=vec4(mix(wolkeHell*.94,f,smoothstep(-.06,.004,r.y+senke)),tiefeAn>.5?60000.:1.);}` });
   const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), stoff); m.frustumCulled = false; m.renderOrder = 40;   // zuletzt: Nur wo wirklich Himmel zu sehen ist, wird er berechnet
   m.onBeforeRender = (_, __, kam) => { const [, , , , , , , , , , , , kx, oben, kz] = kam.matrixWorld.elements; stoff.uniforms.rand.value.set(-750 - kx, BREITE + 750 - kx, -750 - kz, HOEHE + 750 - kz); stoff.uniforms.hochAuge.value = oben - 8; stoff.uniforms.senke.value = Math.min(.3, spiel.kulisse ? .062 : oben / 2750); stoff.uniforms.nacht.value = (welt3d.nacht || 0) * (1 - wetter[0]); stoff.uniforms.wucht.value = spiel.kulisse ? .95 : 1 + Math.min(.6, oben / 900);   // von oben gesehen liegen die Gipfel tiefer
     m.matrixWorld.makeScale(3000, 3000, 3000).setPosition(kam.matrixWorld.elements[12], kam.matrixWorld.elements[13], kam.matrixWorld.elements[14]); m.modelViewMatrix.multiplyMatrices(kam.matrixWorldInverse, m.matrixWorld); };
@@ -4871,11 +4873,11 @@ if(eckeAn>.5){vec3 n=(texture2D(bild,vUv+vec2(pixel.x,0.)).rgb+texture2D(bild,vU
 f=max(f+clamp(f-n,-.12,.12)*.45,0.);
 float o=texture2D(ecke,vUv).r;f*=mix(vec3(.16,.18,.25),vec3(1.),pow(o,1.25));
 vec3 W=(lage*vec4((vUv*2.-1.)*feld*z,-z,1.)).xyz;
-if(z<5000.){float weit=1.-exp(-max(z-mitte*.75,0.)/mix(2600.,900.,dunstig));
+if(z<30000.){float weit=1.-exp(-max(z-mitte*.75,0.)/(mix(2600.,900.,dunstig)*max(1.,mitte/1500.)));
 float t=texture2D(rauschen,W.xz/620.+uhr*vec2(.004,.0017)).r*.65+texture2D(rauschen,W.zx/190.-uhr*.0052).r*.35;
 float tal=dunstig*smoothstep(.30,.72,t)*exp(-max(W.y-2.,0.)/16.)*(1.-exp(-z/420.));
 f=mix(f,dunst,clamp(weit*.6+tal*.62,0.,.9));}
-float u=z<5000.?clamp(max((z-mitte*1.35)/(mitte*1.3),(mitte*.62-z)/(mitte*.42)),0.,1.)*linse:linse*.12;f=mix(f,texture2D(unscharf,vUv).rgb,u);}
+float u=z<30000.?clamp(max((z-mitte*1.35)/(mitte*1.3),(mitte*.62-z)/(mitte*.42)),0.,1.)*linse:linse*.12;f=mix(f,texture2D(unscharf,vUv).rgb,u);}
 f+=texture2D(schein,vUv).rgb*leuchten;
 if(strahl>.01){vec2 q=vUv-.5;float laengs=dot(q,sonne.xy),quer=dot(q,vec2(-sonne.y,sonne.x));float st=texture2D(rauschen,vec2(quer*.42+uhr*.0021,laengs*.022+uhr*.0009)).r*.6+texture2D(rauschen,vec2(quer*1.1-uhr*.003,.37+laengs*.03)).r*.4;f+=vec3(1.,.84,.60)*smoothstep(.50,.80,st)*smoothstep(-.35,.6,laengs)*strahl;}
 float h=dot(f,vec3(.299,.587,.114));float satt=max(f.r,max(f.g,f.b))-min(f.r,min(f.g,f.b));f=mix(vec3(h),f,.97-.20*satt);

@@ -112,6 +112,11 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - `messeTempo` zeigt Bilder pro Sekunde (Schalter im Startmenü).
 - Unerkundetes liegt unter dem Wolkenmeer (`SCHLEIER`, `WOLKENMEER`). Außerhalb der Karte läuft das Land dort rund aus, je nachdem, wie breit der Rand erkundet ist.
 - Der Himmel meldet als Tiefe 60000. Die Nachbearbeitung (`baueFilter`) behandelt alles unter 30000 als Landschaft mit Dunst.
+- Ladebildschirm `#auftakt`: Er zeigt `auftakt-<land>.webp`, ein Foto aus dem Startmenü, und einen Tipp. `FESTZEIT` und `MENUELAND` stehen deshalb ganz vorn im Skript. Ändert sich das Startmenü sichtbar, die vier Bilder neu aufnehmen (430 × 932, Knöpfe aus, 900 breit, WebP 70).
+- `beurteile()` schreibt am Rundenende je einen Satz zu Stärke und Schwäche. Die Sätze stehen in `urteil`, ehrlich und mit Zahlen. Im Tutorial und unter 4 Minuten erscheint nichts.
+- Boden- und Wiesenkarte sind am Rand gespiegelt. Gras, Büsche und Felsen wachsen auch auf den Hügeln außerhalb der Karte.
+- `strand()` legt fest, wo ein Ufer sandig ist und wo Gras und Steine bis ans Wasser reichen.
+- Wetter: Regen besteht aus schmalen Streifen, nicht aus Linien, denn Linien sind auf dem Handy unsichtbar dünn. Beim Ereignis „Frost“ steigt `luft.reif`, Oberflächen mit `userData.reif` werden weiß.
 - Runden beginnen mit `STARTWEITE`, das Tutorial mit 360, weil seine Pfeile darauf abgestimmt sind.
 - In der Festzeit (bis 6. Januar) zeigt das Startmenü ein Winterdorf mit Festbaum (`FESTZEIT`). Ferne Bäume sind dort einfacher (`nahGenug`).
 

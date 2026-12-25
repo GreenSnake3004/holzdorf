@@ -107,8 +107,9 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Keine Kameraknöpfe. Handy: zwei Finger. Computer: Mausrad und rechte Maustaste.
 - Startmenü: `seiteStart` (Schnellstart, Allein, Feldzug, Mit Freunden, Tutorial, Erfolge), dann erst die Einstellungen (`seiteStufe`).
 
-## Gemerkt für später
-- Einstürzende Häuser, Türme und Mauern: Steine und Balken fallen einzeln, ein Turm kippt um. Nur fürs Auge, mit eigenem kleinen Code statt einer fremden Physik-Bibliothek (Jolt wäre dafür zu groß), Zahl der Teile begrenzen. Vorher klären, ob die Fassung vom 24.12.2026 auf dem iPhone auf „sehr schön“ flüssig läuft.
+## Einsturz und Leistungsanzeige
+- `zerlege` schneidet das echte Gebäudemodell in Balken, Bretter und Mauerstücke, `lasseFallen`/`bewegeSturz` lassen sie fallen und liegen. Nur fürs Auge, Zahl der Einstürze begrenzt, bei „flüssig“ aus.
+- `messeTempo` zeigt Bilder pro Sekunde (Schalter im Startmenü).
 
 ## Bei jeder Änderung
 - Alle Texte auf Deutsch UND Polnisch pflegen (`TEXTE.de`, `TEXTE.pl`).

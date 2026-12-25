@@ -6139,7 +6139,8 @@ function zeichneUebersicht() {
   stift.restore();
 }
 function stern(x, y, r) { for (const [f, g] of [["rgba(28,16,8,.85)", 1.45], ["#ffd66b", 1]]) form(f, Array.from({ length: 10 }, (_, i) => { const w = i * Math.PI / 5 - Math.PI / 2, d = r * g * (i % 2 ? .46 : 1); return [x + Math.cos(w) * d, y + Math.sin(w) * d]; })); }
-function balken(farbe, p, breite, anteil) { kasten("rgba(28,16,8,.85)", p.x - breite / 2 - 1, p.y - 1, breite + 2, 6); kasten(farbe, p.x - breite / 2, p.y, breite * Math.max(0, Math.min(1, anteil)), 4); }
+function pille(farbe, x, y, b, h) { const r = Math.min(h / 2, b / 2); if (b <= 0) return; stift.fillStyle = farbe; stift.beginPath(); stift.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); stift.arc(x + b - r, y + r, r, -Math.PI / 2, Math.PI / 2); stift.fill(); }
+function balken(farbe, p, breite, anteil, h = 4) { const a = Math.max(0, Math.min(1, anteil)); pille(`rgba(28,16,8,${h < 4 ? .62 : .85})`, p.x - breite / 2 - 1, p.y - 1, breite + 2, h + 2); pille(farbe, p.x - breite / 2, p.y, Math.max(a > 0 ? h : 0, breite * a), h); }
 
 const alsUhr = s => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, "0")}`;
 // Oben laufen Uhren: für fertige Weltwunder, den eigenen Aufstieg und Dörfer, die sich gleich ergeben. Antippen springt hin.
@@ -6201,7 +6202,7 @@ function zeichne() {
     const rang = l.rang && gross > .55;
     if (!verletzt && !frei && !rang) continue;
     const p = projiziere(l.x, l.y, bodenHoehe(l) + (istReiter(l) ? 38 : l.typ === "kriegsboot" ? 44 : 27)); if (!drin(p)) continue;
-    if (verletzt) balken(!istFeind(l) ? "#7fd0ff" : "#ff8a70", p, 18 * gross, l.leben / vollesLeben(l));
+    if (verletzt) balken(!istFeind(l) ? "#7fd0ff" : "#ff8a70", p, 12.5 * gross, l.leben / vollesLeben(l), Math.max(1.8, 2.3 * gross));
     if (rang) for (let i = 0; i < l.rang; i++) stern(p.x + (i - (l.rang - 1) / 2) * 9 * gross, p.y - 6 * gross, 4.6 * gross);
     if (frei && !spiel.ende) { const y = p.y - 9 + Math.sin(uhrzeit * 4) * 1.5, r = 5.4 * Math.min(1.3, gross); kreis("rgba(28,16,8,.8)", p.x, y, r + 1.4); kreis("#fff3dc", p.x, y, r); kasten("#b8392e", p.x - r * .16, y - r * .62, r * .34, r * .78); kasten("#b8392e", p.x - r * .16, y + r * .32, r * .34, r * .32); }
   }

@@ -153,3 +153,5 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Muss auf dem Handy gut bedienbar sein, ab 360 Pixel Breite.
 - Vor dem Abschluss: Spiel starten, Fehlermeldungen prüfen, Tutorial einmal durchspielen.
 - Passen alte Spielstände nicht mehr, nur `SPIELSTAND` in `index.html` erhöhen, nie die Zahl einzeln suchen. Danach Speichern und Laden testen.
+- Kein Funktionsname darf in `index.html` zweimal vorkommen: Der zweite überschreibt den ersten ohne Meldung. Vor dem Hochladen prüfen.
+- „Keine Fehlermeldung“ reicht nicht als Test. `werkstatt/befehle.js` und `werkstatt/knoepfe.js` prüfen, ob Sammeln, Bauen, Ausbilden, Laufen und Angreifen wirklich wirken. Das Tutorial muss den Schritt `schluss` erreichen.

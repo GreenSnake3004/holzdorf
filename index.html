@@ -2671,7 +2671,7 @@ $("mauerBauen").addEventListener("click", () => { if (spiel.bauen === "mauer") b
 $("mauerZurueck").addEventListener("click", () => { klang("klick"); mauerPunkte.pop(); planeVorschau(); });
 $("mauerWeg").addEventListener("click", () => starteBauen(null));
 // Gebäude: Ein Finger schiebt die Karte, der gelbe Griff verschiebt das Gebäude, erst der Knopf „Bauen“ setzt es.
-function setzeVorschau(punkt) { let ort = rueckeZurecht(punkt, spiel.bauen); if (spiel.bauen === "hafen" && !istPlatzFrei(ort, "hafen")) ort = amUfer(ort, 90) || ort;   // rastet am Ufer ein
+function setzeVorschau(punkt) { let ort = rueckeZurecht(punkt, spiel.bauen); if (spiel.bauen === "hafen" && !istPlatzFrei(ort, "hafen")) ort = hafenPlatz(ort, 90) || ort;   // rastet am Ufer ein
   vorschau = { x: ort.x, y: ort.y, frei: istPlatzFrei(ort, spiel.bauen) && warSchonDa(ort) }; }
 let ziehOrt = null;                      // Finger, der ein Gebäude direkt vom Knopf auf die Karte zieht
 function zieheVomKnopf(p) { ziehOrt = p; setzeVorschau(aufBoden(p.x, p.y - (p.finger ? 55 : 0))); }   // etwas höher, damit der Finger es nicht verdeckt
@@ -2679,9 +2679,9 @@ const hausOrt = () => projiziere(vorschau.x, vorschau.y, hoehe(vorschau.x, vorsc
 function hausGriff() { const p = hausOrt(); return { da: p.da, x: p.x, y: p.y + Math.min(110, Math.max(30, hausRadius() * .8) + 22) }; }
 function hausBei(x, y) { const g = hausGriff(), m = hausOrt(); return g.da && (Math.hypot(g.x - x, g.y - y) <= GRIFF || Math.hypot(m.x - x, m.y - y) <= Math.max(26, Math.min(80, hausRadius() * .8))); }
 function starteBauen(was) { sammelWahl = false; spiel.bauen = was; mauerPunkte = []; mauerPlan = null; rahmenAn = false; if (was === "mauer") { vorschau = null; return; } ziehOrt = null; if (!was) { vorschau = null; return; } let ort = aufBoden(schirm.b / 2, schirm.h * .45);
-  if (was === "hafen") { const u = amUfer(ort, 700); if (u) { ort = u; zeige(u); } }   // gleich ans nächste bekannte Ufer
+  if (was === "hafen") { const u = hafenPlatz(ort, 700); if (u) { ort = u; zeige(u); } }   // gleich ans nächste bekannte Ufer
   setzeVorschau(ort); }
-function amUfer(punkt, weit) {   // freie Stelle für einen Hafen am nächsten bekannten Ufer
+function hafenPlatz(punkt, weit) {   // freie Stelle für einen Hafen am nächsten bekannten Ufer
   const u = spiel.seen.map((_, i) => imSee(i, punkt, 0)).filter(o => abstand(o, punkt) < weit && warSchonDa(o)).sort((a, b) => abstand(a, punkt) - abstand(b, punkt)); for (const o of u) { const f = freieStelle(o, "hafen", 0, 170); if (f && warSchonDa(f)) return f; } return null;
 }
 function setzeBaustelle() {   // Knopf „Bauen“. Setzt nur die Baustelle, gebaut wird erst, wenn man Bewohner hinschickt.
@@ -6686,7 +6686,7 @@ window.addEventListener("pagehide", speichere);
 // ===== 11. MIT FREUNDEN: Mehrere Geräte spielen dieselbe Runde =====
 // Einer ist der Gastgeber. Jedes Gerät rechnet die ganze Runde mit, übertragen werden nur die Befehle.
 // Der Gastgeber sagt an, welcher Befehl in welchem Takt gilt. Weicht ein Gerät ab, bekommt es den ganzen Stand neu.
-const FASSUNG = 13;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
+const FASSUNG = 14;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
 const TAKT = .05;                        // So viele Sekunden dauert ein Rechenschritt
 const WARTEN_AUF = 60;                   // So lange wartet die Runde auf jemanden, der weg ist. Dann übernimmt der Computer.
 const SEITE_IM_NETZ = "https://greensnake3004.github.io/holzdorf/";

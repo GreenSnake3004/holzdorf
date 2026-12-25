@@ -5678,7 +5678,7 @@ function stelleStab(name, takt, w, vor, stoss, farbe) {
 }
 const tierTakt = (d, name, phase) => taktBei(name, phase, d);
 function stelleReiter(p, h, w, alt, sterbend) {
-  const d = window.TIERE?.pferd; if (!d) return; const name = sterbend !== undefined ? "tod" : alt.tempo > 60 ? "lauf" : alt.tempo > 12 ? "geh" : p.kaempft ? "tritt" : p.id % 3 ? "ruhe" : "friss";
+  const d = window.TIERE?.pferd; if (!d) return; if (p.kaempft || p.ziel || alt.tempo > 5) alt.wachBis = uhrzeit + 7; const name = sterbend !== undefined ? "tod" : alt.tempo > 60 ? "lauf" : alt.tempo > 12 ? "geh" : p.kaempft ? "tritt" : p.id % 3 || uhrzeit < (alt.wachBis || 0) ? "ruhe" : "friss";   // gegrast wird nur, wenn länger Ruhe ist
   alt.pferd = ((alt.pferd || p.id * .37 % 1) + bildDauer * (name === "lauf" ? 1.7 : name === "geh" ? alt.tempo / 40 : 1 / d.clips[name][2])) % 1;
   const t = tierTakt(d, name, sterbend !== undefined ? Math.min(.99, sterbend) : alt.pferd); koerper.compose(_p.set(p.x, h, p.y), _q.setFromAxisAngle(_achse, w), _s.setScalar(1)); stelleFigur("pferd", koerper, TEAM.tuch[p.seite], t, p.id * .618 % 1);
   if (sterbend !== undefined) { koerper.compose(_p.set(p.x + Math.cos(w) * 11, h, p.y - Math.sin(w) * 11), _q.setFromAxisAngle(_achse, w), _s.setScalar(1)); return stelleMensch(p, "tod1", sterbend); }

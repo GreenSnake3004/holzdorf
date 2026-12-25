@@ -113,7 +113,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Unerkundetes liegt unter dem Wolkenmeer (`SCHLEIER`, `WOLKENMEER`). Außerhalb der Karte läuft das Land dort rund aus, je nachdem, wie breit der Rand erkundet ist.
 - Der Himmel meldet als Tiefe 60000. Die Nachbearbeitung (`baueFilter`) behandelt alles unter 30000 als Landschaft mit Dunst.
 - Leistung: Schatten und Spiegelung werden im Wechsel gemalt (`schattenDran`), die Schattenkarte misst höchstens 2560. Größere Werte haben das iPhone überlastet. `passeQualitaetAn` senkt erst die Schärfe (`welt3d.schaerfe`, nie unter 70 %), dann die Grafikstufe, und sagt Bescheid. Nie wieder auf ein pixeliges Bild ohne Kantenglättung herunterschalten.
-- Instanzen immer über `schreibe()` und `schicke()` füllen, nie `needsUpdate` für ganze Puffer. Sonst gehen je Bild mehrere MB an die Grafik.
+- Instanzen immer über `schreibe()` und `sendeAnGrafik()` füllen, nie `needsUpdate` für ganze Puffer. Sonst gehen je Bild mehrere MB an die Grafik.
 - Gras (`zeigeGras`): feine Halme nur nah an der Kamera, unter den Wolken gar keins. Neue Pflanzen auf Dreiecke prüfen, der schwerste Fall ist nah heran (`sicht.weite` unter 260).
 - `waermeVor()` malt im Ladebildschirm alle Oberflächen einmal, damit es später nicht stockt.
 - Verliert das Gerät die Grafik, sichert `grafikVerloren` die Runde, stellt eine Stufe tiefer und lädt neu.

@@ -5262,7 +5262,7 @@ function schreibe(a, n, w, k) {
   const f = a.array, o = n * k; let i = 0; while (i < k && f[o + i] === fround(w[i])) i++; if (i === k) return;
   for (; i < k; i++) f[o + i] = w[i]; if (a.ab === undefined || o < a.ab) a.ab = o; if (!(o + k <= a.bis)) a.bis = o + k;
 }
-function schicke(a) {
+function sendeAnGrafik(a) {
   if (a.ab === undefined) return; const u = a.updateRange; if (u.count > 0) { a.ab = Math.min(a.ab, u.offset); a.bis = Math.max(a.bis, u.offset + u.count); }   // das letzte Mal noch nicht abgeholt
   u.offset = a.ab; u.count = a.bis - a.ab; a.ab = a.bis = undefined; a.needsUpdate = true;
 }
@@ -5277,7 +5277,7 @@ function stelleAuf(name, lage, farbe, schnitt = 9999) {
   }
 }
 function leereSzene() { for (const n in SCHAR) for (const t of SCHAR[n]) t.m.count = 0; }
-function fuelleSzene() { for (const n in SCHAR) for (const t of SCHAR[n]) { t.m.visible = t.m.count > 0; if (!t.m.count) continue; schicke(t.m.instanceMatrix); if (t.m.instanceColor) schicke(t.m.instanceColor); if (t.s) schicke(t.s); if (t.takt) schicke(t.takt); } }
+function fuelleSzene() { for (const n in SCHAR) for (const t of SCHAR[n]) { t.m.visible = t.m.count > 0; if (!t.m.count) continue; sendeAnGrafik(t.m.instanceMatrix); if (t.m.instanceColor) sendeAnGrafik(t.m.instanceColor); if (t.s) sendeAnGrafik(t.s); if (t.takt) sendeAnGrafik(t.takt); } }
 // Lage im Raum: Ort, Höhe, Drehung um die Hochachse, Größe
 let _p, _q, _s, _e, _m, _achse;
 function lage(x, h, y, dreh = 0, gross = 1, hoch = gross, ziel = _m) { return ziel.compose(_p.set(x, h, y), _q.setFromAxisAngle(_achse, dreh), _s.set(gross, hoch, gross)); }
@@ -6109,7 +6109,7 @@ function stelleSchaerfe(n) { welt3d.schaerfe = n; setzeGroesse(); }
 function waermeVor() {
   const { szene, maler, kamera, filter: f } = welt3d, um = new Map(), null0 = new THREE.Matrix4().makeScale(0, 0, 0), alt = [];
   szene.traverse(o => { if (o.material && !o.visible) for (const m of [].concat(o.material)) if (!um.has(m.uuid + !!o.isInstancedMesh + !!o.instanceColor + o.castShadow)) um.set(m.uuid + !!o.isInstancedMesh + !!o.instanceColor + o.castShadow, o); });
-  for (const o of um.values()) { alt.push([o, o.count]); o.visible = true; if (o.isInstancedMesh && !o.count) { schreibe(o.instanceMatrix, 0, null0.elements, 16); schicke(o.instanceMatrix); o.count = 1; } }
+  for (const o of um.values()) { alt.push([o, o.count]); o.visible = true; if (o.isInstancedMesh && !o.count) { schreibe(o.instanceMatrix, 0, null0.elements, 16); sendeAnGrafik(o.instanceMatrix); o.count = 1; } }
   try { if (f) { maler.setRenderTarget(f.bild); maler.render(szene, kamera); const wasser = welt3d.gewaesser.map(m => [m, m.visible]); wasser.forEach(([m]) => { m.visible = false; }); maler.setRenderTarget(welt3d.spiegel); maler.shadowMap.autoUpdate = false; maler.render(szene, kamera); wasser.forEach(([m, v]) => { m.visible = v; }); } else maler.render(szene, kamera); }
   finally { maler.setRenderTarget(null); maler.shadowMap.autoUpdate = true; for (const [o, n] of alt) { o.visible = false; if (o.isInstancedMesh) o.count = n; } }
 }

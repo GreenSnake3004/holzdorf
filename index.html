@@ -4823,7 +4823,7 @@ let _ebene, _schnitt, _q4;
 function maleSpiegel() {   // malt die Welt einmal kopfüber, damit sie sich im See spiegeln kann
   const { maler, szene, kamera, spiegelKamera: k, wasser } = welt3d, u = wasser.uniforms;
   u.nebel.value.set(szene.fog.near, szene.fog.far); u.glanz.value = Math.min(1, Math.max(0, 620 / sicht.weite - .4));
-  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && (spiel.seen.some(s => imBild(s.x, s.y, 0, s.r + 10)) || flussDa()); u.spiegelAn.value = an ? 1 : 0; if (!an) return;
+  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.land !== "winter" && (spiel.seen.some(s => imBild(s.x, s.y, 0, s.r + 10)) || flussDa()); u.spiegelAn.value = an ? 1 : 0; if (!an) return;
   _ebene ||= new THREE.Plane(); _schnitt ||= new THREE.Vector4(); _q4 ||= new THREE.Vector4();
   // Kamera unter die Wasserfläche klappen
   const e = kamera.matrixWorld.elements, h = 2 * WASSERHOEHE; k.position.set(e[12], h - e[13], e[14]); k.up.set(e[4], -e[5], e[6]); k.lookAt(e[12] - e[8], h - e[13] + e[9], e[14] - e[10]);
@@ -5352,12 +5352,14 @@ function durchsicht(x, y, nr) {
   if (DURCH.zellen.size) for (let d = .12; d < 1 && !zu; d += .29) zu = DURCH.zellen.has(((x + dx * d * lang) / DURCH_FELD | 0) * 1000 + ((y + dy * d * lang) / DURCH_FELD | 0));
   const alt = DURCH.wert.get(nr) ?? 1, ziel = zu ? 0 : 1; if (alt === ziel) return ziel; const neu = Math.abs(ziel - alt) < .03 ? ziel : alt + (ziel - alt) * Math.min(1, DURCH.dt * 5); if (neu === 1) DURCH.wert.delete(nr); else DURCH.wert.set(nr, neu); return neu;
 }
+// Weit hinter der Bildmitte reichen einfachere Kronen, das spart viel Rechenzeit
+function nahGenug(x, h, y) { const k = welt3d.kamera.position, m = Math.hypot(k.x - sicht.x, k.y, k.z - sicht.y); return Math.hypot(k.x - x, k.y - h, k.z - y) < m * (spiel.kulisse ? .95 : 1.3); }
 function stelleBaum(x, y, h, nr, g = 1, durch = 9999) {
   if (luft.jahr.value > .5 && sicht.weite < 430 && g > .7 && welt3d.qualitaet > .5) for (let i = 0; i < 3; i++) {   // fallende Blätter
     const t = (uhrzeit * (.10 + i * .017) + nr * .37 + i * .33) % 1, a = nr * 1.9 + i * 2.1, d = 7 + i * 4, s = Math.sin(uhrzeit * 1.7 + nr + i * 2); if (t > .96) continue;
     _m.compose(_p.set(x + Math.cos(a) * d + s * 3.5 + t * 14, h + 34 * (1 - t) + .4, y + Math.sin(a) * d + Math.cos(uhrzeit * 1.3 + nr) * 3), _q.setFromEuler(_e.set(s * 1.2, a + uhrzeit, uhrzeit * 1.6 + i, "YXZ")), _s.set(1, 1, 1)); stelleAuf("laubblatt", _m, TEAM.fall[luft.jahr.value > 1.5 ? (nr + i) % 3 : 3]); }
   const art = (nr * 5 + (nr >> 2) * 3) % 7, dreh = nr * 2.399, gross = g * (.98 + (nr * 37 % 100) / 100 * .42);
-  lage(x, h, y, dreh, gross); const stamm = durch < .999 ? 6 + durch * 64 : 9999; const krone = (name, farbe, d) => { const f = name + "_fein", t = SCHAR[f][0]; stelleAuf(sicht.weite < 460 && g > .5 && grafikStufe > 0 && t.m.count < t.voll ? f : name, _m, farbe, d); };
+  lage(x, h, y, dreh, gross); const stamm = durch < .999 ? 6 + durch * 64 : 9999; const krone = (name, farbe, d) => { const f = name + "_fein", t = SCHAR[f][0]; stelleAuf(sicht.weite < 460 && g > .5 && grafikStufe > 0 && t.m.count < t.voll && nahGenug(x, h, y) ? f : name, _m, farbe, d); };
   if (art === 1 || art === 4) { stelleAuf("tannenstamm", _m, undefined, stamm); krone(nr % 3 ? "tannenkrone" : "tannejung", TEAM.laub[art === 1 ? 0 : 5], durch); }
   else if (art === 3) { stelleAuf("birkenstamm", _m, undefined, stamm); krone("birkenkrone", TEAM.birke, durch); }
   else { const eiche = art === 2 || art === 5; stelleAuf(eiche ? "eichenstamm" : "lindenstamm", _m, undefined, stamm); krone(eiche ? "eichenkrone" : "lindenkrone", TEAM.laub[(nr * 3 + art) % 5], durch); }

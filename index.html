@@ -5,8 +5,9 @@
 <title>Holzdorf</title>
 <meta name="claude:search" content="Holzdorf ist ein kleines Echtzeit-Strategiespiel im Browser. Man sammelt Holz, Nahrung, Stein und Eisen, baut ein Dorf mit Mauern, steigt durch vier Zeitalter auf, geht auf die Jagd, bildet Bewohner, Reiter, Ritter und Kanonen aus und muss vor ein bis vier Computergegnern ein Weltwunder bauen und halten oder ihre Dorfzentren zerstören. Schwierigkeit, Zahl der Gegner und Kartengröße sind wählbar. Grüne 3D-Landschaft mit Wäldern und Seen, zum Schieben, Zoomen und Drehen, mit kleiner Übersichtskarte, wahlweise auf Deutsch oder Polnisch, mit kurzer Anleitung und Tönen, deutsch kommentierter Code zum Lernen. Mini-RTS, Aufbauspiel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@500;700&display=swap">
 <style>
+@font-face{font-family:Grenze;font-weight:500 700;font-display:swap;src:url(schrift.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Grenze;font-weight:500 700;font-display:swap;src:url(schrift-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB}
 html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,#raumCodeGross{-webkit-user-select:text;user-select:text}
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -221,6 +222,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
 #seiteStart h2,#seiteSprache h2{text-shadow:0 2px 14px #000c}
 #titelbild{display:none}
 #wahl #seiteStart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#seiteStart>h2,#seiteStart>#weiter,#seiteStart>#schnell,#seiteStart>#mehr{grid-column:1/-1}#seiteStart>button{background:#4b3626e6}#seiteStart>#weiter,#seiteStart>#schnell{background:#e8a93a}#seiteStart #mehr{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#seiteStart #mehr button{background:#24150cb8;box-shadow:none;min-height:42px;font-size:14.5px}#seiteStart .gross,#seiteSprache .gross{font-size:60px;margin-bottom:4px}
+#seiteStart>#gruss{grid-column:1/-1;margin:-8px 0 4px;text-align:center;color:#ffd98a;font-weight:700;text-shadow:0 2px 8px #000c}
 #weiter{box-shadow:0 4px 0 #a06d17,0 6px 22px #0008}
 #stoerung { position: fixed; inset: 0; z-index: 99; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; padding: 28px; background: rgba(18, 22, 20, .92); color: #f6ecd8; text-align: center; font-size: 17px; line-height: 1.45; }
 #stoerung p { max-width: 22em; margin: 0 0 6px; } #stoerung button { font: inherit; padding: 12px 20px; border: 0; border-radius: 12px; background: #d98a35; color: #1d150b; font-weight: 700; } #stoerung button + button { background: #3a4540; color: #f6ecd8; }
@@ -277,6 +279,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
   </section>
   <section id="seiteStart" hidden>
     <h2 class="gross">Holzdorf</h2>
+    <p id="gruss" data-t="gruss" hidden></p>
     <button id="weiter" data-t="weiter" hidden>Weiterspielen</button>
     <button id="schnell"><span data-t="schnellstart"></span><small id="schnellText"></small></button>
     <button id="allein"><span data-t="allein"></span><small data-t="alleinInfo"></small></button>
@@ -614,7 +617,7 @@ const TEXTE = {
     frageLand: "Landschaft", land: { wiese: "Sommer", wald: "Herbstwald", see: "Frühling", winter: "Winter" }, frageVolk: "Dein Volk", volk: { wald: "Waldvolk", berg: "Bergvolk", steppe: "Steppenvolk" },
     volkText: { wald: "Holzhütten und spitze Dächer, grüne Umhänge. Fällt Holz 20 % schneller. Eigene Einheit: Waldläufer, ein schneller Schütze mit großer Reichweite.", berg: "Dicke Steinmauern, Mäntel aus Fell. Baut Stein und Eisen 25 % schneller ab, Gebäude halten 15 % mehr aus. Eigene Einheit: Axtkämpfer, zäh und gut gegen Gebäude.", steppe: "Runde Zelte und Kuppeln, lange Mäntel. Sammelt Nahrung 15 % schneller. Eigene Einheit: berittener Schütze." },
     duLeitest: "Der Gastgeber ist weg. Dein Gerät leitet jetzt die Runde.",
-    foto: "Foto machen", fotoFertig: "Foto gespeichert.", fotoGing: "Das Foto hat nicht geklappt.", menueAus: "Ausblenden und Foto", heim: "Rückzug", merken: "Merken", rahmenLang: "Rahmen ziehen", schnellstart: "Schnellstart", allein: "Allein spielen", alleinInfo: "Gegen 1 bis 4 Computergegner", gegnerZahl: n => `${n} Gegner`, tippeZiel: "Tippe auf ein Ziel.",
+    foto: "Foto machen", fotoFertig: "Foto gespeichert.", fotoGing: "Das Foto hat nicht geklappt.", menueAus: "Ausblenden und Foto", heim: "Rückzug", merken: "Merken", rahmenLang: "Rahmen ziehen", gruss: "Frohe Weihnachten!", schnellstart: "Schnellstart", allein: "Allein spielen", alleinInfo: "Gegen 1 bis 4 Computergegner", gegnerZahl: n => `${n} Gegner`, tippeZiel: "Tippe auf ein Ziel.",
     karteien: { dorf: "Dorf", rohstoffe: "Rohstoffe", militaer: "Militär", kaempfer: "Kämpfer" }, nichtsBekannt: "Davon kennst du noch keine Stelle. Erkunde die Karte.", schickt: (n, was) => `${n} ${n === 1 ? "Bewohner holt" : "Bewohner holen"} jetzt ${was}.`, kommen: n => `${n} ${n === 1 ? "Bewohner kommt" : "Bewohner kommen"} zum Bauen.`,
     zeichen: { alarm: "Du wirst angegriffen! Tippe auf die Angreifer.", aufstieg: "Du kannst ins nächste Zeitalter aufsteigen!", platz: "Es fehlt Platz für neue Leute. Bau ein Haus.", vorrat: "Viele Rohstoffe liegen herum. Bilde Leute aus oder bau etwas.", bau: "Hier wartet eine Baustelle.", kaputt: "Dieses Gebäude ist beschädigt.", held: "Heldenkraft einsetzen" },
     bewohnerAlle: "Bewohner", keineArmee: "Du hast noch keine Kämpfer. Bilde sie unter „Ausbilden“ aus.", gruppeWeg: n => `Gruppe ${n} auflösen`, gruppeGeloest: n => `Gruppe ${n} ist aufgelöst. Die Leute bleiben.`, keinBauer: "Dafür ist gerade niemand passend. Wähle Bewohner aus und tippe auf die Baustelle.",
@@ -745,7 +748,7 @@ const TEXTE = {
     frageLand: "Kraina", land: { wiese: "Lato", wald: "Jesienny las", see: "Wiosna", winter: "Zima" }, frageVolk: "Twój lud", volk: { wald: "Lud lasu", berg: "Lud gór", steppe: "Lud stepu" },
     volkText: { wald: "Drewniane domy i strome dachy, zielone peleryny. Ścina drewno o 20% szybciej. Własna jednostka: tropiciel, szybki strzelec o dużym zasięgu.", berg: "Grube kamienne mury, futrzane płaszcze. Wydobywa kamień i żelazo o 25% szybciej, budynki są o 15% trwalsze. Własna jednostka: topornik, wytrzymały i dobry na budynki.", steppe: "Okrągłe namioty i kopuły, długie płaszcze. Zbiera żywność o 15% szybciej. Własna jednostka: konny łucznik." },
     duLeitest: "Gospodarz zniknął. Teraz twoje urządzenie prowadzi grę.",
-    foto: "Zrób zdjęcie", fotoFertig: "Zdjęcie zapisane.", fotoGing: "Nie udało się zrobić zdjęcia.", menueAus: "Ukryj i zrób zdjęcie", heim: "Odwrót", merken: "Zapisz", rahmenLang: "Zaznacz ramką", schnellstart: "Szybki start", allein: "Graj sam", alleinInfo: "Przeciw 1 do 4 wrogom komputerowym", gegnerZahl: n => `Wrogowie: ${n}`, tippeZiel: "Dotknij celu.",
+    foto: "Zrób zdjęcie", fotoFertig: "Zdjęcie zapisane.", fotoGing: "Nie udało się zrobić zdjęcia.", menueAus: "Ukryj i zrób zdjęcie", heim: "Odwrót", merken: "Zapisz", rahmenLang: "Zaznacz ramką", gruss: "Wesołych Świąt!", schnellstart: "Szybki start", allein: "Graj sam", alleinInfo: "Przeciw 1 do 4 wrogom komputerowym", gegnerZahl: n => `Wrogowie: ${n}`, tippeZiel: "Dotknij celu.",
     karteien: { dorf: "Wioska", rohstoffe: "Surowce", militaer: "Wojsko", kaempfer: "Wojownicy" }, nichtsBekannt: "Nie znasz jeszcze takiego miejsca. Zbadaj mapę.", schickt: (n, was) => `Osadnicy w drodze: ${n}. Surowiec: ${was}.`, kommen: n => `Osadnicy idą budować: ${n}.`,
     zeichen: { alarm: "Atakują cię! Dotknij napastników.", aufstieg: "Możesz przejść do następnej epoki!", platz: "Brakuje miejsca dla nowych ludzi. Zbuduj dom.", vorrat: "Masz dużo surowców. Szkol ludzi albo buduj.", bau: "Tu czeka budowa.", kaputt: "Ten budynek jest uszkodzony.", held: "Użyj mocy bohatera" },
     bewohnerAlle: "Osadnicy", keineArmee: "Nie masz jeszcze wojowników. Wyszkol ich w menu „Szkolenie”.", gruppeWeg: n => `Rozwiąż grupę ${n}`, gruppeGeloest: n => `Grupa ${n} rozwiązana. Ludzie zostają.`, keinBauer: "Nikt teraz nie pasuje do tej budowy. Wybierz osadników i dotknij budowy.",
@@ -2945,6 +2948,7 @@ function zeigeSeite(name) {   // "seiteSprache", "seiteAnleitung", "seiteStufe" 
   $("weiter").hidden = !rundeOffen || !!spiel.ende; $("schnell").hidden = !$("weiter").hidden;   // Schnellstart würde die laufende Runde beenden
   $("wahl").scrollTop = 0;
 }
+{ const d = new Date(); $("gruss").hidden = !(d.getMonth() === 11 && d.getDate() > 23 && d.getDate() < 27); }
 function setzeSprache(neu) {
   sprache = spiel.sprache = neu;
   meldungBis = 0;
@@ -3037,7 +3041,7 @@ let erfolgeVon = "seiteStart"; $("zuErfolgen").addEventListener("click", () => {
 $("starten").addEventListener("click", () => starteAllein());
 // --- Kulisse: Hinter dem Startmenü lebt ein fertiges Dorf, die Kamera kreist langsam darüber ---
 function baueKulisse() {
-  DU = 0; neuesSpiel("leicht", 1, "klein", ["wiese", "wald", "see"][Math.random() * 3 | 0], "wald", { ereignisse: false, kreise: false }); spiel.sprache = sprache; spiel.kulisse = true; spiel.zeit = 8; spiel.seiten[0].zeitalter = 4; spiel.seiten[1].zeitalter = 1; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); const O = ORT[0], w = wuerfel(5);
+  DU = 0; neuesSpiel("leicht", 1, "klein", FESTZEIT ? "winter" : ["wiese", "wald", "see"][Math.random() * 3 | 0], "wald", { ereignisse: false, kreise: false }); spiel.sprache = sprache; spiel.kulisse = true; spiel.zeit = 8; spiel.seiten[0].zeitalter = 4; spiel.seiten[1].zeitalter = 1; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); const O = ORT[0], w = wuerfel(5);
   ["burg", "haus", "muehle", "haus", "turm", "haus", "markt", "haus", "schmiede", "feld", "haus", "feld", "stall", "turm", "haus", "kaserne", "haus"].forEach((typ, i) => { const a = i * 2.4 + .5, d = 105 + i * 8.5, o = freieStelle({ x: O.x + Math.cos(a) * d, y: O.y + Math.sin(a) * d }, typ, 0, 150); if (o) { const g = neuesGebaeude(0, typ, o); g.bau = 0; g.leben = vollesLeben(g); } });
   for (let i = 0; i < 26; i++) { const a = w() * 6.28, d = 70 + w() * 120; neueEinheitBei(0, i % 5 === 4 ? "bogen" : i % 5 === 3 ? "soldat" : "bewohner", { x: O.x + Math.cos(a) * d, y: O.y + Math.sin(a) * d }); }
   spiel.leute.forEach((p, i) => { if (p.seite === 0 && p.typ === "bewohner") { const q = spiel.quellen.map((q, n) => [abstand(q, p), n, q]).filter(([, , q]) => q.rest > 0 && !q.fisch && (i % 2 ? q.art === "holz" : q.art === "nahrung")).sort((a, b) => a[0] - b[0])[i % 6]; if (q) { p.aufgabe = "sammeln"; p.quelle = q[1]; } } });
@@ -3891,6 +3895,13 @@ const MODELLE = {
   seebluete(b) { for (let i = 0; i < 7; i++) b.kugel("bunt", 1.1, Math.cos(i * .9) * 1.1, 1, Math.sin(i * .9) * 1.1, { ecken: 5, ringe: 4, farbe: "#f3c9d6" }); b.kugel("bunt", .7, 0, 1.6, 0, { ecken: 5, ringe: 4, farbe: "#f4d768" }); },
   // Werkzeuge und Kleinteile
   stange(b) { b.rolle("bunt", 1, 1, 1, 0, 0, 0, { ecken: 6, farbe: "#a5835a" }); },
+  // Schmuck für den Baum am Dorfzentrum zur Weihnachtszeit: Kugeln, Kette, Stern und Geschenke
+  festschmuck(b) {
+    const F = ["#b3202c", "#d8a63a", "#b3202c", "#e9e3d2", "#2c5f9e"]; for (let i = 0; i < 58; i++) { const t = i / 58, a = i * 2.39996, r = 12.6 * Math.pow(1 - t, .82) + 1.2; b.kugel(i % 5 === 1 ? "eisen" : "bunt", 1.15 - t * .35, Math.cos(a) * r, 9 + t * 40, Math.sin(a) * r, { ecken: 8, ringe: 6, farbe: F[i % 5] }); }
+    for (let i = 0; i < 90; i++) { const t = i / 90, a = t * 6.283 * 4.5, r = 13 * Math.pow(1 - t, .82) + 1; b.kugel("licht", .42, Math.cos(a) * r, 8 + t * 41, Math.sin(a) * r, { ecken: 5, ringe: 4, farbe: "#ffd98a" }); }
+    for (let i = 0; i < 5; i++) b.kiste("licht", 1.5, 5.6, 1, Math.sin(i * 1.2566) * 2, 53 + Math.cos(i * 1.2566) * 2, 0, { rz: -i * 1.2566, mitte: true, farbe: "#ffcf5e" }); b.kugel("licht", 1.7, 0, 53, 0, { mz: .6, farbe: "#ffcf5e" });
+    for (const [x, z, g, f, k] of [[9, 7, 5, "#a3242c", "#e6d08a"], [3.5, 11, 3.8, "#2c5f9e", "#efe8d6"], [-7, 9.5, 4.6, "#3d6b35", "#c9a24a"], [-11.5, 4, 3.4, "#d7c9a4", "#a3242c"]]) { b.kiste("bunt", g, g * .8, g * .9, x, 0, z, { ry: x * .13, farbe: f }); b.kiste("bunt", g * .18, g * .84, g * .94, x, 0, z, { ry: x * .13, farbe: k }); b.kiste("bunt", g * 1.04, g * .84, g * .16, x, 0, z, { ry: x * .13, farbe: k }); b.kugel("bunt", g * .2, x, g * .88, z, { farbe: k, mx: 1.5, ecken: 6, ringe: 4 }); }
+  },
   leine(b) { for (const x of [-11, 11]) { b.balken("rinde", [x, -1, 0], [x, 14, 0], .55, { ecken: 5 }); b.balken("rinde", [x, 12.6, -2.4], [x, 12.6, 2.4], .3, { ecken: 4 }); } for (const z of [-2, 2]) b.balken("bunt", [-11, 12.6, z], [11, 12.6, z], .13, { farbe: "#d8c7a0", ecken: 4 }); [["tuch", -7.4, 5, 7, -2, "#ffffff"], ["bunt", -.8, 6, 5, -2, "#efe6d2"], ["bunt", 6.4, 4, 7.6, -2, "#b9563c"], ["bunt", -5, 6, 6, 2, "#e8dcc0"], ["bunt", 3.4, 5, 5, 2, "#c79a45"]].forEach(([st, x, w, h, z, farbe]) => b.kiste(st, w, h, .3, x, 12.6 - h, z, { farbe, rx: .06 })); },
   handkarren(b) { b.kiste("brett", 15, 1.2, 9, 0, 4.6, 0, { farbe: "#b08a5e" }); for (const z of [-4.4, 4.4]) b.kiste("brett", 15, 3.6, .7, 0, 5.4, z, { farbe: "#a07a50" }); b.kiste("brett", .7, 3.6, 9, -7.3, 5.4, 0, { farbe: "#a07a50" }); for (const z of [-5.8, 5.8]) { b.rad(4.9, -1, 4.8, z); b.balken("bunt", [7, 5, z * .6], [17, 1.4, z * .6], .5, { farbe: "#7a5636" }); } b.kugel("stroh", 6, -1, 7.4, 0, { my: .6, mx: 1.15, mz: .7, farbe: "#ffe9b0" }); for (const [x, z] of [[4, 2], [5.4, -1.6], [3.4, -2.6]]) b.kugel("bunt", 1.7, x, 7, z, { farbe: "#d8772c", ecken: 8, ringe: 6 }); },
   heuhaufen(b) { b.kugel("stroh", 8, 0, 1, 0, { my: 1.05, farbe: "#ffe7a6", halb: true, ecken: 14 }); b.kugel("stroh", 6, 7, .6, 3, { my: .7, farbe: "#f3d68e", halb: true, ecken: 12 }); b.balken("bunt", [3, 0, 7.4], [-2.4, 14, 3], .4, { farbe: "#8a623a" }); },
@@ -4345,7 +4356,7 @@ const WOLKENMEER = `float wDicht(vec2 p){vec2 v=texture2D(rauschen,p/1900.+vec2(
 vec3 wolkenmeer(vec2 p){float weitW=distance(p,auge.xz),nahW=1.-smoothstep(500.,1900.,weitW);vec2 v=texture2D(rauschen,p/520.+vec2(uhr*.0017,-uhr*.0012)).rg-.5;
 float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.),b1=texture2D(rauschen,p/330.+v*.35+vec2(uhr*.0022,0.)).r,b2=texture2D(rauschen,p.yx/118.+v*.6-vec2(0.,uhr*.0035)).r;
 float bausch=1.-abs(b1-.5)*2.6-abs(b2-.5)*1.1*nahW;   // Quellwolken: runde Buckel mit weichen Schattentälern
-vec3 dunkel=mix(wolkeDunkel,wolkeHell,.88)*vec3(.93,.98,1.07);vec3 c=mix(dunkel,wolkeHell*1.02,smoothstep(.22,.64,d*.72+bausch*.22));c*=1.+clamp(l*1.6,-.07,.03)+(bausch-.6)*.07*nahW;return mix(c,wolkeHell*.98,smoothstep(1300.,3200.,weitW)*.9);}
+vec3 dunkel=mix(wolkeDunkel,wolkeHell,.80)*vec3(.93,.97,1.04);vec3 c=mix(dunkel,wolkeHell*.93,smoothstep(.20,.70,d*.72+bausch*.22));c*=1.+clamp(l*2.4,-.10,.05)+(bausch-.6)*.07*nahW;return mix(c,wolkeHell*.94,smoothstep(1300.,3200.,weitW)*.9);}
 `;
 const LUFT_KOPF = "uniform float jahr;uniform float nass;uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
 const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec3 sk=texture2D(sichtkarte,${weg ? "vWurz" : "vOrt.xz"}/kartenMass).rgb;float gr=dot(${f},vec3(.3,.59,.11));
@@ -4447,7 +4458,7 @@ float rel=clamp(h/hoch,0.,1.),mass=18.-n*4.;vec2 P=vec2(az*mass+k,(h-g*.55)*mass
 float H=flanke(P),L=flanke(P+vec2(clamp(seite*4.,-1.,1.)*.012,.009)),fein=texture2D(tFels,P*vec2(3.1,3.7)).g*1.5-.5+(rz(P*vec2(19.,13.))-.5)*.5;
 float licht=clamp(.50+(H-L)*3.6*(.35+abs(seite))+fein*.26,0.,1.);
 vec3 hell=mix(unten,vec3(max(unten.r,max(unten.g,unten.b))),.35),fels=mix(oben*.34+vec3(.015,.025,.04),hell*vec3(.72,.67,.61),licht*.82);
-float weiss=smoothstep(.46-schnee*.32,.56-schnee*.26,rel+fein*.14+(H-.45)*.55);fels=mix(fels,mix(mix(oben,dunst,.40)*.92,hell*1.0,smoothstep(.22,.72,licht)),weiss*.92);
+float rau=rz(P*vec2(41.,29.))-.5,weiss=smoothstep(.46-schnee*.26,.56-schnee*.14,rel+fein*(.14+schnee*.16)+(H-.45)*(.55+schnee*.55)+rau*.10);float sl=clamp(licht+rau*.22+(fein-.3)*.12,0.,1.);fels=mix(fels,mix(mix(oben,dunst,.46)*.90,hell*.86,smoothstep(.06,.94,sl)),weiss*.92);
 fels=mix(fels,mix(dunst,unten,.4),.30+.24*(2.-n));
 fels=mix(wolkeHell*.94,fels,smoothstep(.0,.045,h+fein*.022+(rs(d*.9+uhr*.0006)-.5)*.035));
 f=mix(f,fels,smoothstep(g+.0008,g-.0008,h));}
@@ -4629,7 +4640,7 @@ float korn=texture2D(rauschen,o*.9).r*texture2D(rauschen,o.yx*1.31+auge.xz*.004)
 gr=mix(gr,sn,smoothstep(-.02,.22,.44+(r2-.5)*.34+(r3-.5)*.34)*.985);
 float tritt=smoothstep(.16,.50,bk.r+ze*.8);gr=mix(gr,mix(vec3(.30,.31,.36),vec3(.17,.135,.105),smoothstep(.30,.66,bk.r+ze))*(.72+1.5*hE),tritt*.86);}
 else gr=mix(gr,er,smoothstep(.36,.58,bk.r+ze));
-gr=mix(gr,mix(er*.9,gr,.35),smoothstep(.95,.86,vHang+ze*.10)*.8);gr=mix(gr,fe,smoothstep(.84,.70,vHang+ze*.12));
+vec3 decke=gr;gr=mix(gr,mix(er*.9,gr,.35),smoothstep(.95,.86,vHang+ze*.10)*.8*(1.-schnee));if(schnee>.5)fe=mix(fe*vec3(.62,.70,.86),decke,smoothstep(.30,.62,vHang+ze*.9));gr=mix(gr,fe,smoothstep(.84,.70,vHang+ze*.12));
 float nahB=1.-smoothstep(170.,480.,weit);if(nahB>.01&&fein>.5){float dk=dot(lin(texture2D(tErde,vec2(o.x*.9-o.y*.43,o.x*.43+o.y*.9)/23.).rgb),vec3(.3,.59,.11)),dw=dot(mapTexelToLinear(texture2D(map,o/27.)).rgb,vec3(.3,.59,.11));
 gr*=mix(1.,clamp(.55+dk*2.6,.6,1.5)*clamp(.5+dw*4.2,.65,1.45),nahB*.75*(1.-schnee));}   // feine Körnung aus der Nähe
 if(nass>.01){   // Regen: Der Boden wird dunkel, in Mulden und auf Wegen stehen Pfützen
@@ -5031,7 +5042,7 @@ lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11
   { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); lege("fleck", [["fleck", g]], 520, false); const g2 = g.clone(); lege("schein", [["schein", g2]], 260, false); lege("bodenglanz", [["glanz", g.clone()]], 40, false); }
   lege("rauch", flach("rauch"), 1000, false); lege("flamme", flach("flamme"), 360, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 460, false); lege("glanz", flach("glanz"), 700, false);
   baue("baustoff", 60); baue("leiter", 60);
-  for (const n of ["leine", "handkarren", "heuhaufen", "laterne", "beet", "bank", "huhn"]) baue(n, n === "huhn" ? 160 : 90, n !== "huhn"); for (const n of ["ente", "entenfrau"]) baue(n, 40, false);
+  for (const n of ["leine", "handkarren", "heuhaufen", "laterne", "beet", "bank", "huhn"]) baue(n, n === "huhn" ? 160 : 90, n !== "huhn"); for (const n of ["ente", "entenfrau"]) baue(n, 40, false); baue("festschmuck", 12);
 }
 
 // Durchsichtige Vorschau eines Modells, wird erst beim ersten Gebrauch gebaut
@@ -5281,12 +5292,14 @@ function stelleRauch(x, h, y) { if (gemerkt) return; const n = sicht.weite < 420
 function stelleBild(name, x, h, y, b, hoch = b, farbe) { _m.compose(_p.set(x, h, y), welt3d.kamera.quaternion, _s.set(b, hoch, 1)); stelleAuf(name, _m, farbe); }
 // --- Dorfleben: Dinge rund um die Häuser. Nur fürs Auge, niemand wird davon aufgehalten. ---
 const dorfDeko = new Map(); let dekoStand = "";
+const FESTZEIT = (d => d.getMonth() === 11 || d.getMonth() === 0 && d.getDate() < 7)(new Date());   // Dezember bis Dreikönig
 const DEKO = { haus: ["leine", "beet", "laterne"], muehle: ["heuhaufen", "handkarren", "laterne"], zentrum: ["laterne", "handkarren", "bank", "laterne"], lager: ["handkarren", "laterne"], markt: ["laterne", "handkarren", "bank"], schmiede: ["laterne", "handkarren"], kaserne: ["laterne", "laterne"], stall: ["heuhaufen", "heuhaufen", "laterne"], werkstatt: ["handkarren", "laterne"], steinlager: ["handkarren"], eisenlager: ["laterne"], burg: ["laterne", "laterne", "laterne", "laterne"], wunder: ["laterne", "laterne", "laterne", "laterne"], hafen: ["laterne"], feld: [] };
 function planeDorfleben(haeuser) {
   const stand = haeuser.map(g => g.id + (g.bau > 0 ? "b" : "") + (alterVon(g.seite) > 1)).join(); if (stand === dekoStand) return; dekoStand = stand; dorfDeko.clear(); const belegtHier = [];
   for (const g of haeuser) {
-    if (g.bau > 0 || !DEKO[g.typ] || alterVon(g.seite) < 2) continue; const w = wuerfel(g.id * 7 + 3), teile = [], r = GROESSE[g.typ];
+    if (g.bau > 0 || !DEKO[g.typ] || alterVon(g.seite) < 2 && !(FESTZEIT && g.typ === "zentrum")) continue; const w = wuerfel(g.id * 7 + 3), teile = [], r = GROESSE[g.typ];
     const suche = (breit, nah = 0) => { for (let i = 0; i < 9; i++) { const a = w() * 6.283, d = r * 1.12 + breit + nah + w() * 14, x = g.x + Math.cos(a) * d, y = g.y + Math.sin(a) * d; if (x < 20 || y < 20 || x > BREITE - 20 || y > HOEHE - 20 || imWasser({ x, y }, 12)) continue; if (haeuser.some(o => o !== g && Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) < GROESSE[o.typ] + breit + 2) || spiel.quellen.some(q => q.rest > 0 && Math.abs(q.x - x) + Math.abs(q.y - y) < 14 + breit) || belegtHier.some(o => Math.hypot(o[0] - x, o[1] - y) < breit + o[2])) continue; belegtHier.push([x, y, breit + 3]); return { x, y, dreh: w() * 6.283 }; } return null; };
+    if (FESTZEIT && g.typ === "zentrum") { const o = suche(17, -6); if (o) teile.push({ n: "festbaum", ...o, dreh: 0 }); if (alterVon(g.seite) < 2) { if (teile.length) dorfDeko.set(g.id, teile); continue; } }
     for (const n of DEKO[g.typ]) { if (g.typ === "haus" && n !== "laterne" && w() < .3) continue; const o = suche(n === "laterne" ? 3 : 10); if (o) teile.push({ n, ...o, dreh: n === "leine" || n === "beet" ? (w() - .5) * .7 : o.dreh }); }
     if (g.typ === "haus" || g.typ === "muehle" || g.typ === "stall") { const o = suche(8, 4); if (o) for (let i = 0; i < 2 + g.id % 3; i++) teile.push({ n: "huhn", x: o.x, y: o.y, dreh: w() * 6, nr: g.id * 5 + i }); }
     if (teile.length) dorfDeko.set(g.id, teile);
@@ -5298,6 +5311,7 @@ function stelleDorfleben(haeuser) {
     if (nacht > .05 && !(g.bau > 0) && g.typ !== "feld" && !istWall(g) && !g.z && imBild(g.x, g.y, hoeheVon(g), 90)) stelleAuf("schein", lage(g.x, hoeheVon(g) + 1.4, g.y + GROESSE[g.typ] * .55, 0, GROESSE[g.typ] * 3.6));
     if (sicht.weite > 640) continue; for (const t of dorfDeko.get(g.id) || []) {
       const h = hoehe(t.x, t.y); if (!imBild(t.x, t.y, h, 25)) continue;
+      if (t.n === "festbaum") { lage(t.x, h, t.y, .3, .72); stelleAuf("tannenstamm", _m); stelleAuf(sicht.weite < 460 && grafikStufe > 0 ? "tannenkrone_fein" : "tannenkrone", _m, TEAM.laub[0], 1); lage(t.x, h, t.y, .3); stelleAuf("festschmuck", _m); stelleFleck(t.x, h, t.y, 44); if (nacht > .05) stelleAuf("schein", lage(t.x, h + 1.6, t.y, 0, 110)); if (sicht.weite < 420) for (let i = 0; i < 7; i++) { const f = (uhrzeit * .5 + i * .37) % 1, k = i * 13 + Math.floor(uhrzeit * .5 + i * .37) * 7, u = k * .618 % 1, a = k * 2.4, d = 16 * Math.pow(1 - u, .82) + 1; stelleBild("funke", t.x + Math.cos(a) * d, h + 8 + u * 41, t.y + Math.sin(a) * d, Math.sin(f * 3.14) * 3.2); } continue; }
       if (t.n !== "huhn") { stelleAuf(t.n, lage(t.x, h, t.y, t.dreh), TEAM.tuch[g.seite]); if (t.n === "laterne" && nacht > .05) stelleAuf("schein", lage(t.x, h + 1.5, t.y, 0, 62)); if (t.n !== "laterne") stelleFleck(t.x, h, t.y, 24); continue; }
       if (sicht.weite > 420 || nacht > .6) continue;   // Hühner laufen ein Stück, bleiben stehen und picken
       const z = uhrzeit * .23 + t.nr * 1.37, n = Math.floor(z), f = z - n, ort = k => { const a = Math.sin(k * 12.9898 + t.nr * 78.233) * 43758.5453, b = Math.sin(k * 39.346 + t.nr * 11.135) * 24634.6345; return [t.x + ((a - Math.floor(a)) - .5) * 26, t.y + ((b - Math.floor(b)) - .5) * 26]; }, [x1, y1] = ort(n), [x2, y2] = ort(n + 1), u = Math.min(1, f / .38), geht = u < 1, x = x1 + (x2 - x1) * u, y = y1 + (y2 - y1) * u;
@@ -5412,7 +5426,8 @@ function stelleLuft() {
     const t = uhrzeit * .45 + i * 7, px = x + Math.sin(t) * 16 + Math.sin(t * 2.3 + i) * 7, py = y + Math.cos(t * .8 + i) * 16; if (erdeBei(x, y) > .5 || !imBild(px, py, 5, 5)) return;
     const vx = Math.cos(t) * 16 + Math.cos(t * 2.3 + i) * 16, vy = -Math.sin(t * .8 + i) * 12.8; stelleAuf("falter", _m.compose(_p.set(px, hoehe(px, py) + 8 + Math.sin(t * 3.1) * 2.5, py), _q.setFromAxisAngle(_achse, Math.atan2(vx, vy)), _s.set(.2 + .75 * Math.abs(Math.sin(uhrzeit * 13 + i)), .9, .9)), TEAM.falter[(s + i) % 4]);
   });
-  const s = welt3d.stoffe, nacht = welt3d.nacht || 0, k = luft.sichtkarte.value; s.schein.opacity = nacht * .62; s.rauch.color.copy(luft.wolkeHell.value).lerp(TEAM.weiss, .25).multiplyScalar(1 - nacht * .55); s.wolke.color.copy(luft.wolkeHell.value).convertSRGBToLinear();
+  const s = welt3d.stoffe, nacht = welt3d.nacht || 0, k = luft.sichtkarte.value; s.schein.opacity = nacht * (spiel.land === "winter" ? .26 : .62);   // Schnee wirft das Licht zurück
+  s.rauch.color.copy(luft.wolkeHell.value).lerp(TEAM.weiss, .25).multiplyScalar(1 - nacht * .55); s.wolke.color.copy(luft.wolkeHell.value).convertSRGBToLinear();
   if (luft.sichtAn.value && k && welt3d.qualitaet > .7) {
     const raster = Math.max(62, sicht.weite * .2), d = k.image.data, weit = Math.min(8, Math.ceil(sicht.weite * 1.7 / raster)), mx = Math.round(sicht.x / raster), my = Math.round((sicht.y - sicht.weite * .25 * Math.cos(sicht.dreh)) / raster);
     for (let i = -weit; i <= weit; i++) for (let j = -weit; j <= weit; j++) {

@@ -9,7 +9,7 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Sag ehrlich, was nicht getestet wurde und was du selbst entschieden hast.
 
 ## Technik
-- Reines JavaScript ohne Bauschritt. Zum Spielen `index.html` im Browser öffnen (three.js r128 liegt als `three.min.js` daneben, nur die Schrift Grenze kommt aus dem Internet).
+- Reines JavaScript ohne Bauschritt. Zum Spielen `index.html` im Browser öffnen (three.js r128 liegt als `three.min.js` daneben, auch die Schrift Grenze liegt als `schrift*.woff2` dabei; zum Start wird keine fremde Seite gebraucht).
 - Namen und Kommentare im Code sind deutsch.
 - Der Code ist nummeriert: 1 Einstellungen, 1b Texte, danach Regeln, Gegner, Eingabe, Zeichnen, Töne.
 - Zahlen zum Ändern (Preise, Leben, Bauzeiten, Schwierigkeit) stehen ganz oben im Skript.

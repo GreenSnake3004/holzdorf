@@ -290,7 +290,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
     <div class="gruppe"><h3 id="lKarte" data-t="frageKarte"></h3><div class="vier" role="group" aria-labelledby="lKarte"><button id="karte_klein"><span></span><small></small></button><button id="karte_mittel"><span></span><small></small></button><button id="karte_gross"><span></span><small></small></button><button id="karte_riesig"><span></span><small></small></button></div><p id="karteText"></p></div>
     <div class="gruppe"><h3 id="lLand" data-t="frageLand"></h3><div class="vier" role="group" aria-labelledby="lLand"><button id="land_wiese"></button><button id="land_wald"></button><button id="land_see"></button><button id="land_winter"></button></div></div>
     <div class="gruppe"><h3 id="lVolk" data-t="frageVolk"></h3><div class="drei" role="group" aria-labelledby="lVolk"><button id="volk_wald"></button><button id="volk_berg"></button><button id="volk_steppe"></button></div><p id="volkText"></p></div>
-    <div class="gruppe"><h3 id="lExtra" data-t="frageExtra"></h3><div class="zwei" role="group" aria-labelledby="lExtra"><button id="extra_ereignisse"></button><button id="extra_kreise"></button></div><p data-t="extraText"></p></div>
+    <div class="gruppe"><h3 id="lExtra" data-t="frageExtra"></h3><div class="zwei" role="group" aria-labelledby="lExtra"><button id="extra_ereignisse"></button><button id="extra_kreise"></button><button id="extra_gelaende"></button></div><p data-t="extraText"></p></div>
     <button id="starten" data-t="starten">Spiel starten</button>
     <button id="stufeZurueck" class="leise" data-t="zurueck"></button>
   </section>
@@ -495,7 +495,7 @@ const TEXTE = {
   de: {
     grafik: ["Grafik: flüssig", "Grafik: schön", "Grafik: sehr schön"], tempoAn: "Bilder pro Sekunde: an", tempoAus: "Bilder pro Sekunde: aus", tempo: (n, tief) => `${n} Bilder/s\ntiefster Wert ${tief}`,
     zentrumWegDu: "Ein Dorfzentrum ist verloren! Dein zweites steht noch. Alle sehen jetzt, wo es ist.", zentrumWegVon: wer => `${wer} hat ein Dorfzentrum verloren. Das zweite siehst du jetzt auf der Karte.`,
-    frageExtra: "Extras", extraText: "Ereignisse: Räuber, Frost, reiche Ernte und Wildherden. Sieg durch Kreise: Wer alle Steinkreise 5 Minuten hält, gewinnt.", extraEreignisse: "Ereignisse", extraKreise: "Sieg durch Kreise", an: "an", aus: "aus",
+    frageExtra: "Extras", extraText: "Ereignisse: Räuber, Frost, reiche Ernte und Wildherden. Sieg durch Kreise: Wer alle Steinkreise 5 Minuten hält, gewinnt. Flüsse und Berge: Über den Fluss geht es nur auf Brücken, durch die Berge nur auf Pässen.", extraEreignisse: "Ereignisse", extraKreise: "Sieg durch Kreise", extraGelaende: "Flüsse und Berge", an: "an", aus: "aus",
     ereignis: { ernte: "Reiche Ernte! Nahrung kommt 90 Sekunden lang viel schneller herein.", frost: "Frost! Nahrung kommt 75 Sekunden lang langsamer herein.", raeuber: "Räuber überfallen alle Dörfer! Schick deine Kämpfer oder bring deine Bewohner in Sicherheit.", herde: "Eine große Wildherde zieht durch die Mitte der Karte." }, ereignisUhr: { ernte: "Reiche Ernte: noch", frost: "Frost: noch" },
     kreisUhrDu: "Alle Steinkreise gehören dir! Halte sie 5 Minuten, dann gewinnst du.", kreisUhrVon: wer => `${wer} hält alle Steinkreise! Erobere einen zurück, sonst verlierst du in 5 Minuten.`, deineKreise: "Deine Steinkreise: noch", kreiseVon: wer => `Steinkreise (${wer}): noch`, siegKreise: "Du hast alle Steinkreise gehalten!", pechKreise: z => `Ein Gegner hat alle Steinkreise gehalten. Verloren nach ${z} Minuten.`,
     feldzug: "Feldzug", feldzugText: "Sechs Aufträge, die immer schwerer werden. Wer einen schafft, schaltet den nächsten frei.", feldzugStand: (n, m) => n < m ? `${n} von ${m} Aufträgen geschafft` : "Alle Aufträge geschafft!", auftragGeschafft: z => `Auftrag geschafft in ${z} Minuten!`, auftragZeit: "Die Zeit ist um. Auftrag nicht geschafft.", naechsterAuftrag: "Nächster Auftrag", nochmalAuftrag: "Noch einmal", bestzeit: z => `Bestzeit ${z}`,
@@ -615,13 +615,14 @@ const TEXTE = {
       ["Erfahrung", "Kämpfer lernen dazu: Nach 3 Siegen bekommen sie einen Stern, nach 7 den zweiten. Jeder Stern macht sie zäher und stärker und heilt sie ein wenig. Es lohnt sich also, alte Kämpfer zurückzuziehen."],
       ["Mauern", "Tippe Anfang und Ende an und zieh an den gelben Griffen. Bäume und Felsen bleiben stehen, die Mauer schließt sie dicht mit ein. Lange Mauern bekommen ein Tor, durch das nur deine Leute gehen."],
       ["Jagd", "Schick Bewohner zu Rehen, das Fleisch ist Nahrung. Wölfe greifen an: Ab drei Bewohnern wehren sie sich gemeinsam."],
+      ["Flüsse und Berge", "Über den Fluss kommst du nur auf Brücken, durch die Berge nur auf Pässen. Türme und Mauern an solchen Stellen halten ganze Heere auf. Vor der Runde kannst du das abschalten."],
       ["Steinkreis", "Stehen nur deine Kämpfer in einem alten Steinkreis, bekommst du laufend Rohstoffe. Hältst du ab dem 3. Zeitalter alle Kreise 5 Minuten lang, gewinnst du."],
       ["Sicht", "Schwarz: Dort war noch niemand von dir. Grau: Du kennst die Gegend, siehst aber nicht, was dort gerade passiert. Farbig: Deine Leute oder Gebäude sind in der Nähe. Ein fertiges Weltwunder sehen alle."]],
   },
   pl: {
     grafik: ["Grafika: płynna", "Grafika: ładna", "Grafika: bardzo ładna"], tempoAn: "Klatki na sekundę: wł.", tempoAus: "Klatki na sekundę: wył.", tempo: (n, tief) => `${n} klatek/s\nnajmniej ${tief}`,
     zentrumWegDu: "Straciłeś centrum wioski! Drugie jeszcze stoi. Teraz wszyscy widzą, gdzie jest.", zentrumWegVon: wer => `${wer} traci centrum wioski. Drugie widzisz teraz na mapie.`,
-    frageExtra: "Dodatki", extraText: "Zdarzenia: bandyci, mróz, obfite zbiory i stada zwierząt. Wygrana kręgami: kto utrzyma wszystkie kamienne kręgi przez 5 minut, wygrywa.", extraEreignisse: "Zdarzenia", extraKreise: "Wygrana kręgami", an: "wł.", aus: "wył.",
+    frageExtra: "Dodatki", extraText: "Zdarzenia: bandyci, mróz, obfite zbiory i stada zwierząt. Wygrana kręgami: kto utrzyma wszystkie kamienne kręgi przez 5 minut, wygrywa. Rzeki i góry: przez rzekę przejdziesz tylko mostem, przez góry tylko przełęczą.", extraEreignisse: "Zdarzenia", extraKreise: "Wygrana kręgami", extraGelaende: "Rzeki i góry", an: "wł.", aus: "wył.",
     ereignis: { ernte: "Obfite zbiory! Przez 90 sekund żywność przybywa dużo szybciej.", frost: "Mróz! Przez 75 sekund żywność przybywa wolniej.", raeuber: "Bandyci napadają na wszystkie wioski! Wyślij wojowników albo ukryj mieszkańców.", herde: "Wielkie stado zwierząt idzie przez środek mapy." }, ereignisUhr: { ernte: "Obfite zbiory: jeszcze", frost: "Mróz: jeszcze" },
     kreisUhrDu: "Wszystkie kamienne kręgi są twoje! Utrzymaj je przez 5 minut, a wygrasz.", kreisUhrVon: wer => `${wer} ma wszystkie kamienne kręgi! Odbij jeden, inaczej przegrasz za 5 minut.`, deineKreise: "Twoje kręgi: jeszcze", kreiseVon: wer => `Kręgi (${wer}): jeszcze`, siegKreise: "Utrzymałeś wszystkie kamienne kręgi!", pechKreise: z => `Wróg utrzymał wszystkie kamienne kręgi. Porażka po ${z} min.`,
     feldzug: "Kampania", feldzugText: "Sześć coraz trudniejszych zadań. Ukończone zadanie odblokowuje następne.", feldzugStand: (n, m) => n < m ? `Ukończone zadania: ${n} z ${m}` : "Wszystkie zadania ukończone!", auftragGeschafft: z => `Zadanie ukończone w ${z} min!`, auftragZeit: "Czas minął. Zadanie nieukończone.", naechsterAuftrag: "Następne zadanie", nochmalAuftrag: "Jeszcze raz", bestzeit: z => `Najlepszy czas ${z}`,
@@ -741,6 +742,7 @@ const TEXTE = {
       ["Doświadczenie", "Wojownicy uczą się w walce: po 3 zwycięstwach dostają gwiazdkę, po 7 drugą. Każda gwiazdka wzmacnia ich i trochę leczy. Warto więc wycofywać starych wojowników."],
       ["Mury", "Dotknij początku i końca, popraw żółte uchwyty i wybierz „Buduj mur”. Drzewa i skały zostają, mur szczelnie je obejmuje. Długi mur dostaje bramę, przez którą przechodzą tylko twoi ludzie."],
       ["Polowanie", "Wyślij osadników na sarny, mięso to żywność. Wilki atakują: od trzech osadników bronią się razem."],
+      ["Rzeki i góry", "Przez rzekę przejdziesz tylko mostem, przez góry tylko przełęczą. Wieże i mury w takich miejscach zatrzymają całą armię. Możesz to wyłączyć przed rozgrywką."],
       ["Kamienny krąg", "Gdy w starym kręgu stoją tylko twoi wojownicy, dostajesz surowce. Jeśli od 3. epoki utrzymasz wszystkie kręgi przez 5 minut, wygrywasz."],
       ["Widoczność", "Czarne: nikogo tu jeszcze nie było. Szare: znasz okolicę, ale nie widzisz, co się tam teraz dzieje. Kolorowe: w pobliżu są twoi ludzie lub budynki. Gotowy cud świata widzą wszyscy."]],
   },
@@ -803,18 +805,88 @@ function stelle(seite, [dx, dy]) {
 // Ein See ist eine flache Ellipse mit leicht welligem Ufer. q = wie flach, form = welches Ufer.
 const SEE_Q = .8;
 function uferRadius(see, winkel) { return see.r * (.95 + .05 * sin(winkel * 3 + see.form) + .035 * sin(winkel * 5 + see.form * 2)); }
-function imWasser(punkt, rand) { return spiel.seen.find(s => hypot((punkt.x - s.x) / (s.r + rand), (punkt.y - s.y) / (s.r * SEE_Q + rand)) < 1); }
-function ansUfer(punkt, rand) {   // schiebt einen Punkt aus dem Wasser heraus
-  const s = imWasser(punkt, rand);
-  if (!s) return punkt;
+function imSeeWasser(punkt, rand) { return spiel.seen.find(s => hypot((punkt.x - s.x) / (s.r + rand), (punkt.y - s.y) / (s.r * SEE_Q + rand)) < 1); }
+// Alles, wo man nicht hin kann: See, Fluss (außer auf Brücken) oder Berg. Ab 12 Abstand geht es ums Bauen, dann sind auch Brücken tabu.
+const IM_FLUSS = { fluss: true };
+function imWasser(punkt, rand) {
+  const s = imSeeWasser(punkt, rand); if (s || !landDaten().an) return s;
+  const f = flussBei(punkt.x, punkt.y); if (f && f.d < f.halb + rand && !(rand < 12 && brueckeBei(punkt.x, punkt.y))) return IM_FLUSS;
+  return bergBei(punkt, rand);
+}
+function ansUfer(punkt, rand) {   // schiebt einen Punkt aus dem Wasser oder vom Berg herunter
+  for (let n = 0; n < 4; n++) { const s = imWasser(punkt, rand); if (!s) break; punkt = s === IM_FLUSS ? ausFluss(punkt, rand) : ausEllipse(s, punkt, rand); }
+  return punkt;
+}
+function ausFluss(punkt, rand) {
+  if (rand < 12) { const b = brueckeBei(punkt.x, punkt.y, 13); if (b) { const u = Math.max(1 - FLUSS.bruecke, Math.min(FLUSS.bruecke - 1, b.u)) - b.u; return { x: punkt.x + b.b.dx * u, y: punkt.y + b.b.dy * u }; } }   // fast auf der Brücke: ganz hinauf
+  const f = flussBei(punkt.x, punkt.y), d = f.halb + rand + .5; return { x: f.px + f.nx * d, y: f.py + f.ny * d };
+}
+function ausEllipse(s, punkt, rand) {
   const a = atan2((punkt.y - s.y) / (s.r * SEE_Q + rand), (punkt.x - s.x) / (s.r + rand));
   return { x: s.x + cos(a) * (s.r + rand + .5), y: s.y + sin(a) * (s.r * SEE_Q + rand + .5) };
+}
+// ===== FLÜSSE UND BERGE =====
+// Ein Fluss trennt die Dörfer, hinüber geht es nur über Brücken. Berge versperren den Weg, dazwischen bleiben Pässe.
+// spiel.fluss: [{ punkte: [[x, y], …], halb, bruecken: [{ x, y, dx, dy }] }], dx und dy zeigen flussabwärts. spiel.berge: flache Ellipsen wie Seen.
+const FLUSS = { halb: 36, bruecke: 25 };                 // halbe Breite des Flusses, halbe Breite einer Brücke
+let gelaende = null;                                     // daraus abgeleitet: welches Flussstück ist nah, welches Ufer ist wo
+function landDaten() {
+  if (gelaende && gelaende.fluss === spiel.fluss && gelaende.berge === spiel.berge) return gelaende;
+  const g = gelaende = { fluss: spiel.fluss, berge: spiel.berge, an: spiel.fluss.length + spiel.berge.length > 0, strecke: [], bruecken: spiel.fluss.flatMap(f => f.bruecken), B: Math.ceil(BREITE / 16) + 1, nah: null, land: null };
+  for (const f of spiel.fluss) for (let i = 1; i < f.punkte.length; i++) { const [x1, y1] = f.punkte[i - 1], [x2, y2] = f.punkte[i], l = hypot(x2 - x1, y2 - y1) || 1; g.strecke.push({ x1, y1, dx: (x2 - x1) / l, dy: (y2 - y1) / l, l, halb: f.halb }); }
+  if (!g.an) return g;
+  const B = g.B, weit = 190 / 16 | 0; g.nah = new Int16Array(B * B).fill(-1); const best = new Float32Array(B * B).fill(1e9);
+  g.strecke.forEach((s, k) => { const x1 = Math.min(s.x1, s.x1 + s.dx * s.l) / 16 - weit | 0, x2 = Math.max(s.x1, s.x1 + s.dx * s.l) / 16 + weit | 0, y1 = Math.min(s.y1, s.y1 + s.dy * s.l) / 16 - weit | 0, y2 = Math.max(s.y1, s.y1 + s.dy * s.l) / 16 + weit | 0;
+    for (let y = Math.max(0, y1); y <= Math.min(B - 1, y2); y++) for (let x = Math.max(0, x1); x <= Math.min(B - 1, x2); x++) { const px = (x + .5) * 16, py = (y + .5) * 16, t = Math.max(0, Math.min(s.l, (px - s.x1) * s.dx + (py - s.y1) * s.dy)), d = hypot(px - s.x1 - s.dx * t, py - s.y1 - s.dy * t), i = y * B + x; if (d < best[i]) { best[i] = d; g.nah[i] = k; } } });
+  // Zusammenhängendes Land bekommt eine Nummer. Brücken zählen nicht mit (0), sie gehören zu beiden Ufern.
+  g.land = new Uint8Array(B * B); const zu = i => { const x = (i % B + .5) * 16, y = ((i / B | 0) + .5) * 16, f = flussBei(x, y); return f && f.d < f.halb + 2 || !!bergBei({ x, y }, 2); }; let nr = 0; const dicht = new Uint8Array(B * B); for (let i = 0; i < B * B; i++) dicht[i] = zu(i) ? 1 : 0; g.dicht = dicht;
+  for (let a = 0; a < B * B && nr < 250; a++) { if (dicht[a] || g.land[a]) continue; nr++; const stapel = [a]; g.land[a] = nr; while (stapel.length) { const i = stapel.pop(), x = i % B; for (const k of [x ? i - 1 : -1, x < B - 1 ? i + 1 : -1, i - B, i + B]) if (k >= 0 && k < B * B && !dicht[k] && !g.land[k]) { g.land[k] = nr; stapel.push(k); } } }
+  return g;
+}
+// Der nächste Punkt auf der Flussmitte: Abstand d, Richtung nx, ny vom Fluss weg. null, wenn der Fluss weit weg ist.
+function flussBei(x, y) {
+  const g = landDaten(); if (!g.nah) return null; const a = x / 16 | 0, b = y / 16 | 0, innen = x >= 0 && y >= 0 && a < g.B && b < g.B, k = innen ? g.nah[b * g.B + a] : -2; if (k === -1) return null;
+  let r = null; const von = k < 0 ? 0 : Math.max(0, k - 2), bis = k < 0 ? g.strecke.length - 1 : Math.min(g.strecke.length - 1, k + 2);
+  for (let i = von; i <= bis; i++) { const s = g.strecke[i], t = Math.max(0, Math.min(s.l, (x - s.x1) * s.dx + (y - s.y1) * s.dy)), px = s.x1 + s.dx * t, py = s.y1 + s.dy * t, d = hypot(x - px, y - py); if (!r || d < r.d) r = { d, px, py, nx: d > .001 ? (x - px) / d : -s.dy, ny: d > .001 ? (y - py) / d : s.dx, dx: s.dx, dy: s.dy, halb: s.halb }; }
+  return r;
+}
+// Auf welcher Brücke ist man? u: Abstand von ihrer Mitte quer zum Laufen, v: wie weit man auf ihr ist
+function brueckeBei(x, y, rand = 0) { for (const b of landDaten().bruecken) { const px = x - b.x, py = y - b.y, u = px * b.dx + py * b.dy, v = py * b.dx - px * b.dy; if (Math.abs(u) <= FLUSS.bruecke + rand && Math.abs(v) <= FLUSS.halb + 34) return { b, u, v }; } return null; }
+function bergBei(punkt, rand) { return spiel.berge.find(s => hypot((punkt.x - s.x) / (s.r + rand), (punkt.y - s.y) / (s.r * SEE_Q + rand)) < 1); }
+function amUfer(x, y) { const g = landDaten(); return g.land ? g.land[Math.max(0, Math.min(g.B - 1, y / 16 | 0)) * g.B + Math.max(0, Math.min(g.B - 1, x / 16 | 0))] : 0; }
+// Liegt zwischen zwei Orten ein Fluss, sodass man erst über eine Brücke müsste?
+function drueben(a, b) { const p = amUfer(a.x, a.y); if (!p) return false; const q = amUfer(b.x, b.y); return !!q && p !== q; }
+const UMWEG = 420;                                       // so viel weiter zählt ein Ort am anderen Ufer
+const wegLang = (a, b) => abstand(a, b) + (drueben(a, b) ? UMWEG : 0);
+const nahBruecke = p => landDaten().bruecken.some(b => abstand(b, p) < 150);
+
+function verteileFluss() {   // sucht die Linie durch die Mitte, die von allen Dörfern am weitesten weg ist
+  if (!spiel.regel.gelaende || LAND[spiel.land].mitte) return [];
+  let beste = null, wert = -1e9; const w = (Math.random() - .5) * .2;
+  for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI, dx = cos(a), dy = sin(a), quer = ORT.map(o => (o.x - BREITE / 2) * -dy + (o.y - HOEHE / 2) * dx), nah = Math.min(...quer.map(Math.abs)), links = quer.filter(q => q > 0).length, schief = Math.abs(links * 2 - ORT.length), n = Math.min(nah, 520) - schief * 130 + Math.random() * 25; if (n > wert) { wert = n; beste = { a: a + w, dx: cos(a + w), dy: sin(a + w), nah }; } }
+  if (beste.nah < 330) return [];
+  const { dx, dy } = beste, lang = BREITE * .72 + 900, halb = FLUSS.halb, p1 = Math.random() * 6, p2 = Math.random() * 6, stark = Math.min(130, beste.nah - 300), aus = (Math.random() - .5) * 60;
+  const an = t => { const s = Math.min(1, Math.max(0, (lang - Math.abs(t)) / 700)), o = (aus + stark * (.62 * sin(t / 300 + p1) + .38 * sin(t / 148 + p2))) * s; return [BREITE / 2 + dx * t - dy * o, HOEHE / 2 + dy * t + dx * o]; };
+  const punkte = []; for (let t = -lang; t <= lang; t += 34) punkte.push(an(t));
+  const drin = punkte.map((p, i) => i).filter(i => aufKarte(punkte[i][0], punkte[i][1], 130)), zahl = Math.max(2, Math.round(drin.length * 34 / 620)), bruecken = [];
+  for (let n = 0; n < zahl; n++) { const i = drin[Math.round(drin.length * ((n + .5) / zahl) + (Math.random() - .5) * 3)]; if (i === undefined || !punkte[i + 1]) continue; const [x, y] = punkte[i], [a, b] = punkte[i - 1], [c, d] = punkte[i + 1], l = hypot(c - a, d - b); bruecken.push({ x, y, dx: (c - a) / l, dy: (d - b) / l }); }
+  return [{ punkte, halb, bruecken }];
+}
+function verteileBerge() {   // kurze Gebirgszüge. Zwischen ihnen, dem Wasser und den Dörfern bleibt immer ein Pass.
+  if (!spiel.regel.gelaende) return [];
+  const berge = [], zuege = Math.round(BREITE * HOEHE / (spiel.fluss.length ? 1.5e6 : 9.5e5)), passt = (x, y, r, eigene) => aufKarte(x, y, r * .5) && ORT.every(o => abstand(o, { x, y }) > 330 + r) && !spiel.seen.some(s => hypot(s.x - x, s.y - y) < s.r + r + 75) && !berge.some(b => !eigene.includes(b) && hypot(b.x - x, b.y - y) < b.r + r + 95) && !(flussBei(x, y)?.d < r + 105);
+  for (let n = 0, v = 0; n < zuege && v < 500; v++) {
+    const mitte = !spiel.fluss.length && n < 2, x = mitte ? BREITE * (.3 + Math.random() * .4) : Math.random() * BREITE, y = mitte ? HOEHE * (.3 + Math.random() * .4) : Math.random() * HOEHE; let r = 74 + Math.random() * 34, a = Math.random() * 6.28, px = x, py = y; const eigene = [];
+    for (let k = 0; k < 4 && passt(px, py, r, eigene); k++) { const b = { x: Math.round(px), y: Math.round(py), r, form: Math.random() * 6 }; eigene.push(b); a += (Math.random() - .5) * .7; px += cos(a) * r * 1.05; py += sin(a) * r * .9; r = 66 + Math.random() * 38; }
+    if (eigene.length > 1) { berge.push(...eigene); n++; }
+  }
+  return berge;
 }
 const aufKarte = (x, y, rand) => x > rand && x < BREITE - rand && y > rand + 20 && y < HOEHE - rand;
 function verteileSeen() {
   const seen = [], land = LAND[spiel.land];
   if (land.mitte) seen.push({ x: BREITE / 2, y: HOEHE / 2, r: BREITE * land.mitte, form: Math.random() * 6 });   // der große See
-  const passt = (x, y, r, dorf) => aufKarte(x, y, r + 12) && ORT.every(o => abstand(o, { x, y }) > dorf + r) && seen.every(s => hypot(s.x - x, s.y - y) > s.r + r + 80);
+  const passt = (x, y, r, dorf) => aufKarte(x, y, r + 12) && ORT.every(o => abstand(o, { x, y }) > dorf + r) && !(flussBei(x, y)?.d < r + 100) && seen.every(s => hypot(s.x - x, s.y - y) > s.r + r + 80);
   // Jedes Dorf bekommt einen See gleich nebenan, der keine Beeren verdeckt
   ORT.forEach((o, seite) => {
     for (let v = 0; v < 120; v++) {
@@ -915,7 +987,8 @@ function pruefeEreignis() {
   spiel.nachrichten.push({ art: "ereignis", was, ort });
 }
 function schickeRaeuber(seite) {
-  const o = heimVon(seite), w = losen() * 6.28, d = 470, x = Math.max(40, Math.min(BREITE - 40, o.x + cos(w) * d)), y = Math.max(50, Math.min(HOEHE - 40, o.y + sin(w) * d)), n = Math.min((spiel.regel.staerker || 1) > 1 ? 26 : 14, Math.round((3 + spiel.zeit / 210) * (STUFEN[spiel.stufe].raeuber || 1) * (spiel.regel.staerker || 1)));
+  const o = heimVon(seite), d = 470; let x, y, w = losen() * 6.28; for (let v = 0; v < 14; v++, w += .45) { x = Math.max(40, Math.min(BREITE - 40, o.x + cos(w) * d)); y = Math.max(50, Math.min(HOEHE - 40, o.y + sin(w) * d)); if (!gitterAn || !imWasser({ x, y }, 20) && !wallImWeg(x, y, o.x, o.y, seite)) break; }   // vom selben Ufer
+  const n = Math.min((spiel.regel.staerker || 1) > 1 ? 26 : 14, Math.round((3 + spiel.zeit / 210) * (STUFEN[spiel.stufe].raeuber || 1) * (spiel.regel.staerker || 1)));
   for (let i = 0; i < n; i++) { const q = ansUfer({ x: x + i % 4 * 15 - 22, y: y + (i / 4 | 0) * 15 }, 9); neuesTier("raeuber", q.x, q.y); Object.assign(spiel.tiere[spiel.tiere.length - 1], { dorf: seite, uhr: i * .07, bis: spiel.zeit + RAEUBER.bleiben + 25 }); }
 }
 function bewegeRaeuber(t, sekunden) {
@@ -931,21 +1004,23 @@ function bewegeRaeuber(t, sekunden) {
   const schlage = z => { t.kaempft = true; t.tut = "biss"; t.zielX = z.x; t.zielY = z.y; z.leben -= (lebt(z) ? RAEUBER.schaden : RAEUBER.haus) * sekunden; meldeAlarm(z); };
   if (o && !o.drin && d <= naehe + 1) return schlage(o);
   const lauf = Math.min(RAEUBER.tempo * sekunden, Math.max(.1, d - naehe)), nx = t.x + cos(t.w) * 9, ny = t.y + sin(t.w) * 9, i = (ny / FELD | 0) * gitterB + (nx / FELD | 0);
-  if (wallZahl && !weg && gitter[i] && gitter[i] !== 99) { const m = finde(gitterId[i]); if (m) return schlage(m); }   // Mauer im Weg: einreißen
+  if (wallZahl && !weg && gitter[i] && gitter[i] < SPERRE) { const m = finde(gitterId[i]); if (m) return schlage(m); }   // Mauer im Weg: einreißen
   t.tut = "lauf"; gehe(t, ziel, lauf);
 }
 // Startet eine neue Runde. karte: klein, mittel, gross oder riesig
 const AUSBILDUNG = {}; for (const typ of LEUTE) (AUSBILDUNG[EINHEIT[typ].ort] ||= []).push(typ);   // Gebäude -> wen es ausbildet
 function neuesSpiel(stufe, gegner = 1, karte = "klein", land = "wiese", volk = "wald", regel = {}) {
   richteKarteEin(KARTEN[karte].kante, gegner + 1);
-  spiel = { version: 19, regel: { ereignisse: true, kreise: true, ...regel }, ereignis: null, naechstes: EREIGNIS.ab + Math.random() * EREIGNIS.dazu, kreisUhr: null, bund: null, auftrag: null, runde: 1 + Math.floor(Math.random() * 1e9), stufe, gegner, karte, land, orte: ORT, zeit: 0, laeuft: false, ende: null, auswahl: [], bauen: null, nummer: 0, saat: 1 + Math.floor(Math.random() * 2e9), alarm: -99, lehrgang: null,
-            nachrichten: [], seen: [], seiten: [], quellen: [], gebaeude: [], leute: [], pfeile: [], tiere: [], kreise: [], posten: [], trupps: [], verlauf: [] };
-  spiel.seen = verteileSeen();
+  spiel = { version: 20, regel: { ereignisse: true, kreise: true, gelaende: false, ...regel }, ereignis: null, naechstes: EREIGNIS.ab + Math.random() * EREIGNIS.dazu, kreisUhr: null, bund: null, auftrag: null, runde: 1 + Math.floor(Math.random() * 1e9), stufe, gegner, karte, land, orte: ORT, zeit: 0, laeuft: false, ende: null, auswahl: [], bauen: null, nummer: 0, saat: 1 + Math.floor(Math.random() * 2e9), alarm: -99, lehrgang: null,
+            nachrichten: [], seen: [], fluss: [], berge: [], seiten: [], quellen: [], gebaeude: [], leute: [], pfeile: [], tiere: [], kreise: [], posten: [], trupps: [], verlauf: [] };
+  spiel.fluss = verteileFluss(); spiel.seen = verteileSeen(); spiel.berge = verteileBerge();
   // Fischgründe dicht am Ufer. x und y: wo der Angler steht, fx und fy: wo die Fische sind.
   for (const s of spiel.seen) for (const w of [.5, 1.9, 3.3, 4.8]) {
     const a = w + Math.random() * .7, weit = uferRadius(s, a) - 20;
     spiel.quellen.push({ x: s.x + cos(a) * (s.r + 9), y: s.y + sin(a) * (s.r * SEE_Q + 9), fx: s.x + cos(a) * weit, fy: s.y + sin(a) * weit * SEE_Q, art: "nahrung", fisch: true, rest: FISCHE_PRO_STELLE });
   }
+  // Auch im Fluss gibt es Fische, auf beiden Seiten
+  for (const f of spiel.fluss) for (let i = 6; i < f.punkte.length - 6; i += 9) { const [x, y] = f.punkte[i], b = flussBei(x + .1, y + .1), s = i % 2 ? 1 : -1; if (!b || !aufKarte(x, y, 60) || brueckeBei(x, y, 60)) continue; const k = f.halb + 9; spiel.quellen.push({ x: x - b.dy * k * s, y: y + b.dx * k * s, fx: x - b.dy * 10 * s, fy: y + b.dx * 10 * s, art: "nahrung", fisch: true, rest: FISCHE_PRO_STELLE }); }
   verteileNatur();
   ORT.forEach((o, seite) => {
     spiel.seiten.push({ holz: 0, nahrung: 0, stein: 0, eisen: 0, aufstieg: null, uhr: seite * .23, zeitalter: 1, besser: {}, raus: false, neueArbeit: null, feind: null, welle: 0, angriffAb: 0, volk: seite ? Object.keys(VOLK)[Math.random() * 3 | 0] : volk, karte: Array(RASTER * RASTER).fill(0), dorf: [], sah: [], krieger: Math.random() < .5, plan: ["wunder", "krieg", "kreise"][Math.random() * 3 | 0], mensch: seite === 0, team: seite, name: "", sammel: null, bilanz: { geholt: 0, ausgebildet: 0, besiegt: 0, verloren: 0, gebaut: 0, zerstoert: 0 } });
@@ -1052,7 +1127,7 @@ function passiert(name, ort) { if (ereignisse.length < 40) ereignisse.push([name
 function abstand(a, b) { return hypot(a.x - b.x, a.y - b.y); }
 function naechstes(von, liste) {
   let bestes = null, weit = Infinity;
-  for (const d of liste) { const w = (von.x - d.x) ** 2 + (von.y - d.y) ** 2; if (w < weit) { weit = w; bestes = d; } }
+  for (const d of liste) { let w = (von.x - d.x) ** 2 + (von.y - d.y) ** 2; if (w < weit && drueben(von, d)) w = (Math.sqrt(w) + UMWEG) ** 2; if (w < weit) { weit = w; bestes = d; } }
   return bestes;
 }
 // Mauern und Tore kosten ab dem dritten Zeitalter Stein statt Holz
@@ -1072,14 +1147,14 @@ function kannKaufen(seite, was) {
 // Mauern laufen durch Bäume, Felsen, Beeren, Felder und Steinkreise hindurch und bis an die Wand eines Hauses oder ans Wasser
 const WAND = .6;   // so nah (Anteil der Größe) kommt eine Mauer an die Mitte eines Hauses heran
 function istMauerPlatz(punkt) {
-  return punkt.x > 12 && punkt.x < BREITE - 12 && punkt.y > 16 && punkt.y < HOEHE - 12 && !imWasser(punkt, -8)
+  return punkt.x > 12 && punkt.x < BREITE - 12 && punkt.y > 16 && punkt.y < HOEHE - 12 && !imWasser(punkt, -8) && !brueckeBei(punkt.x, punkt.y)
     && spiel.gebaeude.every(g => abstand(punkt, g) > (istWall(g) ? 5 : g.typ === "feld" ? 0 : GROESSE[g.typ] * WAND));
 }
 function istPlatzFrei(punkt, typ) {
   if (typ === "mauer") return istMauerPlatz(punkt);
   const wall = typ === "mauer" || typ === "tor", r = GROESSE[typ];
   return punkt.x > 28 && punkt.x < BREITE - 28 && punkt.y > 40 && punkt.y < HOEHE - 28
-    && (typ === "hafen" ? !imWasser(punkt, r - 14) && !!imWasser(punkt, r + 2) : !imWasser(punkt, r + 4))   // Ein Hafen steht direkt am Ufer
+    && (typ === "hafen" ? !imWasser(punkt, r - 14) && !!imSeeWasser(punkt, r + 2) : !imWasser(punkt, r + 4))   // Ein Hafen steht direkt am Ufer
     && spiel.posten.every(k => abstand(punkt, k) > 40 + r)
     && spiel.quellen.every(q => q.feld || q.fisch || q.fleisch || q.rest <= 0 || wall && q.art === "holz" || abstand(punkt, q) > r + (wall ? 4 : 6))
     && spiel.kreise.every(k => abstand(punkt, k) > KREIS.r + r)
@@ -1225,12 +1300,13 @@ function macheTor(g) {   // aus einem Mauerstück wird ein Tor
   const t = neuesGebaeude(g.seite, "tor", { x: g.x, y: g.y, dreh: g.dreh }); return t;
 }
 // Die Karte in kleinen Feldern: 0 = frei, 99 = Wasser, Seite + 1 = Mauer, Seite + 11 = Tor
-const FELD = 16; let gitter = null, gitterId = null, gitterB = 0, gitterNeu = true, gitterFuer = null, wallZahl = 0, wegSuchen = 0, wegMerker = new Map();
+const FELD = 16, SPERRE = 98; let gitter = null, gitterId = null, gitterB = 0, gitterNeu = true, gitterFuer = null, wallZahl = 0, gitterAn = false, wegSuchen = 0, wegMerker = new Map();
 function baueGitter() {
-  gitterNeu = false; gitterFuer = spiel; wegMerker.clear(); const waelle = spiel.gebaeude.filter(g => istWall(g) && !g.bau); wallZahl = waelle.length;
-  if (!wallZahl) return;
+  gitterNeu = false; gitterFuer = spiel; wegMerker.clear(); const waelle = spiel.gebaeude.filter(g => istWall(g) && !g.bau); wallZahl = waelle.length; gitterAn = wallZahl > 0 || landDaten().an;
+  if (!gitterAn) return;
   gitterB = Math.ceil(BREITE / FELD) + 1; gitter = new Uint8Array(gitterB * gitterB); gitterId = new Int32Array(gitterB * gitterB);
   for (const s of spiel.seen) for (let y = (s.y - s.r) / FELD | 0; y <= (s.y + s.r) / FELD; y++) for (let x = (s.x - s.r) / FELD | 0; x <= (s.x + s.r) / FELD; x++) if (x >= 0 && y >= 0 && x < gitterB && y < gitterB && hypot(((x + .5) * FELD - s.x) / (s.r + 4), ((y + .5) * FELD - s.y) / (s.r * SEE_Q + 4)) < 1) gitter[y * gitterB + x] = 99;
+  if (landDaten().an) { const { dicht } = landDaten(); for (let i = 0; i < gitterB * gitterB; i++) if (dicht[i] && !(landDaten().bruecken.length && brueckeBei((i % gitterB + .5) * FELD, ((i / gitterB | 0) + .5) * FELD, -7))) gitter[i] = SPERRE; }
   for (const typ of ["mauer", "tor"]) for (const g of waelle) if (g.typ === typ) { const c = cos(g.dreh || 0), s = -sin(g.dreh || 0), l = typ === "tor" ? 11 : 9; for (let d = -l; d <= l; d += 2) { const i = ((g.y + s * d) / FELD | 0) * gitterB + ((g.x + c * d) / FELD | 0); gitter[i] = g.seite + (typ === "tor" ? 11 : 1); gitterId[i] = g.id; } }
   // Endet eine Mauer an einem Haus, gehört das Haus zur Mauer: Zwischen Mauer und Haus kommt niemand durch
   const haeuser = spiel.gebaeude.filter(g => !istWall(g) && !g.bau && g.typ !== "feld");
@@ -1239,7 +1315,7 @@ function baueGitter() {
     for (let d = 0; d <= l; d += 4) { const i = ((w.y + (g.y - w.y) * d / l) / FELD | 0) * gitterB + ((w.x + (g.x - w.x) * d / l) / FELD | 0); if (!gitter[i]) { gitter[i] = g.seite + 1; gitterId[i] = g.id; } }
   }
 }
-const offen = (i, seite) => { const v = gitter[i]; return !v || v > 10 && v < 99 && !gegner(v - 11, seite); };
+const offen = (i, seite) => { const v = gitter[i]; return !v || v > 10 && v < SPERRE && !gegner(v - 11, seite); };
 // Ist der gerade Weg frei? Antwort: 0 oder die Nummer der Mauer, die im Weg steht (Wasser wird umlaufen)
 function wallImWeg(x1, y1, x2, y2, seite, wasser) {
   const l = hypot(x2 - x1, y2 - y1), n = Math.ceil(l / 6); let vx = x1 / FELD | 0, vy = y1 / FELD | 0;
@@ -1252,25 +1328,28 @@ function wallImWeg(x1, y1, x2, y2, seite, wasser) {
   return 0;
 }
 // Kürzester Weg um Mauern und Seen herum. Antwort: Punkte und Länge, oder null.
+let sucheZahl = 0, sKosten = null, sHer = null, sStand = null, sZu = null;
 function sucheWeg(von, ziel, seite, naehe) {
-  const B = gitterB, start = (von.y / FELD | 0) * B + (von.x / FELD | 0), zx = ziel.x / FELD | 0, zy = ziel.y / FELD | 0, reicht = Math.max(1.6, naehe / FELD), kosten = new Map([[start, 0]]), her = new Map(), zu = new Set(), heap = [[0, start]];
-  const rein = e => { let i = heap.push(e) - 1; while (i && heap[(i - 1) >> 1][0] > e[0]) { heap[i] = heap[(i - 1) >> 1]; i = (i - 1) >> 1; } heap[i] = e; };
-  const raus = () => { const e = heap[0], l = heap.pop(); if (heap.length) { let i = 0; for (;;) { let k = i * 2 + 1; if (k >= heap.length) break; if (k + 1 < heap.length && heap[k + 1][0] < heap[k][0]) k++; if (heap[k][0] >= l[0]) break; heap[i] = heap[k]; i = k; } heap[i] = l; } return e; };
+  const B = gitterB, start = (von.y / FELD | 0) * B + (von.x / FELD | 0), zx = ziel.x / FELD | 0, zy = ziel.y / FELD | 0, reicht = Math.max(1.6, naehe / FELD), wert = [0], feld = [start];
+  if (!sStand || sStand.length !== B * B) { sKosten = new Float64Array(B * B); sHer = new Int32Array(B * B); sStand = new Uint32Array(B * B); sZu = new Uint32Array(B * B); sucheZahl = 0; }
+  const nr = ++sucheZahl; sStand[start] = nr; sKosten[start] = 0; sHer[start] = -1;
+  const rein = (w, f) => { let i = wert.length; wert.push(w); feld.push(f); while (i) { const v = (i - 1) >> 1; if (wert[v] <= w) break; wert[i] = wert[v]; feld[i] = feld[v]; i = v; } wert[i] = w; feld[i] = f; };
+  const raus = () => { const e = feld[0], w = wert.pop(), f = feld.pop(), n = wert.length; if (n) { let i = 0; for (;;) { let k = i * 2 + 1; if (k >= n) break; if (k + 1 < n && wert[k + 1] < wert[k]) k++; if (wert[k] >= w) break; wert[i] = wert[k]; feld[i] = feld[k]; i = k; } wert[i] = w; feld[i] = f; } return e; };
   let ende = -1;
-  for (let n = 0; heap.length && n < 9000; n++) {
-    const i = raus()[1]; if (zu.has(i)) { n--; continue; } zu.add(i); const x = i % B, y = i / B | 0;
+  for (let n = 0; wert.length && n < 32000;) {
+    const i = raus(); if (sZu[i] === nr) continue; sZu[i] = nr; n++; const x = i % B, y = i / B | 0;
     if (hypot(x - zx, y - zy) <= reicht) { ende = i; break; }
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
-      if (!dx && !dy) continue; const nx = x + dx, ny = y + dy, k = ny * B + nx; if (nx < 1 || ny < 1 || nx >= B - 1 || ny >= B - 1 || zu.has(k) || !offen(k, seite)) continue;
+      if (!dx && !dy) continue; const nx = x + dx, ny = y + dy, k = ny * B + nx; if (nx < 1 || ny < 1 || nx >= B - 1 || ny >= B - 1 || sZu[k] === nr || !offen(k, seite)) continue;
       if (dx && dy && (!offen(y * B + nx, seite) || !offen(ny * B + x, seite))) continue;
-      const c = kosten.get(i) + (dx && dy ? 1.414 : 1); if (c >= (kosten.get(k) ?? 1e9)) continue;
-      kosten.set(k, c); her.set(k, i); rein([c + hypot(nx - zx, ny - zy), k]);
+      const c = sKosten[i] + (dx && dy ? 1.414 : 1); if (sStand[k] === nr && c >= sKosten[k]) continue;
+      sStand[k] = nr; sKosten[k] = c; sHer[k] = i; rein(c + hypot(nx - zx, ny - zy), k);
     }
   }
   if (ende < 0) return null;
-  const roh = []; for (let i = ende; i !== undefined && i !== start; i = her.get(i)) roh.unshift({ x: (i % B + .5) * FELD, y: ((i / B | 0) + .5) * FELD });
+  const roh = []; for (let i = ende; i >= 0 && i !== start; i = sHer[i]) roh.unshift({ x: (i % B + .5) * FELD, y: ((i / B | 0) + .5) * FELD });
   const p = []; let hier = von; for (let i = 0; i < roh.length;) { let k = i; while (k + 1 < roh.length && k - i < 40 && !wallImWeg(hier.x, hier.y, roh[k + 1].x, roh[k + 1].y, seite, true)) k++; p.push(roh[k]); hier = roh[k]; i = k + 1; }
-  return { p, lang: kosten.get(ende) * FELD };
+  return { p, lang: sKosten[ende] * FELD };
 }
 // Wohin muss die Person als Nächstes, um zum Ziel zu kommen? Setzt person.mauer, wenn sie durch eine feindliche Mauer muss.
 function naechsterPunkt(person, ziel, naehe) {
@@ -1294,7 +1373,7 @@ function geheZu(person, ziel, naehe, sekunden) {
   const weg = abstand(person, ziel);
   if (weg <= naehe + 0.5) return true;   // kleiner Spielraum gegen Rundungsfehler
   const schritt = Math.min(TEMPO * EINHEIT[person.typ].tempo * (person.typ === "bewohner" ? mal(person.seite, "fleiss") : 1) * sekunden, weg - naehe);
-  if (wallZahl) { ziel = naechsterPunkt(person, ziel, naehe); if (ziel === person) return false; }
+  if (gitterAn) { ziel = naechsterPunkt(person, ziel, naehe); if (ziel === person) return false; }
   return gehe(person, ziel, schritt);
 }
 function gehe(person, ziel, schritt) {
@@ -1329,7 +1408,7 @@ function istNutzbar(quelle, person) {
 function naechsteQuelle(von, art, person, nurFeld) {
   // Erst nach Abstand sortieren, dann prüfen: Das spart viel Rechnen
   let beste = -1, weit = Infinity;
-  spiel.quellen.forEach((q, i) => { if (q.art !== art || q.rest <= 0 || nurFeld && !q.feld) return; const d = (von.x - q.x) ** 2 + (von.y - q.y) ** 2; if (d < weit && istNutzbar(q, person)) { weit = d; beste = i; } });
+  spiel.quellen.forEach((q, i) => { if (q.art !== art || q.rest <= 0 || nurFeld && !q.feld) return; let d = (von.x - q.x) ** 2 + (von.y - q.y) ** 2; if (d < weit && drueben(von, q)) d = (Math.sqrt(d) + UMWEG) ** 2; if (d < weit && istNutzbar(q, person)) { weit = d; beste = i; } });
   return beste;
 }
 
@@ -1610,10 +1689,10 @@ function greifeAn(p, ziel, sekunden, geradeaus) {
 }
 // Wen greift dieser Kämpfer von selbst an? Nahe Kämpfer zuerst, am liebsten solche, gegen die er stark ist.
 function umsehen(p, ziel) {
-  const e = EINHEIT[p.typ], weit = e.schuss ? wurfweite(p) + 20 : 115; let bester = null, wert = Infinity;
+  const e = EINHEIT[p.typ], weit = e.schuss ? wurfweite(p) + 20 : 115; let bester = null, wert = Infinity; const fluss = landDaten().an && !istBoot(p) && !nahBruecke(p), fern = (z, d) => fluss && d > (e.schuss ? wurfweite(p) : 20) && drueben(p, z);   // ans andere Ufer rennt niemand von selbst
   if (p.typ !== "ramme") {
     for (const f of spiel.leute) {
-      if (f.drin || !feindlich(f.seite, p.seite) || !e.schuss && istBoot(f)) continue; const d = abstand(f, p); if (d >= weit) continue;
+      if (f.drin || !feindlich(f.seite, p.seite) || !e.schuss && istBoot(f)) continue; const d = abstand(f, p); if (d >= weit || fern(f, d)) continue;
       const w = d / vorteil(p.typ, f) + (istKaempfer(f) ? 0 : 1000); if (w < wert) { wert = w; bester = f; }
     }
     if (bester && !(p.typ === "kanone" && ziel && !lebt(ziel) && wert >= 1000)) return bester;
@@ -1622,7 +1701,7 @@ function umsehen(p, ziel) {
   if (ziel) return null;
   bester = null; wert = Infinity;
   for (const g of spiel.gebaeude) {
-    if (!feindlich(g.seite, p.seite)) continue; const d = abstand(g, p) - GROESSE[g.typ]; if (d >= (e.schuss ? weit : IN_DER_NAEHE)) continue;
+    if (!feindlich(g.seite, p.seite)) continue; const d = abstand(g, p) - GROESSE[g.typ]; if (d >= (e.schuss ? weit : IN_DER_NAEHE) || fern(g, d)) continue;
     const w = Math.max(0, d) + (g.typ === "feld" ? 400 : istWall(g) ? 800 : 0); if (w < wert) { wert = w; bester = g; }
   }
   return wert < 800 ? bester : null;   // Mauern nur, wenn sie im Weg stehen oder man sie antippt
@@ -1655,13 +1734,13 @@ function marschPlatz(t, [vor, seit]) {
   let zurueck = -vor, breit = seit;
   for (let n = 0; ; n++) {
     const o = aufSpur(t, zurueck), c = cos(o.w), s = sin(o.w); let passt = 0;
-    for (const teil of [1, .7, .4, .15]) { const k = breit * teil, x = o.x - s * k, y = o.y + c * k; if (freierPlatz(x, y) && freierPlatz(o.x - s * k / 2, o.y + c * k / 2) && !(wallZahl && wallImWeg(o.x, o.y, x, y, t.seite))) { if (teil === 1 || n) return { x, y }; passt = teil; break; } }
+    for (const teil of [1, .7, .4, .15]) { const k = breit * teil, x = o.x - s * k, y = o.y + c * k; if (freierPlatz(x, y) && freierPlatz(o.x - s * k / 2, o.y + c * k / 2) && !(gitterAn && wallImWeg(o.x, o.y, x, y, t.seite))) { if (teil === 1 || n) return { x, y }; passt = teil; break; } }
     if (n) return ansUfer({ x: Math.max(12, Math.min(BREITE - 12, o.x)), y: Math.max(20, Math.min(HOEHE - 12, o.y)) }, 9);
     zurueck += Math.abs(breit) * (1 - passt); breit *= passt || .15;   // was seitlich nicht passt, reiht sich dahinter ein
   }
 }
 let marschZiele = new Map();   // Plätze in diesem Augenblick, jedes Mal neu berechnet
-function stelleVorn(t, m, weit) { const v = Math.max(0, Math.min(t.kopf || 0, weit - 20)), o = { x: m.x + cos(t.w) * v, y: m.y + sin(t.w) * v }; Object.assign(t, freierPlatz(o.x, o.y) && !(wallZahl && wallImWeg(m.x, m.y, o.x, o.y, t.seite)) ? o : ansUfer({ x: m.x, y: m.y }, 9)); }
+function stelleVorn(t, m, weit) { const v = Math.max(0, Math.min(t.kopf || 0, weit - 20)), o = { x: m.x + cos(t.w) * v, y: m.y + sin(t.w) * v }; Object.assign(t, freierPlatz(o.x, o.y) && !(gitterAn && wallImWeg(m.x, m.y, o.x, o.y, t.seite)) ? o : ansUfer({ x: m.x, y: m.y }, 9)); }
 function schickeTrupp(seite, wer, ziel, jagt = null) {   // jagt: Nummer des angetippten Feindes
   if (!wer.length) return;
   const m = { x: wer.reduce((n, p) => n + p.x, 0) / wer.length, y: wer.reduce((n, p) => n + p.y, 0) / wer.length }, weit = abstand(m, ziel), w = weit > 1 ? atan2(ziel.y - m.y, ziel.x - m.x) : 0, plaetze = reiheAuf(wer, w);
@@ -1683,7 +1762,7 @@ function bewegeTrupps(sekunden) {
     const rest = abstand(t, t.ziel); if (rest < 4) return loese();
     const weg = []; for (const p of wer) { const o = marschPlatz(t, p.platz); marschZiele.set(p.id, o); weg.push(abstand(p, o)); }
     weg.sort((a, b) => a - b); const fehlt = weg[Math.floor((weg.length - 1) * .75)], kraft = Math.max(.35, Math.min(1, 1 - (fehlt - 35) / 90));   // drei Viertel müssen da sein, Einzelne halten nicht alle auf
-    let ziel = t.ziel; if (wallZahl) { ziel = naechsterPunkt(t, t.ziel, 2); if (t.mauer) return loese(); if (ziel === t) return true; }
+    let ziel = t.ziel; if (gitterAn) { ziel = naechsterPunkt(t, t.ziel, 2); if (t.mauer) return loese(); if (ziel === t) return true; }
     const x = t.x, y = t.y; gehe(t, ziel, Math.min(rest, TEMPO * t.tempo * .93 * kraft * sekunden));
     const spur = t.spur ||= [], letzt = spur[spur.length - 1]; if (!letzt || abstand(letzt, t) > TRUPP.spur) { spur.push({ x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 }); if (spur.length > TRUPP.lang) spur.shift(); }
     if (abstand(t, { x, y }) > .01) { const d = atan2(t.y - y, t.x - x) - t.w, dreh = atan2(sin(d), cos(d)); t.w += Math.max(-2.5 * sekunden, Math.min(2.5 * sekunden, dreh)); }
@@ -1700,7 +1779,7 @@ function folgeTrupp(p, sekunden) {   // false: kein Trupp mehr, jeder handelt wi
   const o = marschZiele.get(p.id) || marschPlatz(t, p.platz), weg = abstand(p, o); if (weg < .5) return true;
   // Schneller als nötig läuft nur, wer aufholen muss. Das verhindert Vor und Zurück.
   const e = EINHEIT[p.typ].tempo, lauf = Math.min(TEMPO * Math.min(e, weg > 30 ? e : t.tempo * 1.15) * sekunden, weg);
-  if (wallZahl && wallImWeg(p.x, p.y, o.x, o.y, p.seite)) {   // Mauer dazwischen: der Spur des Anführers nach, sie führt durchs Tor
+  if (gitterAn && wallImWeg(p.x, p.y, o.x, o.y, p.seite)) {   // Mauer dazwischen: der Spur des Anführers nach, sie führt durchs Tor
     const spur = t.spur || []; for (let i = spur.length - 1; i >= 0; i--) if (abstand(spur[i], p) < 260 && !wallImWeg(p.x, p.y, spur[i].x, spur[i].y, p.seite)) { gehe(p, abstand(spur[i], p) > 5 ? spur[i] : spur[i + 1] || t, lauf); return true; }
     geheZu(p, spur[0] || t, 3, sekunden); return true;   // noch keine Spur in Sicht: zu ihrem Anfang, mit Wegsuche
   }
@@ -1783,7 +1862,7 @@ function rueckeAuseinander() {
       const weit = r + GROESSE[b.typ] + 1.5, d = abstand(a, b); if (d >= weit) continue;
       const dx = (d ? (a.x - b.x) / d : 1) * .5, dy = (d ? (a.y - b.y) / d : 0) * .5;
       for (const [p, s] of [[a, 1], [b, -1]]) {
-        const nx = p.x + dx * s, ny = p.y + dy * s; if (wallZahl && !offen((ny / FELD | 0) * gitterB + (nx / FELD | 0), p.seite)) continue;   // nicht durch Mauern drücken
+        const nx = p.x + dx * s, ny = p.y + dy * s; if (gitterAn && !offen((ny / FELD | 0) * gitterB + (nx / FELD | 0), p.seite)) continue;   // nicht durch Mauern drücken
         p.x = nx; p.y = ny; if (istBoot(p)) Object.assign(p, imSee(p.see, p)); else if (imWasser(p, 5)) Object.assign(p, ansUfer(p, 5));
       }
     }
@@ -1843,7 +1922,7 @@ function freieStelle(um, typ, von, bis = 330) {
   for (let weite = von; weite < bis; weite += 14)
     for (let i = 0; i < 16; i++) {
       const winkel = i * Math.PI / 8 + weite, punkt = { x: um.x + cos(winkel) * weite, y: um.y + sin(winkel) * weite };
-      if (istPlatzFrei(punkt, typ)) return punkt;
+      if (istPlatzFrei(punkt, typ) && !drueben(um, punkt)) return punkt;
     }
   return null;
 }
@@ -2800,7 +2879,7 @@ $("weiter").addEventListener("click", () => zeigeSeite(null));
 const merker = { feldzug: {}, erfolge: {}, voelker: {}, beste: [] };
 try { const m = JSON.parse(localStorage.getItem("holzdorf-merker")); if (m) for (const k of ["feldzug", "erfolge", "voelker"]) if (m[k] && typeof m[k] === "object") merker[k] = m[k]; if (Array.isArray(m?.beste)) merker.beste = m.beste.filter(b => b && STUFEN[b.stufe] && b.zeit > 0); } catch {}
 // Rundeneinstellung: Schwierigkeit, Gegner und Karte. Die Karte folgt dem Vorschlag, bis man selbst eine wählt.
-const wunsch = { stufe: "leicht", gegner: 1, karte: "klein", selbst: false, land: "wiese", volk: "wald", ereignisse: true, kreise: true };
+const wunsch = { stufe: "leicht", gegner: 1, karte: "klein", selbst: false, land: "wiese", volk: "wald", ereignisse: true, kreise: true, gelaende: true };
 try { const alt = JSON.parse(localStorage.getItem("holzdorf-wunsch")); if (alt && STUFEN[alt.stufe] && KARTEN[alt.karte] && alt.gegner >= 1 && alt.gegner <= MAX_GEGNER) Object.assign(wunsch, alt); if (!LAND[wunsch.land]) wunsch.land = "wiese"; if (!VOLK[wunsch.volk]) wunsch.volk = "wald"; } catch {}
 const vorschlag = () => Object.keys(KARTEN).find(k => KARTEN[k].fuer === wunsch.gegner);
 function zeigeWunsch() {
@@ -2811,12 +2890,12 @@ function zeigeWunsch() {
   for (const [was, liste] of [["land", LAND], ["volk", VOLK]]) for (const k of Object.keys(liste)) { const b = $(was + "_" + k); b.setAttribute("aria-pressed", String(wunsch[was] === k)); b.textContent = t[was][k]; }
   $("volkText").textContent = t.volkText[wunsch.volk]; $("schnellText").textContent = [t.stufen[wunsch.stufe], t.gegnerZahl(wunsch.gegner), t.land[wunsch.land], t.volk[wunsch.volk]].join(" · ");
   $("stufeText").textContent = t.stufeText[wunsch.stufe];
-  for (const [k, name] of [["ereignisse", t.extraEreignisse], ["kreise", t.extraKreise]]) { const b = $("extra_" + k); b.setAttribute("aria-pressed", String(!!wunsch[k])); b.textContent = `${name}: ${wunsch[k] ? t.an : t.aus}`; }
+  for (const [k, name] of [["ereignisse", t.extraEreignisse], ["kreise", t.extraKreise], ["gelaende", t.extraGelaende]]) { const b = $("extra_" + k); b.setAttribute("aria-pressed", String(!!wunsch[k])); b.textContent = `${name}: ${wunsch[k] ? t.an : t.aus}`; }
   $("feldzugStand").textContent = t.feldzugStand(Object.keys(merker.feldzug).length, AUFTRAEGE.length);
   const d = Object.keys(KARTEN).indexOf(wunsch.karte) + 1 - wunsch.gegner; $("karteText").textContent = d === 0 ? t.passt : d > 0 ? t.weit : t.eng;
 }
 function aendereWunsch(neu) { Object.assign(wunsch, neu); if (neu.gegner && !wunsch.selbst) wunsch.karte = vorschlag(); try { localStorage.setItem("holzdorf-wunsch", JSON.stringify(wunsch)); } catch {} zeigeWunsch(); }
-for (const k of ["ereignisse", "kreise"]) $("extra_" + k).addEventListener("click", () => aendereWunsch({ [k]: !wunsch[k] }));
+for (const k of ["ereignisse", "kreise", "gelaende"]) $("extra_" + k).addEventListener("click", () => aendereWunsch({ [k]: !wunsch[k] }));
 for (const k of Object.keys(STUFEN)) $(k).addEventListener("click", () => aendereWunsch({ stufe: k }));
 for (let n = 1; n <= MAX_GEGNER; n++) $("gegner" + n).addEventListener("click", () => aendereWunsch({ gegner: n }));
 for (const k of Object.keys(KARTEN)) $("karte_" + k).addEventListener("click", () => aendereWunsch({ karte: k, selbst: k !== vorschlag() }));
@@ -2873,7 +2952,7 @@ window.addEventListener("pointerdown", () => { if (anflug) { sicht.weite = anflu
 function starteAllein(auftrag = null) {
   DU = 0; const a = AUFTRAEGE[auftrag];
   if (a) { neuesSpiel(a.stufe, a.gegner, a.karte, a.land, wunsch.volk, a.regel); beginneAuftrag(auftrag); }
-  else neuesSpiel(wunsch.stufe, wunsch.gegner, wunsch.karte, wunsch.land, wunsch.volk, { ereignisse: wunsch.ereignisse, kreise: wunsch.kreise });
+  else neuesSpiel(wunsch.stufe, wunsch.gegner, wunsch.karte, wunsch.land, wunsch.volk, { ereignisse: wunsch.ereignisse, kreise: wunsch.kreise, gelaende: wunsch.gelaende });
   rundeOffen = true;
   lehrStand = null; starteBauen(null); zeigeSchub(null);
   spiel.sprache = sprache;
@@ -3321,6 +3400,28 @@ function rumpf(b, lang, breit, tief, bug, farbe) {
   for (const s of [-1, 1]) for (let i = 0; i < 10; i++) { const p = t => [s * breit / 2 * Math.pow(Math.max(0, 1 - t * t), .55), tief + bug * Math.pow(Math.abs(t), 4) - 2, t * lang / 2]; b.balken("bunt", p(i / 5 - 1), p((i + 1) / 5 - 1), .55, { farbe: "#5d3a20" }); }
 }
 const MODELLE = {
+  // --- Brücken: die lange Seite liegt quer zum Fluss (z), Rampen reichen bis ans Ufer ---
+  holzbruecke(b) {
+    const L = 68, y = z => .6 + 12 * (1 - z * z / L / L), w = wuerfel(12);
+    for (let z = -L + 2; z < L; z += 4.1) b.kiste("brett", 50 + w() * 2.4, 1.3, 3.8, (w() - .5) * 1.2, y(z) - 1.5, z, { rx: Math.atan(24 * z / L / L), ry: (w() - .5) * .03, farbe: ["#c9a679", "#b3906a", "#d6b88c", "#a08260"][w() * 4 | 0] });
+    for (const x of [-21, 0, 21]) for (let z = -L; z < L; z += 17) b.balken("stamm", [x, y(z) - 2.4, z], [x, y(z + 17) - 2.4, z + 17], 1.3);
+    for (const z of [-34, -12, 12, 34]) { for (const x of [-23, 23]) { b.balken("rinde", [x * 1.08, -5, z], [x, y(z) - 1.5, z], 1.9); b.kiste("stamm", 4.6, 1.2, 4.6, x * 1.05, 2, z, { farbe: "#6f5a41" }); } b.balken("stamm", [-25, y(z) - 3.6, z], [25, y(z) - 3.6, z], 1.4); b.balken("stamm", [-23, 2, z], [23, y(z) - 4, z], .9); b.balken("stamm", [23, 2, z], [-23, y(z) - 4, z], .9); }
+    for (const s of [-1, 1]) for (let z = -L + 4; z < L - 5; z += 12) { const e = Math.min(L - 4, z + 12); b.balken("rinde", [s * 25, y(z) - 2, z], [s * 25.6, y(z) + 9.4, z], .95); b.balken("stamm", [s * 25.6, y(z) + 8.8, z - .4], [s * 25.6, y(e) + 8.8, e + .4], .75); b.balken("stamm", [s * 25.5, y(z) + 5, z], [s * 25.5, y(e) + 5, e], .5); if (z > -L + 12 && z < L - 20) b.balken("stamm", [s * 25.4, y(z) + .5, z], [s * 25.4, y(e) + 8.4, e], .42); }
+    for (const s of [-1, 1]) for (const t of [-1, 1]) { b.balken("rinde", [s * 26, -3, t * (L - 3)], [s * 26, 15, t * (L - 3)], 1.35); b.kugel("rinde", 1.7, s * 26, 15.3, t * (L - 3), { ecken: 7, ringe: 5 }); }
+    b.felsblock(-24, 0, 40, 4.4, 3); b.felsblock(25, 0, -41, 4.8, 5); b.felsblock(23, 0, 42, 3.4, 8);
+  },
+  steinbruecke(b) {
+    const L = 68, y = z => .6 + 12 * (1 - z * z / L / L), w = wuerfel(8), F = ["#fff8ea", "#efe6d2", "#ffffff", "#e2d8c2", "#fbf1da"], ton = () => F[w() * 5 | 0], r = 14.5, mitten = [-18, 18], bogen = z => { for (const m of mitten) if (Math.abs(z - m) < r) return 1.2 + Math.sqrt(r * r - (z - m) ** 2) * .62; return -4; };
+    for (let z = -L + 2; z < L; z += 4) { const u = bogen(z), o = y(z) - .4, s = Math.atan(24 * z / L / L); b.kiste("mauer", 50, 1.7, 4.15, 0, o - 1.6, z, { rx: s, farbe: "#fff3d6" }); if (o - 1.7 > u) for (const x of [-24, 24]) b.kiste("mauer", 4.4, o - 1.4 - u, 4.05, x, u, z, { farbe: ton() }); if (u > 0) b.kiste("mauer", 47, Math.min(2.6, Math.max(.8, o - u - 1)), 4.1, 0, u, z, { farbe: "#d8ceb8" }); }
+    // Bogensteine
+    for (const m of mitten) for (let i = 0; i <= 12; i++) { const a = Math.PI * i / 12, z = m - Math.cos(a) * (r + 1), h = 1.2 + Math.sin(a) * (r + 1) * .62; for (const x of [-26.3, 26.3]) b.kiste("mauer", 1.5, 3.4, 3.5, x, h, z, { rx: Math.PI / 2 - a, mitte: true, farbe: i % 2 ? "#e2dac6" : "#e6dcc6" }); }
+    // Pfeiler mit Eisbrechern, auf jedem ein kleiner Erker
+    for (const z of [-36, 0, 36]) { b.kiste("mauer", 56, 7.4, z ? 6 : 7.5, 0, -4, z, { farbe: "#e8dfca" }); for (const s of [-1, 1]) { b.rolle("mauer", z ? 3.2 : 4, z ? 3.8 : 4.8, z ? 7 : 11, s * 28, -4, z, { ecken: 6, farbe: "#f2e9d5" }); } }
+    // Brüstung aus einzelnen Steinen mit Deckplatten
+    for (const s of [-1, 1]) for (let z = -L + 3; z < L - 1; z += 5.2) { const h = y(z), k = Math.atan(24 * z / L / L); b.kiste("mauer", 2.6, 6 + w() * .5, 5.1, s * 25.4, h - 1, z, { rx: k, farbe: ton() }); b.kiste("mauer", 3.7, 1.1, 5.25, s * 25.4, h + 5.1, z, { rx: k, farbe: "#e4ddcd" }); }
+    for (const s of [-1, 1]) for (const t of [-1, 1]) { b.kiste("mauer", 5.4, 13, 5.4, s * 25.6, -1, t * (L - 1), { farbe: "#f6eedc" }); b.kiste("mauer", 6.8, 1.4, 6.8, s * 25.6, 12, t * (L - 1), { farbe: "#e4ddcd" }); b.kugel("mauer", 2.3, s * 25.6, 15, t * (L - 1), { ecken: 10, ringe: 7, farbe: "#d9d2c1" }); }
+    b.felsblock(-27, 0, 39, 4.2, 4); b.felsblock(27, 0, -39, 4.6, 7);
+  },
   // --- Steinzeit: Häute, Äste, Stroh ---
   haus_1(b) {
     b.laubhuette(16, 27, 0, -2); b.steinkreis(0, -2, 18.5, 17, 1.5);
@@ -3662,6 +3763,9 @@ const MODELLE = {
     ["#d9b27c", "#b98a55", "#e0bd8a", "#bd9059", "#d8ae76", "#8f6238"].forEach((f, i) => b.rolle("bunt", 2.72 - i * .46, 2.72 - i * .46, .1 + i * .035, x, y, z, { ecken: 10, farbe: f }));
     b.kiste("bunt", .7, 2.4, .5, x + 1.7, y - .5, z + .8, { ry: .6, rz: -.25, farbe: "#d9b27c" }); for (let i = 0; i < 7; i++) b.kiste("bunt", 1.5, .25, .7, Math.cos(i * 2.3) * (8.5 + i % 3 * 1.6), 0, Math.sin(i * 2.3) * (8.5 + i % 3 * 1.6), { ry: i * 1.7, farbe: ["#d9b27c", "#b98a55"][i % 2] });
   },
+  klippe0(b) { for (const [n, x, y, z, breit, hoch, ry] of [[3, 0, 0, 0, 34, 46, .4], [0, 15, 0, 6, 26, 33, 2], [4, -14, 0, 5, 27, 29, 1], [2, 4, 0, -14, 26, 37, 4], [1, -3, 0, 17, 22, 21, 5.4]]) b.nimm("moosfels", stueck(n, breit, hoch), x, y, z, { ry, my: 1, farbe: "#ffffff" }); },
+  klippe1(b) { for (const [n, x, y, z, breit, hoch, ry] of [[0, -5, 0, 0, 36, 38, 1.4], [5, 14, 0, -4, 25, 44, .3], [1, 8, 0, 14, 26, 25, 3], [3, -16, 0, 9, 24, 22, 5]]) b.nimm("moosfels", stueck(n, breit, hoch), x, y, z, { ry, my: 1, farbe: "#ffffff" }); },
+  klippe2(b) { for (const [n, x, y, z, breit, hoch, ry] of [[4, 0, 0, 0, 38, 32, 2.2], [2, -13, 0, -7, 25, 40, 5], [5, 13, 0, 8, 22, 28, 1.2]]) b.nimm("moosfels", stueck(n, breit, hoch), x, y, z, { ry, my: 1, farbe: "#ffffff" }); },
   stein(b) { b.nimm("moosfels", stueck(6, 2.4, 1.9), 0, -.5, 0, { farbe: "#ffffff" }); },
   beere(b) { b.kugel("bunt", 1.25, 0, 0, 0, { ecken: 6, ringe: 5, farbe: "#b8203f" }); },
   pilz(b) { b.rolle("bunt", .8, 1, 3, 0, 0, 0, { farbe: "#efe2c8", ecken: 6 }); b.kugel("bunt", 2.6, 0, 2.6, 0, { halb: true, my: .8, ecken: 9, farbe: "#b83a28" }); for (let i = 0; i < 5; i++) b.kugel("bunt", .42, Math.cos(i * 1.3) * 1.5, 4.1, Math.sin(i * 1.3) * 1.5, { ecken: 5, ringe: 4, farbe: "#fff6ea" }); },
@@ -4274,9 +4378,12 @@ function legeBodenkarteAn() {
   for (const q of spiel.quellen) if (q.art === "holz") stempel(wald, q.x, q.y, 10, 46, .95); else if (!q.fisch && !q.feld) stempel(wald, q.x, q.y, 4, 24, .55);
   for (const r of RANDWALD) if (r.x > -40 && r.y > -40 && r.x < BREITE + 40 && r.y < HOEHE + 40) stempel(wald, r.x, r.y, 10, 50, .9);
   for (const s of spiel.seen) for (let i = 0; i < 90; i++) { const a = i / 90 * 6.2832, d = uferRadius(s, a); stempel(sand, s.x + Math.cos(a) * d, s.y + Math.sin(a) * d * SEE_Q, 8, 25, 1); }
+  for (const f of spiel.fluss) f.punkte.forEach(([x, y], i) => { if (!i) return; const [a, b] = f.punkte[i - 1], l = Math.hypot(x - a, y - b), nx = -(y - b) / l, ny = (x - a) / l; for (let k = 0; k < 4; k++) for (const s of [-1, 1]) { const px = a + (x - a) * k / 4 + nx * f.halb * s, py = b + (y - b) * k / 4 + ny * f.halb * s; if (aufKarte(px, py, -30)) stempel(sand, px, py, 7, 23, 1); } });
+  for (const s of spiel.berge) for (let i = 0; i < 40; i++) { const a = i / 40 * 6.2832; stempel(wald, s.x + Math.cos(a) * s.r, s.y + Math.sin(a) * s.r * SEE_Q, 6, 26, .5); }
   // Alte, halb zugewachsene Wege von jedem Dorf zur Mitte und in die Umgebung
   const weg = (x1, y1, x2, y2, kraft) => { const l = Math.hypot(x2 - x1, y2 - y1), a = w() * 6, b = 14 + w() * 22; for (let s = 0; s < l; s += 5) { const t = s / l, o = Math.sin(t * 9 + a) * b * Math.sin(t * Math.PI), p = ansUfer({ x: x1 + (x2 - x1) * t - (y2 - y1) / l * o, y: y1 + (y2 - y1) * t + (x2 - x1) / l * o }, 20); stempel(boden.spur, p.x, p.y, 2, 13, kraft); } };
-  for (const o of ORT) { weg(o.x, o.y, BREITE / 2, HOEHE / 2, .72); for (let i = 0; i < 2; i++) { const a = w() * 6.28; weg(o.x, o.y, Math.max(60, Math.min(BREITE - 60, o.x + Math.cos(a) * 330)), Math.max(60, Math.min(HOEHE - 60, o.y + Math.sin(a) * 330)), .6); } }
+  for (const b of landDaten().bruecken) for (const s of [-1, 1]) { const x = b.x - b.dy * 82 * s, y = b.y + b.dx * 82 * s; for (let k = 40; k < 104; k += 5) stempel(boden.spur, b.x - b.dy * k * s, b.y + b.dx * k * s, 9, 26, .95); const o = ORT.filter(o => !drueben(o, { x, y })).sort((p, q) => abstand(p, { x, y }) - abstand(q, { x, y }))[0]; if (o) weg(o.x, o.y, x, y, .8); }
+  for (const o of ORT) { if (!spiel.fluss.length) weg(o.x, o.y, BREITE / 2, HOEHE / 2, .72); for (let i = 0; i < 2; i++) { const a = w() * 6.28; weg(o.x, o.y, Math.max(60, Math.min(BREITE - 60, o.x + Math.cos(a) * 330)), Math.max(60, Math.min(HOEHE - 60, o.y + Math.sin(a) * 330)), .6); } }
   boden.daten = new Uint8Array(n * 4);
   for (let i = 0; i < n; i++) { boden.daten[i * 4 + 1] = wald[i] * 255; boden.daten[i * 4 + 2] = sand[i] * 255; }
   luft.bodenkarte.value?.dispose();
@@ -4349,7 +4456,7 @@ vec3 e1=lin(texture2D(tErde,o/86.).rgb);if(fein>.5)e1=mix(e1,lin(texture2D(tErde
 float hE=dot(e1,vec3(.3,.59,.11));vec3 er=e1*mix(vec3(.74,.70,.66),vec3(1.14,1.08,1.),r2);
 vec3 wa=mix(lin(texture2D(tWald,o/41.).rgb),lin(texture2D(tWald,u2*4.3).rgb),smoothstep(.35,.65,r2))*mix(vec3(.72,.86,.62),vec3(1.12,1.,.86),r2);
 vec3 sa=lin(texture2D(tSand,o/92.).rgb)*(.86+.26*r3);
-vec3 bl=pow(abs(vec3(1.-vHang,vHang,.5*(1.-vHang)))+.001,vec3(2.));vec3 fe=mix(lin(texture2D(tFels,vOrt.xy/120.).rgb),lin(texture2D(tFels,o/120.).rgb),clamp(vHang*1.3-.3,0.,1.))*(.75+.5*r2);
+vec3 bl=pow(abs(vec3(1.-vHang,vHang,.5*(1.-vHang)))+.001,vec3(2.));vec3 fn=abs(normalize(cross(dFdx(vOrt),dFdy(vOrt))));fn=pow(fn,vec3(3.));fn/=fn.x+fn.y+fn.z;vec3 fe=vHang>.97?vec3(.2):lin(texture2D(tFels,vOrt.zy/88.).rgb)*fn.x+lin(texture2D(tFels,o/88.).rgb)*fn.y+lin(texture2D(tFels,vOrt.xy/88.).rgb)*fn.z;if(vHang<.97){fe*=mix(1.,.45+2.6*dot(lin(texture2D(tFels,vOrt.zy/27.).rgb)*fn.x+lin(texture2D(tFels,o/27.).rgb)*fn.y+lin(texture2D(tFels,vOrt.xy/27.).rgb)*fn.z,vec3(.33)),.6);fe*=(.72+.5*r2)*(.80+.34*texture2D(rauschen,vec2(vOrt.y/46.+r1*.5,.3)).r+.1);fe=mix(fe,fe*vec3(.62,.78,.42),smoothstep(.5,.75,r2*.5+r3*.3+vHang*.35)*.45);fe=mix(vec3(dot(fe,vec3(.33))),fe,.35)*vec3(1.42,1.10,.76);}
 float ze=(r3-.5)*.34+(r2-.5)*.34+(hE-.18)*.55;
 vec3 wi=texture2D(wiesenkarte,(o+vec2(r3-.5,r2-.5)*34.)/kartenMass).rgb;float lg=dot(gr,vec3(.3,.59,.11));
 gr=mix(gr,vec3(lg)*vec3(1.75,1.30,.50)+vec3(.016,.008,0.),wi.r*.88);
@@ -4372,7 +4479,7 @@ vec3 sn=mix(vec3(.20,.29,.52),vec3(.56,.58,.68),form)*(.9+.14*r3);
 float korn=texture2D(rauschen,o*.9).r*texture2D(rauschen,o.yx*1.31+auge.xz*.004).r;sn+=vec3(1.1)*smoothstep(.50,.60,korn)*nahS*form;
 gr=mix(gr,sn,smoothstep(.04,.34,.44+(r2-.5)*.34+(r3-.5)*.34-bk.r*.35)*.98);}
 gr=mix(gr,er,smoothstep(.36,.58,bk.r+ze-schnee*.07));
-gr=mix(gr,fe,smoothstep(.90,.80,vHang+ze*.06));
+gr=mix(gr,mix(er*.9,gr,.35),smoothstep(.95,.86,vHang+ze*.10)*.8);gr=mix(gr,fe,smoothstep(.84,.70,vHang+ze*.12));
 float nahB=1.-smoothstep(170.,480.,weit);if(nahB>.01&&fein>.5){float dk=dot(lin(texture2D(tErde,vec2(o.x*.9-o.y*.43,o.x*.43+o.y*.9)/23.).rgb),vec3(.3,.59,.11)),dw=dot(mapTexelToLinear(texture2D(map,o/27.)).rgb,vec3(.3,.59,.11));
 gr*=mix(1.,clamp(.55+dk*2.6,.6,1.5)*clamp(.5+dw*4.2,.65,1.45),nahB*.75*(1.-schnee));}   // feine Körnung aus der Nähe
 if(nass>.01){   // Regen: Der Boden wird dunkel, in Mulden und auf Wegen stehen Pfützen
@@ -4414,7 +4521,7 @@ function saeeGras() {
     const menge = { rasen0: [], rasen1: [], hoch: [], blume: [], klee: [], kies: [] };
     for (let i = 0; i < 3000; i++) {
       const x = (a + w()) * RASENFELD, y = (b + w()) * RASENFELD, g = w(), dreh = w() * 6.28, ton = w(); if (x > BREITE || y > HOEHE) continue;
-      const f = flecken(x, y), k = wuchs(x, y), ort = (art, gross, hoch, farbe) => { if (!imWasser({ x, y }, 7)) menge[art].push([x, y, dreh, gross, gross * hoch, farbe]); };
+      const f = flecken(x, y), k = wuchs(x, y), ort = (art, gross, hoch, farbe) => { if (!imWasser({ x, y }, landDaten().an ? 12 : 7)) menge[art].push([x, y, dreh, gross, gross * hoch, farbe]); };
       if (winter) { if (g < .03) ort("rasen0", .5 + ton * .4, 1, c.copy(satt).lerp(hell, ton).clone()); else if (k.trocken > .5 && g > .985) ort("kies", .6 + ton * .8, 1, stroh); continue; }
       if (g < k.gold * .34) ort("hoch", .62 + k.gold * .3 + ton * .35, .85 + ton * .4, c.copy(ocker).lerp(stroh, ton).clone());
       else if (g > 1 - k.blumen * [.17, .30, .06][jahrDa()]) { const s = ton < .2 ? 1 : Math.min(5, Math.max(0, (k.sorte - .26) / .48 * 6 | 0)); ort("blume", .7 + ton * .5, .9 + ton * .5, toene[s]); if (g > .996 && welt3d.falter.length < 260) welt3d.falter.push({ x, y, s }); }
@@ -4446,20 +4553,21 @@ function baueWasser() {
   const farbe = n => ({ value: new THREE.Color(n) });
   return new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -40,
     uniforms: { ...luft, wellen: { value: t }, spiegel: { value: welt3d.spiegel.texture }, spiegelMatrix: { value: new THREE.Matrix4() }, spiegelAn: { value: 0 }, sonne: { value: welt3d.sonnenrichtung }, flach: farbe("#6d8a68"), tief: farbe("#0f2f38"), himmelF: farbe("#a9c6dc"), dunst: farbe(STIMMUNG.dunst), nebel: { value: new THREE.Vector2(1500, 5000) }, glanz: { value: 1 }, licht: { value: 1 } },
-    vertexShader: "attribute float mitte;uniform mat4 spiegelMatrix;varying float vM;varying vec3 vOrt;varying vec4 vSp;varying float vTiefe;void main(){vM=mitte;vec4 o=modelMatrix*vec4(position,1.);vOrt=o.xyz;vSp=spiegelMatrix*o;vec4 v=viewMatrix*o;vTiefe=-v.z;gl_Position=projectionMatrix*v;}",
-    fragmentShader: `uniform float uhr;uniform vec3 auge;uniform float schnee;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D wellen;uniform sampler2D spiegel;uniform float spiegelAn;uniform vec3 sonne;uniform vec3 flach;uniform vec3 tief;uniform vec3 himmelF;uniform vec3 dunst;uniform vec2 nebel;uniform float glanz;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float licht;
+    vertexShader: "attribute float mitte;attribute vec3 lauf;varying vec3 vLauf;uniform mat4 spiegelMatrix;varying float vM;varying vec3 vOrt;varying vec4 vSp;varying float vTiefe;void main(){vM=mitte;vLauf=lauf;vec4 o=modelMatrix*vec4(position,1.);vOrt=o.xyz;vSp=spiegelMatrix*o;vec4 v=viewMatrix*o;vTiefe=-v.z;gl_Position=projectionMatrix*v;}",
+    fragmentShader: `uniform float uhr;uniform vec3 auge;uniform float schnee;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D wellen;uniform sampler2D spiegel;uniform float spiegelAn;uniform vec3 sonne;uniform vec3 flach;uniform vec3 tief;uniform vec3 himmelF;uniform vec3 dunst;uniform vec2 nebel;uniform float glanz;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float licht;varying vec3 vLauf;
 varying float vM;varying vec3 vOrt;varying vec4 vSp;varying float vTiefe;
 ${WOLKENMEER}void main(){
 vec2 q=vOrt.xz,q2=vec2(q.x*.8-q.y*.6,q.x*.6+q.y*.8);float fern=clamp(vTiefe/1500.,0.,1.);
 vec2 n=((texture2D(wellen,q/210.+vec2(uhr*.006,uhr*.004)).rg*2.-1.)+(texture2D(wellen,q2/83.+vec2(-uhr*.011,uhr*.014)).rg*2.-1.)*.8+(texture2D(wellen,q/29.+vec2(uhr*.031,-uhr*.024)).rg*2.-1.)*.45*(1.-fern))*.6;
 float r=texture2D(rauschen,q/60.+uhr*.004).r,r2=texture2D(rauschen,q2/19.-uhr*.011).r,boe=smoothstep(.35,.65,texture2D(rauschen,q/420.+uhr*.006).r);n*=.45+boe*.75;
+float gischt=0.;if(vLauf.z>.5){vec2 z=vec2(vLauf.x-uhr*24.,vLauf.y);vec2 a=texture2D(wellen,z/vec2(150.,64.)).rg*2.-1.,b=texture2D(wellen,vec2(vLauf.x-uhr*33.,vLauf.y)/vec2(58.,27.)+.4).rg*2.-1.;n=n*.35+(a+b*.6)*.62;float st=texture2D(rauschen,vec2(vLauf.x-uhr*30.,vLauf.y*4.6)/150.).r,s2=texture2D(rauschen,vec2(vLauf.x-uhr*22.,vLauf.y*3.)/64.+.5).r;gischt=smoothstep(.60,.78,st*.62+s2*.42)*(.30+.5*smoothstep(.22,.02,vM))*(1.-fern);}
 vec3 N=normalize(vec3(n.x*.5,1.,n.y*.5)),V=normalize(cameraPosition-vOrt);
 float t=smoothstep(.0,.40,vM+(r-.5)*.10);vec3 f=mix(flach,tief,sqrt(t))*licht;
 vec3 sp=mix(himmelF,texture2D(spiegel,clamp(vSp.xy/vSp.w+n*.05,.002,.998)).rgb,spiegelAn);
 float fr=.10+.90*pow(1.-max(dot(N,V),0.),4.);f=mix(f,sp,min(fr*1.25,.9));
 vec3 Ha=normalize(V+sonne);float gl=max(dot(N,Ha),0.);f+=vec3(1.,.88,.68)*(pow(gl,420.)*2.2+pow(gl,60.)*.10)*glanz*licht;
 float w=sin(vM*95.+uhr*1.1+r*9.);float s=smoothstep(.10,.0,vM)*smoothstep(.55,.97,w*.5+.5)*smoothstep(.4,.7,r2)*.45+smoothstep(.014+.012*r,.002,vM)*.5;
-f=mix(f,vec3(.93,.93,.88)*licht,clamp(s,0.,.7));float eis=0.;if(schnee>.5){float ek=texture2D(rauschen,q/47.).r*.5+texture2D(rauschen,q2/13.).r*.18;eis=smoothstep(.05,.0,vM-ek*.62);float riss=smoothstep(.03,.0,abs(texture2D(rauschen,q/31.+.2).r-.5))*.5;vec3 ei=mix(vec3(.50,.64,.74),vec3(.80,.86,.92),clamp(texture2D(rauschen,q/21.).r*1.4-.2,0.,1.))+riss*.12;f=mix(f,mix(ei*licht,sp,.18)+vec3(1.,.92,.8)*pow(gl,90.)*.5*glanz,eis*.94);}
+f=mix(f,vec3(.93,.93,.88)*licht,clamp(s+gischt*.8,0.,.75));float eis=0.;if(schnee>.5){float ek=texture2D(rauschen,q/47.).r*.5+texture2D(rauschen,q2/13.).r*.18;eis=smoothstep(.05,.0,vM-ek*.62);float riss=smoothstep(.03,.0,abs(texture2D(rauschen,q/31.+.2).r-.5))*.5;vec3 ei=mix(vec3(.50,.64,.74),vec3(.80,.86,.92),clamp(texture2D(rauschen,q/21.).r*1.4-.2,0.,1.))+riss*.12;f=mix(f,mix(ei*licht,sp,.18)+vec3(1.,.92,.8)*pow(gl,90.)*.5*glanz,eis*.94);}
 float wk1=texture2D(rauschen,vOrt.xz/2900.+vec2(uhr*.0042,uhr*.0019)).r;f*=mix(vec3(1.),mix(vec3(.62,.70,.88),vec3(1.04,1.02,.98),smoothstep(.36,.60,wk1)),wolken);
 f=mix(f,dunst,smoothstep(nebel.x,nebel.y,vTiefe));${SCHLEIER("f")}gl_FragColor=vec4(f,max(eis,mix(.30,.97,smoothstep(0.,.20,vM))));}` });
 }
@@ -4467,7 +4575,7 @@ let _ebene, _schnitt, _q4;
 function maleSpiegel() {   // malt die Welt einmal kopfüber, damit sie sich im See spiegeln kann
   const { maler, szene, kamera, spiegelKamera: k, wasser } = welt3d, u = wasser.uniforms;
   u.nebel.value.set(szene.fog.near, szene.fog.far); u.glanz.value = Math.min(1, Math.max(0, 620 / sicht.weite - .4));
-  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.seen.some(s => imBild(s.x, s.y, 0, s.r + 10)); u.spiegelAn.value = an ? 1 : 0; if (!an) return;
+  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && (spiel.seen.some(s => imBild(s.x, s.y, 0, s.r + 10)) || flussDa()); u.spiegelAn.value = an ? 1 : 0; if (!an) return;
   _ebene ||= new THREE.Plane(); _schnitt ||= new THREE.Vector4(); _q4 ||= new THREE.Vector4();
   // Kamera unter die Wasserfläche klappen
   const e = kamera.matrixWorld.elements, h = 2 * WASSERHOEHE; k.position.set(e[12], h - e[13], e[14]); k.up.set(e[4], -e[5], e[6]); k.lookAt(e[12] - e[8], h - e[13] + e[9], e[14] - e[10]);
@@ -4745,7 +4853,7 @@ function baueBuehne() {
   baue("lager_4", 24, true, { dach: "ziegel" }, "lager"); baue("turm_4", 24, true, { dach: "ziegel" }, "turm");
   baue("mauer", 420); baue("mauer_2", 420); baue("tor", 40); baue("tor_2", 40); baue("felsen", 80); baue("erz", 60); baue("menhir", 6);
   baue("ramme", 40); baue("rammbalken", 40); baue("kanone", 40); baue("lanze", 260); baue("buechse", 200); baue("kugel", 80);
-  baue("speer", 200); baue("hafen", 20); baue("fischer", 60); baue("kriegsboot", 40); baue("karren", 40); baue("ladung", 40); baue("heilstab", 90); baue("posten", 6);
+  baue("speer", 200); baue("hafen", 20); baue("fischer", 60); baue("kriegsboot", 40); baue("karren", 40); baue("ladung", 40); baue("heilstab", 90); baue("posten", 6); for (const n of ["klippe0", "klippe1", "klippe2"]) baue(n, 90); baue("holzbruecke", 12); baue("steinbruecke", 12);
   baue("haus", 90, true, stein); baue("feld", 90); baue("bauplatz", 24);
   baue("stamm", 1000); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("totholz", 90); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); baue("laubblatt", 260, false); lege("fisch", [["fisch", fischkoerper()]], 160, false);
   baue("stange", 1400); baue("brettchen", 300); baue("pfeil", 260); baue("vogel", 12, false); baue("schwinge", 24, false); baue("krume", 260, false); baue("ring", 140, false); baue("kreisel", 120, false); baue("rand", 320, false); baue("welle", 60, false);
@@ -4809,8 +4917,8 @@ function hoehe(x, y) {
   let h = 13 * Math.sin(x / 173 + 1.3) * Math.cos(y / 211) + 9 * Math.sin((x + y * .7) / 104) + 4.5 * Math.cos((x * .6 - y) / 61), f = 1;
   for (const s of spiel.seen) { const d = Math.hypot((x - s.x) / (s.r + 26), (y - s.y) / (s.r * SEE_Q + 26)); if (d < 1.6) f = Math.min(f, Math.max(0, (d - 1) / .6)); }
   for (const o of ORT) { const d = Math.hypot(x - o.x, y - o.y); if (d < 330) f = Math.min(f, Math.max(0, (d - 150) / 180)); }
-  const aussen = Math.max(0, -x, x - BREITE, -y, y - HOEHE);
-  return (h + 6) * f * f * (3 - 2 * f) + (aussen > 40 ? randberge(x, y, aussen - 40) : 0);
+  const aussen = Math.max(0, -x, x - BREITE, -y, y - HOEHE), fl = landDaten().an && flussBei(x, y), tal = fl ? _weich((fl.d - fl.halb - 14) / 90) : 1;
+  return (h + 6) * f * f * (3 - 2 * f) * tal + (aussen > 40 ? randberge(x, y, aussen - 40) * (fl ? _weich((fl.d - fl.halb - 14) / 260) : 1) : 0) + (spiel.berge.length && !aussen ? bergHoehe(x, y) : 0);
 }
 // Rund um die Karte steigt das Land zu felsigen Hügeln an und fällt dahinter ins Wolkenmeer ab
 const streu2d = (x, y) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
@@ -4819,18 +4927,78 @@ function randberge(x, y, u) {
   const weich = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, grat = (m, s) => 1 - Math.abs(wert2d(x / m + s, y / m - s) * 2 - 1), a = grat(260, 3.3), b = grat(105, 7.1), hoch = weich(u / 300), ab = weich((u - 330) / 300);
   return (hoch * (14 + 92 * a * a + 34 * a * b * b + (wert2d(x / 44, y / 44) - .5) * 26) + u * .03) * (1 - ab) - ab * 190;
 }
-function hoeheVon(d) { return d.h3 !== undefined && d.hx === d.x && d.hy === d.y ? d.h3 : (d.hx = d.x, d.hy = d.y, d.h3 = hoehe(d.x, d.y)); }
+// --- Fluss, Brücken und Berge ---
+const BRUECKE_LANG = 68;                                 // halbe Länge einer Brücke mit Rampen
+const _weich = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+function brueckenHoehe(x, y) { const b = landDaten().bruecken.length && brueckeBei(x, y, 4); if (!b) return 0; const v = Math.min(1, Math.abs(b.v) / BRUECKE_LANG); return .6 + 12 * (1 - v * v); }
+// Wie hoch ist der Berg hier? 0 außerhalb. Mehrere Kuppen wachsen zu einem Grat zusammen.
+function bergHoehe(x, y) {
+  let k = 0, g = 0; for (const s of spiel.berge) { const a = Math.abs(x - s.x), c = Math.abs(y - s.y); if (a > s.r + 6 || c > s.r) continue; const d = Math.hypot(a / (s.r + 5), c / (s.r * SEE_Q + 5)) + (wert2d(x / 27 + 5, y / 27) - .5) * .16; if (d < 1) { const t = 1 - d; k = Math.max(k, t); g += t * s.r / 90; } }
+  if (!k) return 0; const grat = (m, s) => 1 - Math.abs(wert2d(x / m + s, y / m - s) * 2 - 1), a = grat(74, 2.3), b = grat(31, 9.1), f = wert2d(x / 11, y / 11);
+  const h = _weich(k * 1.9) * 11 + _weich(Math.min(1, g * 1.1)) * (12 + 50 * a * a + 26 * b * a) + _weich(k * 2.2) * (b * 10 + f * 7 - 5), st = 13 + 5 * f, n = h / st, i = Math.floor(n), t = n - i;
+  return h * .45 + st * (i + _weich((t - .35) / .5)) * .55;   // Absätze wie bei echten Felsbändern
+}
+// Ein Band entlang des Flusses: quer = [[Abstand von der Mitte, Höhe, Farbe, Deckung, Tiefe], …]
+function flussBand(f, quer, mitFarbe) {
+  const ort = [], no = [], fa = [], uv = [], mi = [], la = [], idx = [], n = quer.length, P = f.punkte; let s = 0;
+  P.forEach(([x, y], i) => { const [a, b] = P[Math.max(0, i - 1)], [c, d] = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(c - a, d - b) || 1, nx = -(d - b) / l, ny = (c - a) / l; if (i) s += Math.hypot(x - P[i - 1][0], y - P[i - 1][1]);
+    quer.forEach(([q, h, farbe, deck, tief], k) => { const rand = Math.abs(q) > 20 ? (wert2d(s / 38 + (q > 0 ? 50 : 0), 3.7) - .5) * 9 * Math.sign(q) : 0, w = q + rand; ort.push(x + nx * w, h, y + ny * w); no.push(0, 1, 0); uv.push((x + nx * w) / 90, (y + ny * w) / 90); mi.push(tief); la.push(s, w, 1); const o = mitFarbe && linear(farbe); if (o) fa.push(o.r, o.g, o.b, deck);
+      if (i && k) { const e = i * n + k; idx.push(e, e - 1, e - n, e - 1, e - n - 1, e - n); } }); });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(ort, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(no, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("mitte", new THREE.Float32BufferAttribute(mi, 1)); g.setAttribute("lauf", new THREE.Float32BufferAttribute(la, 3)); if (mitFarbe) g.setAttribute("color", new THREE.Float32BufferAttribute(fa, 4)); g.setIndex(idx); return g;
+}
+function baueFluss(netz) {
+  for (const f of spiel.fluss) {
+    const fein = { ...f, punkte: [] }, P = f.punkte;   // weiche Kurve durch alle Punkte
+    for (let i = 0; i < P.length - 1; i++) for (let k = 0; k < 4; k++) { const t = k / 4, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)]; fein.punkte.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t))); }
+    const b = f.halb, W = WASSERHOEHE; for (const s of [-1, 1]) { const q = [[s * (b - 6), .9, "#5d4c30", 1, 0], [s * (b + 8), 1, "#8a7046", 0, 0]]; netz(flussBand(fein, s < 0 ? q.reverse() : q, true), welt3d.ufer, 2); }
+    netz(flussBand(fein, [[-b, 1.2, "#8d8255", 1, 0], [-b * .45, 1.2, "#3f5a50", 1, .5], [b * .45, 1.2, "#3f5a50", 1, .5], [b, 1.2, "#8d8255", 1, 0]], true), welt3d.flussgrund ||= mitLuft(new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })), 0);
+    netz(flussBand(fein, [[-b, W, 0, 0, 0], [-b * .72, W, 0, 0, .13], [-b * .3, W, 0, 0, .30], [b * .3, W, 0, 0, .30], [b * .72, W, 0, 0, .13], [b, W, 0, 0, 0]]), welt3d.wasser, 3);
+  }
+}
+function baueBerge() {   // eigene, feinere Netze, damit Grate und Rinnen zu sehen sind
+  welt3d.bergwald = []; const w = wuerfel(spiel.berge.length * 7 + 3), fertig = new Set();
+  for (const s of spiel.berge) {
+    if (fertig.has(s)) continue; const zug = [s]; fertig.add(s); for (let i = 0; i < zug.length; i++) for (const t of spiel.berge) if (!fertig.has(t) && Math.hypot(t.x - zug[i].x, t.y - zug[i].y) < t.r + zug[i].r) { fertig.add(t); zug.push(t); }
+    const x1 = Math.min(...zug.map(t => t.x - t.r)) - 16, x2 = Math.max(...zug.map(t => t.x + t.r)) + 16, y1 = Math.min(...zug.map(t => t.y - t.r * SEE_Q)) - 16, y2 = Math.max(...zug.map(t => t.y + t.r * SEE_Q)) + 16, nx = Math.ceil((x2 - x1) / 4.2), ny = Math.ceil((y2 - y1) / 4.2);
+    const g = new THREE.PlaneGeometry(x2 - x1, y2 - y1, nx, ny); g.rotateX(-Math.PI / 2); g.translate((x1 + x2) / 2, 0, (y1 + y2) / 2); const o = g.attributes.position, uv = g.attributes.uv, fa = new Float32Array(o.count * 3), hoch = new Float32Array(o.count);
+    for (let i = 0; i < o.count; i++) { const x = o.getX(i), y = o.getZ(i), b = bergHoehe(x, y), h = hoehe(x, y); hoch[i] = b; o.setY(i, h); uv.setXY(i, x / 210, -y / 210); const k = 1 - Math.min(.28, b / 420); fa.set([k, k * .985, k * .95], i * 3); }
+    g.setAttribute("color", new THREE.BufferAttribute(fa, 3)); g.computeVertexNormals();
+    const alt = g.index.array, neu = []; for (let i = 0; i < alt.length; i += 3) if (hoch[alt[i]] > 0 || hoch[alt[i + 1]] > 0 || hoch[alt[i + 2]] > 0) neu.push(alt[i], alt[i + 1], alt[i + 2]); g.setIndex(neu);
+    const m = new THREE.Mesh(g, welt3d.stoffe.wiese); m.receiveShadow = m.castShadow = true; welt3d.szene.add(m); welt3d.huegel.push(m);
+    // Tannen an den flachen Hängen, Felsbrocken am Fuß
+    for (let i = 0, v = 0; i < zug.length * 11 && v < 400; v++) { const x = x1 + w() * (x2 - x1), y = y1 + w() * (y2 - y1), b = bergHoehe(x, y); if (b < 4 || b > 62) continue; const steil = Math.hypot(hoehe(x + 4, y) - hoehe(x - 4, y), hoehe(x, y + 4) - hoehe(x, y - 4)) / 8; if (steil > 1.15 || welt3d.bergwald.some(t => Math.abs(t.x - x) + Math.abs(t.y - y) < 17)) continue; welt3d.bergwald.push({ x, y, art: "baum", nr: [1, 4, 8, 11, 3, 15, 18][w() * 7 | 0] + (w() * 40 | 0) * 28, g: .62 + w() * .4 }); i++; }
+    // Klippen aus eingescannten Felsen wachsen aus dem Hang
+    for (const t of zug) for (let i = 0, v = 0; i < 4 + t.r / 9 && v < 110; v++) { const a = w() * 6.283, k = Math.sqrt(w()) * .84, x = t.x + Math.cos(a) * t.r * k, y = t.y + Math.sin(a) * t.r * SEE_Q * k, b = bergHoehe(x, y); if (b < 9 || welt3d.bergwald.some(o => o.art === "klippe" && Math.hypot(o.x - x, o.y - y) < 15 + o.g * 5)) continue; welt3d.bergwald.push({ x, y, art: "klippe", nr: w() * 6.28, g: .5 + w() * .5 + b / 120, m: w() * 3 | 0 }); i++; }
+    for (const t of zug) for (let i = 0; i < 13; i++) { const a = w() * 6.283, k = .94 + w() * .22, x = t.x + Math.cos(a) * t.r * k, y = t.y + Math.sin(a) * t.r * SEE_Q * k, gr = 2.5 + w() * w() * 11; if (bergHoehe(x, y) < 26) welt3d.bergwald.push({ x, y, art: "stein", nr: w() * 6.28, g: gr }); }
+  }
+}
+function stelleBerge() {
+  for (const t of welt3d.bergwald || []) { if (!warSchonDa(t)) continue; const h = hoeheVon(t); if (!imBild(t.x, t.y, h + 20, 50)) continue; if (t.art === "baum") stelleBaum(t.x, t.y, h - 1.5, t.nr, t.g); else if (t.art === "klippe") stelleAuf("klippe" + t.m, lage(t.x, h - 11 * t.g, t.y, t.nr, t.g)); else if (sicht.weite < 1100) stelleAuf("stein", lage(t.x, h - .5, t.y, t.nr, t.g, t.g * .8)); }
+}
+function stelleFluss() {
+  const nacht = welt3d.nacht || 0;
+  for (const f of spiel.fluss) {
+    f.bruecken.forEach((b, i) => { if (!warSchonDa(b) || !imBild(b.x, b.y, 10, 90)) return; const w = Math.atan2(-b.dy, b.dx); stelleAuf(i % 2 ? "steinbruecke" : "holzbruecke", lage(b.x, 0, b.y, w));
+      for (const [u, v] of [[1, 1], [-1, -1]]) { const k = BRUECKE_LANG + 3, x = b.x + b.dx * 27 * u - b.dy * k * v, y = b.y + b.dy * 27 * u + b.dx * k * v, h = hoehe(x, y); stelleAuf("laterne", lage(x, h, y, w)); if (nacht > .05) stelleAuf("schein", lage(x, h + 1.5, y, 0, 70)); } });
+    if (sicht.weite > 900) continue; const w0 = wuerfel(31);
+    f.punkte.forEach(([x, y], i) => { const z = [w0(), w0(), w0(), w0(), w0(), w0()]; if (!i || !imBild(x, y, 0, 70) || !aufKarte(x, y, -60)) return; const [a, b] = f.punkte[i - 1], l = Math.hypot(x - a, y - b), nx = -(y - b) / l, ny = (x - a) / l;
+      for (const s of [-1, 1]) for (let k = 0; k < 5; k++) { const q = (z[k] * 7.3 + k * .37 + (s > 0 ? .5 : 0)) % 1, r = (z[(k + 2) % 6] * 5.1 + k * .21) % 1, t = (k + q) / 5, d = f.halb - 2 + r * 7, px = a + (x - a) * t + nx * d * s, py = b + (y - b) * t + ny * d * s; if (brueckeBei(px, py, 5)) continue; if ((i + (s > 0 ? 3 : 0)) % 6 < 2 && k < 4) stelleAuf("schilfbueschel", lage(px, .8, py, q * 6, .8 + r * .6)); else stelleAuf("stein", lage(px, .5, py, q * 6, 1.3 + r * r * 4.6)); }
+      if (z[5] > .72 && !brueckeBei(x, y, 14)) stelleAuf("stein", lage(x + nx * (z[4] - .5) * 40, .2, y + ny * (z[4] - .5) * 40, z[3] * 6, 3.2 + z[2] * 3.4)); });
+  }
+}
+const flussDa = () => spiel.fluss.some(f => f.punkte.some(([x, y], i) => i % 2 === 0 && imBild(x, y, 0, 60)));
+function hoeheVon(d) { return d.h3 !== undefined && d.hx === d.x && d.hy === d.y ? d.h3 : (d.hx = d.x, d.hy = d.y, d.h3 = hoehe(d.x, d.y) + brueckenHoehe(d.x, d.y)); }
 function baueBoden() {
   const { szene, stoffe } = welt3d;
   const winter = spiel.land === "winter", jahr = luft.jahr.value = jahrDa(); luft.schnee.value = winter ? 1 : 0; TEAM.laub = (JAHRESLAUB[jahr]?.laub || TOENE_LAUB).map(linear); TEAM.birke = linear(JAHRESLAUB[jahr]?.birke || "#fff3c0"); if (winter) welt3d.stoffe.stiel.color.setRGB(.42, .34, .16); else welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wiese.color.copy(linear(winter ? "#e6e4ec" : ["#cde2bd", "#cfeeb6", "#dfd3a4"][jahr])); if (winter) welt3d.stoffe.rasen.color.setRGB(.42, .36, .26); else welt3d.stoffe.rasen.color.setRGB(...[[.235, .40, .10], [.25, .46, .10], [.37, .36, .10]][jahr]); if (welt3d.wasser) { welt3d.wasser.uniforms.flach.value.set(winter ? "#9db8bd" : "#6fa08c"); welt3d.wasser.uniforms.tief.value.set(winter ? "#203f4e" : "#103f4c"); }
-  for (const m of [welt3d.boden, ...(welt3d.gewaesser || [])]) if (m) { szene.remove(m); m.geometry.dispose(); }
-  welt3d.gewaesser = []; welt3d.seen = spiel.seen;
+  for (const m of [welt3d.boden, ...(welt3d.gewaesser || []), ...(welt3d.huegel || [])]) if (m) { szene.remove(m); m.geometry.dispose(); }
+  welt3d.gewaesser = []; welt3d.huegel = []; welt3d.seen = spiel.seen;
   const G = BREITE + 1500, N = Math.round(G / 22), g = new THREE.PlaneGeometry(G, G, N, N); g.rotateX(-Math.PI / 2); g.translate(BREITE / 2, 0, HOEHE / 2);
   const o = g.attributes.position, uv = g.attributes.uv, farben = new Float32Array(o.count * 3), c = new THREE.Color(), wald = linear("#8f8054"), trocken = linear("#f0e2b4"), saftig = linear("#cfe0a4"), hell = linear("#ffffff"), fels = linear("#b1a68c");
   // Wo stehen Bäume? Dort wird der Boden dunkler, wie im Wald.
   const dichte = new Map(), feld = 34; for (const q of spiel.quellen) if (q.art === "holz") { const k = (q.x / feld | 0) + "," + (q.y / feld | 0); dichte.set(k, (dichte.get(k) || 0) + 1); }
   for (let i = 0; i < o.count; i++) {
-    const x = o.getX(i), y = o.getZ(i), h = hoehe(x, y); o.setY(i, h); uv.setXY(i, x / 210, -y / 210);
+    const x = o.getX(i), y = o.getZ(i), h = hoehe(x, y), berg = spiel.berge.length ? bergHoehe(x, y) : 0; o.setY(i, berg > 0 ? h - berg - Math.min(12, berg * .5) : h); uv.setXY(i, x / 210, -y / 210);
     const a = Math.sin(x / 67 + 2) * Math.cos(y / 83) + .6 * Math.sin((x - y) / 41), b = Math.sin(x / 190) * Math.sin(y / 160 + 1);
     c.copy(hell).lerp(trocken, Math.max(0, Math.min(.75, a * .5))).lerp(saftig, Math.max(0, Math.min(.7, b * .7)));
     let t = 0; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) t += (dichte.get(((x / feld | 0) + dx) + "," + ((y / feld | 0) + dy)) || 0) * (dx || dy ? .16 : .3);
@@ -4849,7 +5017,7 @@ function baueBoden() {
     const faecher = (f, y, stoff, ordnung) => { const L = uferLinie(s, f), ort = [s.x, y, s.y], no = [0, 1, 0], uvs = [s.x / 90, s.y / 90], mi = [1], fa = [], idx = [], tief = linear("#1d3f46"), flach = linear("#8d8255"); fa.push(tief.r, tief.g, tief.b); L.forEach(([x, z], i) => { ort.push(s.x + x, y, s.y + z); no.push(0, 1, 0); uvs.push((s.x + x) / 90, (s.y + z) / 90); fa.push(flach.r, flach.g, flach.b); mi.push(0); idx.push(0, (i + 1) % 72 + 1, i + 1); }); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(ort, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(no, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2)); g.setAttribute("mitte", new THREE.Float32BufferAttribute(mi, 1)); if (stoff === welt3d.grund) g.setAttribute("color", new THREE.Float32BufferAttribute(fa, 3)); g.setIndex(idx); netz(g, stoff, ordnung); };
     faecher(1, 1.2, welt3d.grund, 0); faecher(1, WASSERHOEHE, welt3d.wasser, 3);
   }
-  legeBodenkarteAn(); saeeGras();
+  baueFluss(netz); baueBerge(); legeBodenkarteAn(); saeeGras();
 }
 function uferLinie(see, faktor, plus = 0) { const p = []; for (let i = 0; i < 72; i++) { const a = i / 72 * 6.2832, d = uferRadius(see, a) * faktor + plus; p.push([Math.cos(a) * d, Math.sin(a) * d * SEE_Q]); } return p; }
 
@@ -5501,7 +5669,7 @@ function zeichneWelt() {
   const treff = !spiel.ende && spiel.seiten[DU].sammel; if (treff) { const h = hoehe(treff.x, treff.y); stelleFahne(treff.x, h, treff.y, TEAM.tuch[DU], .95); stelleAuf("welle", lage(treff.x, h + 1.4, treff.y, 0, 15)); }
   for (const g of haeuser) { gemerkt = g.z ? g : null; stelleGebaeude(g); } gemerkt = null; stelleDorfleben(haeuser); stelleEinstuerze(); stelleLuft(); spiel.leute.forEach(p => { if (p.drin || !sieht(p)) letzterOrt.delete(p.id); else stellePerson(p); }); stelleTote();
   for (const p of spiel.pfeile) { if (!siehtOrt(p)) continue; const t = 1 - Math.min(1, p.rest / p.weit), hh = (n = t) => p.h0 * (1 - n) + 11 * n + Math.sin(n * Math.PI) * p.weit * (p.art === "schrot" ? 0 : p.art === "kugel" ? .13 : .09), h = hh(), n = hh(Math.min(1, t + .04)); _m.compose(_p.set(p.x, hoehe(p.x, p.y) + h, p.y), _q.setFromEuler(_e.set(-Math.atan2(n - h, p.weit * .04), Math.PI / 2 - p.richtung, 0, "YXZ")), _s.set(1, 1, 1)); stelleAuf(p.art === "speer" ? "speer" : p.art === "kugel" ? "kugel" : "pfeil", _m); }
-  stelleFeier(); stelleEffekte(); stelleTeilchen(Math.min(.05, bildDauer)); stelleVoegel(); stelleZier(); stelleSeeRand();
+  stelleFeier(); stelleEffekte(); stelleTeilchen(Math.min(.05, bildDauer)); stelleVoegel(); stelleZier(); stelleSeeRand(); stelleFluss(); stelleBerge();
   fuelleSzene(); maleBild();
   passeQualitaetAn();
 }
@@ -5528,7 +5696,7 @@ function richte3dEin() {
 // Kleine Bilder für Titel und Anleitung: dieselben Modelle, einmal fotografiert
 function maleBilder() {
   const { maler, szene, kamera, sonne } = welt3d, merke = { ...sicht }, groesse = { ...schirm };
-  baueBoden(); luft.sichtAn.value = 0; luft.wolken.value = 0; welt3d.himmel.visible = false; welt3d.rasen.forEach(m => { m.visible = false; }); welt3d.boden.visible = false; welt3d.gewaesser.forEach(m => { m.visible = false; }); const grund = szene.background, nebel = szene.fog; szene.fog = null;
+  baueBoden(); luft.sichtAn.value = 0; luft.wolken.value = 0; welt3d.himmel.visible = false; welt3d.rasen.forEach(m => { m.visible = false; }); welt3d.boden.visible = false; for (const m of [...welt3d.gewaesser, ...welt3d.huegel]) m.visible = false; const grund = szene.background, nebel = szene.fog; szene.fog = null;
   const foto = (blatt, breite, hoch, hintergrund, weit, hMitte, neigung, aufstellen) => {
     blatt.width = breite * 2; blatt.height = hoch * 2; schirm.b = breite; schirm.h = hoch; leereSzene(); szene.background = null; maler.setClearColor(0, 0);
     kamera.aspect = breite / hoch; kamera.near = 10; kamera.far = 3000; const d = weit / 2 / Math.tan(kamera.fov * Math.PI / 360); kamera.position.set(ORT[0].x + d * .25, hMitte + Math.sin(neigung) * d, ORT[0].y + Math.cos(neigung) * d); kamera.lookAt(ORT[0].x, hMitte, ORT[0].y); kamera.updateProjectionMatrix(); kamera.updateMatrixWorld(); sichtMatrix.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse);
@@ -5564,7 +5732,7 @@ let fotoZiel = null;
 function fotografiere(typ, alter) {
   const { maler, szene, kamera, sonne } = welt3d, b = 300, h = 240, blatt = document.createElement("canvas"); blatt.width = b; blatt.height = h;
   fotoZiel ||= new THREE.WebGLRenderTarget(b, h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false }); fotoZiel.texture.encoding = THREE.sRGBEncoding;
-  for (const m of [welt3d.regen, welt3d.flocken]) if (m) m.visible = false; const merke = { ...schirm }, weite = sicht.weite, grund = szene.background, an = luft.sichtAn.value, wolken = luft.wolken.value, o = ORT[DU], ich = spiel.seiten[DU], echt = ich.zeitalter, hell = [sonne.intensity], weg = [welt3d.himmel, welt3d.boden, ...welt3d.gewaesser, ...welt3d.rasen], vorher = weg.map(m => m.visible), ausZustand = maler.getClearAlpha();
+  for (const m of [welt3d.regen, welt3d.flocken]) if (m) m.visible = false; const merke = { ...schirm }, weite = sicht.weite, grund = szene.background, an = luft.sichtAn.value, wolken = luft.wolken.value, o = ORT[DU], ich = spiel.seiten[DU], echt = ich.zeitalter, hell = [sonne.intensity], weg = [welt3d.himmel, welt3d.boden, ...welt3d.huegel, ...welt3d.gewaesser, ...welt3d.rasen], vorher = weg.map(m => m.visible), ausZustand = maler.getClearAlpha();
   const mensch = !!EINHEIT[typ], gross = mensch ? { reiter: 52, reitschuetze: 52, ramme: 62, kanone: 60, karren: 84, fischer: 54, kriegsboot: 86 }[typ] || 32 : istWall({ typ }) ? 62 : Math.max(GROESSE[typ] * 2.9, 0), hoch = mensch ? gross * .36 : null;
   try {
     _grau ||= new THREE.Color(); stelleStimmung(true); ich.zeitalter = alter; schirm.b = b; schirm.h = h; sicht.weite = 200; szene.background = null; luft.sichtAn.value = 0; luft.wolken.value = 0; weg.forEach(m => { m.visible = false; }); szene.fog.near = 1e6; szene.fog.far = 2e6; leereSzene();
@@ -5629,6 +5797,8 @@ function zeichneUebersicht() {
   k("rgba(36,21,12,.85)", -2, -2, BREITE * MINI + 4, HOEHE * MINI + 4); const boden = spiel.land === "winter" ? "#c3cdd0" : ["#6d8a45", "#79a34e", "#97854a"][jahrDa()]; k(boden, 0, 0, BREITE * MINI, HOEHE * MINI);
   stift.beginPath(); stift.rect(0, 0, BREITE * MINI, HOEHE * MINI); stift.clip(); stift.scale(MINI, MINI);
   for (const [i, roh] of spiel.quellen.entries()) { if (roh.feld || roh.fisch) continue; const q = bekannteQuelle(roh, i); if (q && q.rest > 0) kreis(q.art === "holz" ? ["#2c5e2b", "#3a7a35", "#a8501f"][jahrDa()] : q.art === "stein" ? "#cfcac0" : q.art === "eisen" ? "#7fb4d8" : "#ff6d8d", q.x, q.y, q.art === "stein" || q.art === "eisen" ? 24 : 18); }
+  for (const b of spiel.berge) kreis("#6f6a62", b.x, b.y, b.r + 6, b.r * SEE_Q + 6); for (const b of spiel.berge) kreis("#97918a", b.x, b.y - b.r * .12, b.r * .62, b.r * .45);
+  for (const f of spiel.fluss) { stift.beginPath(); f.punkte.forEach(([x, y]) => stift.lineTo(x, y)); stift.strokeStyle = "#2f8fd0"; stift.lineWidth = f.halb * 2 + 8; stift.stroke(); for (const b of f.bruecken) { stift.beginPath(); stift.moveTo(b.x + b.dy * 74, b.y - b.dx * 74); stift.lineTo(b.x - b.dy * 74, b.y + b.dx * 74); stift.strokeStyle = "#f3dfb4"; stift.lineWidth = 44; stift.stroke(); } }
   for (const see of spiel.seen) kreis("#2f8fd0", see.x, see.y, see.r, see.r * SEE_Q);
   if (nebelBlatt && !nebel.aus) stift.drawImage(nebelBlatt, 0, 0, BREITE, HOEHE);
   for (const [i, roh] of spiel.kreise.entries()) { if (!warSchonDa(roh)) continue; const o = bekannterKreis(roh, i); kreis("#24150c", o.x, o.y, 62); kreis(o.seite === null ? "#efe6d0" : FARBE[o.seite].hell, o.x, o.y, 46); kreis(boden, o.x, o.y, 22); }
@@ -6057,7 +6227,7 @@ function speichere() {
   try { if (spiel.ende) localStorage.removeItem(SPEICHER); else localStorage.setItem(SPEICHER, JSON.stringify(spiel, (name, wert) => name === "wurf" || name === "weg" ? undefined : wert)); } catch {}
 }
 function ladeSpielstand() {
-  try { const s = JSON.parse(localStorage.getItem(SPEICHER)); return s && s.version === 19 && KARTEN[s.karte] && STUFEN[s.stufe] && !s.ende && ["seiten", "quellen", "gebaeude", "leute", "seen", "orte", "pfeile", "tiere", "kreise", "posten", "trupps", "verlauf"].every(k => Array.isArray(s[k])) ? s : null; } catch { return null; }
+  try { const s = JSON.parse(localStorage.getItem(SPEICHER)); return s && s.version === 20 && KARTEN[s.karte] && STUFEN[s.stufe] && !s.ende && ["seiten", "quellen", "gebaeude", "leute", "seen", "fluss", "berge", "orte", "pfeile", "tiere", "kreise", "posten", "trupps", "verlauf"].every(k => Array.isArray(s[k])) ? s : null; } catch { return null; }
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) speichere(); });
 window.addEventListener("pagehide", speichere);
@@ -6065,7 +6235,7 @@ window.addEventListener("pagehide", speichere);
 // ===== 11. MIT FREUNDEN: Mehrere Geräte spielen dieselbe Runde =====
 // Einer ist der Gastgeber. Jedes Gerät rechnet die ganze Runde mit, übertragen werden nur die Befehle.
 // Der Gastgeber sagt an, welcher Befehl in welchem Takt gilt. Weicht ein Gerät ab, bekommt es den ganzen Stand neu.
-const FASSUNG = 9;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
+const FASSUNG = 10;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
 const TAKT = .05;                        // So viele Sekunden dauert ein Rechenschritt
 const WARTEN_AUF = 60;                   // So lange wartet die Runde auf jemanden, der weg ist. Dann übernimmt der Computer.
 const SEITE_IM_NETZ = "https://greensnake3004.github.io/holzdorf/";
@@ -6162,7 +6332,7 @@ function stelleNachVorn() { const n = netz; if (n.ich) { n.plaetze.unshift(...n.
 function starteRunde() {
   const n = netz, w = n.wahl; if (!n?.gastgeber || n.laeuft) return; stelleNachVorn(); n.plaetze = n.plaetze.filter((p, i) => !i || p.leitung); teileRaum();
   const menschen = n.plaetze.length, zahl = menschen + w.rechner; if (zahl < 2) return;
-  neuesSpiel(w.stufe, zahl - 1, w.karte || Object.keys(KARTEN).find(k => KARTEN[k].fuer === zahl - 1), LAND[w.land] ? w.land : "wiese", "wald", { ereignisse: w.ereignisse !== false, kreise: w.kreise !== false });
+  neuesSpiel(w.stufe, zahl - 1, w.karte || Object.keys(KARTEN).find(k => KARTEN[k].fuer === zahl - 1), LAND[w.land] ? w.land : "wiese", "wald", { ereignisse: w.ereignisse !== false, kreise: w.kreise !== false, gelaende: w.gelaende !== false });
   spiel.netz = true; spiel.laeuft = true; spiel.sprache = sprache;
   spiel.seiten.forEach((s, i) => { s.mensch = i < menschen; s.name = i < menschen ? n.plaetze[i].name : ""; if (i < menschen) s.volk = i ? n.plaetze[i].volk || "wald" : wunsch.volk; s.team = w.modus === "team" ? (i < menschen ? 0 : 1) : i; });
   Object.assign(n, { laeuft: true, takt: 0, rest: 0, befehle: [], neu: [], seit: jetztMs(), pause: null, pruefsumme: null }); n.plaetze.forEach(p => { p.takt = 0; p.zuletzt = jetztMs(); p.wegSeit = null; });
@@ -6210,7 +6380,7 @@ function vomGastgeber(d) {
   if (d.stand) {
     let s; try { s = JSON.parse(d.stand); } catch { return; } const neu = !n.laeuft || !spiel.netz || d.start;
     if (neu) { spiel = s; richteKarteEin(KARTEN[s.karte].kante, s.gegner + 1, s.orte); s.auswahl = []; s.bauen = null; s.sprache = sprache; s.nachrichten = []; s.besiegt = null; s.alarm = -99; }
-    else { const behalte = {}; for (const k of ["auswahl", "bauen", "sprache", "nachrichten", "besiegt", "alarm", "alarmOrt", "seen", "orte"]) behalte[k] = spiel[k]; for (const k of Object.keys(spiel)) delete spiel[k]; Object.assign(spiel, s, behalte); }
+    else { const behalte = {}; for (const k of ["auswahl", "bauen", "sprache", "nachrichten", "besiegt", "alarm", "alarmOrt", "seen", "fluss", "berge", "orte"]) behalte[k] = spiel[k]; for (const k of Object.keys(spiel)) delete spiel[k]; Object.assign(spiel, s, behalte); }
     gitterNeu = true; verzeichnisVon = null; n.takt = d.t; n.schlange = n.schlange.filter(m => m.t > d.t); n.summen.clear(); n.fragt = false; n.laeuft = true; n.pause = null; if (neu) beginneAnsicht(d.du);
   }
   if (Number.isInteger(d.t) && Array.isArray(d.c) && n.laeuft) { n.schlange.push(d); n.pause = null; }
@@ -6387,7 +6557,7 @@ function zeigeRaum() {   // wird laufend aufgerufen, solange eine der beiden Sei
   $("raumVolkGruppe").hidden = laeuft; if (!laeuft) { wahlKnoepfe($("raumVolk"), Object.keys(VOLK).map(k => [k, t.volk[k]]), wunsch.volk, x => { aendereWunsch({ volk: x }); if (!netz.gastgeber && netz.leitung) sende(netz.leitung, { volk: x }); }); setze($("raumVolkText"), t.volkText[wunsch.volk]); }
   if (!n.gastgeber || laeuft) return;
   wahlKnoepfe($("raumLand"), Object.keys(LAND).map(k => [k, t.land[k]]), w.land || "wiese", x => { w.land = x; });
-  { const e = w.ereignisse !== false, k = w.kreise !== false; wahlKnoepfe($("raumExtra"), [["e", `${t.extraEreignisse}: ${e ? t.an : t.aus}`], ["k", `${t.extraKreise}: ${k ? t.an : t.aus}`]], null, x => { if (x === "e") w.ereignisse = !e; else w.kreise = !k; }); }
+  { const e = w.ereignisse !== false, k = w.kreise !== false, g = w.gelaende !== false; wahlKnoepfe($("raumExtra"), [["e", `${t.extraEreignisse}: ${e ? t.an : t.aus}`], ["k", `${t.extraKreise}: ${k ? t.an : t.aus}`], ["g", `${t.extraGelaende}: ${g ? t.an : t.aus}`]], null, x => { if (x === "e") w.ereignisse = !e; else if (x === "k") w.kreise = !k; else w.gelaende = !g; }); }
   wahlKnoepfe($("raumModus"), [["alle", t.modusAlle], ["team", t.modusTeam, zahl >= PLAETZE]], w.modus, x => { w.modus = x; });
   wahlKnoepfe($("raumRechner"), [0, 1, 2, 3, 4].map(k => [k, String(k), k > PLAETZE - zahl || k < 1 && (w.modus === "team" || zahl < 2)]), w.rechner, x => { w.rechner = x; });
   $("raumStufeGruppe").hidden = !w.rechner; wahlKnoepfe($("raumStufe"), Object.keys(STUFEN).map(k => [k, t.stufen[k]]), w.stufe, x => { w.stufe = x; });
@@ -6416,10 +6586,10 @@ function grafikVerloren(e) {   // Das Gerät hat der Seite die Grafik weggenomme
   if (Date.now() - zuletzt > 60e3 && !document.hidden) location.reload(); else meldeStoerung("grafikWeg");
 }
 function start(alt) {
-  const vomGeraet = alt && alt.version === 19 ? null : ladeSpielstand();
+  const vomGeraet = alt && alt.version === 20 ? null : ladeSpielstand();
   if (vomGeraet) alt = vomGeraet;
   const einlade = (new URLSearchParams(location.search).get("raum") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); if (einlade.length === 5) { $("raumCode").value = einlade; eingeladen = true; }
-  if (alt && alt.version === 19) { spiel = alt; richteKarteEin(KARTEN[spiel.karte].kante, spiel.gegner + 1, spiel.orte); if (spiel.kulisse) baueKulisse(); } else baueKulisse();
+  if (alt && alt.version === 20) { spiel = alt; richteKarteEin(KARTEN[spiel.karte].kante, spiel.gegner + 1, spiel.orte); if (spiel.kulisse) baueKulisse(); } else baueKulisse();
   let gemerkteSprache = null; try { gemerkteSprache = localStorage.getItem("holzdorf-sprache"); } catch {}
   setzeSprache(spiel.sprache || "de");
   rundeOffen = spiel.laeuft;

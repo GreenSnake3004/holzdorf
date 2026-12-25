@@ -111,6 +111,12 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - `zerlege` schneidet das echte Gebäudemodell in Balken, Bretter und Mauerstücke, `lasseFallen`/`bewegeSturz` lassen sie fallen und liegen. Nur fürs Auge, Zahl der Einstürze begrenzt, bei „flüssig“ aus.
 - `messeTempo` zeigt Bilder pro Sekunde (Schalter im Startmenü).
 
+## Helden
+- Je Volk einer, ab dem 2. Zeitalter am Dorfzentrum, immer nur einer: `heldwald` (Pfeilregen), `heldberg` (Schildwall), `heldsteppe` (Sturmritt). Werte stehen in `HELD`.
+- Wer in seiner Nähe kämpft, ist stärker (`mut`), dazu `schutz` und `eile`, solange die Kraft wirkt. Die Kraft löst `befehl("heldkraft")` aus.
+- Fällt er, kann man ihn nach `HELD.weg` Sekunden wieder rufen (`seite.heldAb`).
+- Neue Einheiten brauchen immer auch einen Eintrag in `GROESSE`, sonst werden Positionen ungültig.
+
 ## Flüsse, Brücken und Berge
 - Schalter `regel.gelaende` (im Menü an, im Tutorial und in Aufträgen aus). `spiel.fluss` mit Brücken, `spiel.berge` als Ellipsen; `landDaten()` rechnet daraus Regionen. `imWasser` sperrt Fluss und Berg, `drueben(a, b)` sagt, ob zwei Orte auf verschiedenen Ufern liegen.
 - Beim Aufstellen der Karte bekommt jedes Ufer eigene Rohstoffe, damit niemand sofort über die Brücke muss.

@@ -4642,7 +4642,7 @@ float rz(vec2 p){return texture2D(rauschen,p,-9.).r;}
 // Felsflanke als Höhenbild: Grate laufen vom Kamm schräg herab und verzweigen sich
 float flanke(vec2 p){vec2 w=vec2(rz(p*.5)-.5,rz(p*.5+.37)-.5);p+=w*.13;float a=1.-abs(rz(p*vec2(1.,.42))*2.4-1.2),b=1.-abs(rz(p*vec2(2.3,1.2)+.21)*2.4-1.2),c=1.-abs(rz(p*vec2(5.3,3.1)+.6)*2.4-1.2),e=1.-abs(rz(p*vec2(12.,8.)+.13)*2.4-1.2);return a*a*.52+b*b*(.12+a*.26)+c*c*(.06+b*.10)+e*e*.055;}
 vec3 ferne(){return mix(wolkeHell*mix(vec3(.94),vec3(.74,.82,.95),schnee),dunst,tiefeAn*.36);}   // so sieht das Wolkenmeer ganz hinten aus, daran schließt der Himmel an
-vec3 berge(vec3 f,vec3 r){vec2 d=normalize(r.xz),q=vec2(-d.y,d.x);float h=r.y+senke,az=atan(d.y,d.x)*.1591549,seite=dot(q,normalize(sonne.xz));
+vec3 berge(vec3 f,vec3 r){vec2 d=normalize(r.xz),q=vec2(-d.y,d.x);float h=r.y+senke,az=abs(atan(d.y,d.x))*.1591549+d.y*.021,seite=dot(q,normalize(sonne.xz));
 for(int i=0;i<3;i++){float n=float(i),k=.13+n*.31,hoch=(.200-n*.052)*wucht,g=hoch*kamm(d,k);if(h>g+.002)continue;
 float rel=clamp(h/hoch,0.,1.),mass=18.-n*4.;vec2 P=vec2(az*mass+k,(h-g*.55)*mass*.26);
 float H=flanke(P),L=flanke(P+vec2(clamp(seite*4.,-1.,1.)*.012,.009)),fein=texture2D(tFels,P*vec2(3.1,3.7)).g*1.5-.5+(rz(P*vec2(19.,13.))-.5)*.5;

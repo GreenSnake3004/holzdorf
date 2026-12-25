@@ -3345,6 +3345,13 @@ function baukasten() {
     nimm,
     // Kiste: b breit, h hoch, t tief. y ist die Unterkante.
     kiste(stoff, br, h, t, x, y, z, o = {}) {
+      if (stoff === "tuch" && t <= .6 && h >= 8.5 && br >= 4 && br < 14 && !o.rx && !o.rz && !o.farbe && !o.mitte) {   // Banner: Borten, Fransen und Wappen auf beiden Seiten
+        const ry = o.ry || 0, c = Math.cos(ry), si = Math.sin(ry), an = (st, bb, hh, u, v, f, tt = t + .24) => b.kiste(st, bb, hh, tt, x + u * c, y + v, z - u * si, { ry, farbe: f, rund: 0 }), w = Math.min(br * .30, h * .2), my = h * .56, gold = "#c39a45";
+        for (const d of [-1, 1]) an("bunt", br * .055, h - .5, d * br * .42, .4, gold); an("bunt", br * .84, br * .055, 0, h - br * .12, gold); an("bunt", br + 1.2, .7, 0, h - .1, "#4b3020", t + .8);
+        for (let i = 0; i < 7; i++) an("bunt", br / 7 - .12, .9 + i % 2 * .5, (i - 3) * br / 7, -1 - i % 2 * .4, i % 2 ? gold : "#e6dcc0", t * .7);
+        const zeichen = new THREE.CylinderGeometry(w, w, t + .3, b.wappen === "berg" ? 3 : b.wappen === "steppe" ? 12 : 4); zeichen.rotateX(Math.PI / 2); if (b.wappen === "berg") zeichen.rotateZ(Math.PI); nimm("bunt", zeichen, x, y + my, z, { ry, farbe: "#e9dfc4", mx: b.wappen === "wald" ? .62 : 1, my: b.wappen === "wald" ? 1.25 : 1 });
+        const kern = new THREE.CylinderGeometry(w * .42, w * .42, t + .42, b.wappen === "steppe" ? 8 : 4); kern.rotateX(Math.PI / 2); nimm("bunt", kern, x, y + my, z, { ry, farbe: gold, mx: b.wappen === "wald" ? .5 : 1 });
+      }
       const [ku, kv] = KACHELMASS[stoff] || [1, 1], rund = o.rund ?? rundungVon(stoff, br, h, t); if (rund > 0) return nimm(stoff, weicheKiste(br, h, t, rund, ku, kv), x, y + (o.mitte ? 0 : h / 2), z, o);
       const g = new THREE.BoxGeometry(br, h, t), uv = g.attributes.uv;
       const mass = [[t, h], [t, h], [br, t], [br, t], [br, h], [br, h]];
@@ -3404,7 +3411,10 @@ function baukasten() {
       const teil = (st, bb, hh, tt, dx, dy, dz, farbe) => { const [px, pz] = an(dx, dz); b.kiste(st, bb, hh, tt, px, y + dy, pz, { ry, farbe }); };
       teil("bunt", br + 1.6, h + 1.6, .9, 0, -.8, 0, "#4b3020"); teil("glas", br, h, 1.2, 0, 0, 0, "#ffd98a");
       teil("bunt", .5, h, 1.6, 0, 0, 0, "#4b3020"); teil("bunt", br, .5, 1.6, 0, h / 2 - .25, 0, "#4b3020"); teil("bunt", br + 2.6, .8, 2.4, 0, -1.4, .4, "#6b4a2e");
-      if (laden) for (const d of [-1, 1]) teil("tuch", br * .52, h + .6, .7, d * (br * .8 + .5), -.3, .3, "#d8d8d8");
+      if (laden) for (const d of [-1, 1]) {   // Fensterläden aus Brettern mit Querleisten und Eisenbändern, einer steht etwas weiter offen
+        const mitte = d * (br * .8 + .5), lb = br * .52, zf = Math.abs(Math.round(x * 7 + y * 3 + z * 5 + d)); for (let i = 0; i < 3; i++) teil("tuch", lb / 3 - .1, h + .6 - (zf + i) % 3 * .12, .6, mitte + (i - 1) * lb / 3, -.3, .3, ["#d4d4d4", "#a9a9a9", "#c2c2c2", "#969696"][(zf + i * 3) % 4]);
+        for (const q of [.16, .74]) { teil("tuch", lb * .96, .85, .5, mitte, h * q, .75, "#8a8a8a"); teil("bunt", lb * .62, .28, .3, mitte - d * lb * .2, h * q + .28, 1.05, "#2b2928"); }
+      }
       return b;
     },
     tuer(x, y, z, br = 7, h = 11, ry = 0) {
@@ -4154,7 +4164,7 @@ const BERG = {
     for (const s of [-1, 1]) { b.schraeg("mauer", 7, h * .95, 9, -6 + s * 11, -2, 21, .8, { farbe: FELS(z) }); b.kiste("tuch", 4.4, h * .5, .6, -6 + s * 11, h * .28, 25.4); } b.kiste("mauer", 31, 5, 10, -6, h * .9, 20.6, { farbe: abstufenHex(FELS(z), .85) }); b.tuer(-6, 0, 19.6, 12, 14); b.schild(-6, h * .9 + 2.6, 26.2, 3.2);
     for (const x of [-28, 15]) { b.fenster(x, h * .42, 19, 5, 6.4, 0, false); if (z === 4) b.fenster(x, h * .72, 18.6, 4.4, 5, 0, false); } b.fenster(36, h * .24, 15.4, 5, 5, 0, false); bergSchlot(b, 12, h, -8, z === 4 ? 30 : z === 3 ? 24 : 17, 1.1);
     if (z > 2) { bergTurm(b, z, 9, z === 4 ? 68 : 46, -40, -9); b.fahne(-40, z === 4 ? 69 : 47, -9); for (const y of z === 4 ? [22, 42] : [24]) b.fenster(-40, y, 1.6, 3.4, 7, 0, false); } else b.fahne(-6, 25, 0);
-    if (z === 4) { bergTurm(b, z, 7, 46, 25, -12); b.fahne(25, 47, -12, .7); for (const s of [-1, 1]) b.kugel("bunt", 2, -6 + s * 11, h + 4, 21, { farbe: GOLD }); }
+    if (z === 4) { bergTurm(b, z, 7, 46, 25, -12); b.fahne(25, 47, -12, .7); for (const s of [-1, 1]) { b.rolle("eisen", 2.6, 1.2, 2, -6 + s * 11, h * .9 + 5, 21, { ecken: 10, farbe: "#4a4744" }); b.feuer(-6 + s * 11, h * .9 + 6.6, 21, .34); } }
     for (let i = 0; i < 8; i++) b.felsblock(-44 + i * 13 % 90, .8, 26 + i * 7 % 16, 1.6 + i % 3, i + 30);
   },
   muehle(b, z) {
@@ -4294,7 +4304,7 @@ const volkVon = seite => spiel.seiten[seite]?.volk || "wald";
 // Baut ein Gebäude eines Volkes erst, wenn es zum ersten Mal zu sehen ist. Das spart Speicher.
 function volksModell(typ, volk, z) {
   const n = typ + "_" + volk + "_" + z; if (SCHAR[n]) return n;
-  const b = volksKasten(baukasten()); if (volk === "berg") b.heller = { mauer: 2.1 }; VOLKSBAU[volk][typ](b, z); const teile = b.fertig(); let hoch = 0; for (const [, g] of teile) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > hoch) hoch = p.getY(i); }
+  const b = volksKasten(baukasten()); b.wappen = volk; if (volk === "berg") b.heller = { mauer: 2.1 }; VOLKSBAU[volk][typ](b, z); const teile = b.fertig(); let hoch = 0; for (const [, g] of teile) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > hoch) hoch = p.getY(i); }
   BAUZIER[n] = { ...b.zier, hoch }; welt3d.lege(n, teile, istWall({ typ }) ? (typ === "mauer" ? 420 : 40) : typ === "haus" ? 90 : 24); return n;
 }
 
@@ -4332,7 +4342,10 @@ function maleRauschen() {
 
 // Gibt einer Oberfläche Wolkenschatten und Dunst. Mit "extra" kann sie noch mehr eigene Regeln bekommen.
 const WOLKENMEER = `float wDicht(vec2 p){vec2 v=texture2D(rauschen,p/1900.+vec2(uhr*.0011,-uhr*.0008)).rg-.5;float a=texture2D(rauschen,p/1400.+v*.10+vec2(uhr*.0016,uhr*.0006)).r,b=texture2D(rauschen,p.yx/590.+v*.22+vec2(-uhr*.0021,uhr*.0017)).r,c=texture2D(rauschen,p/210.-v*.35+vec2(uhr*.0042,uhr*.0026)).r;return a*.52+b*.33+c*.15;}
-vec3 wolkenmeer(vec2 p){float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.);vec3 dunkel=mix(wolkeDunkel,wolkeHell,.76)*vec3(.95,.99,1.07);vec3 c=mix(dunkel,wolkeHell*.89,smoothstep(.33,.62,d));c*=1.+clamp(l*2.,-.18,.06);return mix(c,wolkeHell*.94,smoothstep(1300.,3200.,distance(p,auge.xz))*.9);}
+vec3 wolkenmeer(vec2 p){float weitW=distance(p,auge.xz),nahW=1.-smoothstep(500.,1900.,weitW);vec2 v=texture2D(rauschen,p/520.+vec2(uhr*.0017,-uhr*.0012)).rg-.5;
+float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.),b1=texture2D(rauschen,p/330.+v*.35+vec2(uhr*.0022,0.)).r,b2=texture2D(rauschen,p.yx/118.+v*.6-vec2(0.,uhr*.0035)).r;
+float bausch=1.-abs(b1-.5)*2.6-abs(b2-.5)*1.1*nahW;   // Quellwolken: runde Buckel mit weichen Schattentälern
+vec3 dunkel=mix(wolkeDunkel,wolkeHell,.88)*vec3(.93,.98,1.07);vec3 c=mix(dunkel,wolkeHell*1.02,smoothstep(.22,.64,d*.72+bausch*.22));c*=1.+clamp(l*1.6,-.07,.03)+(bausch-.6)*.07*nahW;return mix(c,wolkeHell*.98,smoothstep(1300.,3200.,weitW)*.9);}
 `;
 const LUFT_KOPF = "uniform float jahr;uniform float nass;uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
 const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec3 sk=texture2D(sichtkarte,${weg ? "vWurz" : "vOrt.xz"}/kartenMass).rgb;float gr=dot(${f},vec3(.3,.59,.11));
@@ -4382,6 +4395,19 @@ if(schnee>.5&&vLn.y>.6)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.45,.56),s
 // Fahnen wehen als ein Stück Stoff
 const mitWehen = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "float fx=position.x/20.,fw=uhr*4.6+instanceMatrix[3].x*.7+instanceMatrix[3].z*.4;vec3 transformed=position;transformed.z+=(sin(fw-fx*7.)*1.9+sin(fw*1.7-fx*12.+position.y*.3)*.7)*fx;transformed.y+=sin(fw*.8-fx*5.)*.9*fx-fx*fx*2.2;").replace("#include <beginnormal_vertex>", "float gx=position.x/20.,gw=uhr*4.6+instanceMatrix[3].x*.7+instanceMatrix[3].z*.4;vec3 objectNormal=normalize(vec3(-(cos(gw-gx*7.)*-7.*1.9+cos(gw*1.7-gx*12.)*-12.*.7)*gx/20.,0.,1.));"); if (!s.vertexShader.includes("uniform float uhr;")) s.vertexShader = "uniform float uhr;\n" + s.vertexShader; mitGebrauch(true)(s); };
 
+// Alter Putz: An manchen Stellen ist er abgeplatzt und zeigt Lehmziegel, dazu feine Risse und Wasserspuren unter den Kanten. Mauern setzen am Fuß Moos an.
+const mitPutz = mauer => s => { mitFuss(s);
+  s.vertexShader = "varying vec3 vLok;varying vec3 vLn;\n" + s.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\nvLok=position;vLn=abs(normal);");
+  s.fragmentShader = "varying vec3 vLok;varying vec3 vLn;\n" + s.fragmentShader.replace("#include <color_fragment>", mauer ? `#include <color_fragment>
+{float m1=texture2D(rauschen,vOrt.xz/29.+vOrt.y/41.).r,m2=texture2D(rauschen,vec2(vOrt.x+vOrt.z,vOrt.y)/6.3).r;float mo=smoothstep(.50,.72,m1*.55+m2*.45+(1.-smoothstep(0.,20.,vLok.y))*.20-.04)*(1.-schnee);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.085,.115,.030)*(.5+1.5*m2),mo*.62);diffuseColor.rgb*=.86+.26*texture2D(rauschen,vec2((vOrt.x+vOrt.z)/9.,vOrt.y/90.)).r;}` : `#include <color_fragment>
+if(vLn.y<.7){float um=atan(vLok.x,vLok.z);vec2 q=vLn.x>vLn.z?vLok.zy:vLok.xy;float weit=smoothstep(.10,.45,length(fwidth(q)));
+float n1=texture2D(rauschen,vOrt.xz/61.+vOrt.y/53.).r,n2=texture2D(rauschen,q/13.+vOrt.xz*.003).r,n3=texture2D(rauschen,q/3.7).r;
+float ab=smoothstep(.565,.60,n1*.62+n2*.30+n3*.08+(1.-smoothstep(1.,14.,vLok.y))*.045);
+vec2 zi=vec2(q.x/2.5,q.y/1.15);zi.x+=.5*mod(floor(zi.y),2.);vec2 zf=fract(zi);float fuge=smoothstep(.0,.10,zf.x)*smoothstep(1.,.90,zf.x)*smoothstep(.0,.20,zf.y)*smoothstep(1.,.82,zf.y),zz=fract(sin(dot(floor(zi),vec2(12.9898,78.233)))*43758.5453);
+vec3 lehm=mix(vec3(.21,.115,.060),vec3(.34,.19,.10),zz)*(.75+.5*n3)*mix(mix(.45,1.,fuge),.86,weit);
+float rand=smoothstep(.535,.575,n1*.62+n2*.30+n3*.08+(1.-smoothstep(1.,14.,vLok.y))*.045)*(1.-ab);
+float lauf=texture2D(rauschen,vec2(q.x/4.3+n1*.3,q.y/70.)).r,riss=smoothstep(.016,.0,abs(texture2D(rauschen,q/27.+.4).r-.5))*(1.-weit)*smoothstep(.45,.6,n1);
+diffuseColor.rgb*=(.74+.34*lauf)*(.86+.24*n2)*(1.-riss*.45)*(1.-rand*.30);diffuseColor.rgb=mix(diffuseColor.rgb,lehm,ab*.92);}`); };
 // Dächer im Winter: Die Schneedecke liegt auch über den Kanten der Schindelreihen, am Rand schaut das Dach hervor
 const mitDach = s => { mitFuss(s); s.fragmentShader = s.fragmentShader.replace("smoothstep(.3,.6,vOben+(texture2D(rauschen,vOrt.xz/23.).r-.5)*.5)", "clamp(smoothstep(.3,.6,vOben+(texture2D(rauschen,vOrt.xz/23.).r-.5)*.5)+smoothstep(-.95,-.5,vOben)*smoothstep(.34,.56,texture2D(rauschen,vOrt.xz/31.+vOrt.y/47.).r)*.86,0.,1.)"); };
 // Feuer: Zungen steigen auf, reißen ab und züngeln, jede Flamme anders
@@ -4600,8 +4626,9 @@ float d2=texture2D(rauschen,a2+Lq*vec2(.05,.12)).r-texture2D(rauschen,a2-Lq*vec2
 float form=clamp(.5-d1*1.5-d2*.75*nahS,0.,1.);
 vec3 sn=mix(vec3(.20,.29,.52),vec3(.56,.58,.68),form)*(.9+.14*r3);
 float korn=texture2D(rauschen,o*.9).r*texture2D(rauschen,o.yx*1.31+auge.xz*.004).r;sn+=vec3(1.1)*smoothstep(.50,.60,korn)*nahS*form;
-gr=mix(gr,sn,smoothstep(.04,.34,.44+(r2-.5)*.34+(r3-.5)*.34-bk.r*.35)*.98);}
-gr=mix(gr,er,smoothstep(.36,.58,bk.r+ze-schnee*.07));
+gr=mix(gr,sn,smoothstep(-.02,.22,.44+(r2-.5)*.34+(r3-.5)*.34)*.985);
+float tritt=smoothstep(.16,.50,bk.r+ze*.8);gr=mix(gr,mix(vec3(.30,.31,.36),vec3(.17,.135,.105),smoothstep(.30,.66,bk.r+ze))*(.72+1.5*hE),tritt*.86);}
+else gr=mix(gr,er,smoothstep(.36,.58,bk.r+ze));
 gr=mix(gr,mix(er*.9,gr,.35),smoothstep(.95,.86,vHang+ze*.10)*.8);gr=mix(gr,fe,smoothstep(.84,.70,vHang+ze*.12));
 float nahB=1.-smoothstep(170.,480.,weit);if(nahB>.01&&fein>.5){float dk=dot(lin(texture2D(tErde,vec2(o.x*.9-o.y*.43,o.x*.43+o.y*.9)/23.).rgb),vec3(.3,.59,.11)),dw=dot(mapTexelToLinear(texture2D(map,o/27.)).rgb,vec3(.3,.59,.11));
 gr*=mix(1.,clamp(.55+dk*2.6,.6,1.5)*clamp(.5+dw*4.2,.65,1.45),nahB*.75*(1.-schnee));}   // feine Körnung aus der Nähe
@@ -4817,7 +4844,7 @@ function packeAus(szene, FIGUREN, voll) {
         if (pferd > .5 && art > 5.5) {   // Brauner, Fuchs, Schimmel, Rappe, Falbe: Fell erkennt man am Farbverhältnis, Leder ist röter
           float rv = color.r / max(color.b, .02), fell = smoothstep(1.55, 1.95, rv) * (1. - step(2.5, rv)), maehne = 1. - smoothstep(1.5, 1.62, rv), hell = color.r / .42, z = fract(takt.w * 9.73); vec3 k = color;
           if (z > .34 && z <= .56) { k = mix(k, vec3(.60, .32, .16) * hell, fell); k = mix(k, k * vec3(3.6, 2.1, 1.2), maehne * step(position.y, 32000.)); }
-          else if (z > .56 && z <= .74) { k = mix(k, vec3(.74, .72, .69) * (.35 + .65 * hell), fell); k = mix(k, k * 3.4, maehne); }
+          else if (z > .56 && z <= .74) { k = mix(k, vec3(.62, .60, .575) * (.35 + .65 * hell), fell); k = mix(k, k * 3.4, maehne); }
           else if (z > .74 && z <= .87) k = mix(k, vec3(.125, .108, .10) * hell, fell);
           else if (z > .87) k = mix(k, vec3(.74, .57, .36) * hell, fell);
           vColor = pow(k, vec3(2.2)); }
@@ -4844,7 +4871,7 @@ function packeAus(szene, FIGUREN, voll) {
           float grob = texture2D(rauschen, zug).r, fein2 = texture2D(rauschen, zug * vec2(3.7, 1.6)).r, faser = texture2D(rauschen, zug * vec2(11., 2.2)).r;
           diffuseColor.rgb *= (.34 + 1.25 * smoothstep(.22, .78, grob)) * (.62 + .76 * fein2) * (1. + .9 * (faser - .5) * nah); diffuseColor.rgb += diffuseColor.rgb * vec3(1.5, 1.35, 1.2) * smoothstep(.55, .85, fein2) * smoothstep(.10, .0, abs(fract(vBind.y * 3.1 + grob * .22) - .5)) * .8; }
         if (a == 3.) { float fl = texture2D(rauschen, vBind.xy * 3.1 + vBind.z + vSaat).r, po = texture2D(rauschen, vBind.xy * 17. + vBind.z * 9.).r; diffuseColor.rgb *= mix(vec3(1.), vec3(1.08, .93, .88), smoothstep(.45, .75, fl)) * (.95 + .10 * po * nah); }`)
-      .replace("#include <specularmap_fragment>", "float specularStrength = (vArt > 6.5 && vArt < 7.5) ? 1. : (vArt > 3.5 && vArt < 4.5) ? .5 : (vArt > 5.5 && vArt < 6.5) ? .032 : .025;");
+      .replace("#include <specularmap_fragment>", "diffuseColor.rgb = min(diffuseColor.rgb, vec3(.50, .49, .46));\nfloat specularStrength = (vArt > 6.5 && vArt < 7.5) ? 1. : (vArt > 3.5 && vArt < 4.5) ? .5 : (vArt > 5.5 && vArt < 6.5) ? .032 : .025;");
   });
   const tiefe = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); tiefe.onBeforeCompile = s => { s.uniforms.posen = { value: bild }; s.vertexShader = KNOCHEN_REGEL + s.vertexShader.replace("#include <begin_vertex>", FORM); };
   // Dritte Stufe für die Übersicht: benachbarte Ecken der einfachen Figur fallen zusammen, nur eine neue Reihenfolge ist nötig
@@ -4937,7 +4964,7 @@ function baueBuehne() {
     wiese: new THREE.MeshLambertMaterial({ map: tex.wiese, color: linear("#cde2bd"), vertexColors: true }),
   };
   const rasenRegel = s => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 bk=texture2D(bodenkarte,instanceMatrix[3].xz/kartenMass);transformed*=(1.-smoothstep(.26,.46,bk.r))*(1.-.45*bk.g)*(1.-smoothstep(.3,.6,bk.b)*.8)*(1.-smoothstep(rasenWeit*.75,rasenWeit,distance(auge,instanceMatrix[3].xyz)));"); s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb*=.84+.5*smoothstep(.42,.74,texture2D(rauschen,vOrt.xz/520.+vec2(uhr*.045,uhr*.018)).r);"); };
-  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : n === "glas" ? mitGlas : n === "flamme" ? mitFeuer : ["dach", "ziegel", "stroh"].includes(n) ? mitDach : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
+  for (const [n, s] of Object.entries(welt3d.stoffe)) mitLuft(s, n === "wiese" ? mitErde : ["rasen", "aehre", "wildblume", "kraut", "kies"].includes(n) ? rasenRegel : n === "laub" || n === "birke" ? q => { LAUBDREHUNG(q); mitLaubreif(q); } : n === "nadel" ? mitReif : n === "bunt" || n === "tuch" ? mitGebrauch(n === "tuch") : n === "fahne" ? mitWehen : n === "putz" ? mitPutz(false) : n === "mauer" ? mitPutz(true) : n === "glas" ? mitGlas : n === "flamme" ? mitFeuer : ["dach", "ziegel", "stroh"].includes(n) ? mitDach : KRONEN.includes(n) ? mitKrone : ["stamm", "brett", "dach", "mauer", "ziegel", "putz", "stroh", "fell", "felswand", "moosfels", "stumpfholz"].includes(n) ? mitFuss : null, n === "wiese");
   welt3d.stoffe.eiche.color.setRGB(1.35, 1.62, 1.75); welt3d.stoffe.linde.color.setRGB(1.75, 1.42, 1.3); welt3d.stoffe.tanne.color.setRGB(1.5, 1.6, 1.65); welt3d.stoffe.moosfels.color.setRGB(2, 2.05, 2.15);
   welt3d.stoffe.tuch.color.setRGB(.8, .8, .82); welt3d.stoffe.fahne.color.setRGB(.8, .8, .82);
   welt3d.stoffe.korn.color.setRGB(.43, .275, .062);
@@ -4964,7 +4991,7 @@ function baueBuehne() {
     szene.add(m); return { m, s, voll: anzahl, dach: stoff === "dach" || stoff === "ziegel" };
   }); };
   welt3d.lege = lege;
-  const baue = (name, anzahl, schatten, tausch, basis = name) => { const b = baukasten(); b.tausch = tausch || FRUEH_ANDERS[name]?.tausch; b.ton = FRUEH_ANDERS[name]?.ton; MODELLE[basis](b); const [grund, z] = name.split("_"); AKZENT[grund]?.(b, Number(z) || 3); lege(name, b.fertig(), anzahl, schatten); };
+  const baue = (name, anzahl, schatten, tausch, basis = name) => { const b = baukasten(); b.wappen = "wald"; b.tausch = tausch || FRUEH_ANDERS[name]?.tausch; b.ton = FRUEH_ANDERS[name]?.ton; MODELLE[basis](b); const [grund, z] = name.split("_"); AKZENT[grund]?.(b, Number(z) || 3); lege(name, b.fertig(), anzahl, schatten); };
   // Gebäude: _1 und _2 für die frühen Zeitalter, ohne Zahl für das dritte, _4 für das vierte
   // Waldvolk im 2. Zeitalter: Wohnhäuser mit goldenem Stroh, alles andere mit eigener Farbe, damit man es von Weitem unterscheidet
   const FRUEH_ANDERS = { kaserne_2: { tausch: { stroh: "dach" }, ton: { dach: [.62, .5, .45], stamm: [.72, .62, .55] } }, turm_2: { tausch: { stroh: "dach" }, ton: { dach: [.62, .5, .45] } }, lager_2: { ton: { stroh: [.5, .72, .3] } }, muehle_2: { tausch: { brett: "putz" }, ton: { stroh: [1.12, .86, .55] } },
@@ -5205,7 +5232,7 @@ function merkeVerdeckte() {
 function durchsicht(x, y, nr) {
   const k = welt3d.kamera.position; let dx = x - k.x, dy = y - k.z; const l = Math.hypot(dx, dy) || 1, lang = Math.min(95, 95 * l / Math.max(60, k.y)); dx /= l; dy /= l; let zu = false;
   if (DURCH.zellen.size) for (let d = .12; d < 1 && !zu; d += .29) zu = DURCH.zellen.has(((x + dx * d * lang) / DURCH_FELD | 0) * 1000 + ((y + dy * d * lang) / DURCH_FELD | 0));
-  const alt = DURCH.wert.get(nr) ?? 1, ziel = zu ? .30 : 1; if (alt === ziel) return ziel; const neu = Math.abs(ziel - alt) < .03 ? ziel : alt + (ziel - alt) * Math.min(1, DURCH.dt * 5); if (neu === 1) DURCH.wert.delete(nr); else DURCH.wert.set(nr, neu); return neu;
+  const alt = DURCH.wert.get(nr) ?? 1, ziel = zu ? .17 : 1; if (alt === ziel) return ziel; const neu = Math.abs(ziel - alt) < .03 ? ziel : alt + (ziel - alt) * Math.min(1, DURCH.dt * 5); if (neu === 1) DURCH.wert.delete(nr); else DURCH.wert.set(nr, neu); return neu;
 }
 function stelleBaum(x, y, h, nr, g = 1, durch = 9999) {
   if (luft.jahr.value > .5 && sicht.weite < 430 && g > .7 && welt3d.qualitaet > .5) for (let i = 0; i < 3; i++) {   // fallende Blätter

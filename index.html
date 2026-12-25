@@ -4932,7 +4932,7 @@ function packeAus(szene, FIGUREN, voll) {
         if (abs(art - 1.) < .5) vColor *= mix(instanceColor.xyz, vec3(dot(instanceColor.xyz, vec3(.3, .6, .1))), .16) * (.78 + .22 * fract(takt.w * 4.3));
         #endif
         #ifdef USE_INSTANCING_COLOR
-        if (takt.w < -4.) { float he = dot(vColor, vec3(.3, .6, .1)), ma = takt.w < -7. ? .86 : takt.w < -6. ? .62 : color.r > color.b * 1.7 ? .92 : .25; vec3 tf = pow(instanceColor.xyz, vec3(1.5)); tf = mix(vec3(dot(tf, vec3(.3, .5, .2))), tf, .84); vColor = mix(vColor, tf * clamp(he / .11, .42, 1.15), ma); }   // Kämpfer tragen den Umhang in der Dorffarbe
+        if (takt.w < -4.) { float he = dot(vColor, vec3(.3, .6, .1)), ma = takt.w < -7. ? .86 : takt.w < -6. ? .62 : color.r > color.b * 1.7 ? .92 : .25; vec3 tf = pow(instanceColor.xyz, vec3(1.5)); float rt = 1. - smoothstep(.16, .32, instanceColor.y / max(instanceColor.x, .01)); tf = mix(vec3(dot(tf, vec3(.3, .5, .2))), tf, .84 + .16 * rt) * (1. - .20 * rt); vColor = mix(vColor, tf * clamp(he / .11, .42, 1.15), ma); }   // Kämpfer tragen den Umhang in der Dorffarbe
         #endif
         float zufallszahl = fract(takt.w * 7.31);
         if (abs(art - 2.) < .5) vColor *= zufallszahl < .3 ? vec3(.105, .048, .018) : zufallszahl < .55 ? vec3(.028, .016, .011) : zufallszahl < .8 ? vec3(.30, .15, .05) : vec3(.18, .06, .02);
@@ -5338,7 +5338,7 @@ function stelleBaum(x, y, h, nr, g = 1, durch = 9999) {
     const t = (uhrzeit * (.10 + i * .017) + nr * .37 + i * .33) % 1, a = nr * 1.9 + i * 2.1, d = 7 + i * 4, s = Math.sin(uhrzeit * 1.7 + nr + i * 2); if (t > .96) continue;
     _m.compose(_p.set(x + Math.cos(a) * d + s * 3.5 + t * 14, h + 34 * (1 - t) + .4, y + Math.sin(a) * d + Math.cos(uhrzeit * 1.3 + nr) * 3), _q.setFromEuler(_e.set(s * 1.2, a + uhrzeit, uhrzeit * 1.6 + i, "YXZ")), _s.set(1, 1, 1)); stelleAuf("laubblatt", _m, TEAM.fall[luft.jahr.value > 1.5 ? (nr + i) % 3 : 3]); }
   const art = (nr * 5 + (nr >> 2) * 3) % 7, dreh = nr * 2.399, gross = g * (.98 + (nr * 37 % 100) / 100 * .42);
-  lage(x, h, y, dreh, gross); const stamm = 9999; const krone = (name, farbe, d) => { const f = name + "_fein", t = SCHAR[f][0]; stelleAuf(sicht.weite < 460 && g > .5 && grafikStufe > 0 && t.m.count < t.voll ? f : name, _m, farbe, d); };
+  lage(x, h, y, dreh, gross); const stamm = durch < .999 ? 6 + durch * 64 : 9999; const krone = (name, farbe, d) => { const f = name + "_fein", t = SCHAR[f][0]; stelleAuf(sicht.weite < 460 && g > .5 && grafikStufe > 0 && t.m.count < t.voll ? f : name, _m, farbe, d); };
   if (art === 1 || art === 4) { stelleAuf("tannenstamm", _m, undefined, stamm); krone(nr % 3 ? "tannenkrone" : "tannejung", TEAM.laub[art === 1 ? 0 : 5], durch); }
   else if (art === 3) { stelleAuf("birkenstamm", _m, undefined, stamm); krone("birkenkrone", TEAM.birke, durch); }
   else { const eiche = art === 2 || art === 5; stelleAuf(eiche ? "eichenstamm" : "lindenstamm", _m, undefined, stamm); krone(eiche ? "eichenkrone" : "lindenkrone", TEAM.laub[(nr * 3 + art) % 5], durch); }
@@ -5976,7 +5976,7 @@ function setzeGroesse() { const dichte = window.devicePixelRatio || 1; welt3d.ma
 function richte3dEin() {
   if (typeof THREE === "undefined") return false;
   _p = new THREE.Vector3(); _q = new THREE.Quaternion(); _s = new THREE.Vector3(); _e = new THREE.Euler(); _m = new THREE.Matrix4(); _achse = new THREE.Vector3(0, 1, 0); koerper = new THREE.Matrix4(); _a = new THREE.Vector3(); _b = new THREE.Vector3(); _c = new THREE.Vector3(); sichtMatrix = new THREE.Matrix4();
-  TEAM.weiss = new THREE.Color(1, 1, 1); TEAM.birke = linear("#fff3c0"); TEAM.falter = ["#fff6d8", "#ff9a2e", "#7fb4ff", "#ffe25a"].map(linear); TEAM.dach = ["#4d8cf2", "#ee6a48", "#f0c94e", "#b08ce8", "#7d828a"].map(linear); TEAM.tuch = ["#4a7dc0", "#c4503a", "#d9ac2e", "#8557bd", "#3d4047"].map(linear); TEAM.fall = ["#e07a24", "#c23c1c", "#e8b030", "#f8c6d4"].map(linear); TEAM.hose = ["#8a7252", "#6b5842", "#767e86"].map(linear); TEAM.bluete = ["#ffffff", "#ffd84a", "#f08ad0", "#b9a0ff"].map(linear);
+  TEAM.weiss = new THREE.Color(1, 1, 1); TEAM.birke = linear("#fff3c0"); TEAM.falter = ["#fff6d8", "#ff9a2e", "#7fb4ff", "#ffe25a"].map(linear); TEAM.dach = ["#4d8cf2", "#ee6a48", "#f0c94e", "#b08ce8", "#7d828a"].map(linear); TEAM.tuch = ["#4a7dc0", "#b0301f", "#d9ac2e", "#8557bd", "#3d4047"].map(linear); TEAM.fall = ["#e07a24", "#c23c1c", "#e8b030", "#f8c6d4"].map(linear); TEAM.hose = ["#8a7252", "#6b5842", "#767e86"].map(linear); TEAM.bluete = ["#ffffff", "#ffd84a", "#f08ad0", "#b9a0ff"].map(linear);
   try { baueBuehne(); } catch (f) { console.warn(f); return false; }
   stelleGrafik();
   return true;

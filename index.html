@@ -4894,7 +4894,19 @@ function packeAus(szene, FIGUREN, voll) {
           float grob = texture2D(rauschen, zug).r, fein2 = texture2D(rauschen, zug * vec2(3.7, 1.6)).r, faser = texture2D(rauschen, zug * vec2(11., 2.2)).r;
           diffuseColor.rgb *= (.34 + 1.25 * smoothstep(.22, .78, grob)) * (.62 + .76 * fein2) * (1. + .9 * (faser - .5) * nah); diffuseColor.rgb += diffuseColor.rgb * vec3(1.5, 1.35, 1.2) * smoothstep(.55, .85, fein2) * smoothstep(.10, .0, abs(fract(vBind.y * 3.1 + grob * .22) - .5)) * .8; }
         if (a == 3.) { float fl = texture2D(rauschen, vBind.xy * 3.1 + vBind.z + vSaat).r, po = texture2D(rauschen, vBind.xy * 17. + vBind.z * 9.).r; diffuseColor.rgb *= mix(vec3(1.), vec3(1.08, .93, .88), smoothstep(.45, .75, fl)) * (.95 + .10 * po * nah); }`)
-      .replace("#include <specularmap_fragment>", "diffuseColor.rgb = min(diffuseColor.rgb, vec3(.50, .49, .46));\nfloat specularStrength = (vArt > 6.5 && vArt < 7.5) ? 1. : (vArt > 3.5 && vArt < 4.5) ? .5 : (vArt > 5.5 && vArt < 6.5) ? .032 : .025;");
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+        if (nah > .02 && (a == 1. || a == 8. || a == 9. || a == 5. || a == 4.)) {   // Falten im Stoff: Das Licht fällt darauf wie auf echtes Tuch
+          vec2 ri = normalize(vBind.xz + 1e-4); float unten = 1. - smoothstep(.55, 1.0, vBind.y), wq = texture2D(rauschen, vBind.xy * vec2(.9, .7) + vBind.z * .6 + vSaat).r;
+          float laengs = texture2D(rauschen, ri * .43 + vec2(vBind.y * .06, vSaat)).r * .62 + texture2D(rauschen, ri * 1.05 + vec2(vSaat, vBind.y * .10)).r * .38;
+          float schraeg = texture2D(rauschen, vec2(vBind.x * 3.4 + vBind.z * 2.2 + vBind.y * .5, vBind.y * .9 + vSaat) * .6).r;
+          float hf = (a == 4. ? .012 * schraeg : mix(schraeg * .055 + wq * .02, laengs * .115 + schraeg * .018, unten) * (a == 5. ? .55 : 1.)) * ${FIGUR_GROSS.toFixed(2)} * nah;
+          vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition), q1 = cross(py, normal), q2 = cross(normal, px); float det = dot(px, q1);
+          normal = normalize(abs(det) * normal - sign(det) * (dFdx(hf) * q1 + dFdy(hf) * q2)); }`)
+      .replace("#include <envmap_fragment>", `#include <envmap_fragment>
+        if (a == 7. || a == 4.) { vec3 sp = inverseTransformDirection(reflect(-normalize(vViewPosition), normal), viewMatrix);   // Metall spiegelt Himmel und Boden
+          vec3 bild = mix(wolkeHell * vec3(.16, .14, .10), wolkeHell * (.72 + .5 * smoothstep(.2, .9, sp.y)), smoothstep(-.12, .28, sp.y)); float k = a == 7. ? .62 : .26; outgoingLight = mix(outgoingLight, outgoingLight * .45 + bild * (.18 + diffuseColor.rgb * 1.15), k); }
+        else { float ra = pow(1. - clamp(dot(normalize(vViewPosition), normal), 0., 1.), 3.); outgoingLight += outgoingLight * ra * (a == 3. ? .35 : .55); }`)
+      .replace("#include <specularmap_fragment>", "{ float hellst = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), grenze = a == 3. ? .50 : a == 7. ? .5 : .30; if (hellst > grenze) diffuseColor.rgb *= (grenze + (hellst - grenze) * .22) / hellst; if (grenze < .4) diffuseColor.rgb *= vec3(1., .985, .95); }\nfloat specularStrength = (vArt > 6.5 && vArt < 7.5) ? 1. : (vArt > 3.5 && vArt < 4.5) ? .5 : (vArt > 5.5 && vArt < 6.5) ? .032 : .025;");
   });
   const tiefe = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); tiefe.onBeforeCompile = s => { s.uniforms.posen = { value: bild }; s.vertexShader = KNOCHEN_REGEL + s.vertexShader.replace("#include <begin_vertex>", FORM); };
   // Dritte Stufe für die Übersicht: benachbarte Ecken der einfachen Figur fallen zusammen, nur eine neue Reihenfolge ist nötig

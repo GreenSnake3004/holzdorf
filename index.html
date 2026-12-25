@@ -4617,13 +4617,15 @@ function stempel(feld, x, y, innen, aussen, kraft) {   // runder Fleck mit weich
     const d = Math.hypot(i + .5 - cx, j + .5 - cy) / m, v = kraft * (d < innen ? 1 : Math.max(0, 1 - (d - innen) / (aussen - innen))), n = j * FEIN + i; if (v > feld[n]) feld[n] = v;
   }
 }
+// Wie sandig ist das Ufer hier? 1 = breiter Strand, 0 = Gras und Steine bis ans Wasser
+function strand(form, a) { return Math.max(0, Math.min(1, .5 + .42 * Math.sin(a * 2 + form * 3) + .3 * Math.sin(a * 5 + form * 7) + .14 * Math.sin(a * 11 + form))); }
 function legeBodenkarteAn() {
   const n = FEIN * FEIN, wald = new Float32Array(n), sand = new Float32Array(n), w = wuerfel(41);
   boden.fest = new Float32Array(n); boden.spur = new Float32Array(n); boden.dunkel = new Float32Array(n); boden.stand = "";
   for (const q of spiel.quellen) if (q.art === "holz") stempel(wald, q.x, q.y, 10, 46, .95); else if (!q.fisch && !q.feld) stempel(wald, q.x, q.y, 4, 24, .55);
   for (const r of RANDWALD) if (r.x > -40 && r.y > -40 && r.x < BREITE + 40 && r.y < HOEHE + 40) stempel(wald, r.x, r.y, 10, 50, .9);
-  for (const s of spiel.seen) for (let i = 0; i < 90; i++) { const a = i / 90 * 6.2832, d = uferRadius(s, a); stempel(sand, s.x + Math.cos(a) * d, s.y + Math.sin(a) * d * SEE_Q, 8, 25, 1); }
-  for (const f of spiel.fluss) f.punkte.forEach(([x, y], i) => { if (!i) return; const [a, b] = f.punkte[i - 1], l = Math.hypot(x - a, y - b), nx = -(y - b) / l, ny = (x - a) / l; for (let k = 0; k < 4; k++) for (const s of [-1, 1]) { const px = a + (x - a) * k / 4 + nx * f.halb * s, py = b + (y - b) * k / 4 + ny * f.halb * s; if (aufKarte(px, py, -30)) stempel(sand, px, py, 7, 23, 1); } });
+  for (const s of spiel.seen) for (let i = 0; i < 90; i++) { const a = i / 90 * 6.2832, d = uferRadius(s, a), b = strand(s.form, a); stempel(sand, s.x + Math.cos(a) * d, s.y + Math.sin(a) * d * SEE_Q, 1 + 9 * b, 9 + 27 * b, .3 + .7 * b); }
+  for (const f of spiel.fluss) f.punkte.forEach(([x, y], i) => { if (!i) return; const [a, b] = f.punkte[i - 1], l = Math.hypot(x - a, y - b), nx = -(y - b) / l, ny = (x - a) / l; for (let k = 0; k < 4; k++) for (const s of [-1, 1]) { const px = a + (x - a) * k / 4 + nx * f.halb * s, py = b + (y - b) * k / 4 + ny * f.halb * s; const g = strand(1.7 + s, i * .16); if (aufKarte(px, py, -30)) stempel(sand, px, py, 1 + 8 * g, 9 + 23 * g, .3 + .7 * g); } });
   for (const s of spiel.berge) for (let i = 0; i < 40; i++) { const a = i / 40 * 6.2832; stempel(wald, s.x + Math.cos(a) * s.r, s.y + Math.sin(a) * s.r * SEE_Q, 6, 26, .5); }
   // Alte, halb zugewachsene Wege von jedem Dorf zur Mitte und in die Umgebung
   const weg = (x1, y1, x2, y2, kraft) => { const l = Math.hypot(x2 - x1, y2 - y1), a = w() * 6, b = 14 + w() * 22; for (let s = 0; s < l; s += 5) { const t = s / l, o = Math.sin(t * 9 + a) * b * Math.sin(t * Math.PI), p = ansUfer({ x: x1 + (x2 - x1) * t - (y2 - y1) / l * o, y: y1 + (y2 - y1) * t + (x2 - x1) / l * o }, 20); stempel(boden.spur, p.x, p.y, 2, 13, kraft); } };
@@ -5261,7 +5263,7 @@ function stelleFluss() {
       for (const [u, v] of [[1, 1], [-1, -1]]) { const k = BRUECKE_LANG + 3, x = b.x + b.dx * 27 * u - b.dy * k * v, y = b.y + b.dy * 27 * u + b.dx * k * v, h = hoehe(x, y); stelleAuf("laterne", lage(x, h, y, w)); if (nacht > .05) stelleAuf("schein", lage(x, h + 1.5, y, 0, 70)); } });
     if (sicht.weite > 900) continue; const w0 = wuerfel(31);
     f.punkte.forEach(([x, y], i) => { const z = [w0(), w0(), w0(), w0(), w0(), w0()]; if (!i || !imBild(x, y, 0, 70) || !aufKarte(x, y, -60)) return; const [a, b] = f.punkte[i - 1], l = Math.hypot(x - a, y - b), nx = -(y - b) / l, ny = (x - a) / l;
-      for (const s of [-1, 1]) for (let k = 0; k < 5; k++) { const q = (z[k] * 7.3 + k * .37 + (s > 0 ? .5 : 0)) % 1, r = (z[(k + 2) % 6] * 5.1 + k * .21) % 1, t = (k + q) / 5, d = f.halb - 2 + r * 7, px = a + (x - a) * t + nx * d * s, py = b + (y - b) * t + ny * d * s; if (brueckeBei(px, py, 5)) continue; if ((i + (s > 0 ? 3 : 0)) % 6 < 2 && k < 4) stelleAuf("schilfbueschel", lage(px, .8, py, q * 6, .8 + r * .6)); else stelleAuf("stein", lage(px, .5, py, q * 6, 1.3 + r * r * 4.6)); }
+      for (const s of [-1, 1]) for (let k = 0; k < 5; k++) { const q = (z[k] * 7.3 + k * .37 + (s > 0 ? .5 : 0)) % 1, r = (z[(k + 2) % 6] * 5.1 + k * .21) % 1, t = (k + q) / 5, d = f.halb - 2 + r * 7, px = a + (x - a) * t + nx * d * s, py = b + (y - b) * t + ny * d * s; if (brueckeBei(px, py, 5)) continue; if ((i + (s > 0 ? 3 : 0)) % 6 < 2 && k < 4) stelleAuf("schilfbueschel", lage(px, .8, py, q * 6, .8 + r * .6)); else if (q > strand(1.7 + s, i * .16) * .75) stelleAuf("stein", lage(px, .7 - r * r * .7, py, q * 6, .8 + r * r * r * 6)); }
       if (z[5] > .72 && !brueckeBei(x, y, 14)) stelleAuf("stein", lage(x + nx * (z[4] - .5) * 40, .2, y + ny * (z[4] - .5) * 40, z[3] * 6, 3.2 + z[2] * 3.4)); });
   }
 }
@@ -5963,7 +5965,8 @@ function stelleSeeRand() {
       const [x, y] = ort(uhrzeit), [x2, y2] = ort(uhrzeit + .4), taucht = Math.sin(uhrzeit * .31 + i * 2.1) > .93 ? 1 : 0;
       _m.compose(_p.set(x, WASSERHOEHE + .1 + Math.sin(uhrzeit * 2 + i) * .12, y), _q.setFromEuler(_e.set(taucht * 1.1, Math.atan2(x2 - x, y2 - y), Math.sin(uhrzeit * 1.6 + i) * .04, "YXZ")), _s.setScalar(1.15)); stelleAuf(i % 3 ? "entenfrau" : "ente", _m); if (taucht && sicht.weite < 300) stelleAuf("welle", lage(x, WASSERHOEHE + .25, y, 0, 2.4 + uhrzeit * 2.2 % 2.4));
     }
-    for (let i = 0; i < s.r * .5; i++) { const a = w() * 6.28, d = uferRadius(s, a) + w() * 7 - 1, g = 1.4 + w() * 3.6; stelleAuf("stein", lage(s.x + Math.cos(a) * d, .6, s.y + Math.sin(a) * d * SEE_Q, a, g)); }
+    for (let i = 0; i < s.r * .85; i++) {   // Steine liegen in Haufen, am Sandstrand nur ein paar kleine
+      const a = w() * 6.28, b = strand(s.form, a), z = w(), q = w(), e = w(); if (z < b * .8) continue; const d = uferRadius(s, a) + q * q * 15 - 3, g = .8 + e * e * e * (6.4 - 4.6 * b); stelleAuf("stein", lage(s.x + Math.cos(a) * d, .7 - g * .16, s.y + Math.sin(a) * d * SEE_Q, z * 20, g, g * (.6 + q * .4))); }
     for (let i = 0; i < s.r / 13; i++) { const a = w() * 6.28; for (let k = 0; k < 5; k++) { const b = a + (w() - .5) * .22, d = uferRadius(s, b) - 3 + w() * 5; stelleAuf("schilfbueschel", lage(s.x + Math.cos(b) * d, .8, s.y + Math.sin(b) * d * SEE_Q, w() * 6, .8 + w() * .6)); } }
     if (spiel.land !== "winter") for (let i = 0; i < s.r / 7; i++) { const a = w() * 6.28, d = uferRadius(s, a) * (.68 + w() * .2), x = s.x + Math.cos(a) * d, y = s.y + Math.sin(a) * d * SEE_Q; stelleAuf("seerose", lage(x, 2.9, y, a, .8 + w() * .6)); if (i % 3 === 0) stelleAuf("seebluete", lage(x, 3, y)); }
   }

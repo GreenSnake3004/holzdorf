@@ -3073,18 +3073,19 @@ $("feldzug").addEventListener("click", () => { zeigeFeldzug(); zeigeSeite("seite
 let erfolgeVon = "seiteStart"; $("zuErfolgen").addEventListener("click", () => { erfolgeVon = $("seiteRaum").hidden ? "seiteStart" : "seiteRaum"; zeigeErfolge(); zeigeSeite("seiteErfolge"); }); $("erfolgeZurueck").addEventListener("click", () => zeigeSeite(erfolgeVon));
 $("starten").addEventListener("click", () => starteAllein());
 // --- Kulisse: Hinter dem Startmenü lebt ein fertiges Dorf, die Kamera kreist langsam darüber ---
+const KULISSE_VOR = 104;   // so weit vor dem Dorf liegt die Bildmitte, damit das Dorf über den Knöpfen steht
 function baueKulisse() {
-  DU = 0; neuesSpiel("leicht", 1, "klein", FESTZEIT ? "winter" : ["wiese", "wald", "see"][Math.random() * 3 | 0], "wald", { ereignisse: false, kreise: false }); spiel.sprache = sprache; spiel.kulisse = true; spiel.zeit = 8; spiel.seiten[0].zeitalter = 4; spiel.seiten[1].zeitalter = 1; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); const O = ORT[0], w = wuerfel(5);
+  DU = 0; neuesSpiel("leicht", 1, "klein", FESTZEIT ? "winter" : ["wiese", "wald", "see"][Math.random() * 3 | 0], "wald", { ereignisse: false, kreise: false }); spiel.sprache = sprache; spiel.kulisse = true; spiel.zeit = FESTZEIT ? 516 : 8; spiel.seiten[0].zeitalter = 4; spiel.seiten[1].zeitalter = 1; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); const O = ORT[0], w = wuerfel(5); spiel.quellen = spiel.quellen.filter(q => q.art !== "holz" || abstand(q, O) > 215 || q.id % 9 === 0);
   ["burg", "haus", "muehle", "haus", "turm", "haus", "markt", "haus", "schmiede", "feld", "haus", "feld", "stall", "turm", "haus", "kaserne", "haus"].forEach((typ, i) => { const a = i * 2.4 + .5, d = 105 + i * 8.5, o = freieStelle({ x: O.x + Math.cos(a) * d, y: O.y + Math.sin(a) * d }, typ, 0, 150); if (o) { const g = neuesGebaeude(0, typ, o); g.bau = 0; g.leben = vollesLeben(g); } });
   for (let i = 0; i < 26; i++) { const a = w() * 6.28, d = 70 + w() * 120; neueEinheitBei(0, i % 5 === 4 ? "bogen" : i % 5 === 3 ? "soldat" : "bewohner", { x: O.x + Math.cos(a) * d, y: O.y + Math.sin(a) * d }); }
   spiel.leute.forEach((p, i) => { if (p.seite === 0 && p.typ === "bewohner") { const q = spiel.quellen.map((q, n) => [abstand(q, p), n, q]).filter(([, , q]) => q.rest > 0 && !q.fisch && (i % 2 ? q.art === "holz" : q.art === "nahrung")).sort((a, b) => a[0] - b[0])[i % 6]; if (q) { p.aufgabe = "sammeln"; p.quelle = q[1]; } } });
-  dekoStand = ""; warEnde = false; sicht.weite = 330; sicht.kippen = -.50; sicht.dreh = .5; zeige({ x: O.x, y: O.y + 6 }); gitterNeu = true; verzeichnisVon = null;
+  dekoStand = ""; warEnde = false; sicht.weite = 285; sicht.kippen = -.46; sicht.dreh = .5; zeige({ x: O.x + Math.sin(.5) * KULISSE_VOR, y: O.y + Math.cos(.5) * KULISSE_VOR }); gitterNeu = true; verzeichnisVon = null;
 }
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)");   // wer am Gerät weniger Bewegung eingestellt hat, bekommt keine Kamerafahrten
 let anflug = null;   // Kamerafahrt zu Beginn einer Runde. Jede Berührung beendet sie.
 function starteAnflug() { if (ruhig.matches) return; anflug = { von: performance.now(), weite: 360 }; sicht.weite = 760; sicht.dreh = -1.1; sicht.kippen = -.62; }
 function bewegeAnflug() {
-  if (spiel.kulisse) { if ($("wahl").hidden || ruhig.matches) return; sicht.dreh += Math.min(.05, bildDauer) * .045; return; }
+  if (spiel.kulisse) { if ($("wahl").hidden || ruhig.matches) return; sicht.dreh += Math.min(.05, bildDauer) * .045; sicht.x = ORT[0].x + Math.sin(sicht.dreh) * KULISSE_VOR; sicht.y = ORT[0].y + Math.cos(sicht.dreh) * KULISSE_VOR; return; }
   if (!anflug) return; const t = Math.min(1, (performance.now() - anflug.von) / 4600), e = t * t * (3 - 2 * t); sicht.weite = 760 + (anflug.weite - 760) * e; sicht.dreh = -1.1 * (1 - e); sicht.kippen = -.62 * (1 - e); if (t >= 1) anflug = null;
 }
 window.addEventListener("pointerdown", () => { if (anflug) { sicht.weite = anflug.weite; sicht.dreh = sicht.kippen = 0; anflug = null; } }, { capture: true, passive: true });
@@ -5533,7 +5534,7 @@ function stelleLuft() {
     const t = uhrzeit * .45 + i * 7, px = x + Math.sin(t) * 16 + Math.sin(t * 2.3 + i) * 7, py = y + Math.cos(t * .8 + i) * 16; if (erdeBei(x, y) > .5 || !imBild(px, py, 5, 5)) return;
     const vx = Math.cos(t) * 16 + Math.cos(t * 2.3 + i) * 16, vy = -Math.sin(t * .8 + i) * 12.8; stelleAuf("falter", _m.compose(_p.set(px, hoehe(px, py) + 8 + Math.sin(t * 3.1) * 2.5, py), _q.setFromAxisAngle(_achse, Math.atan2(vx, vy)), _s.set(.2 + .75 * Math.abs(Math.sin(uhrzeit * 13 + i)), .9, .9)), TEAM.falter[(s + i) % 4]);
   });
-  const s = welt3d.stoffe, nacht = welt3d.nacht || 0, k = luft.sichtkarte.value; s.schein.opacity = nacht * (spiel.land === "winter" ? .15 : .62);   // Schnee wirft das Licht zurück
+  const s = welt3d.stoffe, nacht = welt3d.nacht || 0, k = luft.sichtkarte.value; s.schein.opacity = nacht * (spiel.land === "winter" ? spiel.kulisse ? .36 : .15 : .62);   // Schnee wirft das Licht zurück
   s.rauch.color.copy(luft.wolkeHell.value).lerp(TEAM.weiss, .25).multiplyScalar(1 - nacht * .55); s.wolke.color.copy(luft.wolkeHell.value).convertSRGBToLinear();
   if (luft.sichtAn.value && k && welt3d.qualitaet > .7) {
     const raster = Math.max(62, sicht.weite * .2), d = k.image.data, weit = Math.min(8, Math.ceil(sicht.weite * 1.7 / raster)), mx = Math.round(sicht.x / raster), my = Math.round((sicht.y - sicht.weite * .25 * Math.cos(sicht.dreh)) / raster);
@@ -6513,7 +6514,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) audio
 // ===== 10. SPIELSCHLEIFE: Läuft etwa 60-mal pro Sekunde =====
 let letzteZeit = 0, warEnde = false;
 function schleife(jetzt) {
-  if (netz?.laeuft) netzLauf((jetzt - letzteZeit) / 1000); else if (($("wahl").hidden || spiel.kulisse && spiel.zeit < 200) && !spiel.netz) schritt(Math.min((jetzt - letzteZeit) / 1000, 0.1));
+  if (netz?.laeuft) netzLauf((jetzt - letzteZeit) / 1000); else if (($("wahl").hidden || spiel.kulisse && spiel.zeit < (FESTZEIT ? 750 : 200)) && !spiel.netz) schritt(Math.min((jetzt - letzteZeit) / 1000, 0.1));
   bildDauer = (jetzt - letzteZeit) / 1000;
   letzteZeit = jetzt;
   uhrzeit = jetzt / 1000;

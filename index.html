@@ -5267,7 +5267,7 @@ const flussDa = () => spiel.fluss.some(f => f.punkte.some(([x, y], i) => i % 2 =
 function hoeheVon(d) { return d.h3 !== undefined && d.hx === d.x && d.hy === d.y ? d.h3 : (d.hx = d.x, d.hy = d.y, d.h3 = hoehe(d.x, d.y) + brueckenHoehe(d.x, d.y)); }
 function baueBoden() {
   const { szene, stoffe } = welt3d;
-  const winter = spiel.land === "winter", jahr = luft.jahr.value = jahrDa(); luft.schnee.value = winter ? 1 : 0; TEAM.laub = (JAHRESLAUB[jahr]?.laub || TOENE_LAUB).map(linear); TEAM.birke = linear(JAHRESLAUB[jahr]?.birke || "#fff3c0"); if (winter) welt3d.stoffe.stiel.color.setRGB(.42, .34, .16); else welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wiese.color.copy(linear(winter ? "#e6e4ec" : ["#cde2bd", "#cfeeb6", "#dfd3a4"][jahr])); if (winter) welt3d.stoffe.rasen.color.setRGB(.42, .36, .26); else welt3d.stoffe.rasen.color.setRGB(...[[.235, .40, .10], [.25, .46, .10], [.37, .36, .10]][jahr]); if (welt3d.wasser) { welt3d.wasser.uniforms.flach.value.set(winter ? "#9db8bd" : "#6fa08c"); welt3d.wasser.uniforms.tief.value.set(winter ? "#203f4e" : "#103f4c"); }
+  const winter = spiel.land === "winter", jahr = luft.jahr.value = jahrDa(); luft.schnee.value = winter ? 1 : 0; TEAM.laub = (JAHRESLAUB[jahr]?.laub || TOENE_LAUB).map(linear); TEAM.birke = linear(JAHRESLAUB[jahr]?.birke || (winter ? "#fff3c0" : "#eaffc4")); if (!winter && jahr < 2) for (const f of TEAM.laub) if (f.g > f.b * 1.02 || f.r === 1 && f.g === 1) { f.r *= 1.10; f.g *= 1.34; f.b *= 1.02; } if (winter) welt3d.stoffe.stiel.color.setRGB(.42, .34, .16); else welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wiese.color.copy(linear(winter ? "#e6e4ec" : ["#cde2bd", "#cfeeb6", "#dfd3a4"][jahr])); if (winter) welt3d.stoffe.rasen.color.setRGB(.42, .36, .26); else welt3d.stoffe.rasen.color.setRGB(...[[.235, .40, .10], [.25, .46, .10], [.37, .36, .10]][jahr]); if (welt3d.wasser) { welt3d.wasser.uniforms.flach.value.set(winter ? "#9db8bd" : "#6fa08c"); welt3d.wasser.uniforms.tief.value.set(winter ? "#203f4e" : "#103f4c"); }
   for (const m of [welt3d.boden, ...(welt3d.gewaesser || []), ...(welt3d.huegel || [])]) if (m) { szene.remove(m); m.geometry.dispose(); }
   welt3d.gewaesser = []; welt3d.huegel = []; welt3d.seen = spiel.seen;
   const G = BREITE + 1500, N = Math.round(G / 22), g = new THREE.PlaneGeometry(G, G, N, N); g.rotateX(-Math.PI / 2); g.translate(BREITE / 2, 0, HOEHE / 2);
@@ -5342,7 +5342,7 @@ function aufBoden(px, py) {
 
 // --- Alles aufstellen ---
 let uhrzeit = 0, bildDauer = 0;   // läuft auch in der Pause weiter, für Fahnen, Rauch und Wind
-const TOENE_LAUB = ["#ffffff", "#f1ffe4", "#fff4d6", "#f4e6c2", "#e6f5e4", "#f8ffe8"];
+const TOENE_LAUB = ["#ffffff", "#f1ffe4", "#f6fad2", "#e9edc0", "#e6f5e4", "#f8ffe8"];
 // Jede Landschaft hat ihre Jahreszeit: Seen Frühling, Wiesen Sommer, Wald Herbst. Farben mit mehr Rot als Grün färbt die Krone ganz ein, die anderen bleiben grün.
 const JAHR = { see: 1, wald: 2 };
 const JAHRESLAUB = { 1: { laub: ["#ffffff", "#f2a3c0", "#f4c3d2", "#f1ffe4", "#f6dfe2", "#f8ffe8"], birke: "#e9ffd0" }, 2: { laub: ["#ffffff", "#e8861f", "#cc4218", "#ecae28", "#dc6a1e", "#f8ffe8"], birke: "#f0b92c" } };

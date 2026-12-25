@@ -2385,6 +2385,7 @@ function befehl(name, ...dazu) {
 const $ = id => document.getElementById(id);
 const karte = $("karte");
 let stift = karte.getContext("2d");
+const STARTWEITE = 275;                                 // so nah beginnt eine Runde
 const sicht = { x: 620, y: 1680, weite: 360, dreh: 0, kippen: 0 };   // Mitte des Bildes, wie viel man sieht, Drehung
 let meldung = "", meldungBis = 0, meldungOrt = null;
 function fehler(text) { klang("nein"); melde(text); }
@@ -3086,7 +3087,7 @@ function baueKulisse() {
 }
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)");   // wer am Gerät weniger Bewegung eingestellt hat, bekommt keine Kamerafahrten
 let anflug = null;   // Kamerafahrt zu Beginn einer Runde. Jede Berührung beendet sie.
-function starteAnflug() { if (ruhig.matches) return; anflug = { von: performance.now(), weite: 360 }; sicht.weite = 760; sicht.dreh = -1.1; sicht.kippen = -.62; }
+function starteAnflug() { if (ruhig.matches) return; anflug = { von: performance.now(), weite: STARTWEITE }; sicht.weite = 760; sicht.dreh = -1.1; sicht.kippen = -.62; }
 function bewegeAnflug() {
   if (spiel.kulisse) { if ($("wahl").hidden || ruhig.matches) return; sicht.dreh += Math.min(.05, bildDauer) * .045; sicht.x = ORT[0].x + Math.sin(sicht.dreh) * KULISSE_VOR; sicht.y = ORT[0].y + Math.cos(sicht.dreh) * KULISSE_VOR; return; }
   if (!anflug) return; const t = Math.min(1, (performance.now() - anflug.von) / 4600), e = t * t * (3 - 2 * t); sicht.weite = 760 + (anflug.weite - 760) * e; sicht.dreh = -1.1 * (1 - e); sicht.kippen = -.62 * (1 - e); if (t >= 1) anflug = null;
@@ -3099,7 +3100,7 @@ function starteAllein(auftrag = null) {
   rundeOffen = true;
   lehrStand = null; starteBauen(null); zeigeSchub(null);
   spiel.sprache = sprache;
-  sicht.weite = 360; sicht.dreh = sicht.kippen = 0;
+  sicht.weite = STARTWEITE; sicht.dreh = sicht.kippen = 0;
   zeige(ORT[DU]);
   zeigeSeite(null); starteAnflug();
   if (a) { melde(T().auftraege[auftrag][1]); meldungBis += 7000; }
@@ -6846,7 +6847,7 @@ function verlasseRaum(grund = "", vergessen = true) {   // vergessen: danach gib
   raumFehler = typeof grund === "string" ? grund : ""; if (spiel.netz) { DU = 0; const alt = ladeSpielstand(); if (alt) { spiel = alt; richteKarteEin(KARTEN[alt.karte].kante, alt.gegner + 1, alt.orte); } else baueKulisse(); spiel.sprache = sprache; rundeOffen = !!alt; gitterNeu = true; warEnde = false; if (alt) zeige(ORT[0]); } starteBauen(null); zeigeSeite("seiteFreunde");
 }
 function beginneAnsicht(du) {
-  DU = du; rundeOffen = true; lehrStand = null; starteBauen(null); zeigeSchub(null); sicht.weite = 360; sicht.dreh = sicht.kippen = 0; zeige(ORT[DU]); zeigeSeite(null); netzBruch = 1; warEnde = false;
+  DU = du; rundeOffen = true; lehrStand = null; starteBauen(null); zeigeSchub(null); sicht.weite = STARTWEITE; sicht.dreh = sicht.kippen = 0; zeige(ORT[DU]); zeigeSeite(null); netzBruch = 1; warEnde = false;
   melde(T().duSpielst(T().farbeDu[DU])); meldungBis += 2500;
 }
 // --- Seiten: „Mit Freunden“ und der Raum ---

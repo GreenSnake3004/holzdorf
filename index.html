@@ -4921,6 +4921,9 @@ function packeAus(szene, FIGUREN, voll) {
         #ifdef USE_INSTANCING_COLOR
         if (abs(art - 1.) < .5) vColor *= mix(instanceColor.xyz, vec3(dot(instanceColor.xyz, vec3(.3, .6, .1))), .16) * (.78 + .22 * fract(takt.w * 4.3));
         #endif
+        #ifdef USE_INSTANCING_COLOR
+        if (takt.w < -4.) { float he = dot(vColor, vec3(.3, .6, .1)), ma = takt.w < -7. ? .86 : takt.w < -6. ? .62 : color.r > color.b * 1.7 ? .92 : .25; vColor = mix(vColor, pow(instanceColor.xyz, vec3(1.55)) * clamp(he / .11, .42, 1.15), ma); }   // Kämpfer tragen den Umhang in der Dorffarbe
+        #endif
         float zufallszahl = fract(takt.w * 7.31);
         if (abs(art - 2.) < .5) vColor *= zufallszahl < .3 ? vec3(.105, .048, .018) : zufallszahl < .55 ? vec3(.028, .016, .011) : zufallszahl < .8 ? vec3(.30, .15, .05) : vec3(.18, .06, .02);
         if (abs(art - 3.) < .5) vColor *= mix(vec3(.72, .64, .58), vec3(1.06, 1.02, 1.), fract(takt.w * 3.17));
@@ -5614,7 +5617,7 @@ function stelleMensch(p, name, stelle, uebergang) {
   let takt = taktBei((istFrau(p) ? "f_" : "") + name, stelle);
   if (uebergang) { if (uebergang.name !== name) { uebergang.von = uebergang.jetzt; uebergang.seit = uhrzeit; uebergang.name = name; } const t = (uhrzeit - uebergang.seit) / .16, bild = takt.mix < .5 ? takt.a : takt.b; uebergang.jetzt = bild; if (uebergang.von !== undefined && t < 1) takt = { a: uebergang.von, b: bild, mix: t }; }   // weich von einer Bewegung in die nächste
   const f = TEAM.tuch[p.seite], saat = (p.id * .618) % 1; const volk = volkVon(p.seite); stelleFigur(kleidung(p), koerper, f, takt, saat + VOLK_NR[volk]);
-  for (const t of tracht(p, volk)) stelleFigur(t, koerper, f, takt, saat);
+  for (const t of tracht(p, volk)) stelleFigur(t, koerper, f, takt, p.typ !== "bewohner" && p.typ !== "heiler" && t === "t_" + volk ? saat - 8 + VOLK_NR[volk] : saat);
   for (const w of ausruestung(p)) stelleFigur(w, koerper, f, takt, saat);
   return takt;
 }

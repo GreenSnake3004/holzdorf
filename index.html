@@ -122,7 +122,9 @@ i.nahrung{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//
 #regeln strong{color:#f3c15c;font-size:18px;line-height:1.1}
 #regeln p{margin:0;font-size:16px;line-height:1.2}
 #weiter{background:#fff3dc;order:9;position:sticky;bottom:12px;z-index:2;min-height:60px;font-size:21px;box-shadow:0 4px 0 #b39b78,0 0 0 12px #3a2417}   /* bleibt immer unten sichtbar */
-#auftraege,#erfolgListe,#bestListe{display:grid;gap:8px}
+#auftraege,#erfolgListe,#bestListe{display:grid;gap:8px}#auftraege h3{margin:10px 0 0;color:#f3c15c;font-size:18px}
+#auftragNr{margin:0;text-align:center;color:#f3c15c;font-size:16px}#seiteAuftrag h2{margin:0;text-align:center}#auftragText{margin:0;font-size:18px;line-height:1.4;color:#f1e3cd;text-wrap:pretty}#auftragKasten{border-left:4px solid #f3c15c;padding:4px 0 4px 12px}#auftragKasten h3{margin:0;color:#f3c15c}#auftragKasten p{margin:2px 0 0;font-size:18px;line-height:1.3;color:#fff3dc}
+#heldenwahl button{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 2px 7px;min-width:0;line-height:1.1}#heldenwahl canvas{width:100%;max-width:112px;height:auto}#heldenwahl b{font-size:15.5px;overflow-wrap:anywhere}#heldenwahl small{font-size:13.5px;font-weight:400}
 #auftraege button{display:grid;grid-template-columns:38px 1fr;gap:2px 10px;text-align:left;align-items:center;background:#6d5140;color:#fff3dc;box-shadow:0 4px 0 #24150c;padding:9px 12px;min-height:64px}
 #auftraege button b{grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#24150c;color:#f3c15c;font-size:18px}
 #auftraege button.fertig b{background:#5d8a3a;color:#fff}#auftraege button.dran{background:#e9a33a;color:#2a180d}#auftraege button.dran small{color:#4a2c0c}
@@ -180,7 +182,7 @@ button{background:#4b3626;color:#fff3dc;box-shadow:0 3px 0 #1c100899}
 button:active{box-shadow:0 1px 0 #1c1008}
 button:disabled{background:#33241a;color:#b9a68e}
 button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2a180d}
-.wichtig,#mauerBauen,#starten,#schnell,#weiter,#raumStart,#raumNeu,#raumTeilen,#verstanden,#endeNeu,#de,#pl,#markt button.los,#unten #aufstieg.wichtig{background:#e8a93a;color:#2a180d;box-shadow:0 3px 0 #a06d17}
+.wichtig,#mauerBauen,#starten,#auftragLos,#schnell,#weiter,#raumStart,#raumNeu,#raumTeilen,#verstanden,#endeNeu,#de,#pl,#markt button.los,#unten #aufstieg.wichtig{background:#e8a93a;color:#2a180d;box-shadow:0 3px 0 #a06d17}
 #mauerBauen:disabled,#raumStart:disabled,#markt button.los:disabled{background:#33241a;color:#b9a68e;box-shadow:none}
 .gefahr{background:#a8321f!important;color:#fff3dc!important}#abreissen{background:#4b3626;color:#ff9a84}
 #mitFreunden,#tutorial,#allein{background:#4b3626;color:#fff3dc;box-shadow:0 3px 0 #1c100899}#starten{position:sticky;bottom:0;z-index:2}
@@ -299,6 +301,15 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
     <p data-t="feldzugText"></p>
     <div id="auftraege"></div>
     <button id="feldzugZurueck" class="leise" data-t="zurueck"></button>
+  </section>
+  <section id="seiteAuftrag" hidden>
+    <p id="auftragNr"></p>
+    <h2 id="auftragName"></h2>
+    <p id="auftragText"></p>
+    <div class="gruppe" id="auftragKasten"><h3 data-t="deinZiel"></h3><p id="auftragZiel"></p></div>
+    <div class="gruppe"><h3 id="lHeld" data-t="deinHeld"></h3><div class="drei" id="heldenwahl" role="group" aria-labelledby="lHeld"><button id="held_wald"><canvas width="150" height="120"></canvas><b></b><small></small></button><button id="held_berg"><canvas width="150" height="120"></canvas><b></b><small></small></button><button id="held_steppe"><canvas width="150" height="120"></canvas><b></b><small></small></button></div></div>
+    <button id="auftragLos" data-t="losGehts"></button>
+    <button id="auftragZurueck" class="leise" data-t="zurueck"></button>
   </section>
   <section id="seiteErfolge" hidden>
     <h2 data-t="erfolge"></h2>
@@ -505,11 +516,13 @@ const TEXTE = {
     frageExtra: "Extras", extraText: "Ereignisse: Räuber, Frost, reiche Ernte und Wildherden. Sieg durch Kreise: Wer alle Steinkreise 5 Minuten hält, gewinnt. Flüsse und Berge: Über den Fluss geht es nur auf Brücken, durch die Berge nur auf Pässen.", extraEreignisse: "Ereignisse", extraKreise: "Sieg durch Kreise", extraGelaende: "Flüsse und Berge", an: "an", aus: "aus",
     ereignis: { ernte: "Reiche Ernte! Nahrung kommt 90 Sekunden lang viel schneller herein.", frost: "Frost! Nahrung kommt 75 Sekunden lang langsamer herein.", raeuber: "Räuber überfallen alle Dörfer! Schick deine Kämpfer oder bring deine Bewohner in Sicherheit.", herde: "Eine große Wildherde zieht durch die Mitte der Karte." }, ereignisUhr: { ernte: "Reiche Ernte: noch", frost: "Frost: noch" },
     kreisUhrDu: "Alle Steinkreise gehören dir! Halte sie 5 Minuten, dann gewinnst du.", kreisUhrVon: wer => `${wer} hält alle Steinkreise! Erobere einen zurück, sonst verlierst du in 5 Minuten.`, deineKreise: "Deine Steinkreise: noch", kreiseVon: wer => `Steinkreise (${wer}): noch`, siegKreise: "Du hast alle Steinkreise gehalten!", pechKreise: z => `Ein Gegner hat alle Steinkreise gehalten. Verloren nach ${z} Minuten.`,
-    feldzug: "Feldzug", feldzugText: "Sechs Aufträge, die immer schwerer werden. Wer einen schafft, schaltet den nächsten frei.", feldzugStand: (n, m) => n < m ? `${n} von ${m} Aufträgen geschafft` : "Alle Aufträge geschafft!", auftragGeschafft: z => `Auftrag geschafft in ${z} Minuten!`, auftragZeit: "Die Zeit ist um. Auftrag nicht geschafft.", naechsterAuftrag: "Nächster Auftrag", nochmalAuftrag: "Noch einmal", bestzeit: z => `Bestzeit ${z}`,
-    auftraege: [["Ein neues Dorf", "Erreiche in 10 Minuten das 2. Zeitalter und 20 Leute."], ["Der lange Winter", "Halte dein Dorf 12 Minuten gegen immer mehr Räuber."], ["Die alten Kreise", "Halte alle Steinkreise 5 Minuten lang oder besiege den Gegner. Du hast 40 Minuten."], ["Der Schatz der Berge", "Lagere in 30 Minuten 1200 Stein und 800 Eisen ein. Der Gegner stört dich dabei."], ["Das fremde Wunder", "Beim Gegner steht schon ein Weltwunder. Zerstöre es in 33 Minuten."], ["Zwei gegen einen", "Zwei Gegner haben sich gegen dich verbündet. Besiege beide."]],
-    auftragUhr: { aufbau: (z, l, n) => `Zeitalter ${z}/2 · Leute ${l}/20 · noch ${n}`, halten: n => `Halte durch: noch ${n}`, kreise: n => `Halte alle Steinkreise · noch ${n}`, schatz: (a, b, n) => `Stein ${a}/1200 · Eisen ${b}/800 · noch ${n}`, zentrum: () => "Besiege beide Gegner" },
+    feldzug: "Feldzug", feldzugText: "Die Geschichte deines Volkes in zwölf Aufträgen. Wer einen schafft, schaltet den nächsten frei.", feldzugStand: (n, m) => n < m ? `${n} von ${m} Aufträgen geschafft` : "Alle Aufträge geschafft!", auftragGeschafft: z => `Auftrag geschafft in ${z} Minuten!`, auftragZeit: "Die Zeit ist um. Auftrag nicht geschafft.", naechsterAuftrag: "Nächster Auftrag", nochmalAuftrag: "Noch einmal", bestzeit: z => `Bestzeit ${z}`,
+    kapitel: ["Kapitel 1: Die Ankunft", "Kapitel 2: Das rote Banner", "Kapitel 3: Die Krone des Tals"], auftragNr: (n, m) => `Auftrag ${n} von ${m}`, deinZiel: "Dein Ziel", deinHeld: "Wer führt dein Volk?", losGehts: "Los geht's", auftragHeld: "Dein Held ist gefallen. Auftrag nicht geschafft.",
+    auftraege: [["Ein neues Dorf", "Erreiche in 10 Minuten das 2. Zeitalter und 20 Leute."], ["Heulen in der Nacht", "Erlege in 15 Minuten alle vier Wolfsrudel."], ["Der lange Winter", "Halte dein Dorf 12 Minuten gegen immer mehr Räuber."], ["Der Weg zum alten Kreis", "Bring deinen Helden in 25 Minuten lebend zum goldenen Zeichen und vertreibe dort die Räuber. Bilde vorher genug Kämpfer aus."], ["Die alten Kreise", "Halte alle Steinkreise 5 Minuten lang oder besiege den Gegner. Du hast 40 Minuten."], ["Drei Wachtürme", "Zerstöre in 30 Minuten die drei markierten Wachtürme."], ["Der Schatz der Berge", "Lagere in 30 Minuten 1200 Stein und 800 Eisen ein. Der Gegner stört dich dabei."], ["Das fremde Wunder", "Beim Gegner steht schon ein Weltwunder. Zerstöre es in 33 Minuten."], ["Die Belagerung", "Zwei Gegner greifen gemeinsam an. Halte dein Dorf 25 Minuten."], ["Seite an Seite", "Ein Nachbardorf kämpft auf deiner Seite. Besiegt zusammen beide Gegner."], ["Zwei gegen einen", "Zwei Gegner haben sich gegen dich verbündet. Besiege beide."], ["Die Krone des Tals", "Bau ein Weltwunder und halte es 5 Minuten. Drei Gegner wollen das verhindern. Du hast 45 Minuten."]],
+    geschichte: ["Viele Wochen seid ihr gewandert. Hinter euch liegt das verbrannte Land, vor euch ein stilles Tal mit Wasser, Wald und Wild. „Hier bleiben wir“, sagen die Alten. Noch steht kein Dach.", "Die ersten Häuser stehen, doch nachts hört man es heulen. Zwei Holzfäller kamen gestern nicht zurück. Solange die Rudel um das Dorf ziehen, traut sich niemand mehr in den Wald.", "Der Schnee kam früh. Mit ihm kommen Hungrige, die lieber nehmen als fragen. Erst sind es drei, dann zehn, dann viele. Bis zum Tauwetter müsst ihr durchhalten.", "Im Frühling erzählt eine alte Frau von einem Steinkreis am anderen Ende des Tals. Wer ihn betritt, dem hören alle Dörfer zu. Der Weg führt über den Fluss, und dort lagern Räuber.", "Du warst nicht allein am Kreis. Ein Trupp mit rotem Banner stand schon dort. „Das Tal gehört uns“, sagte ihr Anführer. Wer die alten Kreise hält, spricht für das ganze Tal.", "Die Roten haben den Weg gesperrt. Von drei Türmen aus sehen sie jeden Karren und jeden Wanderer. Kein Händler kommt mehr durch, und der Winter ist nicht weit.", "Unter den Türmen lagen Karten. Sie zeigen Adern voller Eisen in den Bergen. Wer sie zuerst abbaut, hat die besseren Waffen, und die Roten graben schon.", "Mit eurem Eisen in der Hand seht ihr es zum ersten Mal: Die Roten haben ein Wunder gebaut, höher als jeder Baum. Wird es geweiht, folgen ihnen alle Dörfer. Es darf nicht stehen bleiben.", "Das Wunder ist gefallen, und die Antwort kommt schnell. Zwei Heere ziehen auf dein Dorf zu. Hilfe ist unterwegs, aber sie braucht Zeit. Macht die Tore zu.", "Die Hilfe ist da! Ein Dorf, das ihr nie gesehen habt, stellt sich an eure Seite. Zum ersten Mal kämpft ihr nicht allein. Jetzt seid ihr es, die über den Fluss gehen.", "Der Winter kehrt zurück, und eure Freunde müssen heim zu ihren Feldern. Die letzten zwei Heere der Roten haben genau darauf gewartet.", "Das Tal atmet auf. Nun wollt ihr bauen, was alle Dörfer verbindet: ein Wunder, das man von jedem Hügel sieht. Drei Fürsten gönnen es euch nicht. Es ist die letzte Schlacht."],
+    auftragUhr: { aufbau: (z, l, n) => `Zeitalter ${z}/2 · Leute ${l}/20 · noch ${n}`, halten: n => `Halte durch: noch ${n}`, kreise: n => `Halte alle Steinkreise · noch ${n}`, schatz: (a, b, n) => `Stein ${a}/1200 · Eisen ${b}/800 · noch ${n}`, zentrum: () => "Besiege beide Gegner", jagd: (w, n) => `Noch ${w} Wölfe · noch ${n}`, reise: n => `Bring deinen Helden zum Zeichen · noch ${n}`, tuerme: (w, n) => `Wachtürme: ${w} übrig · noch ${n}`, krone: n => `Bau und halte ein Weltwunder · noch ${n}` },
     erfolge: "Erfolge", erfolgeZahl: (n, m) => `${n} von ${m} erreicht. Sie werden nur auf diesem Gerät gespeichert.`, bestenliste: "Bestenliste", nochLeer: "Noch kein Sieg. Gewinn eine Runde allein, dann steht sie hier.", neuerErfolg: n => `Neuer Erfolg: ${n}`,
-    erfolg: { sieg: ["Erster Sieg", "Gewinne eine Runde."], mittel: ["Fordernd", "Gewinne auf „Mittel“."], schwer: ["Harter Brocken", "Gewinne auf „Schwer“."], sehrschwer: ["Meister", "Gewinne auf „Sehr schwer“."], wunder: ["Baumeister", "Gewinne mit einem Weltwunder."], kreise: ["Hüter der Kreise", "Gewinne mit den Steinkreisen."], blitz: ["Blitzsieg", "Gewinne in weniger als 15 Minuten."], sauber: ["Sauberer Sieg", "Gewinne und verliere dabei weniger als 10 Leute."], alle: ["Vier auf einen Streich", "Gewinne gegen 4 Gegner."], reich: ["Goldene Hände", "Sammle 40.000 Rohstoffe in einer Runde."], voelker: ["Alle Völker", "Gewinne mit jedem der drei Völker."], freunde: ["Unter Freunden", "Gewinne eine Runde mit Freunden."], feldzug: ["Feldherr", "Schaff alle sechs Aufträge."] },
+    erfolg: { sieg: ["Erster Sieg", "Gewinne eine Runde."], mittel: ["Fordernd", "Gewinne auf „Mittel“."], schwer: ["Harter Brocken", "Gewinne auf „Schwer“."], sehrschwer: ["Meister", "Gewinne auf „Sehr schwer“."], wunder: ["Baumeister", "Gewinne mit einem Weltwunder."], kreise: ["Hüter der Kreise", "Gewinne mit den Steinkreisen."], blitz: ["Blitzsieg", "Gewinne in weniger als 15 Minuten."], sauber: ["Sauberer Sieg", "Gewinne und verliere dabei weniger als 10 Leute."], alle: ["Vier auf einen Streich", "Gewinne gegen 4 Gegner."], reich: ["Goldene Hände", "Sammle 40.000 Rohstoffe in einer Runde."], voelker: ["Alle Völker", "Gewinne mit jedem der drei Völker."], freunde: ["Unter Freunden", "Gewinne eine Runde mit Freunden."], feldzug: ["Feldherr", "Schaff alle zwölf Aufträge."] },
     holz: "Holz", nahrung: "Nahrung", zeit: "Zeit", menue: "Menü", leute: "Leute", soldaten: "Armee", bau: "Bau", frei: "Frei", stein: "Stein", v_stein: "Stein", eisen: "Eisen", v_eisen: "Eisen",
     zeitalterName: ["Steinzeit", "Frühes Mittelalter", "Hochmittelalter", "Spätmittelalter"], einheit: { bewohner: ["Bewohner"], soldat: ["Keulen\u00adkämpfer", "Krieger", "Schwert\u00adkämpfer", "Ritter zu Fuß"], bogen: ["Speer\u00adwerfer", "Bogen\u00adschütze", "Langbogen\u00adschütze", "Meister\u00adschütze"], lanze: ["Lanzen\u00adträger"], reiter: ["Reiter", "Reiter", "Ritter", "Schwerer Ritter"], ramme: ["Rammbock"], buechse: ["Büchsen\u00adschütze"], kanone: ["Kanone"], waldlaeufer: ["Wald\u00adläufer"], axtmann: ["Axt\u00adkämpfer"], reitschuetze: ["Berittener Schütze"], heiler: ["Heiler"], karren: ["Händler"], fischer: ["Fischer\u00adboot"], kriegsboot: ["Kriegs\u00adboot"], heldwald: ["Heldin Alva"], heldberg: ["Held Torgrim"], heldsteppe: ["Heldin Aruna"] },
     starkGegen: { bewohner: "sammelt, baut und jagt", soldat: "stark gegen Lanzenträger", bogen: "stark gegen Nahkämpfer", lanze: "stark gegen Reiter", reiter: "schnell, stark gegen Schützen", ramme: "nur gegen Gebäude", buechse: "stark gegen Gerüstete", kanone: "gegen Gebäude und Gruppen", waldlaeufer: "schnell, schießt und sieht weit", axtmann: "zäh, auch gut gegen Gebäude", reitschuetze: "schnell, schießt aus der Ferne", heiler: "läuft mit und versorgt Verletzte", karren: "holt von selbst Waren vom Handelsplatz", fischer: "fischt von selbst", kriegsboot: "schießt vom See aus", heldwald: "Pfeilregen, macht alle in der Nähe stärker", heldberg: "Schildwall, macht alle in der Nähe stärker", heldsteppe: "Sturmritt, macht alle in der Nähe stärker" },
@@ -634,11 +647,13 @@ const TEXTE = {
     frageExtra: "Dodatki", extraText: "Zdarzenia: bandyci, mróz, obfite zbiory i stada zwierząt. Wygrana kręgami: kto utrzyma wszystkie kamienne kręgi przez 5 minut, wygrywa. Rzeki i góry: przez rzekę przejdziesz tylko mostem, przez góry tylko przełęczą.", extraEreignisse: "Zdarzenia", extraKreise: "Wygrana kręgami", extraGelaende: "Rzeki i góry", an: "wł.", aus: "wył.",
     ereignis: { ernte: "Obfite zbiory! Przez 90 sekund żywność przybywa dużo szybciej.", frost: "Mróz! Przez 75 sekund żywność przybywa wolniej.", raeuber: "Bandyci napadają na wszystkie wioski! Wyślij wojowników albo ukryj mieszkańców.", herde: "Wielkie stado zwierząt idzie przez środek mapy." }, ereignisUhr: { ernte: "Obfite zbiory: jeszcze", frost: "Mróz: jeszcze" },
     kreisUhrDu: "Wszystkie kamienne kręgi są twoje! Utrzymaj je przez 5 minut, a wygrasz.", kreisUhrVon: wer => `${wer} ma wszystkie kamienne kręgi! Odbij jeden, inaczej przegrasz za 5 minut.`, deineKreise: "Twoje kręgi: jeszcze", kreiseVon: wer => `Kręgi (${wer}): jeszcze`, siegKreise: "Utrzymałeś wszystkie kamienne kręgi!", pechKreise: z => `Wróg utrzymał wszystkie kamienne kręgi. Porażka po ${z} min.`,
-    feldzug: "Kampania", feldzugText: "Sześć coraz trudniejszych zadań. Ukończone zadanie odblokowuje następne.", feldzugStand: (n, m) => n < m ? `Ukończone zadania: ${n} z ${m}` : "Wszystkie zadania ukończone!", auftragGeschafft: z => `Zadanie ukończone w ${z} min!`, auftragZeit: "Czas minął. Zadanie nieukończone.", naechsterAuftrag: "Następne zadanie", nochmalAuftrag: "Jeszcze raz", bestzeit: z => `Najlepszy czas ${z}`,
-    auftraege: [["Nowa wioska", "W 10 minut osiągnij 2. epokę i 20 ludzi."], ["Długa zima", "Broń wioski przez 12 minut przed coraz liczniejszymi bandytami."], ["Stare kręgi", "Utrzymaj wszystkie kamienne kręgi przez 5 minut albo pokonaj wroga. Masz 40 minut."], ["Skarb gór", "W 30 minut zgromadź 1200 kamienia i 800 żelaza. Wróg będzie przeszkadzał."], ["Obcy cud", "U wroga stoi już cud świata. Zniszcz go w 33 minuty."], ["Dwóch na jednego", "Dwaj wrogowie połączyli się przeciw tobie. Pokonaj obu."]],
-    auftragUhr: { aufbau: (z, l, n) => `Epoka ${z}/2 · Ludzie ${l}/20 · jeszcze ${n}`, halten: n => `Wytrzymaj: jeszcze ${n}`, kreise: n => `Utrzymaj wszystkie kręgi · jeszcze ${n}`, schatz: (a, b, n) => `Kamień ${a}/1200 · Żelazo ${b}/800 · jeszcze ${n}`, zentrum: () => "Pokonaj obu wrogów" },
+    feldzug: "Kampania", feldzugText: "Historia twojego ludu w dwunastu zadaniach. Ukończone zadanie odblokowuje następne.", feldzugStand: (n, m) => n < m ? `Ukończone zadania: ${n} z ${m}` : "Wszystkie zadania ukończone!", auftragGeschafft: z => `Zadanie ukończone w ${z} min!`, auftragZeit: "Czas minął. Zadanie nieukończone.", naechsterAuftrag: "Następne zadanie", nochmalAuftrag: "Jeszcze raz", bestzeit: z => `Najlepszy czas ${z}`,
+    kapitel: ["Rozdział 1: Przybycie", "Rozdział 2: Czerwony sztandar", "Rozdział 3: Korona doliny"], auftragNr: (n, m) => `Zadanie ${n} z ${m}`, deinZiel: "Twój cel", deinHeld: "Kto poprowadzi twój lud?", losGehts: "Zaczynamy", auftragHeld: "Twój bohater poległ. Zadanie nieukończone.",
+    auftraege: [["Nowa wioska", "W 10 minut osiągnij 2. epokę i 20 ludzi."], ["Wycie w nocy", "W 15 minut upoluj wszystkie cztery watahy wilków."], ["Długa zima", "Broń wioski przez 12 minut przed coraz liczniejszymi bandytami."], ["Droga do starego kręgu", "W 25 minut doprowadź bohatera żywego do złotego znaku i przepędź stamtąd bandytów. Najpierw wyszkol dość wojowników."], ["Stare kręgi", "Utrzymaj wszystkie kamienne kręgi przez 5 minut albo pokonaj wroga. Masz 40 minut."], ["Trzy strażnice", "W 30 minut zniszcz trzy oznaczone strażnice."], ["Skarb gór", "W 30 minut zgromadź 1200 kamienia i 800 żelaza. Wróg będzie przeszkadzał."], ["Obcy cud", "U wroga stoi już cud świata. Zniszcz go w 33 minuty."], ["Oblężenie", "Dwaj wrogowie atakują razem. Broń wioski przez 25 minut."], ["Ramię w ramię", "Sąsiednia wioska walczy po twojej stronie. Pokonajcie razem obu wrogów."], ["Dwóch na jednego", "Dwaj wrogowie połączyli się przeciw tobie. Pokonaj obu."], ["Korona doliny", "Zbuduj cud świata i utrzymaj go przez 5 minut. Trzej wrogowie chcą ci przeszkodzić. Masz 45 minut."]],
+    geschichte: ["Wędrowaliście wiele tygodni. Za wami spalona ziemia, przed wami cicha dolina z wodą, lasem i zwierzyną. „Tu zostaniemy”, mówi starszyzna. Nie stoi jeszcze żaden dach.", "Pierwsze domy już stoją, ale nocą słychać wycie. Dwaj drwale nie wrócili wczoraj z lasu. Dopóki watahy krążą wokół wioski, nikt nie odważy się tam wejść.", "Śnieg przyszedł wcześnie. Z nim przychodzą głodni, którzy wolą brać, niż prosić. Najpierw trzech, potem dziesięciu, potem wielu. Musicie wytrwać do roztopów.", "Wiosną stara kobieta opowiada o kamiennym kręgu na drugim końcu doliny. Kto do niego wejdzie, tego słuchają wszystkie wioski. Droga wiedzie przez rzekę, a tam obozują bandyci.", "Przy kręgu nie było pusto. Stał tam już oddział z czerwonym sztandarem. „Dolina jest nasza”, powiedział ich wódz. Kto trzyma stare kręgi, mówi w imieniu całej doliny.", "Czerwoni zamknęli drogę. Z trzech wież widzą każdy wóz i każdego wędrowca. Żaden kupiec już nie przejdzie, a zima jest blisko.", "Pod wieżami leżały mapy. Pokazują żyły pełne żelaza w górach. Kto pierwszy je wydobędzie, będzie miał lepszą broń, a Czerwoni już kopią.", "Z żelazem w rękach widzicie to po raz pierwszy: Czerwoni zbudowali cud wyższy niż drzewa. Gdy zostanie poświęcony, pójdą za nimi wszystkie wioski. Nie może tam zostać.", "Cud runął, a odpowiedź przychodzi szybko. Dwie armie idą na twoją wioskę. Pomoc jest w drodze, ale potrzebuje czasu. Zamknijcie bramy.", "Pomoc nadeszła! Wioska, której nigdy nie widzieliście, staje po waszej stronie. Pierwszy raz nie walczycie sami. Teraz to wy przejdziecie przez rzekę.", "Zima wraca, a wasi przyjaciele muszą wrócić na swoje pola. Dwie ostatnie armie Czerwonych czekały właśnie na to.", "Dolina oddycha. Teraz chcecie zbudować coś, co połączy wszystkie wioski: cud widoczny z każdego wzgórza. Trzej książęta wam tego zazdroszczą. To ostatnia bitwa."],
+    auftragUhr: { aufbau: (z, l, n) => `Epoka ${z}/2 · Ludzie ${l}/20 · jeszcze ${n}`, halten: n => `Wytrzymaj: jeszcze ${n}`, kreise: n => `Utrzymaj wszystkie kręgi · jeszcze ${n}`, schatz: (a, b, n) => `Kamień ${a}/1200 · Żelazo ${b}/800 · jeszcze ${n}`, zentrum: () => "Pokonaj obu wrogów", jagd: (w, n) => `Wilki: ${w} · jeszcze ${n}`, reise: n => `Doprowadź bohatera do znaku · jeszcze ${n}`, tuerme: (w, n) => `Strażnice: ${w} · jeszcze ${n}`, krone: n => `Zbuduj i utrzymaj cud · jeszcze ${n}` },
     erfolge: "Osiągnięcia", erfolgeZahl: (n, m) => `Zdobyte: ${n} z ${m}. Są zapisane tylko na tym urządzeniu.`, bestenliste: "Najlepsze wyniki", nochLeer: "Jeszcze bez wygranej. Wygraj grę samodzielnie, a pojawi się tutaj.", neuerErfolg: n => `Nowe osiągnięcie: ${n}`,
-    erfolg: { sieg: ["Pierwsza wygrana", "Wygraj grę."], mittel: ["Wyzwanie", "Wygraj na poziomie „Średni”."], schwer: ["Twardy orzech", "Wygraj na poziomie „Trudny”."], sehrschwer: ["Mistrz", "Wygraj na poziomie „Bardzo trudny”."], wunder: ["Budowniczy", "Wygraj dzięki cudowi świata."], kreise: ["Strażnik kręgów", "Wygraj dzięki kamiennym kręgom."], blitz: ["Błyskawica", "Wygraj w mniej niż 15 minut."], sauber: ["Czysta wygrana", "Wygraj i strać mniej niż 10 ludzi."], alle: ["Czterech naraz", "Wygraj z 4 wrogami."], reich: ["Złote ręce", "Zbierz 40 000 surowców w jednej grze."], voelker: ["Wszystkie ludy", "Wygraj każdym z trzech ludów."], freunde: ["Wśród przyjaciół", "Wygraj grę z przyjaciółmi."], feldzug: ["Wódz", "Ukończ wszystkie sześć zadań."] },
+    erfolg: { sieg: ["Pierwsza wygrana", "Wygraj grę."], mittel: ["Wyzwanie", "Wygraj na poziomie „Średni”."], schwer: ["Twardy orzech", "Wygraj na poziomie „Trudny”."], sehrschwer: ["Mistrz", "Wygraj na poziomie „Bardzo trudny”."], wunder: ["Budowniczy", "Wygraj dzięki cudowi świata."], kreise: ["Strażnik kręgów", "Wygraj dzięki kamiennym kręgom."], blitz: ["Błyskawica", "Wygraj w mniej niż 15 minut."], sauber: ["Czysta wygrana", "Wygraj i strać mniej niż 10 ludzi."], alle: ["Czterech naraz", "Wygraj z 4 wrogami."], reich: ["Złote ręce", "Zbierz 40 000 surowców w jednej grze."], voelker: ["Wszystkie ludy", "Wygraj każdym z trzech ludów."], freunde: ["Wśród przyjaciół", "Wygraj grę z przyjaciółmi."], feldzug: ["Wódz", "Ukończ wszystkie dwanaście zadań."] },
     holz: "Drewno", nahrung: "Żywność", zeit: "Czas", menue: "Menu", leute: "Ludzie", soldaten: "Wojsko", bau: "Budowa", frei: "Wolni", stein: "Kamień", v_stein: "Kamień", eisen: "Żelazo", v_eisen: "Żelazo",
     zeitalterName: ["Epoka kamienia", "Wczesne średniowiecze", "Pełne średniowiecze", "Późne średniowiecze"], einheit: { bewohner: ["Osadnik"], soldat: ["Maczugnik", "Wojownik", "Miecznik", "Pieszy rycerz"], bogen: ["Oszczepnik", "Łucznik", "Długi łuk", "Mistrz łuku"], lanze: ["Włócznik"], reiter: ["Jeździec", "Jeździec", "Rycerz", "Ciężki rycerz"], ramme: ["Taran"], buechse: ["Strzelec"], kanone: ["Armata"], waldlaeufer: ["Tropiciel"], axtmann: ["Topornik"], reitschuetze: ["Konny łucznik"], heiler: ["Uzdro\u00adwiciel"], karren: ["Kupiec"], fischer: ["Łódź rybacka"], kriegsboot: ["Okręt wojenny"], heldwald: ["Bohaterka Alva"], heldberg: ["Bohater Torgrim"], heldsteppe: ["Bohaterka Aruna"] },
     starkGegen: { bewohner: "zbiera, buduje i poluje", soldat: "silny przeciw włócznikom", bogen: "silny przeciw piechocie", lanze: "silny przeciw jeźdźcom", reiter: "szybki, silny przeciw łucznikom", ramme: "tylko na budynki", buechse: "silny przeciw opancerzonym", kanone: "na budynki i grupy", waldlaeufer: "szybki, strzela i widzi daleko", axtmann: "wytrzymały, dobry też na budynki", reitschuetze: "szybki, strzela z daleka", heiler: "idzie z oddziałem i leczy rannych", karren: "sam przywozi towary z placu handlowego", fischer: "łowi sam", kriegsboot: "strzela z jeziora", heldwald: "deszcz strzał, wzmacnia ludzi w pobliżu", heldberg: "mur tarcz, wzmacnia ludzi w pobliżu", heldsteppe: "szarża, wzmacnia ludzi w pobliżu" },
@@ -767,15 +782,22 @@ const hypot = (x, y) => Math.sqrt(x * x + y * y), sin = w => Math.fround(Math.si
 const losen = () => (spiel.saat = spiel.saat * 16807 % 2147483647) / 2147483647;
 // Kartengrößen. Jede ist ein Vorschlag für so viele Gegner, wählen darf man aber jede Mischung.
 const KARTEN = { klein: { kante: 1800, fuer: 1 }, mittel: { kante: 2300, fuer: 2 }, gross: { kante: 2800, fuer: 3 }, riesig: { kante: 3300, fuer: 4 } };
+const SPIELSTAND = 21;   // erhöhen, wenn alte Spielstände nicht mehr passen
 const MAX_GEGNER = 4, RASTER = 20;   // RASTER: in so vielen Feldern merkt sich ein Computergegner, was er kennt
-// Feldzug: sechs Aufträge, jeder schaltet den nächsten frei. frist: Sekunden, ziel: was zu tun ist
+// Feldzug: zwölf Aufträge in drei Kapiteln, jeder schaltet den nächsten frei. frist: Sekunden, ziel: was zu tun ist, id: Name im Speicher (nie ändern)
 const AUFTRAEGE = [
-  { stufe: "leicht", gegner: 0, karte: "klein", land: "wiese", ziel: "aufbau", zeitalter: 2, leute: 20, frist: 600, regel: { ereignisse: false, kreise: false } },
-  { stufe: "leicht", gegner: 0, karte: "klein", land: "winter", ziel: "halten", frist: 720, regel: { ereignisse: true, nurRaeuber: true, takt: 95, staerker: 4.5, kreise: false } },
-  { stufe: "leicht", gegner: 1, karte: "klein", land: "wald", ziel: "kreise", frist: 2400, regel: { ereignisse: true, kreise: true } },
-  { stufe: "mittel", gegner: 1, karte: "mittel", land: "see", ziel: "schatz", schatz: { stein: 1200, eisen: 800 }, frist: 1800, regel: { ereignisse: true, kreise: false } },
-  { stufe: "mittel", gegner: 1, karte: "mittel", land: "wiese", ziel: "wunder", frist: 1980, regel: { ereignisse: true, kreise: false } },
-  { stufe: "mittel", gegner: 2, karte: "mittel", land: "winter", ziel: "zentrum", team: true, start: 900, regel: { ereignisse: true, kreise: false } },
+  { id: 0, stufe: "leicht", gegner: 0, karte: "klein", land: "see", ziel: "aufbau", zeitalter: 2, leute: 20, frist: 600, regel: { ereignisse: false, kreise: false } },
+  { id: 6, stufe: "leicht", gegner: 0, karte: "klein", land: "wald", ziel: "jagd", rudel: 4, frist: 900, wache: 4, regel: { ereignisse: false, kreise: false } },
+  { id: 1, stufe: "leicht", gegner: 0, karte: "klein", land: "winter", ziel: "halten", frist: 720, regel: { ereignisse: true, nurRaeuber: true, takt: 95, staerker: 4.5, kreise: false } },
+  { id: 7, stufe: "leicht", gegner: 0, karte: "mittel", land: "see", ziel: "reise", frist: 1500, alter: 2, held: true, wache: 9, start: 300, regel: { ereignisse: false, kreise: false, gelaende: true } },
+  { id: 2, stufe: "leicht", gegner: 1, karte: "klein", land: "wald", ziel: "kreise", frist: 2400, regel: { ereignisse: true, kreise: true } },
+  { id: 8, stufe: "mittel", gegner: 1, karte: "mittel", land: "wiese", ziel: "tuerme", frist: 1800, regel: { ereignisse: true, kreise: false, gelaende: true } },
+  { id: 3, stufe: "mittel", gegner: 1, karte: "mittel", land: "see", ziel: "schatz", schatz: { stein: 1200, eisen: 800 }, frist: 1800, regel: { ereignisse: true, kreise: false } },
+  { id: 4, stufe: "mittel", gegner: 1, karte: "mittel", land: "wiese", ziel: "wunder", frist: 1980, regel: { ereignisse: true, kreise: false } },
+  { id: 9, stufe: "mittel", gegner: 2, karte: "mittel", land: "wald", ziel: "halten", frist: 1500, team: true, alter: 2, held: true, wache: 6, start: 1000, stein: 700, regel: { ereignisse: false, kreise: false, gelaende: true } },
+  { id: 10, stufe: "mittel", gegner: 3, karte: "gross", land: "wiese", ziel: "zentrum", freund: true, regel: { ereignisse: true, kreise: false, gelaende: true } },
+  { id: 5, stufe: "mittel", gegner: 2, karte: "mittel", land: "winter", ziel: "zentrum", team: true, start: 900, regel: { ereignisse: true, kreise: false } },
+  { id: 11, stufe: "mittel", gegner: 3, karte: "gross", land: "wiese", ziel: "krone", frist: 2700, gleich: true, alter: 3, held: true, wache: 8, start: 1800, stein: 1200, regel: { ereignisse: true, kreise: false, gelaende: true } },
 ];
 let BREITE = 1800, HOEHE = 1800, MINI = .05;   // Größe der ganzen Karte und Maßstab der Übersicht
 let netz = null;                                // der gemeinsame Raum, wenn man mit Freunden spielt (Abschnitt 11)
@@ -973,6 +995,21 @@ function pruefeKreisSieg() {
 }
 function beginneAuftrag(nr) {
   const a = AUFTRAEGE[nr]; spiel.auftrag = { nr }; if (a.start) { spiel.seiten[0].holz += a.start; spiel.seiten[0].nahrung += a.start; } if (a.team) spiel.seiten.forEach((s, i) => { s.team = i ? 1 : 0; });
+  const ich = spiel.seiten[0]; if (a.stein) ich.stein += a.stein; if (a.alter) (a.team || a.gleich ? spiel.seiten : [ich]).forEach(s => { s.zeitalter = a.alter; if (s !== ich) for (const k of ["holz", "nahrung"]) s[k] += a.start * .3; }); if (a.freund) spiel.seiten.forEach((s, i) => { s.team = i < 2 ? 0 : 1; });
+  const bei = (seite, typ, o, n) => neueEinheitBei(seite, typ, ansUfer({ x: o.x + n % 5 * 14 - 28, y: o.y + (n / 5 | 0) * 14 }, 9));
+  if (a.held) bei(0, heldTyp(0), { x: ORT[0].x, y: ORT[0].y + 62 }, 2); for (let i = 0; i < (a.wache || 0); i++) bei(0, a.alter && i === 8 ? "heiler" : i % 2 ? "bogen" : "soldat", { x: ORT[0].x, y: ORT[0].y + 78 }, i);
+  if (a.ziel === "jagd") {   // Wolfsrudel rund ums Dorf
+    spiel.auftrag.ziele = []; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); for (let k = 0; k < a.rudel; k++) { let o = null; for (let v = 0; v < 40 && !o; v++) { const w = k * 6.283 / a.rudel + v * .37, d = 430 + k * 45 + v * 6, q = { x: ORT[0].x + cos(w) * d, y: ORT[0].y + sin(w) * d }; if (aufKarte(q.x, q.y, 70) && !imWasser(q, 40)) o = q; } o = o || ansUfer({ x: BREITE / 2, y: HOEHE / 2 }, 40);
+      for (let i = 0; i < 3 + (k > 1); i++) { neuesTier("wolf", o.x + i % 2 * 20, o.y + (i / 2 | 0) * 18); spiel.auftrag.ziele.push(spiel.nummer); } }
+  }
+  if (a.ziel === "reise") {   // Der Held muss zum fernsten Steinkreis. Unterwegs und am Ziel warten Räuber.
+    const z = spiel.kreise.slice().sort((p, q) => abstand(q, ORT[0]) - abstand(p, ORT[0]))[0] || { x: BREITE - ORT[0].x, y: HOEHE - ORT[0].y }; spiel.auftrag.ort = { x: z.x, y: z.y }; spiel.auftrag.held = helden[0]?.id || spiel.leute.find(p => p.seite === 0 && EINHEIT[p.typ].held).id;
+    [[.5, 5], [.73, 9], [.96, 14]].forEach(([t, n]) => { const o = ansUfer({ x: ORT[0].x + (z.x - ORT[0].x) * t, y: ORT[0].y + (z.y - ORT[0].y) * t }, 30); for (let i = 0; i < n; i++) { const q = ansUfer({ x: o.x + i % 4 * 17 - 26, y: o.y + (i / 4 | 0) * 17 }, 9); neuesTier("raeuber", q.x, q.y); Object.assign(spiel.tiere[spiel.tiere.length - 1], { dorf: 0, uhr: i * .07, wacht: true }); } });
+  }
+  if (a.ziel === "tuerme") {   // drei Wachtürme zwischen den Dörfern
+    spiel.auftrag.dinge = []; spiel.seiten[1].zeitalter = 2; const A = ORT[1], B = ORT[0], l = abstand(A, B), vx = (B.x - A.x) / l, vy = (B.y - A.y) / l;
+    for (const [t, q] of [[.42, 0], [.3, 330], [.3, -330]]) { const o = { x: Math.max(120, Math.min(BREITE - 120, A.x + vx * l * t - vy * q)), y: Math.max(120, Math.min(HOEHE - 120, A.y + vy * l * t + vx * q)) }, ort = freieStelle(o, "turm", 0, 260) || ansUfer(o, 30), g = neuesGebaeude(1, "turm", ort); g.bau = 0; g.leben = vollesLeben(g); spiel.auftrag.dinge.push(g.id); for (let i = 0; i < 3; i++) bei(1, i ? "bogen" : "soldat", { x: ort.x + 14, y: ort.y + 34 }, i); }
+  }
   if (a.ziel === "wunder") {   // Beim Gegner steht das Weltwunder schon. Es gewinnt, wenn die Frist um ist.
     const o = freieStelle(ORT[1], "wunder", 125) || stelle(1, [180, -120]), g = neuesGebaeude(1, "wunder", o); g.bau = 0; g.leben = vollesLeben(g); g.fertigSeit = a.frist - WUNDER_HALTEN; spiel.auftrag.ding = g.id; spiel.seiten[1].zeitalter = 2;
     for (let i = 0; i < 3; i++) { const w = i * 2.1, t = freieStelle({ x: o.x + cos(w) * 95, y: o.y + sin(w) * 95 }, "turm", 0, 90); if (t) { const n = neuesGebaeude(1, "turm", t); n.bau = 0; n.leben = vollesLeben(n); } }   // Wachen, damit man es nicht gleich überrennt
@@ -980,9 +1017,13 @@ function beginneAuftrag(nr) {
   }
   if (a.ziel === "kreise") spiel.seiten[1].plan = "kreise";
 }
+const auftragsWild = () => spiel.tiere.filter(t => spiel.auftrag.ziele.includes(t.id));
+// Stellen, die zum Auftrag gehören: goldene Marken auf der Übersicht und im Bild
+function auftragsOrte() { const a = spiel.auftrag; if (!a || spiel.ende) return []; if (a.ort) return [a.ort]; if (a.ziele) return auftragsWild().filter((t, i, alle) => alle.findIndex(o => abstand(o, t) < 90) === i); return (a.dinge || (a.ding ? [a.ding] : [])).map(finde).filter(Boolean); }
 function pruefeAuftrag() {
   if (!spiel.auftrag) return; const a = AUFTRAEGE[spiel.auftrag.nr], ich = spiel.seiten[0];
-  const fertig = a.ziel === "aufbau" ? ich.zeitalter >= a.zeitalter && belegt(0) >= a.leute : a.ziel === "halten" ? spiel.zeit >= a.frist : a.ziel === "schatz" ? Object.entries(a.schatz).every(([k, n]) => ich[k] >= n) : a.ziel === "wunder" ? !finde(spiel.auftrag.ding) : false;
+  const fertig = a.ziel === "aufbau" ? ich.zeitalter >= a.zeitalter && belegt(0) >= a.leute : a.ziel === "halten" ? spiel.zeit >= a.frist : a.ziel === "schatz" ? Object.entries(a.schatz).every(([k, n]) => ich[k] >= n) : a.ziel === "wunder" ? !finde(spiel.auftrag.ding) : a.ziel === "tuerme" ? !spiel.auftrag.dinge.some(finde) : a.ziel === "jagd" ? !auftragsWild().length : a.ziel === "reise" ? !!finde(spiel.auftrag.held) && abstand(finde(spiel.auftrag.held), spiel.auftrag.ort) < 48 && !spiel.tiere.some(t => t.wacht && abstand(t, spiel.auftrag.ort) < 220) : false;
+  if (a.ziel === "reise" && !finde(spiel.auftrag.held)) { beende(0, "held", spiel.auftrag.ort); spiel.ende.verloren = true; return; }
   if (fertig) return beende(0, "auftrag", ORT[0]);
   if (a.frist && spiel.zeit >= a.frist && a.ziel !== "halten" && a.ziel !== "wunder") { beende(0, "frist", ORT[0]); spiel.ende.verloren = true; }
 }
@@ -1003,7 +1044,12 @@ function schickeRaeuber(seite) {
   for (let i = 0; i < n; i++) { const q = ansUfer({ x: x + i % 4 * 15 - 22, y: y + (i / 4 | 0) * 15 }, 9); neuesTier("raeuber", q.x, q.y); Object.assign(spiel.tiere[spiel.tiere.length - 1], { dorf: seite, uhr: i * .07, bis: spiel.zeit + RAEUBER.bleiben + 25 }); }
 }
 function bewegeRaeuber(t, sekunden) {
-  let o = t.opfer && finde(t.opfer); const weg = spiel.zeit > t.bis || spiel.seiten[t.dorf].raus;
+  let o = t.opfer && finde(t.opfer);
+  if (t.wacht) {   // bewacht eine Stelle und läuft niemandem weit hinterher
+    if (t.uhr <= 0) { t.uhr = .5; const nah = spiel.leute.filter(p => !p.drin && !istBoot(p) && abstand(p, t) < (t.von !== undefined ? 260 : 165) && abstand(p, { x: t.hx, y: t.hy }) < 330); o = nah.length ? naechstes(t, nah) : null; t.opfer = o?.id || null; }
+    if (!o || o.drin) { t.kaempft = false; const heim = { x: t.hx, y: t.hy }, d = abstand(heim, t); if (d < 6) { t.tut = "ruhe"; return; } t.w = atan2(heim.y - t.y, heim.x - t.x); t.tut = "lauf"; return gehe(t, heim, Math.min(RAEUBER.tempo * sekunden, d)); }
+  }
+  const weg = spiel.zeit > t.bis || spiel.seiten[t.dorf].raus;
   if (t.uhr <= 0) {
     t.uhr = .5; o = null; let weit = RAEUBER.weit;
     if (!weg) { for (const p of spiel.leute) { if (p.drin || istBoot(p)) continue; const d = abstand(p, t); if (d < weit) { weit = d; o = p; } } if (!o) { weit = 150; for (const g of spiel.gebaeude) { if (istWall(g) || g.typ === "feld") continue; const d = abstand(g, t) - GROESSE[g.typ]; if (d < weit) { weit = d; o = g; } } } }
@@ -1022,7 +1068,7 @@ function bewegeRaeuber(t, sekunden) {
 const AUSBILDUNG = {}; for (const typ of LEUTE) (AUSBILDUNG[EINHEIT[typ].ort] ||= []).push(typ);   // Gebäude -> wen es ausbildet
 function neuesSpiel(stufe, gegner = 1, karte = "klein", land = "wiese", volk = "wald", regel = {}) {
   richteKarteEin(KARTEN[karte].kante, gegner + 1);
-  spiel = { version: 21, regel: { ereignisse: true, kreise: true, gelaende: false, ...regel }, ereignis: null, naechstes: EREIGNIS.ab + Math.random() * EREIGNIS.dazu, kreisUhr: null, bund: null, auftrag: null, runde: 1 + Math.floor(Math.random() * 1e9), stufe, gegner, karte, land, orte: ORT, zeit: 0, laeuft: false, ende: null, auswahl: [], bauen: null, nummer: 0, saat: 1 + Math.floor(Math.random() * 2e9), alarm: -99, lehrgang: null,
+  spiel = { version: SPIELSTAND, regel: { ereignisse: true, kreise: true, gelaende: false, ...regel }, ereignis: null, naechstes: EREIGNIS.ab + Math.random() * EREIGNIS.dazu, kreisUhr: null, bund: null, auftrag: null, runde: 1 + Math.floor(Math.random() * 1e9), stufe, gegner, karte, land, orte: ORT, zeit: 0, laeuft: false, ende: null, auswahl: [], bauen: null, nummer: 0, saat: 1 + Math.floor(Math.random() * 2e9), alarm: -99, lehrgang: null,
             nachrichten: [], seen: [], fluss: [], berge: [], seiten: [], quellen: [], gebaeude: [], leute: [], pfeile: [], tiere: [], kreise: [], posten: [], trupps: [], verlauf: [] };
   spiel.fluss = verteileFluss(); spiel.seen = verteileSeen(); spiel.berge = verteileBerge();
   // Fischgründe dicht am Ufer. x und y: wo der Angler steht, fx und fy: wo die Fische sind.
@@ -2894,7 +2940,7 @@ $("lehrWeiter").addEventListener("click", () => { spiel.lehrgang = Math.min(LEHR
 let rundeOffen = false;   // läuft gerade eine Runde, zu der man aus dem Menü zurück kann?
 function zeigeSeite(name) {   // "seiteSprache", "seiteAnleitung", "seiteStufe" oder null
   $("wahl").hidden = !name; document.body.classList.toggle("menue", !!name); $("wahl").dataset.seite = name || "";
-  for (const seite of ["seiteSprache", "seiteAnleitung", "seiteStart", "seiteStufe", "seiteFreunde", "seiteRaum", "seiteFeldzug", "seiteErfolge"]) $(seite).hidden = seite !== name;
+  for (const seite of ["seiteSprache", "seiteAnleitung", "seiteStart", "seiteStufe", "seiteFreunde", "seiteRaum", "seiteFeldzug", "seiteAuftrag", "seiteErfolge"]) $(seite).hidden = seite !== name;
   if (name === "seiteStart" || name === "seiteRaum") $(name).append($("mehr"));
   $("weiter").hidden = !rundeOffen || !!spiel.ende; $("schnell").hidden = !$("weiter").hidden;   // Schnellstart würde die laufende Runde beenden
   $("wahl").scrollTop = 0;
@@ -2934,7 +2980,7 @@ function zeigeWunsch() {
   $("volkText").textContent = t.volkText[wunsch.volk]; $("schnellText").textContent = [t.stufen[wunsch.stufe], t.gegnerZahl(wunsch.gegner), t.land[wunsch.land], t.volk[wunsch.volk]].join(" · ");
   $("stufeText").textContent = t.stufeText[wunsch.stufe];
   for (const [k, name] of [["ereignisse", t.extraEreignisse], ["kreise", t.extraKreise], ["gelaende", t.extraGelaende]]) { const b = $("extra_" + k); b.setAttribute("aria-pressed", String(!!wunsch[k])); b.textContent = `${name}: ${wunsch[k] ? t.an : t.aus}`; }
-  $("feldzugStand").textContent = t.feldzugStand(Object.keys(merker.feldzug).length, AUFTRAEGE.length);
+  $("feldzugStand").textContent = t.feldzugStand(AUFTRAEGE.filter(a => merker.feldzug[a.id]).length, AUFTRAEGE.length);
   const d = Object.keys(KARTEN).indexOf(wunsch.karte) + 1 - wunsch.gegner; $("karteText").textContent = d === 0 ? t.passt : d > 0 ? t.weit : t.eng;
 }
 function aendereWunsch(neu) { Object.assign(wunsch, neu); if (neu.gegner && !wunsch.selbst) wunsch.karte = vorschlag(); try { localStorage.setItem("holzdorf-wunsch", JSON.stringify(wunsch)); } catch {} zeigeWunsch(); }
@@ -2948,7 +2994,7 @@ function erreicht() {   // am Ende einer Runde. Antwort: Namen der neuen Erfolge
   const neu = [], gib = n => { if (!merker.erfolge[n]) { merker.erfolge[n] = 1; neu.push(n); } }, ich = spiel.seiten[DU];
   if (ich.bilanz.geholt >= 40000) gib("reich");
   if (gewonnen()) {
-    if (spiel.auftrag) { const n = spiel.auftrag.nr; merker.feldzug[n] = Math.min(merker.feldzug[n] || 1e9, Math.round(spiel.zeit)); if (AUFTRAEGE.every((_, i) => merker.feldzug[i])) gib("feldzug"); }
+    if (spiel.auftrag) { const n = AUFTRAEGE[spiel.auftrag.nr].id; merker.feldzug[n] = Math.min(merker.feldzug[n] || 1e9, Math.round(spiel.zeit)); if (AUFTRAEGE.every(a => merker.feldzug[a.id])) gib("feldzug"); }
     else {
       gib("sieg"); if (spiel.netz) gib("freunde"); if (spiel.zeit < 900) gib("blitz"); if (ich.bilanz.verloren < 10) gib("sauber"); if (spiel.gegner >= 4) gib("alle");
       const stufen = Object.keys(STUFEN), hoch = stufen.indexOf(spiel.stufe); if (!spiel.netz) for (let i = 1; i <= hoch; i++) gib(stufen[i]); if (spiel.ende.grund === "wunder") gib("wunder"); if (spiel.ende.grund === "kreise") gib("kreise");
@@ -2960,13 +3006,26 @@ function erreicht() {   // am Ende einer Runde. Antwort: Namen der neuen Erfolge
 }
 let neueErfolge = [];
 function zeigeFeldzug() {
-  const t = T(), offen = AUFTRAEGE.findIndex((_, i) => !merker.feldzug[i]);
-  $("auftraege").replaceChildren(...t.auftraege.map(([name, text], i) => {
-    const k = document.createElement("button"), n = document.createElement("b"), titel = document.createElement("span"), klein = document.createElement("small"), beste = merker.feldzug[i];
-    n.textContent = beste ? "✓" : String(i + 1); titel.textContent = name; klein.textContent = beste ? `${text} ${t.bestzeit(alsUhr(beste))}.` : text; k.append(n, titel, klein); k.disabled = offen >= 0 && i > offen; k.className = beste ? "fertig" : i === offen ? "dran" : "";
-    k.addEventListener("click", () => { klang("klick"); starteAllein(i); }); return k;
+  const t = T(), offen = AUFTRAEGE.findIndex(a => !merker.feldzug[a.id]);
+  $("auftraege").replaceChildren(...t.auftraege.flatMap(([name, text], i) => {
+    const k = document.createElement("button"), n = document.createElement("b"), titel = document.createElement("span"), klein = document.createElement("small"), beste = merker.feldzug[AUFTRAEGE[i].id];
+    n.textContent = beste ? "✓" : String(i + 1); titel.textContent = name; klein.textContent = beste ? `${text} ${t.bestzeit(alsUhr(beste))}.` : text; k.append(n, titel, klein); k.disabled = offen >= 0 && i > offen && !beste; k.className = beste ? "fertig" : i === offen ? "dran" : "";
+    k.addEventListener("click", () => { klang("klick"); zeigeAuftrag(i); }); if (i % 4) return k; const h = document.createElement("h3"); h.textContent = t.kapitel[i / 4]; return [h, k];
   }));
 }
+// Vor jedem Auftrag: ein Stück Geschichte, das Ziel und die Wahl des Helden
+let auftragNr = 0;
+function zeigeAuftrag(nr) {
+  auftragNr = nr; const t = T(); $("auftragNr").textContent = t.auftragNr(nr + 1, AUFTRAEGE.length); $("auftragName").textContent = t.auftraege[nr][0]; $("auftragText").textContent = t.geschichte[nr]; $("auftragZiel").textContent = t.auftraege[nr][1]; zeigeHeldenwahl(); zeigeSeite("seiteAuftrag");
+}
+const heldenBilder = new Map();
+function zeigeHeldenwahl() {
+  for (const v of Object.keys(VOLK)) { const k = $("held_" + v), typ = "held" + v; k.setAttribute("aria-pressed", String(wunsch.volk === v)); setze(k.querySelector("b"), T().einheit[typ][0]); setze(k.querySelector("small"), T().volk[v]);
+    if (!heldenBilder.has(v)) { const ich = spiel.seiten[DU], alt = ich.volk; ich.volk = v; try { heldenBilder.set(v, fotografiere(typ, 3)); } finally { ich.volk = alt; } }
+    const c = k.querySelector("canvas"), s = c.getContext("2d"); s.clearRect(0, 0, c.width, c.height); s.drawImage(heldenBilder.get(v), 0, 0, c.width, c.height); }
+}
+for (const v of Object.keys(VOLK)) $("held_" + v).addEventListener("click", () => { klang("klick"); $("volk_" + v).click(); zeigeHeldenwahl(); });
+$("auftragLos").addEventListener("click", () => { klang("klick"); starteAllein(auftragNr); }); $("auftragZurueck").addEventListener("click", () => { zeigeFeldzug(); zeigeSeite("seiteFeldzug"); });
 function zeigeErfolge() {
   const t = T(), alle = Object.keys(t.erfolg), zeile = (...teile) => { const d = document.createElement("div"); d.append(...teile.map(([art, text]) => { const e = document.createElement(art); e.textContent = text; return e; })); return d; };
   $("erfolgeZahl").textContent = t.erfolgeZahl(alle.filter(n => merker.erfolge[n]).length, alle.length);
@@ -3002,11 +3061,11 @@ function starteAllein(auftrag = null) {
   sicht.weite = 360; sicht.dreh = sicht.kippen = 0;
   zeige(ORT[DU]);
   zeigeSeite(null); starteAnflug();
-  if (a) { melde(T().auftraege[auftrag].join(": ")); meldungBis += 7000; }
+  if (a) { melde(T().auftraege[auftrag][1]); meldungBis += 7000; }
 }
 // --- Auswertung am Ende der Runde ---
 let endeBild = "", endeKlein = false;
-$("endeNeu").addEventListener("click", () => { klang("klick"); if (!spiel.netz) { const n = spiel.auftrag?.nr; return n === undefined ? starteAllein() : starteAllein(gewonnen() && n + 1 < AUFTRAEGE.length ? n + 1 : n); } zeigeSeite("seiteRaum"); if (netz?.gastgeber) $("raumStart").click(); });
+$("endeNeu").addEventListener("click", () => { klang("klick"); if (!spiel.netz) { const n = spiel.auftrag?.nr; return n === undefined ? starteAllein() : gewonnen() && n + 1 < AUFTRAEGE.length ? zeigeAuftrag(n + 1) : starteAllein(n); } zeigeSeite("seiteRaum"); if (netz?.gastgeber) $("raumStart").click(); });
 $("endeKarte").addEventListener("click", () => { klang("klick"); endeKlein = !endeKlein; endeBild = ""; });
 function zeigeEnde() {
   const an = !!spiel.ende && $("wahl").hidden && !(feier?.kreist && uhrzeit < feier.von + 6.5); $("ende").hidden = !an; document.body.classList.toggle("vorbei", an); if (!an) { endeBild = ""; if (!spiel.ende) endeKlein = false; return; }
@@ -3965,6 +4024,22 @@ function fotokrone(baum, hoch, breit, dicht = 1.15, wahl = null, tafeln = 128) {
     for (const i of [0, 1, 2, 0, 2, 3]) { const [x, y, q] = e[i].map((w, a) => c[a] + (w - c[a]) * dicht), n = [x - mx, (y - my) * .8 + .16, q - mz], l = Math.hypot(...n) || 1; ort.push(x * breit, y * hoch, q * breit); normal.push(n[0] / l, n[1] / l, n[2] / l); uv.push(u + (i === 1 || i === 2 ? bu : 0), v + (i > 1 ? bv : 0)); const f = t * tiefe(x, y, q); farbe.push(f * (.96 + f * .06), f, f * (1.08 - f * .1)); } });
   return geometrie(ort, normal, uv, farbe);
 }
+// Viele kleine Zweige über die großen verteilt: So sieht die Krone aus der Nähe fein belaubt aus und der Umriss wirkt nicht wie ausgeschnitten
+function feinlaub(baum, hoch, breit, anzahl, gross = .33, saat = 7) {
+  const z = lies(baum.karten, Int16Array), w = wuerfel(saat), ort = [], normal = [], uv = [], farbe = [], [mx, my, mz] = baum.mitte, zahl = baum.nr.length, a = new THREE.Vector3(), b = new THREE.Vector3(), n = new THREE.Vector3(), aus = new THREE.Vector3(); let weitest = .01, unten = 1;
+  for (let i = 0; i < z.length; i += 3) { weitest = Math.max(weitest, Math.hypot(z[i] / 8192 - mx, z[i + 1] / 8192 - my, z[i + 2] / 8192 - mz)); unten = Math.min(unten, z[i + 1] / 8192); }
+  // dunkler Kern aus den großen Zweigen, etwas geschrumpft
+  baum.nr.forEach((nr, k) => { const u = nr % 16 / 16, v = 1 - ((nr / 16 | 0) + 1) / 8; for (const i of [0, 1, 2, 0, 2, 3]) { const q = [0, 1, 2].map(c => baum.mitte[c] + (z[k * 12 + i * 3 + c] / 8192 - baum.mitte[c]) * .86), l = Math.hypot(q[0] - mx, q[1] - my, q[2] - mz) || 1, f = .30 + .34 * Math.min(1, l / weitest); ort.push(q[0] * breit, q[1] * hoch, q[2] * breit); normal.push((q[0] - mx) / l, (q[1] - my) / l * .8 + .16, (q[2] - mz) / l); uv.push(u + (i === 1 || i === 2 ? 1 / 16 : 0), v + (i > 1 ? 1 / 8 : 0)); farbe.push(f, f, f); } });
+  for (let i = 0; i < anzahl; i++) {
+    const k = w() * zahl | 0, nr = baum.nr[w() * zahl | 0], E = [0, 1, 2, 3].map(e => [0, 1, 2].map(c => z[k * 12 + e * 3 + c] / 8192)), s = .12 + w() * .76, t = .12 + w() * .76, P = [0, 1, 2].map(c => (E[0][c] * (1 - s) + E[1][c] * s) * (1 - t) + (E[3][c] * (1 - s) + E[2][c] * s) * t);
+    const gr = Math.sqrt(Math.hypot(...[0, 1, 2].map(c => (E[1][c] - E[0][c]) * (c === 1 ? hoch : breit))) * Math.hypot(...[0, 1, 2].map(c => (E[3][c] - E[0][c]) * (c === 1 ? hoch : breit)))) * gross * (.75 + w() * .5);
+    aus.set(P[0] - mx, (P[1] - my) * .8 + .1, P[2] - mz); const d = Math.min(1, Math.hypot(P[0] - mx, P[1] - my, P[2] - mz) / weitest * 1.18); if (d < .38) continue; aus.normalize();
+    n.set(w() - .5, w() * .7 - .1, w() - .5).normalize().multiplyScalar(.95).add(aus).normalize(); a.set(w() - .5, w() - .5, w() - .5).cross(n).normalize(); b.copy(n).cross(a);
+    const M = [P[0] * breit + aus.x * gr * .16, P[1] * hoch + aus.y * gr * .16, P[2] * breit + aus.z * gr * .16], u = nr % 16 / 16, v = 1 - ((nr / 16 | 0) + 1) / 8, f = (.50 + .72 * d * d) * (.86 + .3 * Math.max(-1, Math.min(1, (P[1] - my) / weitest))) * (.86 + w() * .3);
+    for (const [x, y] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { ort.push(M[0] + (a.x * (x - .5) + b.x * (y - .5)) * gr, M[1] + (a.y * (x - .5) + b.y * (y - .5)) * gr, M[2] + (a.z * (x - .5) + b.z * (y - .5)) * gr); normal.push(aus.x * .8 + n.x * .35, aus.y * .8 + n.y * .35, aus.z * .8 + n.z * .35); uv.push(u + x / 16, v + y / 8); farbe.push(f * (.96 + f * .06), f, f * (1.08 - f * .1)); }
+  }
+  return geometrie(ort, normal, uv, farbe);
+}
 function fotostamm(m, hoch, breit = hoch) {
   const p = lies(m.p, Int16Array), n = lies(m.n, Int8Array), u = lies(m.u, Int16Array), i = lies(m.i, Uint16Array), anz = p.length / 3, g = new THREE.BufferGeometry(), ort = new Float32Array(anz * 3), nor = new Float32Array(anz * 3), uv = new Float32Array(anz * 2);
   for (let k = 0; k < anz; k++) { for (let a = 0; a < 3; a++) { ort[k * 3 + a] = p[k * 3 + a] / 8192 * (a === 1 ? hoch : breit); nor[k * 3 + a] = n[k * 3 + a] / 127; } uv[k * 2] = u[k * 2] / 8192; uv[k * 2 + 1] = 1 - u[k * 2 + 1] / 8192; }
@@ -4837,7 +4912,7 @@ function baueBuehne() {
   luft.rauschen.value = maleRauschen(); baueHimmel(); baueFilter();
   const tex = {}; for (const [n, f] of Object.entries(OBERFLAECHEN)) tex[n] = fotoStoff(n) || f();
   // Gebäude im Bau: Alles über der Bauhöhe wird weggelassen
-  const mitSchnitt = m => { m.userData.schnitt = true; m.onBeforeCompile = s => { s.vertexShader = "attribute float schnitt;varying float vS;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvS=schnitt-transformed.y;"); s.fragmentShader = "varying float vS;\n" + s.fragmentShader.replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif(vS<0.)discard;"); }; return m; };
+  const mitSchnitt = m => { m.userData.schnitt = true; m.onBeforeCompile = s => { s.vertexShader = "attribute float schnitt;varying float vS;varying float vDurch;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvS=schnitt<0.?1.:schnitt-transformed.y;vDurch=schnitt<0.?-schnitt:1.;"); s.fragmentShader = "varying float vS;varying float vDurch;\n" + s.fragmentShader.replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif(vS<0.)discard;if(vDurch<.99&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>vDurch)discard;"); }; return m; };
   // Pflanzen: wiegen sich im Wind und werden von beiden Seiten gleich beleuchtet
   const pflanze = (karte, kraft, grenze = .42) => { const gemalt = !!karte?.image?.getContext; const m = new THREE.MeshLambertMaterial({ map: karte, alphaTest: karte ? grenze : 0, side: THREE.DoubleSide, vertexColors: true }); m.onBeforeCompile = s => { s.uniforms.wind = wind; s.vertexShader = "uniform float wind;\n" + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat wk=wind+instanceMatrix[3].x*.031+instanceMatrix[3].z*.023;transformed.x+=sin(wk*1.3+position.y*.09)*position.y*${kraft};transformed.z+=cos(wk*1.1+position.x*.1)*position.y*${kraft * .6};\n#endif`).replace("#include <lights_lambert_vertex>", THREE.ShaderChunk.lights_lambert_vertex.replaceAll("saturate( dotNL ) *", "saturate( dotNL * .62 + .38 ) *").replaceAll("vLightBack += saturate( - dotNL ) * directLightColor_Diffuse;", "")); s.fragmentShader = s.fragmentShader.replaceAll("( gl_FrontFacing ) ? vLightFront : vLightBack", "vLightFront").replaceAll("( gl_FrontFacing ) ? vIndirectFront : vIndirectBack", "vIndirectFront"); if (gemalt) s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb/=clamp(diffuseColor.a,.35,1.);"); }; return m; };
   const relief = n => { const t = fotoStoff(n + "_r"); return t ? { normalMap: t, normalScale: new THREE.Vector2(1.25, 1.25) } : {}; };
@@ -4920,6 +4995,8 @@ function baueBuehne() {
   lege("lindenkrone", [["linde", fotokrone(linde, 72, 62)]], 1000); lege("lindenstamm", [["lindenrinde", fotostamm(linde.stamm, 72, 62)]], 1000);
   lege("birkenstamm", [["birkenrinde", fotostamm(linde.stamm, 66, 42)]], 420); lege("birkenkrone", [["linde", fotokrone(linde, 66, 42, 1.1)]], 420);
   lege("tannenkrone", [["tanne", fotokrone(B.tanne.baeume[0], 74, 70, 1.2)]], 560); lege("tannejung", [["tanne", fotokrone(B.tanne.baeume[1], 62, 60, 1.2)]], 400);
+  lege("eichenkrone_fein", [["eiche", feinlaub(eiche, 62, 58, 1100)]], 260); lege("lindenkrone_fein", [["linde", feinlaub(linde, 72, 62, 1100)]], 260); lege("birkenkrone_fein", [["linde", feinlaub(linde, 66, 42, 800)]], 160);
+  lege("tannenkrone_fein", [["tanne", feinlaub(B.tanne.baeume[0], 74, 70, 620, .46)]], 160); lege("tannejung_fein", [["tanne", feinlaub(B.tanne.baeume[1], 62, 60, 520, .46)]], 120);
   lege("farn", [["wedel", farnwedel()]], 700, false);
 lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11)]], 420);
   lege("blume", [["bluete", blumenkoepfe(3)], ["stiel", blumenstiele(3)]], 500, false); { const b = baukasten(); schilfhalme(b, 8); lege("schilfbueschel", [["halm", b.fertig()[0][1]], ["stiel", halme(9, 26, 5, 17, .42, true)]], 500, false); } lege("weizenreihe", [["korn", aehren(11, 19, true, 4.3, 10.5)]], 2400, false);
@@ -5135,10 +5212,10 @@ function stelleBaum(x, y, h, nr, g = 1, durch = 9999) {
     const t = (uhrzeit * (.10 + i * .017) + nr * .37 + i * .33) % 1, a = nr * 1.9 + i * 2.1, d = 7 + i * 4, s = Math.sin(uhrzeit * 1.7 + nr + i * 2); if (t > .96) continue;
     _m.compose(_p.set(x + Math.cos(a) * d + s * 3.5 + t * 14, h + 34 * (1 - t) + .4, y + Math.sin(a) * d + Math.cos(uhrzeit * 1.3 + nr) * 3), _q.setFromEuler(_e.set(s * 1.2, a + uhrzeit, uhrzeit * 1.6 + i, "YXZ")), _s.set(1, 1, 1)); stelleAuf("laubblatt", _m, TEAM.fall[luft.jahr.value > 1.5 ? (nr + i) % 3 : 3]); }
   const art = (nr * 5 + (nr >> 2) * 3) % 7, dreh = nr * 2.399, gross = g * (.98 + (nr * 37 % 100) / 100 * .42);
-  lage(x, h, y, dreh, gross);
-  if (art === 1 || art === 4) { stelleAuf("tannenstamm", _m); stelleAuf(nr % 3 ? "tannenkrone" : "tannejung", _m, TEAM.laub[art === 1 ? 0 : 5], durch); }
-  else if (art === 3) { stelleAuf("birkenstamm", _m); stelleAuf("birkenkrone", _m, TEAM.birke, durch); }
-  else { const eiche = art === 2 || art === 5; stelleAuf(eiche ? "eichenstamm" : "lindenstamm", _m); stelleAuf(eiche ? "eichenkrone" : "lindenkrone", _m, TEAM.laub[(nr * 3 + art) % 5], durch); }
+  lage(x, h, y, dreh, gross); const stamm = durch < 1 ? -durch : 9999; const krone = (name, farbe, d) => { const f = name + "_fein", t = SCHAR[f][0]; stelleAuf(sicht.weite < 460 && g > .5 && grafikStufe > 0 && t.m.count < t.voll ? f : name, _m, farbe, d); };
+  if (art === 1 || art === 4) { stelleAuf("tannenstamm", _m, undefined, stamm); krone(nr % 3 ? "tannenkrone" : "tannejung", TEAM.laub[art === 1 ? 0 : 5], durch); }
+  else if (art === 3) { stelleAuf("birkenstamm", _m, undefined, stamm); krone("birkenkrone", TEAM.birke, durch); }
+  else { const eiche = art === 2 || art === 5; stelleAuf(eiche ? "eichenstamm" : "lindenstamm", _m, undefined, stamm); krone(eiche ? "eichenkrone" : "lindenkrone", TEAM.laub[(nr * 3 + art) % 5], durch); }
   if (sicht.weite < 560 && g > .8 && welt3d.qualitaet > .5) {   // Unterholz: gestürzte Stämme, alte Stümpfe, junge Büsche
     const z = (nr * 7919 % 997) / 997, w = nr * 2.4, d = 17 + z * 9, fx = x + Math.cos(w) * d, fy = y + Math.sin(w) * d; if (z < .42 && erdeBei(fx, fy) < .4 && !imWasser({ x: fx, y: fy }, 8)) { const hh = hoehe(fx, fy);
       if (z < .11) { stelleAuf("totholz", lage(fx, hh, fy, z * 60, .75 + z * 3)); stelleFleck(fx, hh, fy, 26); } else if (z < .16) stelleAuf("stumpf", lage(fx, hh, fy, z * 90, .6 + z)); else if (z < .32) stelleAuf("busch", lage(fx, hh - 1, fy, z * 70, .32 + z * .9), TEAM.laub[nr % 5]); else for (let k = 0; k < 3; k++) stelleAuf("stein", lage(fx + Math.cos(k * 2.2) * 4, hh - .4, fy + Math.sin(k * 2.2) * 4, k + z * 9, 1.6 + (nr + k) % 4 * .7)); } }
@@ -5564,6 +5641,7 @@ function formeBlitz(o) {   // gezackte Bahn aus schmalen Flächen, mit Ästen
 // Helden: Banner auf dem Rücken, goldener Schein am Boden und das Bild zu ihrer Kraft
 const bodenHoehe = o => hoehe(o.x, o.y) + brueckenHoehe(o.x, o.y);
 function stelleHelden() {
+  for (const o of auftragsOrte()) { if (!warSchonDa(o)) continue; const h = hoehe(o.x, o.y), p = .85 + Math.sin(uhrzeit * 2.2) * .15; stelleAuf("bodenglanz", lage(o.x, h + 1.6, o.y, 0, 120 * p), rauchTon("held")); if (spiel.auftrag.ort) for (let i = 0; i < 10; i++) { const a = i * .628 + uhrzeit * .5, t = (uhrzeit * .35 + i * .1) % 1; stelleBild("glanz", o.x + Math.cos(a) * 40, h + 4 + t * 42, o.y + Math.sin(a) * 40, 5 * (1 - t), 12 * (1 - t), rauchTon("schildfunke")); } }
   for (const p of helden) {
     if (!p || p.leben <= 0 || p.drin) continue; const da = sieht(p), h = bodenHoehe(p), w = letzterOrt.get(p.id)?.w || 0, f = TEAM.tuch[p.seite], c = Math.cos(w), s = Math.sin(w), an = p.wirkt > spiel.zeit;
     if (da && imBild(p.x, p.y, h, 60)) {
@@ -5839,7 +5917,7 @@ function hinweis() {
   if (spiel.ende) {
     const { sieger, grund } = spiel.ende, zeit = alsUhr(spiel.zeit), orte = [spiel.ende.ort];
     if (spiel.netz) { const sieg = gewonnen(); return [`${sieg ? (grund === "wunder" ? (sieger === DU ? t.siegWunder : t.siegWunderTeam) : grund === "kreise" ? t.siegKreise : t.siegZentrum) : t.siegVon(seitenName(sieger))} ${t.dauerNetz(zeit)}`, orte]; }
-    if (spiel.auftrag && gewonnen()) return [t.auftragGeschafft(zeit), orte]; if (grund === "frist") return [t.auftragZeit, orte];
+    if (spiel.auftrag && gewonnen()) return [t.auftragGeschafft(zeit), orte]; if (grund === "frist") return [t.auftragZeit, orte]; if (grund === "held") return [t.auftragHeld, orte];
     if (gewonnen()) return [`${grund === "wunder" ? t.siegWunder : grund === "kreise" ? t.siegKreise : t.siegZentrum} ${t.zeiten(zeit, t.stufen[spiel.stufe], alsUhr(besteZeit() || spiel.zeit))}`, orte];
     return [grund === "wunder" ? t.pechWunder(zeit) : grund === "kreise" ? t.pechKreise(zeit) : t.pechZentrum(zeit), orte];
   }
@@ -5878,6 +5956,7 @@ function zeichneUebersicht() {
   for (const [i, roh] of spiel.kreise.entries()) { if (!warSchonDa(roh)) continue; const o = bekannterKreis(roh, i); kreis("#24150c", o.x, o.y, 62); kreis(o.seite === null ? "#efe6d0" : FARBE[o.seite].hell, o.x, o.y, 46); kreis(boden, o.x, o.y, 22); }
   for (const o of spiel.posten) if (warSchonDa(o)) { kreis("#24150c", o.x, o.y, 50); kreis("#f0b53a", o.x, o.y, 36); }
   for (const g of bekannteHaeuser()) { const r = istWall(g) ? 15 : g.typ === "wunder" ? 95 : g.typ === "zentrum" || g.typ === "burg" ? 75 : g.typ === "haus" || g.typ === "feld" ? 28 : 44; k(FARBE[g.seite].dunkel, g.x - r, g.y - r, 2 * r, 2 * r); }
+  for (const o of auftragsOrte()) { const r = 58 + Math.sin(performance.now() / 260) * 16; stift.beginPath(); stift.arc(o.x, o.y, r, 0, 7); stift.strokeStyle = "#24150c"; stift.lineWidth = 34; stift.stroke(); stift.strokeStyle = "#ffd451"; stift.lineWidth = 20; stift.stroke(); kreis("#ffd451", o.x, o.y, 18); }
   for (const t of spiel.tiere) if (t.typ === "raeuber" && siehtOrt(t)) kreis("#120c0a", t.x, t.y, 34), kreis("#ff5a36", t.x, t.y, 22);
   for (const p of spiel.leute) if (!p.drin && sieht(p)) kreis(istKaempfer(p) ? "#fff" : FARBE[p.seite].hell, p.x, p.y, 34), kreis(FARBE[p.seite].hell, p.x, p.y, 23);
   // Der sichtbare Ausschnitt
@@ -5900,7 +5979,7 @@ function zeigeUhren() {
     }
     if (spiel.auftrag) {
       const a = AUFTRAEGE[spiel.auftrag.nr], u = t.auftragUhr[a.ziel], n = alsUhr(Math.max(0, (a.frist || 0) - spiel.zeit)), ich = spiel.seiten[0];
-      if (u) uhren.unshift([ORT[0], a.ziel === "aufbau" ? u(ich.zeitalter, belegt(0), n) : a.ziel === "schatz" ? u(ich.stein, ich.eisen, n) : u(n), "#f3c15c"]);
+      if (u) uhren.unshift([auftragsOrte()[0] || ORT[0], a.ziel === "aufbau" ? u(ich.zeitalter, belegt(0), n) : a.ziel === "schatz" ? u(ich.stein, ich.eisen, n) : a.ziel === "jagd" ? u(auftragsWild().length, n) : a.ziel === "tuerme" ? u(auftragsOrte().length, n) : u(n), "#f3c15c"]);
     }
     if (spiel.kreisUhr) uhren.push([spiel.kreise[0], `${gegner(spiel.kreisUhr.seite, DU) ? t.kreiseVon(seitenName(spiel.kreisUhr.seite)) : t.deineKreise} ${alsUhr(kreisRest())}`, FARBE[spiel.kreisUhr.seite].hell]);
     if (spiel.ereignis) uhren.push([null, `${t.ereignisUhr[spiel.ereignis.was]} ${alsUhr(spiel.ereignis.bis - spiel.zeit)}`, spiel.ereignis.was === "frost" ? "#a9d4ec" : "#8fc25a"]);
@@ -6302,7 +6381,7 @@ function speichere() {
   try { if (spiel.ende) localStorage.removeItem(SPEICHER); else localStorage.setItem(SPEICHER, JSON.stringify(spiel, (name, wert) => name === "wurf" || name === "weg" ? undefined : wert)); } catch {}
 }
 function ladeSpielstand() {
-  try { const s = JSON.parse(localStorage.getItem(SPEICHER)); return s && s.version === 20 && KARTEN[s.karte] && STUFEN[s.stufe] && !s.ende && ["seiten", "quellen", "gebaeude", "leute", "seen", "fluss", "berge", "orte", "pfeile", "tiere", "kreise", "posten", "trupps", "verlauf"].every(k => Array.isArray(s[k])) ? s : null; } catch { return null; }
+  try { const s = JSON.parse(localStorage.getItem(SPEICHER)); return s && s.version === SPIELSTAND && KARTEN[s.karte] && STUFEN[s.stufe] && !s.ende && ["seiten", "quellen", "gebaeude", "leute", "seen", "fluss", "berge", "orte", "pfeile", "tiere", "kreise", "posten", "trupps", "verlauf"].every(k => Array.isArray(s[k])) ? s : null; } catch { return null; }
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) speichere(); });
 window.addEventListener("pagehide", speichere);
@@ -6661,10 +6740,10 @@ function grafikVerloren(e) {   // Das Gerät hat der Seite die Grafik weggenomme
   if (Date.now() - zuletzt > 60e3 && !document.hidden) location.reload(); else meldeStoerung("grafikWeg");
 }
 function start(alt) {
-  const vomGeraet = alt && alt.version === 20 ? null : ladeSpielstand();
+  const vomGeraet = alt && alt.version === SPIELSTAND ? null : ladeSpielstand();
   if (vomGeraet) alt = vomGeraet;
   const einlade = (new URLSearchParams(location.search).get("raum") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); if (einlade.length === 5) { $("raumCode").value = einlade; eingeladen = true; }
-  if (alt && alt.version === 20) { spiel = alt; richteKarteEin(KARTEN[spiel.karte].kante, spiel.gegner + 1, spiel.orte); if (spiel.kulisse) baueKulisse(); } else baueKulisse();
+  if (alt && alt.version === SPIELSTAND) { spiel = alt; richteKarteEin(KARTEN[spiel.karte].kante, spiel.gegner + 1, spiel.orte); if (spiel.kulisse) baueKulisse(); } else baueKulisse();
   let gemerkteSprache = null; try { gemerkteSprache = localStorage.getItem("holzdorf-sprache"); } catch {}
   setzeSprache(spiel.sprache || "de");
   rundeOffen = spiel.laeuft;

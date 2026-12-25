@@ -111,6 +111,11 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - `zerlege` schneidet das echte Gebäudemodell in Balken, Bretter und Mauerstücke, `lasseFallen`/`bewegeSturz` lassen sie fallen und liegen. Nur fürs Auge, Zahl der Einstürze begrenzt, bei „flüssig“ aus.
 - `messeTempo` zeigt Bilder pro Sekunde (Schalter im Startmenü).
 
+## Feldzug
+- Zwölf Aufträge in drei Kapiteln stehen in `AUFTRAEGE`, Texte in `auftraege`, `geschichte` und `kapitel` (beide Sprachen, gleiche Reihenfolge).
+- `id` ist der Name im Speicher des Geräts und darf sich nie ändern, auch wenn die Reihenfolge anders wird.
+- Vor jedem Auftrag zeigt `seiteAuftrag` Geschichte, Ziel und Heldenwahl. Goldene Marken kommen aus `auftragsOrte()`.
+
 ## Helden
 - Je Volk einer, ab dem 2. Zeitalter am Dorfzentrum, immer nur einer: `heldwald` (Pfeilregen), `heldberg` (Schildwall), `heldsteppe` (Sturmritt). Werte stehen in `HELD`.
 - Wer in seiner Nähe kämpft, ist stärker (`mut`), dazu `schutz` und `eile`, solange die Kraft wirkt. Die Kraft löst `befehl("heldkraft")` aus.
@@ -127,3 +132,4 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Anleitung und Tutorial anpassen, wenn sich Regeln ändern.
 - Muss auf dem Handy gut bedienbar sein, ab 360 Pixel Breite.
 - Vor dem Abschluss: Spiel starten, Fehlermeldungen prüfen, Tutorial einmal durchspielen.
+- Passen alte Spielstände nicht mehr, nur `SPIELSTAND` in `index.html` erhöhen, nie die Zahl einzeln suchen. Danach Speichern und Laden testen.

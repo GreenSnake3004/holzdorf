@@ -305,7 +305,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
     <div class="gruppe"><h3 id="lKarte" data-t="frageKarte"></h3><div class="vier" role="group" aria-labelledby="lKarte"><button id="karte_klein"><span></span><small></small></button><button id="karte_mittel"><span></span><small></small></button><button id="karte_gross"><span></span><small></small></button><button id="karte_riesig"><span></span><small></small></button></div><p id="karteText"></p></div>
     <div class="gruppe"><h3 id="lLand" data-t="frageLand"></h3><div class="vier" role="group" aria-labelledby="lLand"><button id="land_wiese"></button><button id="land_wald"></button><button id="land_see"></button><button id="land_winter"></button></div></div>
     <div class="gruppe"><h3 id="lVolk" data-t="frageVolk"></h3><div class="drei" role="group" aria-labelledby="lVolk"><button id="volk_wald"></button><button id="volk_berg"></button><button id="volk_steppe"></button></div><p id="volkText"></p></div>
-    <div class="gruppe"><h3 id="lExtra" data-t="frageExtra"></h3><div class="zwei" role="group" aria-labelledby="lExtra"><button id="extra_ereignisse"></button><button id="extra_kreise"></button><button id="extra_gelaende"></button></div><p data-t="extraText"></p></div>
+    <div class="gruppe"><h3 id="lExtra" data-t="frageExtra"></h3><div class="zwei" role="group" aria-labelledby="lExtra"><button id="extra_ereignisse"></button><button id="extra_kreise"></button><button id="extra_gelaende" style="grid-column:1/-1"></button></div><p data-t="extraText"></p></div>
     <button id="starten" data-t="starten">Spiel starten</button>
     <button id="stufeZurueck" class="leise" data-t="zurueck"></button>
   </section>
@@ -4370,7 +4370,7 @@ const luft = { jahr: { value: 0 }, nass: { value: 0 }, tiefeAn: { value: 0 }, fe
 
 // Weiches, nahtloses Rauschen: Grundlage für Wolken, Erde und Wasser
 function maleRauschen() {
-  const N = 256, roh = new Float32Array(N * N), w = wuerfel(77);
+  const N = 512, roh = new Float32Array(N * N), w = wuerfel(77);
   for (const [zellen, kraft] of [[4, 1], [8, .55], [16, .32], [32, .2], [64, .13]]) {
     const g = Array.from({ length: zellen * zellen }, () => w()), an = (x, y) => g[(y % zellen) * zellen + x % zellen], weich = t => t * t * (3 - 2 * t);
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -4379,18 +4379,31 @@ function maleRauschen() {
     }
   }
   let min = 9, max = -9; for (const v of roh) { min = Math.min(min, v); max = Math.max(max, v); }
-  const d = new Uint8Array(N * N * 4); roh.forEach((v, i) => { d.fill((v - min) / (max - min) * 255, i * 4, i * 4 + 3); d[i * 4 + 3] = 255; });
+  const d = new Uint8Array(N * N * 4); roh.forEach((v, i) => { d[i * 4] = (v - min) / (max - min) * 255; });
+  // Quellwolken aus vielen runden Kuppen. Grün: Höhe, Blau und Alpha: Neigung
+  const ballen = new Float32Array(N * N);
+  for (const [zellen, kraft] of [[5, .56], [11, .27], [25, .12], [52, .05]]) {
+    const g = Array.from({ length: zellen * zellen }, () => [w(), w(), .72 + w() * .4]);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const px = x / N * zellen, py = y / N * zellen, ix = px | 0, iy = py | 0; let best = 0;
+      for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) { const m = g[(iy + b + zellen) % zellen * zellen + (ix + a + zellen) % zellen], dx = ix + a + m[0] - px, dy = iy + b + m[1] - py, q = 1 - (dx * dx + dy * dy) / (m[2] * m[2]); if (q > best) best = q; }
+      ballen[y * N + x] += kraft * Math.sqrt(best);
+    }
+  }
+  const um = v => (v + N) % N, neig = v => Math.max(0, Math.min(255, 127.5 + v * 127.5 * 7));
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x; d[i * 4 + 1] = ballen[i] * 255; d[i * 4 + 2] = neig(ballen[y * N + um(x + 1)] - ballen[y * N + um(x - 1)]); d[i * 4 + 3] = neig(ballen[um(y + 1) * N + x] - ballen[um(y - 1) * N + x]); }
   const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
   return t;
 }
 
 // Gibt einer Oberfläche Wolkenschatten und Dunst. Mit "extra" kann sie noch mehr eigene Regeln bekommen.
-const WOLKENMEER = `float wDicht(vec2 p){vec2 v=texture2D(rauschen,p/1900.+vec2(uhr*.0011,-uhr*.0008)).rg-.5;float a=texture2D(rauschen,p/1400.+v*.10+vec2(uhr*.0016,uhr*.0006)).r,b=texture2D(rauschen,p.yx/590.+v*.22+vec2(-uhr*.0021,uhr*.0017)).r,c=texture2D(rauschen,p/210.-v*.35+vec2(uhr*.0042,uhr*.0026)).r;return a*.52+b*.33+c*.15;}
-vec3 wolkenmeer(vec2 p){float weitW=distance(p,auge.xz),nahW=1.-smoothstep(500.,1900.,weitW);vec2 v=texture2D(rauschen,p/520.+vec2(uhr*.0017,-uhr*.0012)).rg-.5;
-float d=wDicht(p),l=d-wDicht(p+wolkeLicht*70.),b1=texture2D(rauschen,p/330.+v*.35+vec2(uhr*.0022,0.)).r,b2=texture2D(rauschen,p.yx/118.+v*.6-vec2(0.,uhr*.0035)).r;
-float bausch=1.-abs(b1-.5)*2.6-abs(b2-.5)*1.1*nahW;   // Quellwolken: runde Buckel mit weichen Schattentälern
-vec3 dunkel=mix(wolkeDunkel,wolkeHell,.80)*vec3(.93,.97,1.04);vec3 c=mix(dunkel,wolkeHell*.93,smoothstep(.20,.70,d*.72+bausch*.22));c*=1.+clamp(l*2.4,-.10,.05)+(bausch-.6)*.07*nahW;return mix(c,wolkeHell*.94,smoothstep(1300.,3200.,weitW)*.9);}
+const WOLKENMEER = `float wDicht(vec2 p){float v=texture2D(rauschen,p/1900.+vec2(uhr*.0011,-uhr*.0008)).r-.5;float a=texture2D(rauschen,p/1400.+v*.10+vec2(uhr*.0016,uhr*.0006)).r,b=texture2D(rauschen,p.yx/590.+v*.22+vec2(-uhr*.0021,uhr*.0017)).r,c=texture2D(rauschen,p/210.-v*.35+vec2(uhr*.0042,uhr*.0026)).r;return a*.52+b*.33+c*.15;}
+vec3 wolkenmeer(vec2 p){float weitW=distance(p,auge.xz),nahW=1.-smoothstep(400.,1700.,weitW);   // Quellwolken: runde Kuppen, von der Sonne beschienen, mit blauen Schattentälern
+vec4 a=texture2D(rauschen,p/820.+vec2(uhr*.0013,uhr*.0005)),b=texture2D(rauschen,p/330.+vec2(-uhr*.0019,uhr*.0014));float grob=texture2D(rauschen,p/2300.-vec2(uhr*.0006,0.)).r;
+float h=a.g*.62+b.g*.38;vec2 g=(a.ba-.5)*1.25+(b.ba-.5)*(.35+.45*nahW);
+float li=dot(normalize(vec3(-g.x*2.1,1.,-g.y*2.1)),normalize(vec3(wolkeLicht.x,.8,wolkeLicht.y))),tal=smoothstep(.28,.86,h);
+vec3 schatt=mix(wolkeDunkel,wolkeHell,.30)*vec3(.94,.99,1.06);float s1=smoothstep(.22,.98,li)*(.30+.70*tal);vec3 c=mix(schatt,wolkeHell*1.13,s1);c*=(.90+.14*grob)*mix(vec3(1.),vec3(.74,.84,.99),schnee);return mix(c,wolkeHell*mix(vec3(.94),vec3(.74,.82,.95),schnee),smoothstep(900.,2800.,weitW)*.75);}
 `;
 const LUFT_KOPF = "uniform float jahr;uniform float nass;uniform float tiefeAn;uniform float fein;uniform float uhr;uniform vec3 auge;uniform float wolken;uniform sampler2D rauschen;uniform sampler2D bodenkarte;uniform float kartenMass;uniform sampler2D sichtkarte;uniform float sichtAn;uniform vec3 wolkeHell;uniform vec3 wolkeDunkel;uniform vec2 wolkeLicht;uniform float schnee;varying vec3 vOrt;\n" + WOLKENMEER;
 const SCHLEIER = (f, weg) => `if(sichtAn>.5){vec3 sk=texture2D(sichtkarte,${weg ? "vWurz" : "vOrt.xz"}/kartenMass).rgb;float gr=dot(${f},vec3(.3,.59,.11));

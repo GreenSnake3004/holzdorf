@@ -4680,7 +4680,7 @@ function legeBodenkarteAn() {
   boden.daten = new Uint8Array(n * 4);
   for (let i = 0; i < n; i++) { boden.daten[i * 4 + 1] = wald[i] * 255; boden.daten[i * 4 + 2] = sand[i] * 255; }
   luft.bodenkarte.value?.dispose();
-  const t = luft.bodenkarte.value = new THREE.DataTexture(boden.daten, FEIN, FEIN, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; luft.kartenMass.value = BREITE;
+  const t = luft.bodenkarte.value = new THREE.DataTexture(boden.daten, FEIN, FEIN, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; luft.kartenMass.value = BREITE;   // gespiegelt, sonst ziehen sich draußen Streifen
   nutzeBoden(0, true);
 }
 function nutzeBoden(sekunden, sofort = false, haeuser = bekannteHaeuser()) {
@@ -4809,7 +4809,7 @@ function wuchs(x, y) {
 }
 function malWiesenkarte() {
   const N = 384, d = new Uint8Array(N * N * 4); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = wuchs((i + .5) / N * BREITE, (j + .5) / N * HOEHE), z = (j * N + i) * 4; d[z] = k.gold * 255; d[z + 1] = k.trocken * 255; d[z + 2] = k.klee * 255; d[z + 3] = 255; }
-  luft.wiesenkarte.value?.dispose(); const t = luft.wiesenkarte.value = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+  luft.wiesenkarte.value?.dispose(); const t = luft.wiesenkarte.value = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.needsUpdate = true;
 }
 const BLUMENTOENE = ["#d8281e", "#ffffff", "#5b6cf0", "#ffd21f", "#c65bd6", "#ff8fb4"];
 function saeeGras() {
@@ -4817,10 +4817,10 @@ function saeeGras() {
   welt3d.rasen = []; welt3d.falter = []; malWiesenkarte();
   const w = wuerfel(63), c = new THREE.Color(), zellen = Math.ceil(BREITE / RASENFELD), dunkel = linear("#8f9f70"), hell = linear("#e8d8a8"), satt = linear("#b9c094"), stroh = linear("#ffffff"), ocker = linear("#d9b777"), toene = BLUMENTOENE.map(linear), winter = spiel.land === "winter", F = welt3d.wiesenformen;
   const flecken = (x, y) => .5 + .27 * Math.sin(x / 71 + 1) * Math.cos(y / 59) + .23 * Math.sin((x + y) / 37 + 2) * Math.cos((x - y) / 83);
-  for (let a = 0; a < zellen; a++) for (let b = 0; b < zellen; b++) {
+  for (let a = -1; a <= zellen; a++) for (let b = -1; b <= zellen; b++) {   // auch auf den Hügeln rund um die Karte
     const menge = { rasen0: [], rasen1: [], hoch: [], blume: [], klee: [], kies: [] };
     for (let i = 0; i < 3000; i++) {
-      const x = (a + w()) * RASENFELD, y = (b + w()) * RASENFELD, g = w(), dreh = w() * 6.28, ton = w(); if (x > BREITE || y > HOEHE) continue;
+      const x = (a + w()) * RASENFELD, y = (b + w()) * RASENFELD, g = w(), dreh = w() * 6.28, ton = w(); if (x > BREITE + 290 || y > HOEHE + 290) continue;
       const f = flecken(x, y), k = wuchs(x, y), ort = (art, gross, hoch, farbe) => { if (!imWasser({ x, y }, landDaten().an ? 12 : 7)) menge[art].push([x, y, dreh, gross, gross * hoch, farbe]); };
       if (winter) { if (g < .03) ort("rasen0", .5 + ton * .4, 1, c.copy(satt).lerp(hell, ton).clone()); else if (k.trocken > .5 && g > .985) ort("kies", .6 + ton * .8, 1, stroh); continue; }
       if (g < k.gold * .34) ort("hoch", .62 + k.gold * .3 + ton * .35, .85 + ton * .4, c.copy(ocker).lerp(stroh, ton).clone());
@@ -6024,7 +6024,10 @@ function zeichneWelt() {
   luft.uhr.value = uhrzeit; nutzeBoden(Math.min(.1, bildDauer), false, haeuser); zeigeGras();
   merkeVerdeckte();
   spiel.quellen.forEach((q, i) => { if (!q.feld && (q = bekannteQuelle(q, i))) stelleQuelle(q, i); });
-  for (const r of RANDWALD) { if (!warSchonDa(r)) continue; const h = hoeheVon(r); if (imBild(r.x, r.y, h + 20, 60)) stelleBaum(r.x, r.y, h - 1, r.nr, 1.15, durchsicht(r.x, r.y, "rand" + r.nr)); }
+  for (const r of RANDWALD) { if (!warSchonDa(r)) continue; const h = hoeheVon(r); if (imBild(r.x, r.y, h + 20, 60)) stelleBaum(r.x, r.y, h - 1, r.nr, 1.15, durchsicht(r.x, r.y, "rand" + r.nr));
+    if (sicht.weite < 760 && welt3d.qualitaet > .5) for (let k = 0; k < 3; k++) {   // Büsche und Felsbrocken auf den Hügeln
+      const z = (r.nr * 7919 + k * 3571) % 997 / 997, a = r.nr * 2.4 + k * 2.1, d = 26 + z * 34, x = r.x + Math.cos(a) * d, y = r.y + Math.sin(a) * d; if (aufKarte(x, y, -8) || imWasser({ x, y }, 14) || !imBild(x, y, h, 30)) continue; const hh = hoehe(x, y);
+      if (z < .5) stelleAuf("busch", lage(x, hh - 1.5, y, z * 70, .55 + z * 1.1), TEAM.laub[r.nr % 5]); else for (let i = 0; i < 2; i++) stelleAuf("stein", lage(x + i * 7, hh - 1.6, y + i * 4, z * 40 + i * 2, (4 + (z - .5) * 13) / (1 + i * .8), 3 + z * 4)); } }
   spiel.kreise.forEach((k, i) => { if (warSchonDa(k)) stelleKreis(bekannterKreis(k, i)); }); spiel.posten.forEach(o => { if (warSchonDa(o)) stellePosten(o); }); spiel.schaetze.forEach(o => { if (warSchonDa(o)) stelleRuine(o); }); spiel.tiere.forEach(t => { if (siehtOrt(t)) stelleTier(t); });
   if (spiel.bauen === "mauer") {
     if (performance.now() - mauerGeplant > 500) planeVorschau();

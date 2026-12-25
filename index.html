@@ -638,7 +638,7 @@ const TEXTE = {
       schluss: "Geschafft! Du gewinnst, wenn du im vierten Zeitalter ein Weltwunder baust und es 5 Minuten steht oder alle feindlichen Dorfzentren zerstört sind. Fang am besten mit „Leicht“ und 1 Gegner an.",
     },
     versteckt: "Versteckt", verstecktHinweis: n => `${n} ${n === 1 ? "Bewohner bringt" : "Bewohner bringen"} sich in Sicherheit. Vertreibe die Angreifer.`, herausgerufen: "Alle kommen heraus.",
-    freie: "Freie wählen", schubLeute: "Ausbilden", schubBauen: "Bauen", grafikZurueck: n => `Dem Gerät fehlte kurz Grafikspeicher. Die Grafik steht jetzt auf „${n}“.`, grafikRunter: n => `Damit es flüssig läuft, steht die Grafik jetzt auf „${n}“. Im Menü kannst du sie wieder hochstellen.`, kein3d: "Dieses Gerät kann die 3D-Grafik leider nicht anzeigen.", ladeFehler: "Das Spiel wurde nicht vollständig geladen. Prüfe deine Internetverbindung und lade die Seite neu.", startFehler: "Das Spiel konnte nicht starten. Schließ andere Tabs und lade die Seite neu.", grafikWeg: "Dein Gerät hat die Grafik angehalten, wahrscheinlich war der Speicher voll. Deine Runde ist gespeichert.", neuLaden: "Neu laden", einfacherLaden: "Mit einfacherer Grafik laden",
+    freie: "Freie wählen", schubLeute: "Ausbilden", schubBauen: "Bauen", grafikZurueck: "Dem Gerät fehlte kurz Grafikspeicher. Deine Runde läuft weiter. Passiert das öfter, stell die Grafik im Menü niedriger.", kein3d: "Dieses Gerät kann die 3D-Grafik leider nicht anzeigen.", ladeFehler: "Das Spiel wurde nicht vollständig geladen. Prüfe deine Internetverbindung und lade die Seite neu.", startFehler: "Das Spiel konnte nicht starten. Schließ andere Tabs und lade die Seite neu.", grafikWeg: "Dein Gerät hat die Grafik angehalten, wahrscheinlich war der Speicher voll. Deine Runde ist gespeichert.", neuLaden: "Neu laden", einfacherLaden: "Mit einfacherer Grafik laden",
     heilen: "Bewohner reparieren die Schäden.", schonDa: n => `${n} vorhanden`,
     repariert: "Wird repariert. 10 Leben kosten 1 Holz.", kaputt: "Ein Gebäude ist beschädigt. Schick Bewohner hin, um es zu reparieren.",
     wirdGebaut: "im Bau", imBau: p => `im Bau: ${p} %`, gegnerBaut: wer => `${wer} baut ein Weltwunder! Finde und zerstöre es.`,
@@ -774,7 +774,7 @@ const TEXTE = {
       schluss: "Udało się! Wygrywasz, gdy w czwartej epoce zbudujesz cud świata i przetrwa on 5 minut albo gdy zniszczysz wszystkie wrogie centra wiosek. Najlepiej zacznij od poziomu „Łatwy” i 1 wroga.",
     },
     versteckt: "Ukryci", verstecktHinweis: n => `Osadnicy w ukryciu: ${n}. Przepędź napastników.`, herausgerufen: "Wszyscy wychodzą.",
-    freie: "Wybierz wolnych", schubLeute: "Szkolenie", schubBauen: "Budowa", grafikZurueck: n => `Urządzeniu na chwilę zabrakło pamięci graficznej. Grafika jest teraz ustawiona na „${n}”.`, grafikRunter: n => `Aby gra działała płynnie, grafika jest teraz ustawiona na „${n}”. W menu możesz ją znów podnieść.`, kein3d: "To urządzenie nie obsługuje grafiki 3D.", ladeFehler: "Gra nie została wczytana w całości. Sprawdź połączenie z internetem i odśwież stronę.", startFehler: "Nie udało się uruchomić gry. Zamknij inne karty i odśwież stronę.", grafikWeg: "Urządzenie zatrzymało grafikę, prawdopodobnie zabrakło pamięci. Twoja gra jest zapisana.", neuLaden: "Odśwież", einfacherLaden: "Wczytaj z prostszą grafiką",
+    freie: "Wybierz wolnych", schubLeute: "Szkolenie", schubBauen: "Budowa", grafikZurueck: "Urządzeniu na chwilę zabrakło pamięci graficznej. Gra toczy się dalej. Jeśli to się powtarza, obniż grafikę w menu.", kein3d: "To urządzenie nie obsługuje grafiki 3D.", ladeFehler: "Gra nie została wczytana w całości. Sprawdź połączenie z internetem i odśwież stronę.", startFehler: "Nie udało się uruchomić gry. Zamknij inne karty i odśwież stronę.", grafikWeg: "Urządzenie zatrzymało grafikę, prawdopodobnie zabrakło pamięci. Twoja gra jest zapisana.", neuLaden: "Odśwież", einfacherLaden: "Wczytaj z prostszą grafiką",
     heilen: "Osadnicy naprawiają szkody.", schonDa: n => `Masz: ${n}`,
     repariert: "Trwa naprawa. 10 punktów życia kosztuje 1 drewno.", kaputt: "Budynek jest uszkodzony. Wyślij osadników, aby go naprawili.",
     wirdGebaut: "w budowie", imBau: p => `w budowie: ${p}%`, gegnerBaut: wer => `${wer} buduje cud świata! Znajdź go i zniszcz.`,
@@ -5140,7 +5140,7 @@ shadow=sA.y*(sA.x*texture2DCompare(shadowMap,sM-sT,sZ)+sB.x*texture2DCompare(sha
 ` + c.slice(b); }
   sonne.castShadow = true; sonne.shadow.mapSize.set(2048, 2048); sonne.shadow.bias = -.0006; sonne.shadow.normalBias = 1.1;
   szene.add(himmel, sonne, sonne.target);
-  welt3d = { maler, szene, kamera, sonne, himmelslicht: himmel, qualitaet: 1, schaerfe: 1, boden: null, seen: null, wasser: null };
+  welt3d = { maler, szene, kamera, sonne, himmelslicht: himmel, qualitaet: 1, boden: null, seen: null, wasser: null };
 
   luft.rauschen.value = maleRauschen(); baueHimmel(); baueFilter();
   const tex = {}; for (const [n, f] of Object.entries(OBERFLAECHEN)) tex[n] = fotoStoff(n) || f();
@@ -6088,22 +6088,9 @@ function zeichneWelt() {
   for (const g of haeuser) { gemerkt = g.z ? g : null; stelleGebaeude(g); } gemerkt = null; stelleDorfleben(haeuser); stelleEinstuerze(); stelleLuft(); spiel.leute.forEach(p => { if (p.drin || !sieht(p)) letzterOrt.delete(p.id); else stellePerson(p); }); stelleTote();
   for (const p of spiel.pfeile) { if (!siehtOrt(p)) continue; const t = 1 - Math.min(1, p.rest / p.weit), hh = (n = t) => p.h0 * (1 - n) + 11 * n + Math.sin(n * Math.PI) * p.weit * (p.art === "schrot" ? 0 : p.art === "kugel" ? .13 : .09), h = hh(), n = hh(Math.min(1, t + .04)); _m.compose(_p.set(p.x, hoehe(p.x, p.y) + h, p.y), _q.setFromEuler(_e.set(-Math.atan2(n - h, p.weit * .04), Math.PI / 2 - p.richtung, 0, "YXZ")), _s.set(1, 1, 1)); stelleAuf(p.art === "speer" ? "speer" : p.art === "kugel" ? "kugel" : "pfeil", _m); }
   stelleHelden(); stelleFeier(); stelleEffekte(); stelleTeilchen(Math.min(.05, bildDauer)); stelleVoegel(); stelleZier(); stelleSeeRand(); stelleFluss(); stelleBerge();
-  passeQualitaetAn(); fuelleSzene(); maleBild();
+  fuelleSzene(); maleBild();
 }
-// Läuft es nicht flüssig, wird das Bild in kleinen Schritten etwas gröber, aber nie pixelig. Reicht das nicht, geht es eine Grafikstufe tiefer.
-// Hilft die Schärfe nichts (Stromsparmodus begrenzt auf 30 Bilder, oder das Rechnen bremst), bleibt das Bild scharf.
-const MASS = { zeiten: [], vorher: 0, vergebens: 0, grenze: 0, ruhig: 0, oben: 1 }, SCHAERFE_MIN = .7;
-function passeQualitaetAn() {
-  if (bildDauer > .25 || !$("wahl").hidden || document.hidden) return;
-  const m = MASS; if (m.zeiten.push(bildDauer) < 45) return;
-  const mittel = m.zeiten.sort((a, b) => a - b).slice(4, 38).reduce((a, b) => a + b, 0) / 34; m.zeiten = [];   // ohne die Ausreißer: einzelne Hänger zählen nicht
-  if (m.vorher) { m.vergebens = mittel > m.vorher * .94 ? m.vergebens + 1 : 0; m.vorher = 0; if (m.vergebens >= 2) { m.vergebens = 0; m.grenze = mittel; if (mittel < .037) return stelleSchaerfe(1); } }
-  if (mittel < .0185) { if (++m.ruhig >= 25 && welt3d.schaerfe < m.oben) { m.ruhig = 0; stelleSchaerfe(Math.min(m.oben, welt3d.schaerfe + .1)); } return; } m.ruhig = 0;
-  if (mittel < .0235 || m.grenze && mittel < m.grenze * 1.2 && mittel < .037) return;
-  if (welt3d.schaerfe > SCHAERFE_MIN + .01) { m.vorher = mittel; stelleSchaerfe(Math.max(SCHAERFE_MIN, welt3d.schaerfe - .1)); m.oben = Math.max(SCHAERFE_MIN, welt3d.schaerfe); }
-  else if (mittel > .031 && grafikStufe > 0 && ++m.zuLangsam >= 3) { grafikStufe--; stelleGrafik(); zeigeTonknopf(); melde(T().grafikRunter(T().grafik[grafikStufe].split(": ")[1])); }
-}
-function stelleSchaerfe(n) { welt3d.schaerfe = n; setzeGroesse(); }
+// Die Grafikstufe ändert nur der Spieler selbst. Das Spiel schaltet nie von allein herunter.
 // Nie gröber als ein normaler Bildschirm
 // Alle Oberflächen einmal unsichtbar klein malen, solange der Ladebildschirm steht. Sonst stockt das Spiel, sobald etwas zum ersten Mal ins Bild kommt.
 function waermeVor() {
@@ -6113,7 +6100,7 @@ function waermeVor() {
   try { if (f) { maler.setRenderTarget(f.bild); maler.render(szene, kamera); const wasser = welt3d.gewaesser.map(m => [m, m.visible]); wasser.forEach(([m]) => { m.visible = false; }); maler.setRenderTarget(welt3d.spiegel); maler.shadowMap.autoUpdate = false; maler.render(szene, kamera); wasser.forEach(([m, v]) => { m.visible = v; }); } else maler.render(szene, kamera); }
   finally { maler.setRenderTarget(null); maler.shadowMap.autoUpdate = true; for (const [o, n] of alt) { o.visible = false; if (o.isInstancedMesh) o.count = n; } }
 }
-function setzeGroesse() { const dichte = window.devicePixelRatio || 1; welt3d.maler.setPixelRatio(Math.max(Math.min(1, dichte), Math.min([2, 1.75, 2.1][grafikStufe], dichte) * welt3d.qualitaet * welt3d.schaerfe)); welt3d.maler.setSize(schirm.b, schirm.h, false); passeFilterAn(); }
+function setzeGroesse() { const dichte = window.devicePixelRatio || 1; welt3d.maler.setPixelRatio(Math.max(Math.min(1, dichte), Math.min([2, 1.75, 2.1][grafikStufe], dichte) * welt3d.qualitaet)); welt3d.maler.setSize(schirm.b, schirm.h, false); passeFilterAn(); }
 
 function richte3dEin() {
   if (typeof THREE === "undefined") return false;
@@ -6612,7 +6599,7 @@ $("musik").addEventListener("click", () => {
 const GRAFIKNAMEN = ["fluessig", "schoen", "sehrschoen"];
 let grafikStufe = 2; try { const n = GRAFIKNAMEN.indexOf(localStorage.getItem("holzdorf-grafikstufe")); grafikStufe = n >= 0 ? n : localStorage.getItem("holzdorf-grafik") === "fluessig" ? 0 : 2; } catch {}
 function stelleGrafik() {
-  if (!welt3d) return; const { sonne } = welt3d, n = Math.min([1024, 2048, 2560][grafikStufe], welt3d.maler.capabilities.maxTextureSize); welt3d.qualitaet = grafikStufe ? 1 : .7; welt3d.schaerfe = 1; Object.assign(MASS, { zeiten: [], vorher: 0, vergebens: 0, grenze: 0, ruhig: 0, oben: 1, zuLangsam: 0 }); luft.fein.value = grafikStufe ? 1 : 0; sonne.castShadow = true;
+  if (!welt3d) return; const { sonne } = welt3d, n = Math.min([1024, 2048, 2560][grafikStufe], welt3d.maler.capabilities.maxTextureSize); welt3d.qualitaet = grafikStufe ? 1 : .7; luft.fein.value = grafikStufe ? 1 : 0; sonne.castShadow = true;
   if (sonne.shadow.mapSize.x !== n) { sonne.shadow.mapSize.set(n, n); sonne.shadow.map?.dispose(); sonne.shadow.map = null; }
   setzeGroesse();
 }
@@ -6626,7 +6613,7 @@ const tempoMass = { zeit: 0, bilder: 0, tief: 0, ruhe: 2 };
 function messeTempo(jetzt) {
   if (!tempoAn) return; const m = tempoMass; if (!$("wahl").hidden || document.hidden || bildDauer > 1) { m.zeit = 0; m.ruhe = 2; return; }
   m.bilder++; if (!m.zeit) { m.zeit = jetzt; m.bilder = 0; return; } if (jetzt - m.zeit < 1000) return;
-  const n = Math.round(m.bilder * 1000 / (jetzt - m.zeit)); m.zeit = jetzt; m.bilder = 0; if (m.ruhe-- > 0) return; m.tief = m.tief ? Math.min(m.tief, n) : n; $("tempo").textContent = T().tempo(n, m.tief) + "\n" + T().grafik[grafikStufe].split(": ")[1] + (welt3d && welt3d.schaerfe < .95 ? " " + Math.round(welt3d.schaerfe * 100) + " %" : "");
+  const n = Math.round(m.bilder * 1000 / (jetzt - m.zeit)); m.zeit = jetzt; m.bilder = 0; if (m.ruhe-- > 0) return; m.tief = m.tief ? Math.min(m.tief, n) : n; $("tempo").textContent = T().tempo(n, m.tief) + "\n" + T().grafik[grafikStufe].split(": ")[1];
 }
 $("tempoKnopf").addEventListener("click", () => { tempoAn = !tempoAn; tempoMass.tief = tempoMass.zeit = 0; tempoMass.ruhe = 2; $("tempo").textContent = ""; try { localStorage.setItem("holzdorf-tempo", tempoAn ? "an" : "aus"); } catch {} zeigeTonknopf(); });
 $("ton").addEventListener("click", () => {
@@ -7032,9 +7019,9 @@ function meldeStoerung(was) {   // klare Meldung mit Knopf statt eines leeren Bi
   knopf(T().neuLaden, () => location.reload()); if (was !== "ladeFehler" && grafikStufe > 0) knopf(T().einfacherLaden, () => { try { localStorage.setItem("holzdorf-grafikstufe", GRAFIKNAMEN[0]); } catch {} location.reload(); });
 }
 let grafikWeg = false;
-function grafikVerloren(e) {   // Das Gerät hat der Seite die Grafik weggenommen: sichern, eine Stufe sparsamer und einmal neu laden
+function grafikVerloren(e) {   // Das Gerät hat der Seite die Grafik weggenommen: sichern und einmal neu laden
   e?.preventDefault(); if (grafikWeg) return; if (document.hidden) { document.addEventListener("visibilitychange", () => grafikVerloren(), { once: true }); return; }   // im Hintergrund: erst beim Zurückkommen
-  grafikWeg = true; try { if (grafikStufe > 0) localStorage.setItem("holzdorf-grafikstufe", GRAFIKNAMEN[grafikStufe - 1]); sessionStorage.setItem("holzdorf-grafikweg", "1"); } catch {}
+  grafikWeg = true; try { sessionStorage.setItem("holzdorf-grafikweg", "1"); } catch {}
   try { if (netz) merkeRaum(); else speichere(); } catch {}
   let zuletzt = 0; try { zuletzt = +localStorage.getItem("holzdorf-verloren") || 0; localStorage.setItem("holzdorf-verloren", Date.now()); } catch {}
   if (Date.now() - zuletzt > 60e3) location.reload(); else meldeStoerung("grafikWeg");
@@ -7049,12 +7036,13 @@ function start(alt) {
   rundeOffen = spiel.laeuft;
   if ((eingeladen || gemerkterRaum()) && TEXTE[gemerkteSprache]) setzeSprache(gemerkteSprache);
   zeigeSeite(eingeladen ? (TEXTE[gemerkteSprache] ? "seiteFreunde" : "seiteSprache") : vomGeraet ? "seiteStart" : spiel.laeuft ? null : "seiteSprache");   // gespeicherte Runde: "Weiterspielen" steht oben
-  // Hat der Browser die Seite beim letzten Aufbau der 3D-Welt beendet, geht es eine Grafikstufe einfacher weiter
-  try { if (localStorage.getItem("holzdorf-aufbau") && grafikStufe > 0) { grafikStufe--; localStorage.setItem("holzdorf-grafikstufe", GRAFIKNAMEN[grafikStufe]); } localStorage.setItem("holzdorf-aufbau", "1"); setTimeout(() => localStorage.removeItem("holzdorf-aufbau"), 6000); } catch {}
+  // Ist der Aufbau der 3D-Welt zweimal hintereinander gescheitert, fragt das Spiel, ob es einfacher laden soll. Von allein ändert es nichts.
+  let versuche = 0; try { versuche = +localStorage.getItem("holzdorf-aufbau") || 0; localStorage.setItem("holzdorf-aufbau", versuche + 1); } catch {}
+  if (versuche >= 2) { try { localStorage.removeItem("holzdorf-aufbau"); } catch {} meldeStoerung("startFehler"); return; }
   zeigeTonknopf();
   if (!richte3dEin()) { meldeStoerung(typeof THREE === "undefined" || !window.BAEUME ? "ladeFehler" : welt3d?.maler || window.WebGL2RenderingContext ? "startFehler" : "kein3d"); return; }
   maleBilder();
-  $("lade").hidden = true; auftakt(1); try { if (sessionStorage.getItem("holzdorf-grafikweg")) { sessionStorage.removeItem("holzdorf-grafikweg"); setTimeout(() => { melde(T().grafikZurueck(T().grafik[grafikStufe].split(": ")[1])); meldungBis += 5000; }, 1500); } } catch {} setTimeout(() => { $("auftakt")?.classList.add("weg"); setTimeout(() => $("auftakt")?.remove(), 1200); }, 450);
+  $("lade").hidden = true; auftakt(1); setTimeout(() => { try { localStorage.removeItem("holzdorf-aufbau"); } catch {} }, 2500); try { if (sessionStorage.getItem("holzdorf-grafikweg")) { sessionStorage.removeItem("holzdorf-grafikweg"); setTimeout(() => { melde(T().grafikZurueck); meldungBis += 5000; }, 1500); } } catch {} setTimeout(() => { $("auftakt")?.classList.add("weg"); setTimeout(() => $("auftakt")?.remove(), 1200); }, 450);
   if (!spiel.kulisse) zeige(ORT[DU]);
   passeAn(); try { waermeVor(); } catch (f) { console.warn(f); }
   new ResizeObserver(passeAn).observe($("feldrahmen"));

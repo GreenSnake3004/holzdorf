@@ -623,6 +623,7 @@ const TEXTE = {
     merke: n => `Merken ${n}`, gruppeNr: (n, z) => `Gruppe ${n}: ${z}`, gruppeGemerkt: n => `Gruppe ${n} ist gemerkt. Ein Tipp auf den Knopf wählt sie wieder aus.`,
     nochEineRunde: "Noch eine Runde", karteAnsehen: "Karte ansehen", auswertung: "Auswertung", staerkeVerlauf: "Stärke der Dörfer im Lauf der Runde", bilanz: { geholt: "Rohstoffe", ausgebildet: "Leute", besiegt: "Besiegt", verloren: "Verloren", gebaut: "Gebaut", zerstoert: "Zerstört" }, du: "Du",
     hafen: "Hafen", heiler: "Heiler", boote: "Boote", arbeitetSelbst: "Händler und Fischer arbeiten von selbst.", bootSchuetzen: "Boote erreichst du nur mit Schützen, Türmen oder eigenen Booten.",
+    schatz: (n, was) => `Schatz gefunden: +${n} ${was}!`, befreit: n => `${n} Gefangene befreit! Sie gehören jetzt zu dir.`, ruineTruhe: "Alte Ruine entdeckt! Schick jemanden hin und hol dir die Truhe.", ruineLeute: "In der Ruine sitzen Gefangene! Schick jemanden hin und befreie sie.",
     beuteDu: (n, was) => `Karren überfallen: +${n} ${was}!`, beuteWeg: wer => `${wer} hat einen deiner Karren überfallen!`,
     frageLand: "Landschaft", land: { wiese: "Sommer", wald: "Herbstwald", see: "Frühling", winter: "Winter" }, frageVolk: "Dein Volk", volk: { wald: "Waldvolk", berg: "Bergvolk", steppe: "Steppenvolk" },
     volkText: { wald: "Holzhütten und spitze Dächer, grüne Umhänge. Fällt Holz 20 % schneller. Eigene Einheit: Waldläufer, ein schneller Schütze mit großer Reichweite.", berg: "Dicke Steinmauern, Mäntel aus Fell. Baut Stein und Eisen 25 % schneller ab, Gebäude halten 15 % mehr aus. Eigene Einheit: Axtkämpfer, zäh und gut gegen Gebäude.", steppe: "Runde Zelte und Kuppeln, lange Mäntel. Sammelt Nahrung 15 % schneller. Eigene Einheit: berittener Schütze." },
@@ -754,6 +755,7 @@ const TEXTE = {
     merke: n => `Zapisz ${n}`, gruppeNr: (n, z) => `Grupa ${n}: ${z}`, gruppeGemerkt: n => `Grupa ${n} zapisana. Dotknij przycisku, aby znów ją wybrać.`,
     nochEineRunde: "Jeszcze jedna gra", karteAnsehen: "Zobacz mapę", auswertung: "Podsumowanie", staerkeVerlauf: "Siła wiosek w czasie gry", bilanz: { geholt: "Surowce", ausgebildet: "Ludzie", besiegt: "Pokonani", verloren: "Straty", gebaut: "Budynki", zerstoert: "Zburzone" }, du: "Ty",
     hafen: "Przystań", heiler: "Uzdrowiciele", boote: "Łodzie", arbeitetSelbst: "Kupcy i rybacy pracują sami.", bootSchuetzen: "Łodzie dosięgniesz tylko łucznikami, wieżami lub własnymi okrętami.",
+    schatz: (n, was) => `Znaleziony skarb: +${n} ${was}!`, befreit: n => `Uwolnieni jeńcy: ${n}! Teraz należą do ciebie.`, ruineTruhe: "Odkryto stare ruiny! Wyślij kogoś po skrzynię.", ruineLeute: "W ruinach siedzą jeńcy! Wyślij kogoś i uwolnij ich.",
     beuteDu: (n, was) => `Wóz złupiony: +${n} ${was}!`, beuteWeg: wer => `${wer} napada na twój wóz!`,
     frageLand: "Kraina", land: { wiese: "Lato", wald: "Jesienny las", see: "Wiosna", winter: "Zima" }, frageVolk: "Twój lud", volk: { wald: "Lud lasu", berg: "Lud gór", steppe: "Lud stepu" },
     volkText: { wald: "Drewniane domy i strome dachy, zielone peleryny. Ścina drewno o 20% szybciej. Własna jednostka: tropiciel, szybki strzelec o dużym zasięgu.", berg: "Grube kamienne mury, futrzane płaszcze. Wydobywa kamień i żelazo o 25% szybciej, budynki są o 15% trwalsze. Własna jednostka: topornik, wytrzymały i dobry na budynki.", steppe: "Okrągłe namioty i kopuły, długie płaszcze. Zbiera żywność o 15% szybciej. Własna jednostka: konny łucznik." },
@@ -795,7 +797,7 @@ const hypot = (x, y) => Math.sqrt(x * x + y * y), sin = w => Math.fround(Math.si
 const losen = () => (spiel.saat = spiel.saat * 16807 % 2147483647) / 2147483647;
 // Kartengrößen. Jede ist ein Vorschlag für so viele Gegner, wählen darf man aber jede Mischung.
 const KARTEN = { klein: { kante: 1800, fuer: 1 }, mittel: { kante: 2300, fuer: 2 }, gross: { kante: 2800, fuer: 3 }, riesig: { kante: 3300, fuer: 4 } };
-const SPIELSTAND = 21;   // erhöhen, wenn alte Spielstände nicht mehr passen
+const SPIELSTAND = 22;   // erhöhen, wenn alte Spielstände nicht mehr passen
 const MAX_GEGNER = 4, RASTER = 20;   // RASTER: in so vielen Feldern merkt sich ein Computergegner, was er kennt
 // Feldzug: zwölf Aufträge in drei Kapiteln, jeder schaltet den nächsten frei. frist: Sekunden, ziel: was zu tun ist, id: Name im Speicher (nie ändern)
 const AUFTRAEGE = [
@@ -995,6 +997,21 @@ function verteileWild() {
   // Wölfe: an Eisen, Felsen oder Beeren, weit weg von den Dörfern
   const gut = spiel.quellen.filter(q => (q.art === "eisen" || q.art === "nahrung" && !q.fisch || q.art === "stein") && ORT.every(o => abstand(o, q) > 480));
   for (let i = 0, n = 0; i < 40 && n < BREITE * HOEHE / 1.3e6 && gut.length; i++) { const q = gut[Math.random() * gut.length | 0]; if (spiel.tiere.some(t => t.typ === "wolf" && abstand(t, q) < 350)) continue; rudel("wolf", { x: q.x + 26, y: q.y + 26 }, 3); n++; }
+  // Alte Ruinen: je zwei in der Nähe jedes Dorfs, die besseren weit draußen und von Wölfen bewacht
+  const ruine = (p, was, menge) => { spiel.schaetze.push({ x: Math.round(p.x), y: Math.round(p.y), was, menge, weg: null }); spiel.quellen = spiel.quellen.filter(q => q.fisch || abstand(q, p) > 64); };
+  const einsam = p => aufKarte(p.x, p.y, 120) && !imWasser(p, 50) && spiel.berge.every(b => abstand(b, p) > b.r + 45) && [...spiel.kreise, ...spiel.posten, ...spiel.schaetze].every(k => abstand(k, p) > 170);
+  for (const o of ORT) for (let i = 0; i < 2; i++) for (let v = 0; v < 160; v++) { const w = Math.random() * 6.28, d = 330 + Math.random() * 190, p = { x: o.x + cos(w) * d, y: o.y + sin(w) * d }; if (!frei(p.x, p.y, 310, 80) || !einsam(p)) continue; ruine(p, i ? "leute" : Math.random() < .5 ? "holz" : "nahrung", i ? 2 : SCHATZ.nah); break; }
+  for (let i = 0, n = Math.round(BREITE * HOEHE / 2.4e6) + 1; i < n; i++) { const p = suche(560, 300, einsam); if (!p) continue; ruine(p, ["stein", "eisen", "leute"][i % 3], i % 3 === 2 ? 3 : SCHATZ.fern); rudel("wolf", { x: p.x + 30, y: p.y + 24 }, 3); }
+}
+// Wer zuerst an einer Ruine ankommt, findet dort Vorräte oder befreit Gefangene
+const SCHATZ = { nah: 150, fern: 180, r: 34 };
+function pruefeSchaetze(sekunden) {
+  if ((spiel.schatzUhr = (spiel.schatzUhr || 0) + sekunden) < .5) return; spiel.schatzUhr = 0;
+  for (const o of spiel.schaetze) {
+    if (o.weg !== null) continue; const p = spiel.leute.find(p => abstand(p, o) < SCHATZ.r && !p.drin && p.leben > 0); if (!p) continue;
+    o.weg = spiel.zeit; const ich = spiel.seiten[p.seite]; if (o.was === "leute") for (let i = 0; i < o.menge; i++) neueEinheitBei(p.seite, "bewohner", { x: o.x - 12 + i * 12, y: o.y + 14 }); else ich[o.was] += o.menge;
+    spiel.nachrichten.push({ art: "schatz", seite: p.seite, was: o.was, menge: o.menge, ort: { x: o.x, y: o.y } });
+  }
 }
 // Waffenruhe: Droht einer zu gewinnen, kämpfen die Computergegner nicht mehr gegeneinander, sondern gemeinsam gegen ihn
 const ruht = (a, b) => spiel.bund !== null && !spiel.seiten[a].mensch && !spiel.seiten[b].mensch && gegner(a, spiel.bund) && gegner(b, spiel.bund);
@@ -1082,7 +1099,7 @@ const AUSBILDUNG = {}; for (const typ of LEUTE) (AUSBILDUNG[EINHEIT[typ].ort] ||
 function neuesSpiel(stufe, gegner = 1, karte = "klein", land = "wiese", volk = "wald", regel = {}) {
   richteKarteEin(KARTEN[karte].kante, gegner + 1);
   spiel = { version: SPIELSTAND, regel: { ereignisse: true, kreise: true, gelaende: false, ...regel }, ereignis: null, naechstes: EREIGNIS.ab + Math.random() * EREIGNIS.dazu, kreisUhr: null, bund: null, auftrag: null, runde: 1 + Math.floor(Math.random() * 1e9), stufe, gegner, karte, land, orte: ORT, zeit: 0, laeuft: false, ende: null, auswahl: [], bauen: null, nummer: 0, saat: 1 + Math.floor(Math.random() * 2e9), alarm: -99, lehrgang: null,
-            nachrichten: [], seen: [], fluss: [], berge: [], seiten: [], quellen: [], gebaeude: [], leute: [], pfeile: [], tiere: [], kreise: [], posten: [], trupps: [], verlauf: [] };
+            nachrichten: [], seen: [], fluss: [], berge: [], seiten: [], quellen: [], gebaeude: [], leute: [], pfeile: [], tiere: [], kreise: [], posten: [], schaetze: [], trupps: [], verlauf: [] };
   spiel.fluss = verteileFluss(); spiel.seen = verteileSeen(); spiel.berge = verteileBerge();
   // Fischgründe dicht am Ufer. x und y: wo der Angler steht, fx und fy: wo die Fische sind.
   for (const s of spiel.seen) for (const w of [.5, 1.9, 3.3, 4.8]) {
@@ -1230,7 +1247,7 @@ function istPlatzFrei(punkt, typ) {
   const wall = typ === "mauer" || typ === "tor", r = GROESSE[typ];
   return punkt.x > 28 && punkt.x < BREITE - 28 && punkt.y > 40 && punkt.y < HOEHE - 28
     && (typ === "hafen" ? !imWasser(punkt, r - 14) && !!imSeeWasser(punkt, r + 2) : !imWasser(punkt, r + 4))   // Ein Hafen steht direkt am Ufer
-    && spiel.posten.every(k => abstand(punkt, k) > 40 + r)
+    && spiel.posten.every(k => abstand(punkt, k) > 40 + r) && spiel.schaetze.every(k => k.weg !== null || abstand(punkt, k) > 32 + r)
     && spiel.quellen.every(q => q.feld || q.fisch || q.fleisch || q.rest <= 0 || wall && q.art === "holz" || abstand(punkt, q) > r + (wall ? 4 : 6))
     && spiel.kreise.every(k => abstand(punkt, k) > KREIS.r + r)
     && spiel.gebaeude.every(g => wall && istWall(g) ? abstand(punkt, g) > 9 : abstand(punkt, g) > r + GROESSE[g.typ] + (g.typ === "zentrum" ? 16 : wall ? 0 : 3));
@@ -2269,7 +2286,7 @@ function schritt(sekunden) {
   rueckeAuseinander();
   for (const t of spiel.tiere) bewegeTier(t, sekunden);
   for (const k of spiel.kreise) pruefeKreis(k, sekunden);
-  pruefeKreisSieg(); pruefeEreignis();
+  pruefeKreisSieg(); pruefeEreignis(); pruefeSchaetze(sekunden);
   const droht = spiel.gebaeude.find(g => g.typ === "wunder" && !g.bau); spiel.bund = droht ? droht.seite : spiel.kreisUhr ? spiel.kreisUhr.seite : null;
   if (spiel.lehrgang === null && (spiel.heilUhr = (spiel.heilUhr || 0) + sekunden) >= 1) { spiel.heilUhr = 0; spiel.seiten.forEach((s, i) => { if (s.mensch && !s.raus) repariereVonSelbst(i); }); }
   // Gefällte Bäume wachsen nach, außer es steht inzwischen ein Gebäude dort
@@ -2924,7 +2941,7 @@ const LEHRGANG = [
   { text: "schluss" },
 ];
 let lehrStand = null, zeigePfeil = null;   // Merkt sich, wie es am Anfang des Schritts aussah
-function starteLehrgang() { neuesSpiel("leicht"); spiel.sprache = sprache; spiel.lehrgang = 0; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); spiel.laeuft = rundeOffen = true; lehrStand = null; sicht.weite = 360; sicht.dreh = sicht.kippen = 0; zeige(ORT[DU]); zeigeSchub(null); zeigeSeite(null); }
+function starteLehrgang() { neuesSpiel("leicht"); spiel.sprache = sprache; spiel.lehrgang = 0; spiel.schaetze = []; spiel.tiere = spiel.tiere.filter(t => t.typ !== "wolf"); spiel.laeuft = rundeOffen = true; lehrStand = null; sicht.weite = 360; sicht.dreh = sicht.kippen = 0; zeige(ORT[DU]); zeigeSchub(null); zeigeSeite(null); }
 function beendeLehrgang() { neuesSpiel("leicht"); rundeOffen = false; spiel.sprache = sprache; lehrStand = null; baueKulisse(); zeigeSeite("seiteStart"); }
 function fuehreLehrgang() {
   const aktiv = spiel.lehrgang !== null;
@@ -3749,6 +3766,13 @@ const MODELLE = {
     const w = wuerfel(12); for (let i = 0; i < 16; i++) { const a = w() * 6.28, l = 1.8 + w() * 1.6; b.nimm("bunt", new THREE.SphereGeometry(1, 5, 4), Math.cos(a) * .9, 16.4 - w() * 1.8, Math.sin(a) * .9, { mx: .32, my: l * .5, mz: .16, ry: -a, rz: Math.cos(a) * .7, rx: -Math.sin(a) * .7, farbe: ["#5d7a35", "#7d9447", "#48622c"][i % 3] }); }
     for (let i = 0; i < 6; i++) { const a = i * 1.05; b.kugel("bunt", .34, Math.cos(a) * 1.3, 17.2 - i % 2, Math.sin(a) * 1.3, { farbe: i % 2 ? "#e8e2c8" : "#c9a6d8", ecken: 5 }); } b.kiste("tuch", .22, 4.6, 1.3, .6, 10.4, .3, { rz: .08 }); b.kiste("tuch", .2, 3.6, 1.1, -.4, 11.2, -.4, { rz: -.1 });
   },
+  ruine(b) {   // zerfallene Mauern im Halbkreis, davor umgestürzte Säulen
+    for (const [a, h, br] of [[2.5, 9, 13], [3.25, 15, 14], [3.95, 20, 13], [4.75, 13, 14], [5.5, 17, 12], [6.2, 7, 11]]) { const x = Math.cos(a) * 25, z = Math.sin(a) * 20, ry = -a + Math.PI / 2; b.kiste("mauer", br, h, 4.4, x, -1, z, { ry }); b.kiste("mauer", br * .45, 3.6, 4.2, x + Math.cos(ry) * br * .22, h - 1.2, z - Math.sin(ry) * br * .22, { ry }); b.felsblock(x * 1.18, .4, z * 1.2, 3.4, Math.round(a * 10)); b.felsblock(x * .82 + 3, .3, z * .8 + 2, 2.4, Math.round(a * 10) + 3); }
+    b.rolle("mauer", 3, 3.4, 17, -17, -.6, 9, { ecken: 12 }); b.rolle("mauer", 4, 3.6, 1.8, -17, 16, 9, { ecken: 12 }); b.rolle("mauer", 3, 3.3, 15, 15, 2.6, 14, { ecken: 12, rx: Math.PI / 2, rz: .5, mitte: true }); b.rolle("mauer", 3, 3.4, 6, 20, -.6, 4, { ecken: 12 });
+    b.kiste("mauer", 30, 1, 22, 0, -.5, -1); for (let i = 0; i < 9; i++) b.felsblock(Math.cos(i * 2.4) * (12 + i * 2), .2, Math.sin(i * 2.4) * (9 + i * 1.6), 1.6, i + 20);
+  },
+  truhe(b) { b.kiste("brett", 9, 4.6, 6, 0, .5, 0); b.rolle("brett", 3, 3, 9, 0, 5, 0, { rz: Math.PI / 2, mitte: true, ecken: 12 }); for (const x of [-3.6, 0, 3.6]) b.rolle("bunt", 3.25, 3.25, .9, x, 5, 0, { rz: Math.PI / 2, mitte: true, ecken: 12, farbe: "#b98f45" }); for (const x of [-3.6, 3.6]) b.kiste("bunt", .9, 4.8, 6.4, x, .5, 0, { farbe: "#b98f45" }); b.kiste("bunt", 1.8, 2.2, .6, 0, 3.6, 3.2, { farbe: "#e0bb5a" }); b.sack(7.6, 1.6, .7); b.sack(-7.4, 2.4, .6); for (let i = 0; i < 9; i++) b.rolle("bunt", .8, .8, .3, -5 + i * 1.3, .6, 5 + i % 3 * 1.1, { ecken: 8, farbe: "#f0c95a" }); },
+  kaefig(b) { b.kiste("brett", 21, 1.2, 13, 0, .4, 0); b.kiste("brett", 21.6, 1.2, 13.6, 0, 17.4, 0); for (let i = 0; i < 9; i++) for (const z of [-6, 6]) b.rolle("rinde", .5, .55, 16.4, -9.8 + i * 2.45, 1.4, z, { ecken: 6 }); for (const x of [-9.8, 9.8]) for (const z of [-3, 0, 3]) b.rolle("rinde", .5, .55, 16.4, x, 1.4, z, { ecken: 6 }); b.kiste("bunt", 2, 2.4, .8, 0, 8, 6.8, { farbe: "#5a6169" }); },
   posten(b) {   // Zelte, Waren und ein Wagen
     const zelt = (x, z, g, farbe, ry) => { b.rolle("bunt", .5 * g, 15 * g, 17 * g, x, 6 * g, z, { ecken: 10, farbe, ry }); b.rolle("bunt", 14 * g, 13 * g, 7 * g, x, 0, z, { ecken: 10, farbe: "#e9dfc6", ry }); b.balken("rinde", [x, 20 * g, z], [x, 26 * g, z], .5); b.kiste("bunt", 6 * g, 8 * g, 1, x, 0, z + 12.6 * g, { farbe: "#33241a" }); };
     zelt(-10, -8, 1, "#b8503a"); zelt(20, -16, .8, "#c99538", .3); b.kiste("brett", 20, 5.4, 6, 4, 0, 18); for (let i = 0; i < 10; i++) b.kugel("bunt", 1.4, -4 + i % 5 * 3.8, 6, 16.6 + (i / 5 | 0) * 2.6, { farbe: ["#b8203f", "#d98a2b", "#8fa5af", "#e2c98a"][i % 4], ecken: 7, ringe: 5 });
@@ -4579,6 +4603,7 @@ function nutzeBoden(sekunden, sofort = false, haeuser = bekannteHaeuser()) {
     for (const g of haeuser) { const r = GROESSE[g.typ]; if (g.bau >= BAUZEIT[g.typ]) stempel(boden.fest, g.x, g.y, r * .5, r + 8, .55); else if (g.typ === "zentrum") stempel(boden.fest, g.x, g.y, 52, 108, 1); else stempel(boden.fest, g.x, g.y, r * .8 + 5, r * 1.3 + 22, .95); }
     // Weiche Dunkelheit, wo Häuser, Bäume und Felsen den Boden berühren
     boden.dunkel.fill(0);
+    for (const o of spiel.schaetze) { stempel(boden.dunkel, o.x, o.y, 20, 44, .5); stempel(boden.fest, o.x, o.y, 26, 62, .72); }
     for (const g of haeuser) { const r = GROESSE[g.typ]; stempel(boden.dunkel, g.x, g.y, r * .72, r * 1.3 + 5, g.bau >= BAUZEIT[g.typ] ? .25 : g.typ === "mauer" || g.typ === "tor" ? .5 : .72); }
     for (const q of spiel.quellen) if (q.rest > 0 && !q.fisch && !q.feld && !q.fleisch) { if (q.art === "holz") stempel(boden.dunkel, q.x, q.y, 3, 19, .55); else stempel(boden.dunkel, q.x, q.y, 6, 17, .5); }
     boden.neu = true;
@@ -5048,7 +5073,7 @@ function baueBuehne() {
   baue("lager_4", 24, true, { dach: "ziegel" }, "lager"); baue("turm_4", 24, true, { dach: "ziegel" }, "turm");
   baue("mauer", 420); baue("mauer_2", 420); baue("tor", 40); baue("tor_2", 40); baue("felsen", 80); baue("erz", 60); baue("menhir", 6);
   baue("ramme", 40); baue("rammbalken", 40); baue("kanone", 40); baue("lanze", 260); baue("buechse", 200); baue("kugel", 80);
-  baue("speer", 200); baue("hafen", 20); baue("fischer", 60); baue("kriegsboot", 40); baue("karren", 40); baue("ladung", 40); baue("heilstab", 90); baue("posten", 6); baue("heldbanner", 8); for (const n of ["klippe0", "klippe1", "klippe2"]) baue(n, 90); baue("holzbruecke", 12); baue("steinbruecke", 12);
+  baue("speer", 200); baue("hafen", 20); baue("fischer", 60); baue("kriegsboot", 40); baue("karren", 40); baue("ladung", 40); baue("heilstab", 90); baue("posten", 6); baue("ruine", 14); baue("truhe", 14); baue("kaefig", 14); baue("heldbanner", 8); for (const n of ["klippe0", "klippe1", "klippe2"]) baue(n, 90); baue("holzbruecke", 12); baue("steinbruecke", 12);
   baue("haus", 90, true, stein); baue("feld", 90); baue("bauplatz", 24);
   baue("stamm", 1000); baue("tannenstamm", 560, false); baue("stumpf", 500); baue("totholz", 90); baue("stein", 900); baue("beere", 1400, false); baue("pilz", 200); baue("seerose", 240, false); baue("seebluete", 90, false); baue("laubblatt", 260, false); lege("fisch", [["fisch", fischkoerper()]], 160, false);
   baue("stange", 1400); baue("brettchen", 300); baue("pfeil", 260); baue("vogel", 12, false); baue("schwinge", 24, false); baue("krume", 260, false); baue("ring", 140, false); baue("kreisel", 120, false); baue("rand", 320, false); baue("welle", 60, false);
@@ -5620,6 +5645,11 @@ function stelleGefaehrt(p, h, w, alt, sichtbar) {
   if (p.typ === "fischer") { if (p.traegt) for (let i = 0; i < 4; i++) { const [x, y] = an(i % 2 * 3 - 1.5, 5 + (i >> 1) * 3); stelleAuf("fisch", lage(x, h + 4.4 + wiegt, y, i)); } mensch(0, -3, h + 2.6 + wiegt, p.fischt ? { werkzeug: "angel" } : {}, p.fischt ? "angeln" : "steh", (uhrzeit * .4) % 1, p.fischt ? 1.4 : 0); return; }
   const ziel = p.kaempft ? Math.atan2(p.zielX - p.x, p.zielY - p.y) - w : 0; for (const [u, v] of [[-3.5, -9], [3.5, 3], [0, 14]]) { mensch(u, v, h + 4 + wiegt, {}, p.kaempft ? "spannen" : "steh", p.kaempft ? Math.max(.1, Math.min(.95, 1 - p.uhr / EINHEIT.kriegsboot.pause)) : (uhrzeit * .4 + v * .1) % 1, ziel); }
 }
+function stelleRuine(o) {   // alte Ruine mit Truhe oder Käfig, geplündert bleibt nur das Gemäuer
+  const h = hoeheVon(o); if (!imBild(o.x, o.y, h + 15, 70)) return; const dreh = (o.x * 7 + o.y) % 10 * .06 - .3; stelleAuf("ruine", lage(o.x, h, o.y, dreh, 1.25)); if (o.weg !== null) return;
+  if (o.was === "leute") { stelleAuf("kaefig", lage(o.x, h + .4, o.y + 1, dreh, 1.12)); for (let i = 0; i < Math.min(3, o.menge); i++) { koerper.compose(_p.set(o.x - 6 + i * 6, h + 1.4, o.y + 1), _q.setFromAxisAngle(_achse, i * .5 - .3), _s.setScalar(1)); stelleFigur(i % 2 ? "frau" : "mann", koerper, TEAM.lumpen ||= linear("#8a7a62"), taktBei("schau", (uhrzeit * .2 + i * .3) % 1), i * .31 + .2); } }
+  else stelleAuf("truhe", lage(o.x, h + .6, o.y + 3, dreh, 1.35)); const z = uhrzeit * .8; for (let i = 0; i < 4; i++) { const t = (z + i * .25) % 1; stelleBild("funke", o.x + Math.cos(i * 1.7 + z) * 9, h + 5 + t * 16, o.y + Math.sin(i * 1.7 + z) * 7, 1.6 * Math.sin(t * 3.14)); }
+}
 function stellePosten(o) {   // Handelsplatz in der Wildnis
   const h = hoeheVon(o); if (!imBild(o.x, o.y, h + 15, 80)) return; stelleAuf("posten", lage(o.x, h, o.y, .25)); stelleFeuer(o.x + 26, h + 2, o.y + 14, .6); stelleFahne(o.x - 24, h, o.y + 16, TEAM.posten ||= linear("#e0a83a"), 1.1);
 }
@@ -5881,7 +5911,7 @@ function zeichneWelt() {
   merkeVerdeckte();
   spiel.quellen.forEach((q, i) => { if (!q.feld && (q = bekannteQuelle(q, i))) stelleQuelle(q, i); });
   for (const r of RANDWALD) { if (!warSchonDa(r)) continue; const h = hoeheVon(r); if (imBild(r.x, r.y, h + 20, 60)) stelleBaum(r.x, r.y, h - 1, r.nr, 1.15); }
-  spiel.kreise.forEach((k, i) => { if (warSchonDa(k)) stelleKreis(bekannterKreis(k, i)); }); spiel.posten.forEach(o => { if (warSchonDa(o)) stellePosten(o); }); spiel.tiere.forEach(t => { if (siehtOrt(t)) stelleTier(t); });
+  spiel.kreise.forEach((k, i) => { if (warSchonDa(k)) stelleKreis(bekannterKreis(k, i)); }); spiel.posten.forEach(o => { if (warSchonDa(o)) stellePosten(o); }); spiel.schaetze.forEach(o => { if (warSchonDa(o)) stelleRuine(o); }); spiel.tiere.forEach(t => { if (siehtOrt(t)) stelleTier(t); });
   if (spiel.bauen === "mauer") {
     if (performance.now() - mauerGeplant > 500) planeVorschau();
     if (mauerPlan?.preis) { let rest = spiel.seiten[DU][mauerPlan.stoff]; for (const t of mauerPlan.teile) { rest -= t.frei ? Object.values(preisVon(DU, t.typ))[0] : 0; stelleGeist(modell(t.typ, DU), t.frei && rest >= 0 ? 0 : 1, lage(t.x, hoehe(t.x, t.y) + .5, t.y, t.dreh)); } }
@@ -6039,6 +6069,7 @@ function zeichneUebersicht() {
   for (const see of spiel.seen) kreis("#2f8fd0", see.x, see.y, see.r, see.r * SEE_Q);
   if (nebelBlatt && !nebel.aus) stift.drawImage(nebelBlatt, 0, 0, BREITE, HOEHE);
   for (const [i, roh] of spiel.kreise.entries()) { if (!warSchonDa(roh)) continue; const o = bekannterKreis(roh, i); kreis("#24150c", o.x, o.y, 62); kreis(o.seite === null ? "#efe6d0" : FARBE[o.seite].hell, o.x, o.y, 46); kreis(boden, o.x, o.y, 22); }
+  for (const o of spiel.schaetze) if (o.weg === null && warSchonDa(o)) { stift.save(); stift.translate(o.x, o.y); stift.rotate(.785); k("#24150c", -42, -42, 84, 84); k("#ffe27a", -28, -28, 56, 56); stift.restore(); }
   for (const o of spiel.posten) if (warSchonDa(o)) { kreis("#24150c", o.x, o.y, 50); kreis("#f0b53a", o.x, o.y, 36); }
   for (const g of bekannteHaeuser()) { const r = istWall(g) ? 15 : g.typ === "wunder" ? 95 : g.typ === "zentrum" || g.typ === "burg" ? 75 : g.typ === "haus" || g.typ === "feld" ? 28 : 44; k(FARBE[g.seite].dunkel, g.x - r, g.y - r, 2 * r, 2 * r); }
   for (const o of auftragsOrte()) { const r = 58 + Math.sin(performance.now() / 260) * 16; stift.beginPath(); stift.arc(o.x, o.y, r, 0, 7); stift.strokeStyle = "#24150c"; stift.lineWidth = 34; stift.stroke(); stift.strokeStyle = "#ffd451"; stift.lineWidth = 20; stift.stroke(); kreis("#ffd451", o.x, o.y, 18); }
@@ -6345,14 +6376,16 @@ function klang(name, ort) {
   t(g);
 }
 // Was in den Regeln passiert ist, wird hier zu Tönen
-let naechsterVogel = 0, letzterAlarm = -99;
+let naechsterVogel = 0, letzterAlarm = -99; const ruinenGemeldet = new Set();
 function spieleEreignisse() {
   for (const [name, ort] of ereignisse) { if (!siehtOrt(ort)) continue; klang(name === "heldkraft" ? "fertig" : name, ort); if (name === "kanone" || name === "buechse" || name === "einschlag" || name === "treffer" || name === "einsturz" || name === "heldkraft") effekt(name, ort); }
   ereignisse.length = 0;
   const seine = spiel.gebaeude.find(g => istFeind(g) && g.typ === "wunder" && g.bau && !g.gemeldet);
   if (seine && !spiel.ende) { klang("alarm"); melde(T().gegnerBaut(seitenName(seine.seite)), siehtHaus(seine) ? seine : null); meldungBis += 4000; seine.gemeldet = true; }
   const neu = performance.now() > meldungBis - 1500 && spiel.nachrichten.shift();
-  if (neu?.art === "beute") { if (!spiel.ende && (neu.seite === DU || neu.opfer === DU)) { klang(neu.seite === DU ? "befehl" : "alarm"); melde(neu.seite === DU ? T().beuteDu(neu.menge, T()[neu.stoff]) : T().beuteWeg(seitenName(neu.seite)), neu.ort); } }
+  if (!neu && !spiel.ende && !spiel.kulisse && spiel.laeuft && performance.now() > meldungBis) { const o = spiel.schaetze.find(o => o.weg === null && !ruinenGemeldet.has(spiel.runde + "_" + o.x + "_" + o.y) && siehtOrt(o)); if (o) { ruinenGemeldet.add(spiel.runde + "_" + o.x + "_" + o.y); klang("fertig"); melde(o.was === "leute" ? T().ruineLeute : T().ruineTruhe, o); } }
+  if (neu?.art === "schatz") { if (!spiel.ende && neu.seite === DU) { klang("sieg"); melde(neu.was === "leute" ? T().befreit(neu.menge) : T().schatz(neu.menge, T()[neu.was]), neu.ort); meldungBis += 2000; } }
+  else if (neu?.art === "beute") { if (!spiel.ende && (neu.seite === DU || neu.opfer === DU)) { klang(neu.seite === DU ? "befehl" : "alarm"); melde(neu.seite === DU ? T().beuteDu(neu.menge, T()[neu.stoff]) : T().beuteWeg(seitenName(neu.seite)), neu.ort); } }
   else if (neu?.art === "held") { if (!spiel.ende) { klang(neu.seite === DU ? "alarm" : "sieg"); melde(neu.seite === DU ? T().heldTotDu : T().heldTotVon(seitenName(neu.seite)), siehtOrt(neu.ort) ? neu.ort : null); meldungBis += 2500; } }
   else if (neu?.art === "heilen") { if (!spiel.ende && neu.seite === DU) { klang("befehl"); melde(T().heilen, neu.ort); } }
   else if (neu?.art === "ereignis") { if (!spiel.ende) { klang(neu.was === "raeuber" ? "alarm" : "befehl"); melde(T().ereignis[neu.was], neu.ort && warSchonDa(neu.ort) ? neu.ort : null); meldungBis += 3500; } }
@@ -6466,7 +6499,7 @@ function speichere() {
   try { if (spiel.ende) localStorage.removeItem(SPEICHER); else localStorage.setItem(SPEICHER, JSON.stringify(spiel, (name, wert) => name === "wurf" || name === "weg" ? undefined : wert)); } catch {}
 }
 function ladeSpielstand() {
-  try { const s = JSON.parse(localStorage.getItem(SPEICHER)); return s && s.version === SPIELSTAND && KARTEN[s.karte] && STUFEN[s.stufe] && !s.ende && ["seiten", "quellen", "gebaeude", "leute", "seen", "fluss", "berge", "orte", "pfeile", "tiere", "kreise", "posten", "trupps", "verlauf"].every(k => Array.isArray(s[k])) ? s : null; } catch { return null; }
+  try { const s = JSON.parse(localStorage.getItem(SPEICHER)); return s && s.version === SPIELSTAND && KARTEN[s.karte] && STUFEN[s.stufe] && !s.ende && ["seiten", "quellen", "gebaeude", "leute", "seen", "fluss", "berge", "orte", "pfeile", "tiere", "schaetze", "kreise", "posten", "trupps", "verlauf"].every(k => Array.isArray(s[k])) ? s : null; } catch { return null; }
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) speichere(); });
 window.addEventListener("pagehide", speichere);
@@ -6474,7 +6507,7 @@ window.addEventListener("pagehide", speichere);
 // ===== 11. MIT FREUNDEN: Mehrere Geräte spielen dieselbe Runde =====
 // Einer ist der Gastgeber. Jedes Gerät rechnet die ganze Runde mit, übertragen werden nur die Befehle.
 // Der Gastgeber sagt an, welcher Befehl in welchem Takt gilt. Weicht ein Gerät ab, bekommt es den ganzen Stand neu.
-const FASSUNG = 11;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
+const FASSUNG = 12;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
 const TAKT = .05;                        // So viele Sekunden dauert ein Rechenschritt
 const WARTEN_AUF = 60;                   // So lange wartet die Runde auf jemanden, der weg ist. Dann übernimmt der Computer.
 const SEITE_IM_NETZ = "https://greensnake3004.github.io/holzdorf/";

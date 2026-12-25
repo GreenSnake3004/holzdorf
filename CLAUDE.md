@@ -122,6 +122,9 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - Fällt er, kann man ihn nach `HELD.weg` Sekunden wieder rufen (`seite.heldAb`).
 - Neue Einheiten brauchen immer auch einen Eintrag in `GROESSE`, sonst werden Positionen ungültig.
 
+## Alte Ruinen (`spiel.schaetze`, `SCHATZ`, `pruefeSchaetze`, `stelleRuine`)
+- Zwei je Dorf in der Nähe, dazu bessere weit draußen mit Wölfen als Wache. Wer zuerst ankommt, bekommt Rohstoffe oder befreit Bewohner. Gilt für alle Dörfer gleich, im Tutorial gibt es keine.
+
 ## Flüsse, Brücken und Berge
 - Schalter `regel.gelaende` (im Menü an, im Tutorial und in Aufträgen aus). `spiel.fluss` mit Brücken, `spiel.berge` als Ellipsen; `landDaten()` rechnet daraus Regionen. `imWasser` sperrt Fluss und Berg, `drueben(a, b)` sagt, ob zwei Orte auf verschiedenen Ufern liegen.
 - Beim Aufstellen der Karte bekommt jedes Ufer eigene Rohstoffe, damit niemand sofort über die Brücke muss.

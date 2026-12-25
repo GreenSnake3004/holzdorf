@@ -112,6 +112,9 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 - `messeTempo` zeigt Bilder pro Sekunde (Schalter im Startmenü).
 - Unerkundetes liegt unter dem Wolkenmeer (`SCHLEIER`, `WOLKENMEER`). Außerhalb der Karte läuft das Land dort rund aus, je nachdem, wie breit der Rand erkundet ist.
 - Der Himmel meldet als Tiefe 60000. Die Nachbearbeitung (`baueFilter`) behandelt alles unter 30000 als Landschaft mit Dunst.
+- Leistung: Schatten und Spiegelung werden im Wechsel gemalt (`schattenDran`), die Schattenkarte misst höchstens 2560. Größere Werte haben das iPhone überlastet. `passeQualitaetAn` senkt erst die Schärfe (`welt3d.schaerfe`, nie unter 70 %), dann die Grafikstufe, und sagt Bescheid. Nie wieder auf ein pixeliges Bild ohne Kantenglättung herunterschalten.
+- Verliert das Gerät die Grafik, sichert `grafikVerloren` die Runde, stellt eine Stufe tiefer und lädt neu.
+- `maleBilder`: je Text in `regeln` genau ein Bild, in gleicher Reihenfolge. Neuer Text heißt neues Bild.
 - Ladebildschirm `#auftakt`: Er zeigt `auftakt-<land>.webp`, ein Foto aus dem Startmenü, und einen Tipp. `FESTZEIT` und `MENUELAND` stehen deshalb ganz vorn im Skript. Ändert sich das Startmenü sichtbar, die vier Bilder neu aufnehmen (430 × 932, Knöpfe aus, 900 breit, WebP 70).
 - `beurteile()` schreibt am Rundenende je einen Satz zu Stärke und Schwäche. Die Sätze stehen in `urteil`, ehrlich und mit Zahlen. Im Tutorial und unter 4 Minuten erscheint nichts.
 - Boden- und Wiesenkarte sind am Rand gespiegelt. Gras, Büsche und Felsen wachsen auch auf den Hügeln außerhalb der Karte.

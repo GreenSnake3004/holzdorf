@@ -4564,6 +4564,7 @@ function stelleStimmung(neutral = false) {
   wetter = neutral || spiel.lehrgang !== null ? [0, 0, 0] : spiel.ereignis?.was === "frost" ? [.6, .8 * Math.min(1, (spiel.ereignis.bis - spiel.zeit) / 6, (EREIGNIS.frost.dauer + spiel.zeit - spiel.ereignis.bis) / 6), .15] : wetterBei(spiel.zeit).map(w => w * (1 - abendrot)); const [wolkig, , dunstig] = wetter, zahl = n => a[n] + (b[n] - a[n]) * k, { sonne, himmelslicht: h, szene, himmel, wasser, stoffe } = welt3d, grau = stelleStimmung.grau ||= new THREE.Color("#a9b0b8"), hell = Math.min(1, zahl(2) / 1.9);
   sonne.color.copy(a[1]).lerp(b[1], k); sonne.intensity = zahl(2) * (1 - wolkig * .42 - dunstig * .15); welt3d.sonnenrichtung.copy(a[3]).lerp(b[3], k).normalize();
   h.color.copy(a[4]).lerp(b[4], k); h.groundColor.copy(a[5]).lerp(b[5], k); h.intensity = zahl(6) * (1 + wolkig * .1);
+  if (spiel.land === "winter") { const n = Math.max(0, Math.min(1, (zahl(10) - .8) / 1.5)); sonne.color.lerp(stelleStimmung.mond ||= linear("#d3dbea"), .62 * n); h.color.lerp(stelleStimmung.schnee ||= linear("#8e9ab4"), .66 * n); }   // Schnee würde im Mondlicht sonst knallblau
   const triste = Math.min(1, wolkig * .55 + dunstig * .3), misch = (ziel, n) => ziel.copy(a[n]).lerp(b[n], k).lerp(_grau.copy(grau).multiplyScalar(.35 + .65 * hell), triste);
   misch(szene.fog.color, 7); if (szene.background?.isColor) szene.background.copy(szene.fog.color); const u = himmel.material.uniforms; misch(u.dunst.value, 7); misch(u.oben.value, 8); misch(u.unten.value, 9);
   if (wasser) { wasser.uniforms.dunst.value.copy(u.dunst.value); wasser.uniforms.himmelF.value.copy(u.oben.value).lerp(u.unten.value, .45); wasser.uniforms.licht.value = .42 + .58 * hell; }
@@ -4928,7 +4929,7 @@ function packeAus(szene, FIGUREN, voll) {
         if (abs(art - 1.) < .5) vColor *= mix(instanceColor.xyz, vec3(dot(instanceColor.xyz, vec3(.3, .6, .1))), .16) * (.78 + .22 * fract(takt.w * 4.3));
         #endif
         #ifdef USE_INSTANCING_COLOR
-        if (takt.w < -4.) { float he = dot(vColor, vec3(.3, .6, .1)), ma = takt.w < -7. ? .86 : takt.w < -6. ? .62 : color.r > color.b * 1.7 ? .92 : .25; vColor = mix(vColor, pow(instanceColor.xyz, vec3(1.55)) * clamp(he / .11, .42, 1.15), ma); }   // Kämpfer tragen den Umhang in der Dorffarbe
+        if (takt.w < -4.) { float he = dot(vColor, vec3(.3, .6, .1)), ma = takt.w < -7. ? .86 : takt.w < -6. ? .62 : color.r > color.b * 1.7 ? .92 : .25; vec3 tf = pow(instanceColor.xyz, vec3(1.5)); tf = mix(vec3(dot(tf, vec3(.3, .5, .2))), tf, .84); vColor = mix(vColor, tf * clamp(he / .11, .42, 1.15), ma); }   // Kämpfer tragen den Umhang in der Dorffarbe
         #endif
         float zufallszahl = fract(takt.w * 7.31);
         if (abs(art - 2.) < .5) vColor *= zufallszahl < .3 ? vec3(.105, .048, .018) : zufallszahl < .55 ? vec3(.028, .016, .011) : zufallszahl < .8 ? vec3(.30, .15, .05) : vec3(.18, .06, .02);
@@ -5124,7 +5125,7 @@ lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11
   lege("blume", [["bluete", blumenkoepfe(3)], ["stiel", blumenstiele(3)]], 500, false); { const b = baukasten(); schilfhalme(b, 8); lege("schilfbueschel", [["halm", b.fertig()[0][1]], ["stiel", halme(9, 26, 5, 17, .42, true)]], 500, false); } lege("weizenreihe", [["korn", aehren(11, 19, true, 4.3, 10.5)]], 2400, false);
   const flach = (stoff) => { const g = new THREE.PlaneGeometry(1, 1); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); return [[stoff, g]]; };
   { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); lege("fleck", [["fleck", g]], 520, false); const g2 = g.clone(); lege("schein", [["schein", g2]], 260, false); lege("bodenglanz", [["glanz", g.clone()]], 40, false); }
-  lege("rauch", flach("rauch"), 1000, false); lege("flamme", flach("flamme"), 360, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 460, false); lege("glanz", flach("glanz"), 700, false);
+  lege("rauch", flach("rauch"), 1000, false); lege("flamme", flach("flamme"), 360, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 640, false); lege("glanz", flach("glanz"), 700, false);
   baue("baustoff", 60); baue("leiter", 60);
   for (const n of ["leine", "handkarren", "heuhaufen", "laterne", "beet", "bank", "huhn"]) baue(n, n === "huhn" ? 160 : 90, n !== "huhn"); for (const n of ["ente", "entenfrau"]) baue(n, 40, false); baue("festschmuck", 12);
 }
@@ -5395,7 +5396,9 @@ function stelleDorfleben(haeuser) {
     if (nacht > .05 && !(g.bau > 0) && g.typ !== "feld" && !istWall(g) && !g.z && imBild(g.x, g.y, hoeheVon(g), 90)) stelleAuf("schein", lage(g.x, hoeheVon(g) + 1.4, g.y + GROESSE[g.typ] * .55, 0, GROESSE[g.typ] * 3.6));
     if (sicht.weite > 640) continue; for (const t of dorfDeko.get(g.id) || []) {
       const h = hoehe(t.x, t.y); if (!imBild(t.x, t.y, h, 25)) continue;
-      if (t.n === "festbaum") { lage(t.x, h, t.y, .3, .72); stelleAuf("tannenstamm", _m); stelleAuf(sicht.weite < 460 && grafikStufe > 0 ? "tannenkrone_fein" : "tannenkrone", _m, TEAM.laub[0], 1); lage(t.x, h, t.y, .3); stelleAuf("festschmuck", _m); stelleFleck(t.x, h, t.y, 44); if (nacht > .05) stelleAuf("schein", lage(t.x, h + 1.6, t.y, 0, 110)); if (sicht.weite < 420) for (let i = 0; i < 7; i++) { const f = (uhrzeit * .5 + i * .37) % 1, k = i * 13 + Math.floor(uhrzeit * .5 + i * .37) * 7, u = k * .618 % 1, a = k * 2.4, d = 16 * Math.pow(1 - u, .82) + 1; stelleBild("funke", t.x + Math.cos(a) * d, h + 8 + u * 41, t.y + Math.sin(a) * d, Math.sin(f * 3.14) * 3.2); } continue; }
+      if (t.n === "festbaum") { lage(t.x, h, t.y, .3, .72); stelleAuf("tannenstamm", _m); stelleAuf(sicht.weite < 460 && grafikStufe > 0 ? "tannenkrone_fein" : "tannenkrone", _m, TEAM.laub[0], 1); lage(t.x, h, t.y, .3); stelleAuf("festschmuck", _m); stelleFleck(t.x, h, t.y, 44); if (nacht > .05) stelleAuf("schein", lage(t.x, h + 1.6, t.y, 0, 110)); { const nah = sicht.weite < 420, zahl = nah ? 34 : 14, hell = .34 + .66 * Math.min(1, nacht * 1.4); for (let i = 0; i < zahl; i++) {   // Lichterkette in Spiralen um den Baum, jedes Licht glimmt für sich
+        const u = (i + .5) / zahl, a = u * 25.1, d = 21.5 * Math.pow(1 - u, .86) + 1.6; stelleBild("funke", t.x + Math.cos(a) * d, h + 7 + u * 42, t.y + Math.sin(a) * d, (nah ? 6.2 : 8) * hell * (.72 + .28 * Math.sin(uhrzeit * 1.7 + i * 2.4)), undefined, i % 5 === 2 ? TEAM.lichtRot ||= new THREE.Color(1.3, .28, .2) : undefined); }
+      if (nacht > .05) stelleBild("funke", t.x, h + 53, t.y, 26 * nacht); } continue; }
       if (t.n !== "huhn") { stelleAuf(t.n, lage(t.x, h, t.y, t.dreh), TEAM.tuch[g.seite]); if (t.n === "laterne" && nacht > .05) stelleAuf("schein", lage(t.x, h + 1.5, t.y, 0, 62)); if (t.n !== "laterne") stelleFleck(t.x, h, t.y, 24); continue; }
       if (sicht.weite > 420 || nacht > .6) continue;   // Hühner laufen ein Stück, bleiben stehen und picken
       const z = uhrzeit * .23 + t.nr * 1.37, n = Math.floor(z), f = z - n, ort = k => { const a = Math.sin(k * 12.9898 + t.nr * 78.233) * 43758.5453, b = Math.sin(k * 39.346 + t.nr * 11.135) * 24634.6345; return [t.x + ((a - Math.floor(a)) - .5) * 26, t.y + ((b - Math.floor(b)) - .5) * 26]; }, [x1, y1] = ort(n), [x2, y2] = ort(n + 1), u = Math.min(1, f / .38), geht = u < 1, x = x1 + (x2 - x1) * u, y = y1 + (y2 - y1) * u;
@@ -5510,7 +5513,7 @@ function stelleLuft() {
     const t = uhrzeit * .45 + i * 7, px = x + Math.sin(t) * 16 + Math.sin(t * 2.3 + i) * 7, py = y + Math.cos(t * .8 + i) * 16; if (erdeBei(x, y) > .5 || !imBild(px, py, 5, 5)) return;
     const vx = Math.cos(t) * 16 + Math.cos(t * 2.3 + i) * 16, vy = -Math.sin(t * .8 + i) * 12.8; stelleAuf("falter", _m.compose(_p.set(px, hoehe(px, py) + 8 + Math.sin(t * 3.1) * 2.5, py), _q.setFromAxisAngle(_achse, Math.atan2(vx, vy)), _s.set(.2 + .75 * Math.abs(Math.sin(uhrzeit * 13 + i)), .9, .9)), TEAM.falter[(s + i) % 4]);
   });
-  const s = welt3d.stoffe, nacht = welt3d.nacht || 0, k = luft.sichtkarte.value; s.schein.opacity = nacht * (spiel.land === "winter" ? .26 : .62);   // Schnee wirft das Licht zurück
+  const s = welt3d.stoffe, nacht = welt3d.nacht || 0, k = luft.sichtkarte.value; s.schein.opacity = nacht * (spiel.land === "winter" ? .44 : .62);   // Schnee wirft das Licht zurück
   s.rauch.color.copy(luft.wolkeHell.value).lerp(TEAM.weiss, .25).multiplyScalar(1 - nacht * .55); s.wolke.color.copy(luft.wolkeHell.value).convertSRGBToLinear();
   if (luft.sichtAn.value && k && welt3d.qualitaet > .7) {
     const raster = Math.max(62, sicht.weite * .2), d = k.image.data, weit = Math.min(8, Math.ceil(sicht.weite * 1.7 / raster)), mx = Math.round(sicht.x / raster), my = Math.round((sicht.y - sicht.weite * .25 * Math.cos(sicht.dreh)) / raster);

@@ -4813,7 +4813,7 @@ f*=1.+clamp(dot(n+fk*.35,-sl)*.85,-.42,.65);f+=himmelF*licht*(smoothstep(.06,.62
 vec3 ht=himmelF/max(dot(himmelF,vec3(.3,.5,.2)),.02);f*=mix(vec3(1.),ht,.75);f+=himmelF*licht*smoothstep(1.15,1.7,ht.r)*(.10+.30*smoothstep(-.1,.5,dot(n+fk*.4,ab)));
 vec3 sp=mix(himmelF,texture2D(spiegel,clamp(vSp.xy/vSp.w+n*.05,.002,.998)).rgb,spiegelAn);
 float fr=.10+.90*pow(1.-max(dot(N,V),0.),4.);f=mix(f,sp,min(fr*1.25,.9));
-vec3 Ha=normalize(V+sonne);float gl=max(dot(N,Ha),0.);float gf=max(dot(normalize(vec3(n.x*.62+fk.x*.62,1.,n.y*.62+fk.y*.62)),Ha),0.);f+=vec3(1.,.90,.72)*(pow(gl,420.)*2.2+pow(gl,60.)*.10+pow(gf,900.)*3.2*boe)*glanz*licht;
+vec3 Ha=normalize(V+sonne);float gl=max(dot(N,Ha),0.);float gf=max(dot(normalize(vec3(n.x*.62+fk.x*.62,1.,n.y*.62+fk.y*.62)),Ha),0.);float gz=pow(gl,420.)*.35+pow(gl,60.)*.09+pow(gf,1400.)*2.4*boe;f+=vec3(1.,.90,.72)*(gz/(1.+gz*1.5))*glanz*licht;
 float w=sin(vM*95.+uhr*1.1+r*9.);float s=smoothstep(.10,.0,vM)*smoothstep(.55,.97,w*.5+.5)*smoothstep(.4,.7,r2)*.45+smoothstep(.014+.012*r,.002,vM)*.5;
 f=mix(f,vec3(.93,.93,.88)*licht,clamp(s+gischt*.8,0.,.75));float eis=0.;if(schnee>.5){float ek=texture2D(rauschen,q/47.).r*.5+texture2D(rauschen,q2/13.).r*.18;eis=smoothstep(.05,.0,vM-ek*.62);float riss=smoothstep(.03,.0,abs(texture2D(rauschen,q/31.+.2).r-.5))*.5;vec3 ei=mix(vec3(.50,.64,.74),vec3(.80,.86,.92),clamp(texture2D(rauschen,q/21.).r*1.4-.2,0.,1.))+riss*.12;f=mix(f,mix(ei*licht,sp,.18)+vec3(1.,.92,.8)*pow(gl,90.)*.5*glanz,eis*.94);}
 float wk1=texture2D(rauschen,vOrt.xz/2900.+vec2(uhr*.0042,uhr*.0019)).r;f*=mix(vec3(1.),mix(vec3(.62,.70,.88),vec3(1.04,1.02,.98),smoothstep(.36,.60,wk1)),wolken);
@@ -5049,6 +5049,7 @@ function baueBuehne() {
   const szene = new THREE.Scene(); szene.background = new THREE.Color(STIMMUNG.dunst); szene.fog = new THREE.Fog(new THREE.Color(STIMMUNG.dunst), 1500, 5200);
   const kamera = new THREE.PerspectiveCamera(34, 1, 12, 7000);
   const himmel = new THREE.HemisphereLight(linear(STIMMUNG.himmelslicht), linear(STIMMUNG.bodenlicht), STIMMUNG.himmelskraft), sonne = new THREE.DirectionalLight(linear(STIMMUNG.sonne), STIMMUNG.sonnenkraft);
+  THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/return shadow;/, "vec2 srd=smoothstep(vec2(.5),vec2(.42),abs(shadowCoord.xy-.5));return mix(1.,shadow,srd.x*srd.y);");   // am Rand weich auslaufen
   sonne.castShadow = true; sonne.shadow.mapSize.set(2048, 2048); sonne.shadow.bias = -.0006; sonne.shadow.normalBias = 1.1;
   szene.add(himmel, sonne, sonne.target);
   welt3d = { maler, szene, kamera, sonne, himmelslicht: himmel, qualitaet: 1, dauer: 0, bilder: 0, boden: null, seen: null, wasser: null };
@@ -5316,7 +5317,7 @@ function stelleKamera() {
   kamera.lookAt(sicht.x + Math.sin(uhrzeit * 71) * ruck, h + 8 + Math.sin(uhrzeit * 93 + 1) * ruck, sicht.y); kamera.updateProjectionMatrix(); kamera.updateMatrixWorld();
   sichtMatrix.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse);
   // Sonne wandert mit, damit die Schatten dort scharf sind, wo man hinschaut
-  const r = Math.min(1500, Math.max(190, sicht.weite * Math.max(schirm.b, schirm.h * .95) / 360 * .95)), s = sonne.shadow.camera, raster = r * 2 / 1024, mx = Math.round(sicht.x / raster) * raster, my = Math.round(sicht.y / raster) * raster;
+  const r = Math.min(1500, Math.max(190, sicht.weite * Math.max(schirm.b, schirm.h * .95) / 360 * .95)), s = sonne.shadow.camera, raster = r * 2 / 1024, vor = r * .24, mx = Math.round((sicht.x - Math.sin(sicht.dreh) * vor) / raster) * raster, my = Math.round((sicht.y - Math.cos(sicht.dreh) * vor) / raster) * raster;   // hinten sieht man weiter als vorne
   sonne.target.position.set(mx, 0, my); sonne.position.copy(welt3d.sonnenrichtung).multiplyScalar(2000).add(sonne.target.position); s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 100; s.far = 4200; s.updateProjectionMatrix(); sonne.target.updateMatrixWorld();
 }
 // Karte -> Bildpunkt

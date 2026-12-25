@@ -806,13 +806,13 @@ const AUFTRAEGE = [
   { id: 1, stufe: "leicht", gegner: 0, karte: "klein", land: "winter", ziel: "halten", frist: 720, regel: { ereignisse: true, nurRaeuber: true, takt: 95, staerker: 4.5, kreise: false } },
   { id: 7, stufe: "leicht", gegner: 0, karte: "mittel", land: "see", ziel: "reise", frist: 1500, alter: 2, held: true, wache: 9, start: 300, regel: { ereignisse: false, kreise: false, gelaende: true } },
   { id: 2, stufe: "leicht", gegner: 1, karte: "klein", land: "wald", ziel: "kreise", frist: 2400, regel: { ereignisse: true, kreise: true } },
-  { id: 8, stufe: "mittel", gegner: 1, karte: "mittel", land: "wiese", ziel: "tuerme", frist: 1800, regel: { ereignisse: true, kreise: false, gelaende: true } },
+  { id: 8, stufe: "mittel", gegner: 1, karte: "mittel", land: "wiese", ziel: "tuerme", frist: 2100, start: 600, regel: { ereignisse: true, kreise: false, gelaende: true } },
   { id: 3, stufe: "mittel", gegner: 1, karte: "mittel", land: "see", ziel: "schatz", schatz: { stein: 1200, eisen: 800 }, frist: 1800, regel: { ereignisse: true, kreise: false } },
   { id: 4, stufe: "mittel", gegner: 1, karte: "mittel", land: "wiese", ziel: "wunder", frist: 1980, regel: { ereignisse: true, kreise: false } },
   { id: 9, stufe: "mittel", gegner: 2, karte: "mittel", land: "wald", ziel: "halten", frist: 1500, team: true, alter: 2, held: true, wache: 6, start: 1000, stein: 700, regel: { ereignisse: false, kreise: false, gelaende: true } },
   { id: 10, stufe: "mittel", gegner: 3, karte: "gross", land: "wiese", ziel: "zentrum", freund: true, start: 700, regel: { ereignisse: true, kreise: false, gelaende: true } },
   { id: 5, stufe: "mittel", gegner: 2, karte: "mittel", land: "winter", ziel: "zentrum", team: true, start: 900, regel: { ereignisse: true, kreise: false } },
-  { id: 11, stufe: "mittel", gegner: 3, karte: "gross", land: "wiese", ziel: "krone", frist: 2700, gleich: true, alter: 3, held: true, wache: 8, start: 1800, stein: 1200, regel: { ereignisse: true, kreise: false, gelaende: true } },
+  { id: 11, stufe: "mittel", gegner: 3, karte: "gross", land: "wiese", ziel: "krone", frist: 2700, gleich: true, alter: 3, held: true, wache: 3, start: 700, stein: 400, regel: { ereignisse: true, kreise: false, gelaende: true } },
 ];
 let BREITE = 1800, HOEHE = 1800, MINI = .05;   // Größe der ganzen Karte und Maßstab der Übersicht
 let netz = null;                                // der gemeinsame Raum, wenn man mit Freunden spielt (Abschnitt 11)

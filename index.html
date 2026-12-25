@@ -82,7 +82,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #menueWeg{position:fixed;right:6px;bottom:6px;width:46px;padding:0;background:#24150ccc;box-shadow:none}
 @media(max-width:430px){#oben em{display:block;font-size:12px;line-height:1;margin:0 0 1px}#oben i{width:23px;height:23px;margin-right:3px}#oben{gap:8px}#oben b{font-size:18px}}
 @media(min-width:652px){#menueWeg{right:calc(50% - 320px)}}
-#tempo{position:fixed;left:50%;transform:translateX(-62%);top:calc(env(safe-area-inset-top) + 64px);z-index:9;padding:2px 9px;border-radius:9px;background:#0008;color:#e9f5d8;font:600 11px/1.35 system-ui,sans-serif;white-space:pre;text-align:center;pointer-events:none}#tempo:empty,.menue #tempo{display:none}#mehr #tempoKnopf{grid-column:1/-1;min-height:36px!important;font-size:14px!important}
+#tempo{position:fixed;left:50%;transform:translateX(-62%);top:calc(env(safe-area-inset-top) + 64px);z-index:9;padding:2px 9px;border-radius:9px;background:#0008;color:#e9f5d8;font:600 11px/1.35 system-ui,sans-serif;white-space:pre;text-align:center;border:0}
+#probe{position:fixed;inset:0;z-index:60;background:#17110cf5;color:#f3e9d6;overflow:auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px)}#probe pre{margin:0;font:600 12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}#probe p{display:flex;gap:10px;margin:14px 0 0}#probe button{flex:1;min-height:48px;border:0;border-radius:12px;background:#5d4a3a;color:#fff3dc;font:inherit}#tempo:empty,.menue #tempo{display:none}#mehr #tempoKnopf{grid-column:1/-1;min-height:36px!important;font-size:14px!important}
 #foto{position:fixed;right:60px;bottom:6px;width:46px;padding:0;background:#24150ccc;box-shadow:none;display:grid;place-items:center}#foto[hidden]{display:none}#foto svg{width:24px;height:24px}@media(min-width:652px){#foto{right:calc(50% - 266px)}}
 #blitz{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}#blitz.an{animation:blitz .45s ease-out}@keyframes blitz{0%{opacity:.85}100%{opacity:0}}
 #menueWeg span{display:block;width:20px;height:12px;margin:auto;border:2.5px solid #fff3dc;border-radius:60%/80%;position:relative}
@@ -261,6 +262,7 @@ button[aria-pressed=true],button[aria-expanded=true]{background:#fff3dc;color:#2
 // Ladebild: ein Foto aus dem Spiel, passend zur Landschaft hinter dem Startmenü
 const FESTZEIT = (d => d.getMonth() === 11 || d.getMonth() === 0 && d.getDate() < 7)(new Date());   // Dezember bis Dreikönig
 const MENUELAND = FESTZEIT ? "winter" : ["wiese", "wald", "see"][Math.random() * 3 | 0];
+let probe = null;   // läuft gerade der Leistungstest?
 const auftakt = stand => document.getElementById("auftakt")?.style.setProperty("--stand", stand);
 { const a = document.getElementById("auftakt"), b = a.querySelector("img"); if (!FESTZEIT) a.className = "trocken"; b.onload = () => b.style.opacity = 1; b.src = `auftakt-${MENUELAND}.webp`;
   let pl = false; try { pl = localStorage.getItem("holzdorf-sprache") === "pl"; } catch {}
@@ -300,7 +302,7 @@ const auftakt = stand => document.getElementById("auftakt")?.style.setProperty("
   <div id="wahlLeiste" hidden><div id="wahlArten"></div><div id="wahlTun"><button data-schick="holz" class="arbeit"><i class="holz"></i></button><button data-schick="nahrung" class="arbeit"><i class="nahrung"></i></button><button data-schick="stein" class="arbeit"><i class="stein"></i></button><button data-schick="eisen" class="arbeit"><i class="eisen"></i></button><button id="wahlBauen" class="arbeit" data-t="schubBauen"></button><button id="heldKraft" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.200l2.900 6.300 6.900.800-5.100 4.700 1.400 6.800L12 17.400l-6.100 3.400 1.400-6.800L2.200 9.300l6.900-.800z"/></svg><span></span><b class="laden"></b></button><button id="heim" data-t="heim"></button><span id="merken"><span data-t="merken"></span><button data-merk="0">1</button><button data-merk="1">2</button><button data-merk="2">3</button></span><button id="gruppeWeg" hidden></button><button id="aufheben" aria-label="×">×</button></div></div>
   <div id="reiter"><button id="reiterBauen" data-t="schubBauen" aria-expanded="false">Bauen</button><button id="reiterLeute" data-t="schubLeute" aria-expanded="false">Ausbilden</button><button id="reiterVolk" data-t="bewohnerAlle" aria-expanded="false"></button><button id="alleSoldaten"><span></span></button></div>
 </div>
-<button id="menueWeg" aria-label="Menü" hidden><span></span></button><div id="tempo" hidden></div><button id="foto" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff3dc" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l1.800-3h6.400L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.800"/></svg></button><div id="blitz"></div>
+<button id="menueWeg" aria-label="Menü" hidden><span></span></button><button id="tempo" hidden></button><button id="foto" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff3dc" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l1.800-3h6.400L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.800"/></svg></button><div id="blitz"></div><div id="probe" hidden><pre id="probeText"></pre><p><button id="probeKopieren"></button><button id="probeZu"></button></p></div>
 
 <div id="wahl">
   <section id="seiteSprache">
@@ -553,6 +555,8 @@ const EREIGNIS = { ab: 300, alle: 200, dazu: 120, ernte: { dauer: 90, mal: 1.6 }
 // Neue Sprache? Einen Block kopieren und übersetzen.
 const TEXTE = {
   de: {
+    probeTippen: "Antippen: Leistungstest", probeLaeuft: (n, von) => `Leistungstest ${n} von ${von}\nBitte nichts antippen`, probeTitel: "LEISTUNGSTEST", probeKopf: "Bilder/s  ms je Bild  davon Rechnen", probeVerlauf: "Verlauf: Zeit Bilder/Rechnen", probeKopieren: "Text kopieren", probeKopiert: "Kopiert", probeZu: "Schließen",
+    probeName: { alles: "alles an", nichts: "gar nichts malen", pixel: "halb so viele Pixel", kanten: "ohne Kantenglättung", schatten: "ohne neue Schatten", spiegel: "ohne Spiegelung", raum: "ohne Eckenschatten, Unschärfe", direkt: "ohne alle Bildeffekte", gras: "ohne Gras", baeume: "ohne Bäume", haeuser: "ohne Gebäude", leute: "ohne Leute", effekte: "ohne Rauch, Feuer, Lichtschein", schrift: "ohne Balken und Schrift" },
     grafik: ["Grafik: flüssig", "Grafik: schön", "Grafik: sehr schön"], tempoAn: "Bilder pro Sekunde: an", tempoAus: "Bilder pro Sekunde: aus", tempo: (n, tief) => `${n} Bilder/s\ntiefster Wert ${tief}`,
     zentrumWegDu: "Ein Dorfzentrum ist verloren! Dein zweites steht noch. Alle sehen jetzt, wo es ist.", zentrumWegVon: wer => `${wer} hat ein Dorfzentrum verloren. Das zweite siehst du jetzt auf der Karte.`,
     frageExtra: "Extras", extraText: "Ereignisse: Räuber, Frost, reiche Ernte und Wildherden. Sieg durch Kreise: Wer alle Steinkreise 5 Minuten hält, gewinnt. Flüsse und Berge: Über den Fluss geht es nur auf Brücken, durch die Berge nur auf Pässen.", extraEreignisse: "Ereignisse", extraKreise: "Sieg durch Kreise", extraGelaende: "Flüsse und Berge", an: "an", aus: "aus",
@@ -689,6 +693,8 @@ const TEXTE = {
       ["Sicht", "Schwarz: Dort war noch niemand von dir. Grau: Du kennst die Gegend, siehst aber nicht, was dort gerade passiert. Farbig: Deine Leute oder Gebäude sind in der Nähe. Ein fertiges Weltwunder sehen alle."]],
   },
   pl: {
+    probeTippen: "Dotknij: test wydajności", probeLaeuft: (n, von) => `Test wydajności ${n} z ${von}\nNic nie dotykaj`, probeTitel: "TEST WYDAJNOŚCI", probeKopf: "Klatki/s  ms na klatkę  w tym obliczenia", probeVerlauf: "Przebieg: czas klatki/obliczenia", probeKopieren: "Kopiuj tekst", probeKopiert: "Skopiowano", probeZu: "Zamknij",
+    probeName: { alles: "wszystko", nichts: "bez rysowania", pixel: "połowa pikseli", kanten: "bez wygładzania", schatten: "bez nowych cieni", spiegel: "bez odbić", raum: "bez cieni w kątach i rozmycia", direkt: "bez efektów obrazu", gras: "bez trawy", baeume: "bez drzew", haeuser: "bez budynków", leute: "bez ludzi", effekte: "bez dymu, ognia i blasku", schrift: "bez pasków i napisów" },
     grafik: ["Grafika: płynna", "Grafika: ładna", "Grafika: bardzo ładna"], tempoAn: "Klatki na sekundę: wł.", tempoAus: "Klatki na sekundę: wył.", tempo: (n, tief) => `${n} klatek/s\nnajmniej ${tief}`,
     zentrumWegDu: "Straciłeś centrum wioski! Drugie jeszcze stoi. Teraz wszyscy widzą, gdzie jest.", zentrumWegVon: wer => `${wer} traci centrum wioski. Drugie widzisz teraz na mapie.`,
     frageExtra: "Dodatki", extraText: "Zdarzenia: bandyci, mróz, obfite zbiory i stada zwierząt. Wygrana kręgami: kto utrzyma wszystkie kamienne kręgi przez 5 minut, wygrywa. Rzeki i góry: przez rzekę przejdziesz tylko mostem, przez góry tylko przełęczą.", extraEreignisse: "Zdarzenia", extraKreise: "Wygrana kręgami", extraGelaende: "Rzeki i góry", an: "wł.", aus: "wył.",
@@ -5061,11 +5067,11 @@ function schattenDran() {
 }
 function maleBild() {
   const { maler, szene, kamera, filter: f } = welt3d;
-  maleBaumbilder(); maleSpiegel();
-  if (!f || welt3d.qualitaet < .5) return maler.render(szene, kamera);
+  if (probe?.nichts) return; maleBaumbilder(); if (probe?.spiegel) welt3d.wasser.uniforms.spiegelAn.value = 0; else maleSpiegel();
+  if (!f || welt3d.qualitaet < .5 || probe?.direkt) return maler.render(szene, kamera);
   const durch = (stoff, ziel) => { f.flaeche.material = stoff; maler.setRenderTarget(ziel); maler.render(f.flaeche, f.kamera); }, wisch = (bild, x, y, ziel) => { f.weich.uniforms.bild.value = bild; f.weich.uniforms.schritt.value.set(x, y); durch(f.weich, ziel); };
-  const raum = f.tief && grafikStufe > 0 && welt3d.qualitaet > .7; luft.tiefeAn.value = raum ? 1 : 0;
-  const neu = schattenDran(); maler.shadowMap.autoUpdate = neu; maler.setRenderTarget(f.bild); maler.render(szene, kamera); luft.tiefeAn.value = 0; maler.shadowMap.autoUpdate = false;
+  const raum = f.tief && grafikStufe > 0 && welt3d.qualitaet > .7 && !probe?.raum; luft.tiefeAn.value = raum ? 1 : 0;
+  const neu = schattenDran() && !probe?.schatten; maler.shadowMap.autoUpdate = neu; maler.setRenderTarget(f.bild); maler.render(szene, kamera); luft.tiefeAn.value = 0; maler.shadowMap.autoUpdate = false;
   const k = sicht.weite, u = f.ende.uniforms, s = welt3d.sonnenrichtung, c = Math.cos(sicht.dreh), si = Math.sin(sicht.dreh), x = s.x * c - s.z * si, l = Math.hypot(x, .8), th = Math.tan(kamera.fov * Math.PI / 360);
   u.eckeAn.value = raum ? 1 : 0; u.feld.value.set(th * kamera.aspect, th); u.pixel.value.set(1 / f.bild.width, 1 / f.bild.height); u.lage.value.copy(kamera.matrixWorld); u.mitte.value = kamera.position.distanceTo(_p.set(sicht.x, 0, sicht.y)); u.dunst.value.copy(szene.fog.color); u.dunstig.value = Math.max(wetter[2], morgendunst(), wetter[1] * .5);
   u.linse.value = raum ? Math.max(.12, Math.min(.85, 1.05 - k / 520)) : 0; u.sonne.value.set(x / l, .8 / l, 0); u.strahl.value = Math.max(0, .75 - s.y) * .34 * Math.max(0, Math.min(1, (grundNeigung() + sicht.kippen - .35) * 3)) * (1 - (welt3d.nacht || 0)) * (1 - wetter[0]); u.unscharf.value = f.c.texture; u.ecke.value = f.eckA.texture;
@@ -6255,7 +6261,7 @@ function zeichneWelt() {
   for (const g of haeuser) { gemerkt = g.z ? g : null; stelleGebaeude(g); } gemerkt = null; stelleDorfleben(haeuser); stelleEinstuerze(); stelleLuft(); spiel.leute.forEach(p => { if (p.drin || !sieht(p)) letzterOrt.delete(p.id); else stellePerson(p); }); stelleTote();
   for (const p of spiel.pfeile) { if (!siehtOrt(p)) continue; const t = 1 - Math.min(1, p.rest / p.weit), hh = (n = t) => p.h0 * (1 - n) + 11 * n + Math.sin(n * Math.PI) * p.weit * (p.art === "schrot" ? 0 : p.art === "kugel" ? .13 : .09), h = hh(), n = hh(Math.min(1, t + .04)); _m.compose(_p.set(p.x, hoehe(p.x, p.y) + h, p.y), _q.setFromEuler(_e.set(-Math.atan2(n - h, p.weit * .04), Math.PI / 2 - p.richtung, 0, "YXZ")), _s.set(1, 1, 1)); stelleAuf(p.art === "speer" ? "speer" : p.art === "kugel" ? "kugel" : "pfeil", _m); }
   stelleHelden(); stelleFeier(); stelleEffekte(); stelleTeilchen(Math.min(.05, bildDauer)); stelleVoegel(); stelleZier(); stelleSeeRand(); stelleFluss(); stelleBerge();
-  fuelleSzene(); rechneLicht(); maleBild();
+  fuelleSzene(); rechneLicht(); const weg = versteckeFuerProbe(); maleBild(); for (const m of weg) m.visible = true;
 }
 // Die Grafikstufe ändert nur der Spieler selbst. Das Spiel schaltet nie von allein herunter.
 // Nie gröber als ein normaler Bildschirm
@@ -6782,10 +6788,43 @@ function zeigeTonknopf() {
 let tempoAn = false; try { tempoAn = localStorage.getItem("holzdorf-tempo") === "an"; } catch {}
 const tempoMass = { zeit: 0, bilder: 0, tief: 0, ruhe: 2 };
 function messeTempo(jetzt) {
-  if (!tempoAn) return; const m = tempoMass; if (!$("wahl").hidden || document.hidden || bildDauer > 1) { m.zeit = 0; m.ruhe = 2; return; }
+  if (!tempoAn || probe) return; const m = tempoMass; if (!$("wahl").hidden || document.hidden || bildDauer > 1) { m.zeit = 0; m.ruhe = 2; return; }
   m.bilder++; if (!m.zeit) { m.zeit = jetzt; m.bilder = 0; return; } if (jetzt - m.zeit < 1000) return;
-  const n = Math.round(m.bilder * 1000 / (jetzt - m.zeit)); m.zeit = jetzt; m.bilder = 0; if (m.ruhe-- > 0) return; m.tief = m.tief ? Math.min(m.tief, n) : n; $("tempo").textContent = T().tempo(n, m.tief) + "\n" + T().grafik[grafikStufe].split(": ")[1];
+  const n = Math.round(m.bilder * 1000 / (jetzt - m.zeit)); m.zeit = jetzt; m.bilder = 0; if (m.ruhe-- > 0) return; m.tief = m.tief ? Math.min(m.tief, n) : n; $("tempo").textContent = T().tempo(n, m.tief) + "\n" + T().grafik[grafikStufe].split(": ")[1] + "\n" + T().probeTippen;
 }
+// --- Leistungstest: Schaltet kurz nacheinander Teile der Grafik ab und misst, was sie kosten. Danach ist alles wie vorher ---
+const tempoVerlauf = { runde: null, seit: 0, bilder: 0, rechnen: 0, werte: [] };
+function merkeVerlauf(jetzt, dauer) {   // alle 10 Sekunden: Bilder pro Sekunde und Rechenzeit je Bild seit Rundenbeginn
+  const v = tempoVerlauf; if (v.runde !== spiel) Object.assign(v, { runde: spiel, seit: 0, werte: [], gesamt: 0 }); if (probe) { probe.rechnen += dauer; v.seit = 0; return; }
+  if (!$("wahl").hidden || document.hidden || bildDauer > 1.5) { v.seit = 0; return; } if (!v.seit) { v.seit = jetzt; v.bilder = v.rechnen = 0; return; } v.bilder++; v.rechnen += dauer; if (jetzt - v.seit < 10000) return;
+  v.werte.push([Math.round(spiel.zeit), v.bilder * 1000 / (jetzt - v.seit), v.rechnen / v.bilder, welt3d.maler.info.render.triangles]); if (v.werte.length > 720) v.werte.splice(0, 360); v.seit = 0;
+}
+const PROBEN = [["alles"], ["nichts", { nichts: true }], ["pixel", { pixel: .7 }], ["kanten", { kanten: true }], ["schatten", { schatten: true }], ["spiegel", { spiegel: true }], ["raum", { raum: true }], ["direkt", { direkt: true }], ["gras", { weg: /^(farn|busch|blume|schilf)/, gras: true }], ["baeume", { weg: /stamm|krone|tannejung|baumbild/ }],
+  ["haeuser", { weg: /^(zentrum|burg|wunder|muehle|lager|kaserne|turm|haus|steinlager|eisenlager|stall|schmiede|markt|werkstatt|mauer|tor|feld|hafen|weizen)/ }], ["leute", { weg: /^figur/ }], ["effekte", { weg: /^(rauch|flamme|schein|funke|wolke|fleck|bodenglanz|glanz)/ }], ["schrift", { schrift: true }], ["alles"]];
+function starteProbe() {
+  if (probe || !$("wahl").hidden || netz?.laeuft) return; const ergebnis = []; let nr = -1, seit = 0, ab = 0, bilder = 0; const alt = welt3d.qualitaet, proben = welt3d.filter?.bild.samples;
+  const zurueck = () => { welt3d.qualitaet = alt; setzeGroesse(); const b = welt3d.filter?.bild; if (b && b.samples !== proben) { b.samples = proben; const w = b.width; b.setSize(w + 1, b.height); b.setSize(w, b.height); } karte.style.visibility = ""; };
+  const weiter = jetzt => {
+    nr++; if (nr > 0) zurueck(); if (nr >= PROBEN.length) { probe = null; schattenVergessen(); zeigeProbe(ergebnis); return; }
+    const o = PROBEN[nr][1] || {}, f = welt3d.filter; for (const k of ["nichts", "schatten", "spiegel", "raum", "direkt", "weg", "gras"]) probe[k] = o[k]; seit = jetzt; ab = 0;
+    if (o.pixel) { welt3d.qualitaet = alt * o.pixel + .0001; if (welt3d.qualitaet <= .7) welt3d.qualitaet = .701; setzeGroesse(); } if (o.kanten && f) { f.bild.samples = 0; const b = f.bild.width, h = f.bild.height; f.bild.setSize(b + 1, h); f.bild.setSize(b, h); } if (o.schrift) karte.style.visibility = "hidden";
+    $("tempo").textContent = T().probeLaeuft(nr + 1, PROBEN.length);
+  };
+  probe = { rechnen: 0, jetzt(jetzt) {
+    if (nr < 0) return weiter(jetzt); if (!ab) { if (jetzt - seit > 700) { ab = jetzt; bilder = 0; probe.rechnen = 0; } return; } bilder++;
+    if (jetzt - ab >= 1700 && bilder > 3) { ergebnis.push([PROBEN[nr][0], (jetzt - ab) / bilder, probe.rechnen / bilder]); weiter(jetzt); } } };
+}
+function versteckeFuerProbe() {   // gibt zurück, was danach wieder sichtbar sein muss
+  const weg = []; if (probe?.weg) for (const n in SCHAR) if (probe.weg.test(n)) for (const t of SCHAR[n]) if (t.m.visible) weg.push(t.m); if (probe?.gras) for (const m of welt3d.rasen) if (m.visible) weg.push(m); for (const m of weg) m.visible = false; return weg;
+}
+function zeigeProbe(liste) {
+  const t = T(), i = welt3d.maler.info, g = welt3d.maler.getDrawingBufferSize(new THREE.Vector2()), v = tempoVerlauf.werte, z = x => x.toFixed(1), jede = Math.max(1, Math.ceil((v.length - 6) / 14));
+  const text = [t.probeTitel, `Holzdorf ${FASSUNG} · ${GRAFIKNAMEN[grafikStufe]} · ${g.x}×${g.y} · ${schirm.b}×${schirm.h}@${window.devicePixelRatio}`, `${alsUhr(Math.floor(spiel.zeit))} · ${spiel.leute.length} / ${spiel.gebaeude.length} · ${Math.round(sicht.weite)} · ${i.memory.geometries}/${i.memory.textures}/${i.programs.length}`, "", t.probeKopf,
+    ...liste.map(([n, ms, js]) => `${(1000 / ms).toFixed(0).padStart(3)}  ${z(ms).padStart(6)}  ${z(js).padStart(5)}  ${t.probeName[n]}`), "", t.probeVerlauf, v.filter((_, k) => k < 6 || (k - 6) % jede === 0 || k === v.length - 1).map(w => `${alsUhr(w[0])} ${w[1].toFixed(0)}/${z(w[2])}`).join("  ")].join("\n");
+  $("probeText").textContent = text; $("probe").hidden = false; tempoMass.zeit = tempoMass.tief = 0; tempoMass.ruhe = 2; $("tempo").textContent = t.probeTippen; $("probeKopieren").textContent = t.probeKopieren; $("probeZu").textContent = t.probeZu;
+}
+$("tempo").addEventListener("click", starteProbe); $("probeZu").addEventListener("click", () => { $("probe").hidden = true; });
+$("probeKopieren").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("probeText").textContent); $("probeKopieren").textContent = T().probeKopiert; } catch { getSelection().selectAllChildren($("probeText")); } });
 $("tempoKnopf").addEventListener("click", () => { tempoAn = !tempoAn; tempoMass.tief = tempoMass.zeit = 0; tempoMass.ruhe = 2; $("tempo").textContent = ""; try { localStorage.setItem("holzdorf-tempo", tempoAn ? "an" : "aus"); } catch {} zeigeTonknopf(); });
 $("ton").addEventListener("click", () => {
   tonAn = !tonAn;
@@ -6801,7 +6840,8 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) audio
 let letzteZeit = 0, warEnde = false;
 function schleife(jetzt) {
   if (welt3d.maler.getContext().isContextLost()) return grafikVerloren();   // ohne Grafik nicht weitermalen
-  if (netz?.laeuft) netzLauf((jetzt - letzteZeit) / 1000); else if (($("wahl").hidden || spiel.kulisse && spiel.zeit < (FESTZEIT ? 750 : 200)) && !spiel.netz) schritt(Math.min((jetzt - letzteZeit) / 1000, 0.1));
+  const anfang = performance.now(); if (probe) probe.jetzt(jetzt);
+  if (netz?.laeuft) netzLauf((jetzt - letzteZeit) / 1000); else if (($("wahl").hidden && !probe || spiel.kulisse && spiel.zeit < (FESTZEIT ? 750 : 200)) && !spiel.netz) schritt(Math.min((jetzt - letzteZeit) / 1000, 0.1));
   bildDauer = (jetzt - letzteZeit) / 1000;
   letzteZeit = jetzt;
   uhrzeit = jetzt / 1000;
@@ -6816,7 +6856,7 @@ function schleife(jetzt) {
   }
   if (spiel.ende && !warEnde || jetzt - gespeichert > 5000) { gespeichert = jetzt; if (netz) merkeRaum(); else speichere(); merkeSicht(); }
   warEnde = !!spiel.ende;
-  mitZwischenbild(zeichne); messeTempo(jetzt);
+  mitZwischenbild(zeichne); merkeVerlauf(jetzt, performance.now() - anfang); messeTempo(jetzt);
   requestAnimationFrame(schleife);
 }
 

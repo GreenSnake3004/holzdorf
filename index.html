@@ -5356,7 +5356,10 @@ function merkeVerdeckte() {
 function durchsicht(x, y, nr) {
   const k = welt3d.kamera.position; let dx = x - k.x, dy = y - k.z; const l = Math.hypot(dx, dy) || 1, lang = Math.min(95, 95 * l / Math.max(60, k.y)); dx /= l; dy /= l; let zu = false;
   if (DURCH.zellen.size) for (let d = .12; d < 1 && !zu; d += .29) zu = DURCH.zellen.has(((x + dx * d * lang) / DURCH_FELD | 0) * 1000 + ((y + dy * d * lang) / DURCH_FELD | 0));
-  const alt = DURCH.wert.get(nr) ?? 1, ziel = zu ? 0 : 1; if (alt === ziel) return ziel; const neu = Math.abs(ziel - alt) < .03 ? ziel : alt + (ziel - alt) * Math.min(1, DURCH.dt * 5); if (neu === 1) DURCH.wert.delete(nr); else DURCH.wert.set(nr, neu); return neu;
+  let vor = 1; if (sicht.weite < 260 && !spiel.kulisse) {   // ganz nah dran: Was zwischen Kamera und Bildmitte steht, gibt den Blick frei
+    const a = sicht.x - k.x, b = sicht.y - k.z, c = Math.hypot(a, b) || 1, s = ((x - k.x) * a + (y - k.z) * b) / c / c, quer = Math.abs((x - k.x) * b - (y - k.z) * a) / c, linie = (k.y - hoehe(x, y)) * (1 - s) + 10 * s;
+    if (s > -.1 && s < .86 && quer < 16 + 26 * (1 - s) && linie < 78) vor = 0; }
+  const alt = DURCH.wert.get(nr) ?? 1, ziel = zu ? 0 : vor; if (alt === ziel) return ziel; const neu = Math.abs(ziel - alt) < .03 ? ziel : alt + (ziel - alt) * Math.min(1, DURCH.dt * 5); if (neu === 1) DURCH.wert.delete(nr); else DURCH.wert.set(nr, neu); return neu;
 }
 // Weit hinter der Bildmitte reichen einfachere Kronen, das spart viel Rechenzeit
 function nahGenug(x, h, y) { const k = welt3d.kamera.position, m = Math.hypot(k.x - sicht.x, k.y, k.z - sicht.y); return Math.hypot(k.x - x, k.y - h, k.z - y) < m * (spiel.kulisse ? .95 : 1.3); }
@@ -5971,7 +5974,7 @@ function zeichneWelt() {
   luft.uhr.value = uhrzeit; nutzeBoden(Math.min(.1, bildDauer), false, haeuser); zeigeGras();
   merkeVerdeckte();
   spiel.quellen.forEach((q, i) => { if (!q.feld && (q = bekannteQuelle(q, i))) stelleQuelle(q, i); });
-  for (const r of RANDWALD) { if (!warSchonDa(r)) continue; const h = hoeheVon(r); if (imBild(r.x, r.y, h + 20, 60)) stelleBaum(r.x, r.y, h - 1, r.nr, 1.15); }
+  for (const r of RANDWALD) { if (!warSchonDa(r)) continue; const h = hoeheVon(r); if (imBild(r.x, r.y, h + 20, 60)) stelleBaum(r.x, r.y, h - 1, r.nr, 1.15, durchsicht(r.x, r.y, "rand" + r.nr)); }
   spiel.kreise.forEach((k, i) => { if (warSchonDa(k)) stelleKreis(bekannterKreis(k, i)); }); spiel.posten.forEach(o => { if (warSchonDa(o)) stellePosten(o); }); spiel.schaetze.forEach(o => { if (warSchonDa(o)) stelleRuine(o); }); spiel.tiere.forEach(t => { if (siehtOrt(t)) stelleTier(t); });
   if (spiel.bauen === "mauer") {
     if (performance.now() - mauerGeplant > 500) planeVorschau();

@@ -110,6 +110,10 @@ Eigenes Aufbau- und Strategiespiel im Browser. Im Internet: https://greensnake30
 ## Einsturz und Leistungsanzeige
 - `zerlege` schneidet das echte Gebäudemodell in Balken, Bretter und Mauerstücke, `lasseFallen`/`bewegeSturz` lassen sie fallen und liegen. Nur fürs Auge, Zahl der Einstürze begrenzt, bei „flüssig“ aus.
 - `messeTempo` zeigt Bilder pro Sekunde (Schalter im Startmenü).
+- Unerkundetes liegt unter dem Wolkenmeer (`SCHLEIER`, `WOLKENMEER`). Außerhalb der Karte läuft das Land dort rund aus, je nachdem, wie breit der Rand erkundet ist.
+- Der Himmel meldet als Tiefe 60000. Die Nachbearbeitung (`baueFilter`) behandelt alles unter 30000 als Landschaft mit Dunst.
+- Runden beginnen mit `STARTWEITE`, das Tutorial mit 360, weil seine Pfeile darauf abgestimmt sind.
+- In der Festzeit (bis 6. Januar) zeigt das Startmenü ein Winterdorf mit Festbaum (`FESTZEIT`). Ferne Bäume sind dort einfacher (`nahGenug`).
 
 ## Feldzug
 - Zwölf Aufträge in drei Kapiteln stehen in `AUFTRAEGE`, Texte in `auftraege`, `geschichte` und `kapitel` (beide Sprachen, gleiche Reihenfolge).

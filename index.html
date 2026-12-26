@@ -560,8 +560,8 @@ const EREIGNIS = { ab: 300, alle: 200, dazu: 120, ernte: { dauer: 90, mal: 1.6 }
 // Neue Sprache? Einen Block kopieren und übersetzen.
 const TEXTE = {
   de: {
-    probeTippen: "Antippen: Leistungstest", probeLaeuft: (n, von) => `Leistungstest ${n} von ${von}\nBitte nichts antippen`, probeTitel: "LEISTUNGSTEST", probeKopf: "Dauerlauf nach Pause, je 3 Sekunden: Bilder/Rechnen/Takt", probeHalb: "Dasselbe mit höchstens 30 Bildern:", probeEcht: "Im Spieltempo: Bilder  Rechnen  Takt", probeSpart: "Spart  ms  statt  Rechnen", probeVerlauf: "Verlauf: Zeit Bilder/Rechnen/Takt", probeKopieren: "Text kopieren", probeKopiert: "Kopiert", probeZu: "Schließen",
-    probeName: { alles: "alles an", ohnewelt: "ohne Häuser, Bäume, Leute, Gras", boden: "ohne Landschaft", dreimal: "dreimal malen, je Mal", wach: "Gerät wach halten", nichts: "gar nichts malen", pixel: "halb so viele Pixel", alt: "mit alter Kantenglättung", schein: "ohne Lichtschein", kanten: "ohne Kantenglättung", schatten: "ohne neue Schatten", spiegel: "ohne Spiegelung", raum: "ohne Eckenschatten, Unschärfe", direkt: "ohne alle Bildeffekte", gras: "ohne Gras", baeume: "ohne Bäume", haeuser: "ohne Gebäude", leute: "ohne Leute", effekte: "ohne Rauch, Feuer, Lichtschein", schrift: "ohne Balken und Schrift", fein: "mit alten, feineren Netzen" },
+    probeTippen: "Antippen: Leistungstest", probeLaeuft: (n, von) => `Leistungstest ${n} von ${von}\nBitte nichts antippen`, probeTitel: "LEISTUNGSTEST", probeKopf: "Weckversuche: Bilder vorher → nachher  Takt  hält  Mittel", probeSchnell: (s, n) => `Nicht gebremst nach ${s} s, ${n} Bilder`, probeGemerkt: x => `Wird ab jetzt genutzt: ${x}`, probeLang: "Je 26 Sekunden am Stück: Bilder/Rechnen/Takt", probeVerlauf: "Verlauf: Zeit Bilder/Rechnen/Takt", probeKopieren: "Text kopieren", probeKopiert: "Kopiert", probeZu: "Schließen",
+    probeName: { nichts: "nichts tun", ziele: "Zwischenbilder neu", leinwand: "Leinwand neu", abholen: "Bild sofort fertig", rechnen: "mehr rechnen", helfer: "Helfer rechnen mit", halb: "halb so viele Bilder", pause: "Pause, halbe Sekunde", pauselang: "Pause, 1,5 Sekunden", pixel: "halb so viele Pixel", direkt: "ohne alle Bildeffekte", direktlang: "ohne Effekte, 2 Sekunden" },
     grafik: ["Grafik: flüssig", "Grafik: schön", "Grafik: sehr schön"], gleichmassAn: "Bewegung: gleichmäßig 30", gleichmassAus: "Bewegung: bis zu 60", tempoAn: "Bilder pro Sekunde: an", tempoAus: "Bilder pro Sekunde: aus", tempo: (n, tief) => `${n} Bilder/s\ntiefster Wert ${tief}`,
     zentrumWegDu: "Ein Dorfzentrum ist verloren! Dein zweites steht noch. Alle sehen jetzt, wo es ist.", zentrumWegVon: wer => `${wer} hat ein Dorfzentrum verloren. Das zweite siehst du jetzt auf der Karte.`,
     frageExtra: "Extras", extraText: "Ereignisse: Räuber, Frost, reiche Ernte und Wildherden. Sieg durch Kreise: Wer alle Steinkreise 5 Minuten hält, gewinnt. Flüsse und Berge: Über den Fluss geht es nur auf Brücken, durch die Berge nur auf Pässen.", extraEreignisse: "Ereignisse", extraKreise: "Sieg durch Kreise", extraGelaende: "Flüsse und Berge", an: "an", aus: "aus",
@@ -699,8 +699,8 @@ const TEXTE = {
       ["Sicht", "Schwarz: Dort war noch niemand von dir. Grau: Du kennst die Gegend, siehst aber nicht, was dort gerade passiert. Farbig: Deine Leute oder Gebäude sind in der Nähe. Ein fertiges Weltwunder sehen alle."]],
   },
   pl: {
-    probeTippen: "Dotknij: test wydajności", probeLaeuft: (n, von) => `Test wydajności ${n} z ${von}\nNic nie dotykaj`, probeTitel: "TEST WYDAJNOŚCI", probeKopf: "Ciągła praca po przerwie, co 3 sekundy: klatki/obliczenia/takt", probeHalb: "To samo przy najwyżej 30 klatkach:", probeEcht: "W tempie gry: klatki  obliczenia  takt", probeSpart: "Zysk  ms  zamiast  obliczenia", probeVerlauf: "Przebieg: czas klatki/obliczenia/takt", probeKopieren: "Kopiuj tekst", probeKopiert: "Skopiowano", probeZu: "Zamknij",
-    probeName: { alles: "wszystko", ohnewelt: "bez domów, drzew, ludzi, trawy", boden: "bez krajobrazu", dreimal: "trzy razy, na raz", wach: "bez usypiania", nichts: "bez rysowania", pixel: "połowa pikseli", alt: "ze starym wygładzaniem", schein: "bez poświaty", kanten: "bez wygładzania", schatten: "bez nowych cieni", spiegel: "bez odbić", raum: "bez cieni w kątach i rozmycia", direkt: "bez efektów obrazu", gras: "bez trawy", baeume: "bez drzew", haeuser: "bez budynków", leute: "bez ludzi", effekte: "bez dymu, ognia i blasku", schrift: "bez pasków i napisów", fein: "ze starymi, dokładniejszymi siatkami" },
+    probeTippen: "Dotknij: test wydajności", probeLaeuft: (n, von) => `Test wydajności ${n} z ${von}\nNic nie dotykaj`, probeTitel: "TEST WYDAJNOŚCI", probeKopf: "Próby budzenia: klatki przed → po  takt  trwa  sposób", probeSchnell: (s, n) => `Bez hamowania po ${s} s, ${n} klatek`, probeGemerkt: x => `Od teraz używane: ${x}`, probeLang: "Po 26 sekund bez przerwy: klatki/obliczenia/takt", probeVerlauf: "Przebieg: czas klatki/obliczenia/takt", probeKopieren: "Kopiuj tekst", probeKopiert: "Skopiowano", probeZu: "Zamknij",
+    probeName: { nichts: "nic nie robić", ziele: "nowe obrazy pośrednie", leinwand: "nowe płótno", abholen: "obraz od razu gotowy", rechnen: "więcej obliczeń", helfer: "pomocnicy liczą", halb: "połowa klatek", pause: "przerwa, pół sekundy", pauselang: "przerwa, 1,5 sekundy", pixel: "połowa pikseli", direkt: "bez wszystkich efektów", direktlang: "bez efektów, 2 sekundy" },
     grafik: ["Grafika: płynna", "Grafika: ładna", "Grafika: bardzo ładna"], gleichmassAn: "Ruch: równe 30", gleichmassAus: "Ruch: do 60", tempoAn: "Klatki na sekundę: wł.", tempoAus: "Klatki na sekundę: wył.", tempo: (n, tief) => `${n} klatek/s\nnajmniej ${tief}`,
     zentrumWegDu: "Straciłeś centrum wioski! Drugie jeszcze stoi. Teraz wszyscy widzą, gdzie jest.", zentrumWegVon: wer => `${wer} traci centrum wioski. Drugie widzisz teraz na mapie.`,
     frageExtra: "Dodatki", extraText: "Zdarzenia: bandyci, mróz, obfite zbiory i stada zwierząt. Wygrana kręgami: kto utrzyma wszystkie kamienne kręgi przez 5 minut, wygrywa. Rzeki i góry: przez rzekę przejdziesz tylko mostem, przez góry tylko przełęczą.", extraEreignisse: "Zdarzenia", extraKreise: "Wygrana kręgami", extraGelaende: "Rzeki i góry", an: "wł.", aus: "wył.",
@@ -7014,37 +7014,65 @@ function merkeVerlauf(jetzt, dauer) {   // alle 10 Sekunden: Bilder pro Sekunde 
 }
 // Erst Pause und Dauerlauf: Wie lange hält das Handy durch? Dann dasselbe mit nur jedem zweiten Bild. Danach malt es jedes Bild dreimal, damit Unterschiede auch bei 60 Bildern sichtbar sind.
 // Vor und nach jedem Versuch läuft „alles an“ als Maßstab, sonst täuscht die Reihenfolge: Das Handy wird unter Last mit der Zeit langsamer.
-const PROBEN = [["pause", { nichts: true }], ["dauer"], ["pause", { nichts: true }], ["halb", { halb: true }],
-  // Im echten Spieltempo, solange das Gerät gebremst ist: jede Zeile malt einmal je Bild, genau wie im Spiel.
-  ["warm"], ...[["alles"], ["direkt", { direkt: true }], ["pixel", { pixel: .7 }], ["ohnewelt", { gras: true, weg: /./ }], ["boden", { boden: true }], ["dreimal", { dreimal: true }], ["wach", { wach: true }], ["alles"]].map(([n, o]) => ["echt", { ...o, name: n }]),
-  ["warm"], ["mass"], ...[["pixel", { pixel: .7 }], ["raum", { raum: true }], ["direkt", { direkt: true }], ["gras", { weg: /^(farn|busch|blume|schilf)/, gras: true }], ["baeume", { weg: /stamm|krone|tannejung|baumbild/ }],
-  ["haeuser", { weg: /^(zentrum|burg|wunder|muehle|lager|kaserne|turm|haus|steinlager|eisenlager|stall|schmiede|markt|werkstatt|mauer|tor|feld|hafen|weizen)/ }], ["leute", { weg: /^(figur_|w_)/ }], ["spiegel", { spiegel: true }]].flatMap(x => [x, ["mass"]])], PROBE_MAL = 3;
+// Manche iPhones malen nach etwa 18 Sekunden dreimal langsamer, obwohl sie es besser können. Diese Mittel sollen sie wieder wecken. Sichtbar ist nur, was "sieht" trägt.
+const WECKER = {
+  nichts: { ms: 2000 },   // zum Vergleich: Erholt es sich auch von allein?
+  ziele: { ms: 100, an() { const f = welt3d.filter; for (const z of [f?.bild, f?.a, f?.b, f?.c, f?.eckA, f?.eckB, welt3d.spiegel]) z?.dispose(); if (f) f.lage = null; welt3d.wasser.uniforms.spiegelAn.value = 0; } },
+  leinwand: { ms: 60, an() { welt3d.maler.setSize(schirm.b, schirm.h - 1, false); }, aus() { setzeGroesse(); } },
+  abholen: { ms: 1500, bild() { const g = welt3d.maler.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, weckPunkt); } },
+  rechnen: { ms: 1500, bild() { const bis = performance.now() + 12; while (performance.now() < bis) Math.sqrt(bis); } },
+  helfer: { ms: 1500, an() { weckHelfer(1500); } },
+  halb: { ms: 2000, sieht: 1, probe: { halb: true } }, pause: { ms: 500, sieht: 1, probe: { nichts: true } }, pauselang: { ms: 1500, sieht: 1, probe: { nichts: true } },
+  pixel: { ms: 1500, sieht: 1, probe: { pixel: .7 } }, direkt: { ms: 500, sieht: 1, probe: { direkt: true } }, direktlang: { ms: 2000, sieht: 1, probe: { direkt: true } },
+}, weckPunkt = new Uint8Array(4), weckLage = { art: null, uhr: 0, bilder: 0, tief: 0, lauf: null, bis: 0, ruhe: 0, danach: 0, fehl: 0 };
+try { const w = localStorage.getItem("holzdorf-wecker"); if (WECKER[w] && !WECKER[w].sieht) weckLage.art = w; } catch {}
+let weckLeute = null;
+function weckHelfer(ms) {   // rechnet nebenher in zwei eigenen Fäden, damit das Gerät den Takt anhebt
+  try { weckLeute ||= [0, 1].map(() => new Worker(URL.createObjectURL(new Blob(["onmessage=e=>{const b=performance.now()+e.data;let x=1;while(performance.now()<b)x=x*1.0000001+.1;postMessage(x)}"], { type: "text/javascript" })))); for (const w of weckLeute) w.postMessage(ms); } catch {}
+}
+// Hat der Leistungstest ein unsichtbares Mittel gefunden, das wirkt, nutzt das Spiel es von selbst, sobald es bremst. Die Grafik bleibt dabei gleich.
+function weckeBeiBedarf(jetzt) {
+  const w = weckLage; if (!w.art) return; const m = WECKER[w.art];
+  if (w.lauf) { if (jetzt < w.bis) return m.bild?.(); w.lauf = null; m.aus?.(); w.uhr = 0; w.danach = 1; return; }
+  if (!$("wahl").hidden || document.hidden || bildDauer > .5) { w.uhr = 0; return; } if (!w.uhr) { w.uhr = jetzt; w.bilder = 0; return; } w.bilder++; if (jetzt - w.uhr < 1000) return;
+  const n = w.bilder * 1000 / (jetzt - w.uhr); w.uhr = 0; if (w.danach && ++w.danach > 3) { w.fehl = n < 24 ? w.fehl + 1 : 0; w.danach = 0; w.ruhe = jetzt + (w.fehl > 2 ? 60000 : 4000); }
+  w.tief = n < 24 ? w.tief + 1 : 0; if (w.tief < 2 || jetzt < w.ruhe || w.danach) return; w.tief = 0; w.lauf = m; w.bis = jetzt + m.ms; m.an?.();
+}
+const PROBEN = [["wecken"], ["lang", { direkt: true, name: "direkt" }], ["lang", { pixel: .7, name: "pixel" }]], PROBE_FELDER = ["nichts", "halb", "schatten", "spiegel", "raum", "schein", "direkt", "weg", "gras", "schrift", "fein", "boden", "pixel"];
 function starteProbe() {
-  if (probe || !$("wahl").hidden || netz?.laeuft) return; const ergebnis = []; let nr = -1, seit = 0, ab = 0, bilder = 0, fenster = 0, art = ""; const alt = welt3d.qualitaet;
-  const zurueck = () => { if (welt3d.qualitaet === alt) return; welt3d.qualitaet = alt; setzeGroesse(); };
+  if (probe || !$("wahl").hidden || netz?.laeuft) return; const ergebnis = [], wecken = [], alt = welt3d.qualitaet, reihe = Object.keys(WECKER); let nr = -1, seit = 0, bilder = 0, stufe = "", mal = 0, vorher = 0, tief = 0, anfang = 0, voll = 0, gebremst = 0; if (weckLage.lauf) { weckLage.lauf.aus?.(); weckLage.lauf = null; }
+  const setze = (o = {}) => { for (const k of PROBE_FELDER) probe[k] = o[k]; const q = o.pixel ? Math.max(.701, alt * o.pixel) : alt; if (welt3d.qualitaet !== q) { welt3d.qualitaet = q; setzeGroesse(); } };
+  const phase = (name, jetzt) => { stufe = name; seit = jetzt; bilder = 0; probe.rechnen = 0; };
   const weiter = jetzt => {
-    nr++; if (nr > 0) zurueck(); if (nr >= PROBEN.length) { probe = null; schattenVergessen(); zeigeProbe(ergebnis); return; }
-    const [name, o = {}] = PROBEN[nr]; probe.mal = nr > PROBEN.findIndex(x => x[0] === "mass") - 2 || o.dreimal ? PROBE_MAL : 1; for (const k of ["nichts", "halb", "schatten", "spiegel", "raum", "schein", "direkt", "weg", "gras", "schrift", "fein", "boden", "wach"]) probe[k] = o[k]; seit = jetzt; ab = fenster = 0; art = name;
-    if (o.pixel) { welt3d.qualitaet = alt * o.pixel + .0001; if (welt3d.qualitaet <= .7) welt3d.qualitaet = .701; setzeGroesse(); }
-    $("tempo").textContent = T().probeLaeuft(nr + 1, PROBEN.length);
+    nr++; if (nr >= PROBEN.length) { setze(); probe = null; schattenVergessen(); zeigeProbe(ergebnis, wecken); return; }
+    setze(PROBEN[nr][1]); anfang = voll = jetzt; phase("bremst", jetzt);
   };
-  probe = { rechnen: 0, jetzt(jetzt) {
-    if (nr < 0) return weiter(jetzt); if (art === "pause") { if (jetzt - seit > 4000) weiter(jetzt); return; } const lang = art === "dauer" || art === "halb" || art === "echt";
-    probe.aussetzen = probe.halb && !probe.aussetzen;
-    if (!ab) { if (jetzt - seit > (lang ? 0 : 350)) { ab = jetzt; bilder = 0; probe.rechnen = 0; } return; } if (!probe.aussetzen) bilder++;
-    if (jetzt - ab < (lang ? 3000 : art === "warm" ? 8000 : 900) || bilder < 4) return;
-    ergebnis.push([art, (jetzt - ab) / bilder / probe.mal, probe.rechnen / bilder / probe.mal, lang ? taktProbe() : 0, PROBEN[nr][1]?.name]);
-    if (lang && ++fenster < (art === "dauer" ? 9 : art === "halb" ? 8 : 1)) { ab = performance.now(); bilder = 0; probe.rechnen = 0; } else weiter(jetzt); } };
+  probe = { rechnen: 0, mal: 1, jetzt(jetzt) {
+    if (nr < 0) return weiter(jetzt); probe.aussetzen = probe.halb && !probe.aussetzen; if (!probe.aussetzen) bilder++; const lief = jetzt - seit, n = bilder * 1000 / lief, js = probe.rechnen / Math.max(1, bilder);
+    $("tempo").textContent = T().probeLaeuft(nr + 1, PROBEN.length) + (nr ? "" : `\n${mal}/${reihe.length}`);
+    if (PROBEN[nr][0] === "lang") { if (lief < 3000) return; ergebnis.push([PROBEN[nr][1].name, n, js, taktProbe()]); if (jetzt - anfang > 26000) weiter(performance.now()); else phase("", performance.now()); return; }
+    const m = WECKER[reihe[mal]];
+    if (stufe === "bremst") {   // volles Bild, bis das Gerät langsam wird
+      if (lief < 1000) return; tief = n < 34 ? tief + 1 : 0; if (tief < 2 && jetzt - voll < 30000) return phase("bremst", jetzt);
+      if (tief < 2) { wecken.push(["schnell", (jetzt - voll) / 1000, n, 0]); return weiter(jetzt); }
+      if (gebremst) wecken[wecken.length - 1][4] = (jetzt - gebremst) / 1000; gebremst = 0; vorher = n; phase("mittel", jetzt); setze(m.probe); m.an?.(); return;
+    }
+    if (stufe === "mittel") { if (lief < m.ms) return m.bild?.(); m.aus?.(); setze(); return phase("warten", jetzt); }
+    if (stufe === "warten") { if (lief > 300) phase("pruefen", jetzt); return; }
+    if (lief < 2000) return; const gut = n > 40 && n > vorher * 1.5; wecken.push([reihe[mal], vorher, n, taktProbe(), 0]); mal++; tief = 0; const da = performance.now();
+    if (mal >= reihe.length || da - anfang > 150000) return weiter(da); if (!gut) vorher = n; else gebremst = voll = da; if (gut) phase("bremst", da); else { phase("mittel", da); const x = WECKER[reihe[mal]]; setze(x.probe); x.an?.(); }
+  } };
 }
 function versteckeFuerProbe() {   // gibt zurück, was danach wieder sichtbar sein muss
   const weg = []; if (probe?.weg) for (const n in SCHAR) if (probe.weg.test(n)) for (const t of SCHAR[n]) if (t.m.visible) weg.push(t.m); if (probe?.gras) for (const m of welt3d.rasen) if (m.visible) weg.push(m); if (probe?.boden) for (const m of [welt3d.boden, ...welt3d.huegel]) if (m?.visible) weg.push(m); for (const m of weg) m.visible = false; return weg;
 }
-function zeigeProbe(liste) {
-  const t = T(), i = welt3d.maler.info, g = welt3d.maler.getDrawingBufferSize(new THREE.Vector2()), v = tempoVerlauf.werte, z = x => x.toFixed(1), jede = Math.max(1, Math.ceil((v.length - 6) / 14));
+function zeigeProbe(liste, wecken) {
+  const t = T(), i = welt3d.maler.info, g = welt3d.maler.getDrawingBufferSize(new THREE.Vector2()), v = tempoVerlauf.werte, z = x => x.toFixed(1), jede = Math.max(1, Math.ceil((v.length - 6) / 14)), lang = n => liste.filter(x => x[0] === n).map(x => `${x[1].toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  ");
+  // Hilft etwas Unsichtbares, und zwar nicht nur zufällig, merkt sich das Spiel dieses Mittel
+  const half = x => WECKER[x[0]] && x[2] > 40 && x[2] > x[1] * 1.5, gut = wecken.some(x => x[0] === "nichts" && half(x)) ? null : wecken.filter(x => half(x) && !WECKER[x[0]].sieht).sort((a, b) => (b[4] || 99) - (a[4] || 99))[0]; if (wecken.some(x => x[0] === "nichts")) { weckLage.art = gut ? gut[0] : null; weckLage.fehl = 0; try { if (gut) localStorage.setItem("holzdorf-wecker", gut[0]); else localStorage.removeItem("holzdorf-wecker"); } catch {} }
   const text = [t.probeTitel, `Holzdorf ${FASSUNG} · ${GRAFIKNAMEN[grafikStufe]} · ${g.x}×${g.y} · ${schirm.b}×${schirm.h}@${window.devicePixelRatio}`, `${alsUhr(Math.floor(spiel.zeit))} · ${spiel.leute.length} / ${spiel.gebaeude.length} · ${Math.round(sicht.weite)} · ${i.memory.geometries}/${i.memory.textures}/${i.programs.length}`, "", t.probeKopf,
-    liste.filter(x => x[0] === "dauer").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  "), "", t.probeHalb, liste.filter(x => x[0] === "halb").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  "), "",
-    t.probeEcht, ...liste.filter(x => x[0] === "echt").map(x => `${(1000 / x[1]).toFixed(0).padStart(3)}  ${z(x[2]).padStart(5)}  ${x[3].toFixed(0).padStart(3)}  ${t.probeName[x[4]]}`), "", t.probeSpart,
-    ...liste.flatMap(([n, ms, js], i) => { if (["dauer", "halb", "echt", "warm", "mass"].includes(n)) return []; const m = (liste[i - 1][1] + liste[i + 1][1]) / 2; return [`${String(Math.round(100 - ms / m * 100)).padStart(3)} %  ${z(ms).padStart(5)}  ${z(m).padStart(5)}  ${z(js).padStart(4)}  ${t.probeName[n]}`]; }), "", t.probeVerlauf, v.filter((_, k) => k < 6 || (k - 6) % jede === 0 || k === v.length - 1).map(w => `${alsUhr(w[0])} ${w[1].toFixed(0)}/${z(w[2])}/${w[3].toFixed(0)}`).join("  ")].join("\n");
+    ...wecken.map(x => x[0] === "schnell" ? t.probeSchnell(x[1].toFixed(0), x[2].toFixed(0)) : `${x[1].toFixed(0).padStart(3)} → ${x[2].toFixed(0).padStart(2)}  ${x[3].toFixed(0).padStart(3)}  ${x[4] ? (x[4].toFixed(0) + "s").padStart(4) : "   –"}  ${t.probeName[x[0]]}`), gut ? t.probeGemerkt(t.probeName[gut[0]]) : "", "", t.probeLang, `${t.probeName.direkt}:`, lang("direkt"), `${t.probeName.pixel}:`, lang("pixel"), "",
+    t.probeVerlauf, v.filter((_, k) => k < 6 || (k - 6) % jede === 0 || k === v.length - 1).map(w => `${alsUhr(w[0])} ${w[1].toFixed(0)}/${z(w[2])}/${w[3].toFixed(0)}`).join("  ")].join("\n");
   $("probeText").textContent = text; $("probe").hidden = false; tempoMass.zeit = tempoMass.tief = 0; tempoMass.ruhe = 2; $("tempo").textContent = t.probeTippen; $("probeKopieren").textContent = t.probeKopieren; $("probeZu").textContent = t.probeZu;
 }
 $("tempo").addEventListener("click", starteProbe); $("probeZu").addEventListener("click", () => { $("probe").hidden = true; });
@@ -7081,7 +7109,7 @@ function einBild(jetzt) {
   if (spiel.ende && !warEnde || jetzt - gespeichert > 5000) { gespeichert = jetzt; if (netz) merkeRaum(); else speichere(); merkeSicht(); }
   warEnde = !!spiel.ende;
   if (!probe?.aussetzen) mitZwischenbild(zeichne); merkeVerlauf(jetzt, performance.now() - anfang); messeTempo(jetzt);
-  if (probe?.wach) while (performance.now() - anfang < 28) Math.sqrt(anfang);   // nur im Leistungstest: Wird das Gerät schneller, wenn es nie leerläuft?
+  if (!probe) weckeBeiBedarf(jetzt);
 }
 // Ein Fehler in einem Bild darf nie das ganze Spiel anhalten: Es geht mit dem nächsten Bild weiter. Der Fehler wird trotzdem gemeldet, damit Tests ihn sehen. Klappt lange gar nichts, kommt eine Meldung.
 let stoerfaelle = 0;

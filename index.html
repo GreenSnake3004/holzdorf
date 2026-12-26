@@ -560,7 +560,7 @@ const EREIGNIS = { ab: 300, alle: 200, dazu: 120, ernte: { dauer: 90, mal: 1.6 }
 // Neue Sprache? Einen Block kopieren und übersetzen.
 const TEXTE = {
   de: {
-    probeTippen: "Antippen: Leistungstest", probeLaeuft: (n, von) => `Leistungstest ${n} von ${von}\nBitte nichts antippen`, probeTitel: "LEISTUNGSTEST", probeKopf: "Dauerlauf nach Pause, je 2 Sekunden: Bilder/Rechnen", probeSpart: "Spart  ms  statt  Rechnen", probeVerlauf: "Verlauf: Zeit Bilder/Rechnen", probeKopieren: "Text kopieren", probeKopiert: "Kopiert", probeZu: "Schließen",
+    probeTippen: "Antippen: Leistungstest", probeLaeuft: (n, von) => `Leistungstest ${n} von ${von}\nBitte nichts antippen`, probeTitel: "LEISTUNGSTEST", probeKopf: "Dauerlauf nach Pause, je 3 Sekunden: Bilder/Rechnen/Takt", probeHalb: "Dasselbe mit höchstens 30 Bildern:", probeSpart: "Spart  ms  statt  Rechnen", probeVerlauf: "Verlauf: Zeit Bilder/Rechnen/Takt", probeKopieren: "Text kopieren", probeKopiert: "Kopiert", probeZu: "Schließen",
     probeName: { alles: "alles an", nichts: "gar nichts malen", pixel: "halb so viele Pixel", alt: "mit alter Kantenglättung", schein: "ohne Lichtschein", kanten: "ohne Kantenglättung", schatten: "ohne neue Schatten", spiegel: "ohne Spiegelung", raum: "ohne Eckenschatten, Unschärfe", direkt: "ohne alle Bildeffekte", gras: "ohne Gras", baeume: "ohne Bäume", haeuser: "ohne Gebäude", leute: "ohne Leute", effekte: "ohne Rauch, Feuer, Lichtschein", schrift: "ohne Balken und Schrift" },
     grafik: ["Grafik: flüssig", "Grafik: schön", "Grafik: sehr schön"], tempoAn: "Bilder pro Sekunde: an", tempoAus: "Bilder pro Sekunde: aus", tempo: (n, tief) => `${n} Bilder/s\ntiefster Wert ${tief}`,
     zentrumWegDu: "Ein Dorfzentrum ist verloren! Dein zweites steht noch. Alle sehen jetzt, wo es ist.", zentrumWegVon: wer => `${wer} hat ein Dorfzentrum verloren. Das zweite siehst du jetzt auf der Karte.`,
@@ -699,7 +699,7 @@ const TEXTE = {
       ["Sicht", "Schwarz: Dort war noch niemand von dir. Grau: Du kennst die Gegend, siehst aber nicht, was dort gerade passiert. Farbig: Deine Leute oder Gebäude sind in der Nähe. Ein fertiges Weltwunder sehen alle."]],
   },
   pl: {
-    probeTippen: "Dotknij: test wydajności", probeLaeuft: (n, von) => `Test wydajności ${n} z ${von}\nNic nie dotykaj`, probeTitel: "TEST WYDAJNOŚCI", probeKopf: "Ciągła praca po przerwie, co 2 sekundy: klatki/obliczenia", probeSpart: "Zysk  ms  zamiast  obliczenia", probeVerlauf: "Przebieg: czas klatki/obliczenia", probeKopieren: "Kopiuj tekst", probeKopiert: "Skopiowano", probeZu: "Zamknij",
+    probeTippen: "Dotknij: test wydajności", probeLaeuft: (n, von) => `Test wydajności ${n} z ${von}\nNic nie dotykaj`, probeTitel: "TEST WYDAJNOŚCI", probeKopf: "Ciągła praca po przerwie, co 3 sekundy: klatki/obliczenia/takt", probeHalb: "To samo przy najwyżej 30 klatkach:", probeSpart: "Zysk  ms  zamiast  obliczenia", probeVerlauf: "Przebieg: czas klatki/obliczenia/takt", probeKopieren: "Kopiuj tekst", probeKopiert: "Skopiowano", probeZu: "Zamknij",
     probeName: { alles: "wszystko", nichts: "bez rysowania", pixel: "połowa pikseli", alt: "ze starym wygładzaniem", schein: "bez poświaty", kanten: "bez wygładzania", schatten: "bez nowych cieni", spiegel: "bez odbić", raum: "bez cieni w kątach i rozmycia", direkt: "bez efektów obrazu", gras: "bez trawy", baeume: "bez drzew", haeuser: "bez budynków", leute: "bez ludzi", effekte: "bez dymu, ognia i blasku", schrift: "bez pasków i napisów" },
     grafik: ["Grafika: płynna", "Grafika: ładna", "Grafika: bardzo ładna"], tempoAn: "Klatki na sekundę: wł.", tempoAus: "Klatki na sekundę: wył.", tempo: (n, tief) => `${n} klatek/s\nnajmniej ${tief}`,
     zentrumWegDu: "Straciłeś centrum wioski! Drugie jeszcze stoi. Teraz wszyscy widzą, gdzie jest.", zentrumWegVon: wer => `${wer} traci centrum wioski. Drugie widzisz teraz na mapie.`,
@@ -3502,6 +3502,18 @@ function schindelkegel(r1, r2, h, ecken) {
   for (let k = 0; k < n; k++) { const v0 = k / n, v1 = Math.min(1, (k + 1.35) / n), rm = r2 + (r1 - r2) * v0, seite = 2 * rm * Math.sin(Math.PI / ecken), z = Math.max(1, Math.round(seite / 2.7)); for (let e = 0; e < ecken; e++) for (let i = 0; i < z; i++) { const a = e + i / z + .02 / z, b = e + (i + 1) / z - .05 / z, d = .55 + zu() * .35, ab = (zu() - .5) * .10 / n, wm = (e + .5) / ecken * Math.PI * 2, b2 = Math.min(b, e + .9999); T.schindel([ort(a, v1, .12), ort(a, Math.max(-.03, v0 + ab), d), ort(b2, Math.max(-.03, v0 + ab), d), ort(b2, v1, .12)], new THREE.Vector3(Math.sin(wm) * quer, hoch, Math.cos(wm) * quer).multiplyScalar(.5), schindelton(zu), zu(), zu(), seite / z / 27, hang / n * 1.35 / 27); } }
   return T.fertig();
 }
+// Ordnet die Einzelteile eines Modells nach Größe, die großen zuerst. So lassen sich Kleinigkeiten weglassen, die in der Ferne oder im Wasser niemand sieht.
+const KLEINTEIL = [1.6, 4.2];   // so klein (Durchmesser) fällt weg: weit herausgezoomt, in der Spiegelung
+function ordneStuecke(t) {
+  let weit = 0; for (const k of t.ort) if (Math.abs(k) > weit) weit = Math.abs(k); if (weit < 9) return;   // Kleines wie Beeren oder Pfeile bleibt immer ganz
+  const n = t.ort.length / 3, P = t.ort, teil = t.stuecke.map((ab, i) => { const bis = t.stuecke[i + 1] ?? n, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let k = ab * 3; k < bis * 3; k++) { const j = k % 3; if (P[k] < a[j]) a[j] = P[k]; if (P[k] > b[j]) b[j] = P[k]; } return { ab, bis, d: Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) }; }).filter(e => e.bis > e.ab);
+  const klasse = e => KLEINTEIL.filter(g => e.d < g).length; teil.sort((a, b) => klasse(a) - klasse(b) || a.ab - b.ab);
+  for (const [name, k] of [["ort", 3], ["normal", 3], ["uv", 2], ["farbe", 3]]) { const alt = t[name], neu = new Array(alt.length); let o = 0; for (const e of teil) for (let i = e.ab * k; i < e.bis * k; i++) neu[o++] = alt[i]; t[name] = neu; }
+  let o = 0; t.stufen = KLEINTEIL.map(() => 0); t.stuecke = teil.map(e => { const ab = o; o += e.bis - e.ab; KLEINTEIL.forEach((_, i) => { if (e.d >= KLEINTEIL[i]) t.stufen[i] = o; }); return ab; });
+}
+let kleinteile = -1;
+// stufe -1: alles, 0: ohne winzige Teile, 1: nur das, was in der Spiegelung auffällt
+function zeigeKleinteile(stufe) { if (stufe === kleinteile && stufe < 0) return; kleinteile = stufe; for (const n in SCHAR) for (const t of SCHAR[n]) { const g = t.m.geometry, s = g.userData.stufen; if (s) g.setDrawRange(0, stufe < 0 ? Infinity : s[stufe]); } }
 function baukasten() {
   const teile = {}, m = new THREE.Matrix4(), n = new THREE.Matrix3(), v = new THREE.Vector3(), lage = new THREE.Euler(), q = new THREE.Quaternion();
   function nimm(stoff, geo, x, y, z, { rx = 0, ry = 0, rz = 0, farbe = WEISS, mx = 1, my = 1, mz = 1 } = {}) {
@@ -3556,7 +3568,7 @@ function baukasten() {
       for (let i = 0; i < 4; i++) nimm("bunt", new THREE.CylinderGeometry(r * .07, r * .07, r * 1.76, 5).applyMatrix4(new THREE.Matrix4().makeRotationZ(i * Math.PI / 4 + .2)), x, y, z, { farbe: "#7d5b39", ...o });
       return nimm("bunt", new THREE.CylinderGeometry(r * .2, r * .2, r * .5, 8).applyMatrix4(new THREE.Matrix4().makeRotationX(Math.PI / 2)), x, y, z, { ...o, farbe: "#54371f" });
     },
-    kugel(stoff, r, x, y, z, o = {}) { return nimm(stoff, new THREE.SphereGeometry(r, o.ecken || 10, o.ringe || 8, 0, 6.2832, 0, o.halb ? Math.PI / 2 : Math.PI), x, y, z, o); },
+    kugel(stoff, r, x, y, z, o = {}) { if (r * Math.max(o.mx || 1, o.my || 1, o.mz || 1) < .5) o = { ...o, ecken: Math.min(o.ecken || 5, 5), ringe: Math.min(o.ringe || 3, 3) }; return nimm(stoff, new THREE.SphereGeometry(r, o.ecken || 10, o.ringe || 8, 0, 6.2832, 0, o.halb ? Math.PI / 2 : Math.PI), x, y, z, o); },
     // Balken von Punkt zu Punkt
     balken(stoff, a, c, dick, o = {}) {
       const d = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), l = d.length(), g = new THREE.CylinderGeometry(dick * .92, dick, l, dick > .9 ? Math.max(9, o.ecken || 6) : o.ecken || 6);
@@ -3662,8 +3674,8 @@ function baukasten() {
     },
     blumenkasten(x, y, z, br) {   // unter dem Fenster: Holzkasten mit hängendem Grün und Blüten
       const w = wuerfel(Math.round(x * 31 + y * 7 + 900)); b.kiste("brett", br, 1.7, 1.9, x, y, z, { farbe: "#a27a50" });
-      for (let i = 0; i < br * 5; i++) b.kugel("bunt", 1, x + (w() - .5) * br, y + 1.4 + w() * 1.1, z + (w() - .3) * 1.7, { mx: .62, my: .16, mz: .36, rx: w() * 1.2, ry: w() * 6, rz: w() - .5, farbe: ["#4c7d34", "#5f9440", "#3d6a2c"][i % 3], ecken: 5, ringe: 4 });
-      for (let i = 0; i < br * 3; i++) { const u = x + (w() - .5) * br, v = y + 2 + w() * 1.2, t = z + .5 + w() * .8, f = ["#c62f48", "#e07a94", "#f0e6dc", "#c62f48"][i % 4]; for (let k = 0; k < 5; k++) b.kugel("bunt", .22, u + Math.cos(k * 1.257) * .27, v + Math.sin(k * 1.257) * .27, t, { mz: .5, farbe: f, ecken: 5, ringe: 3 }); b.kugel("bunt", .13, u, v, t + .1, { farbe: "#e5b53a", ecken: 4, ringe: 3 }); } return b;
+      for (let i = 0; i < br * 5; i++) b.kugel("bunt", 1, x + (w() - .5) * br, y + 1.4 + w() * 1.1, z + (w() - .3) * 1.7, { mx: .62, my: .16, mz: .36, rx: w() * 1.2, ry: w() * 6, rz: w() - .5, farbe: ["#4c7d34", "#5f9440", "#3d6a2c"][i % 3], ecken: 4, ringe: 3 });
+      for (let i = 0; i < br * 3; i++) { const u = x + (w() - .5) * br, v = y + 2 + w() * 1.2, t = z + .5 + w() * .8, f = ["#c62f48", "#e07a94", "#f0e6dc", "#c62f48"][i % 4]; for (let k = 0; k < 5; k++) b.kugel("bunt", .24, u + Math.cos(k * 1.257) * .27, v + Math.sin(k * 1.257) * .27, t, { mz: .5, farbe: f, ecken: 4, ringe: 2 }); b.kugel("bunt", .14, u, v, t + .1, { farbe: "#e5b53a", ecken: 4, ringe: 2 }); } return b;
     },
     sack(x, z, g = 1, y = 0) { b.kugel("bunt", 3 * g, x, y + 2.3 * g, z, { my: .95, farbe: "#c4a878" }); b.rolle("bunt", 1.5 * g, .7 * g, 1.8 * g, x, y + 4.6 * g, z, { farbe: "#ad9060", ecken: 7 }); return b; },
     stapel(x, z, ry = 0, n = 3) { for (let i = 0; i < n; i++) for (let k = 0; k < n - i; k++) { const d = (k - (n - i - 1) / 2) * 3.3; b.rolle("rinde", 1.6, 1.6, 13, x + Math.cos(ry) * d, 1.6 + i * 2.9, z - Math.sin(ry) * d, { rx: Math.PI / 2, ry, mitte: true, ecken: 7 }); for (const s of [6.6, -6.6]) b.rolle("bunt", 1.35, 1.35, .2, x + Math.cos(ry) * d + Math.sin(ry) * s, 1.6 + i * 2.9, z - Math.sin(ry) * d + Math.cos(ry) * s, { rx: Math.PI / 2, ry, mitte: true, ecken: 7, farbe: "#d2a873" }); } return b; },
@@ -3671,7 +3683,7 @@ function baukasten() {
     zaun(x1, z1, x2, z2, h = 6) { const l = Math.hypot(x2 - x1, z2 - z1), n = Math.max(2, Math.round(l / 5)); for (let i = 0; i <= n; i++) b.balken("bunt", [x1 + (x2 - x1) * i / n, 0, z1 + (z2 - z1) * i / n], [x1 + (x2 - x1) * i / n, h, z1 + (z2 - z1) * i / n], .55, { farbe: "#86613c" }); for (const y of [h * .4, h * .8]) b.balken("bunt", [x1, y, z1], [x2, y, z2], .42, { farbe: "#a27a4c" }); return b; },
     // Angespitzte Stämme nebeneinander
     palisade(x1, z1, x2, z2, h) { const l = Math.hypot(x2 - x1, z2 - z1), n = Math.round(l / 4.2), w = wuerfel(Math.round(l * 7 + x1 * x1 + z2)); for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, z = z1 + (z2 - z1) * i / n, hh = h + w() * 2.4; b.rolle("rinde", 2, 2.15, hh, x, 0, z, { ecken: 7, farbe: abstufenHex("#e3c49c", .82 + w() * .3) }); b.rolle("bunt", .1, 2, 3.8, x, hh, z, { ecken: 7, farbe: "#d0a672" }); } for (const y of [h * .35, h * .8]) b.balken("bunt", [x1, y, z1], [x2, y, z2], 2.5, { farbe: "#6b4626", ecken: 5 }); return b; },
-    fertig() { return Object.entries(teile).map(([stoff, t]) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(t.ort, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(t.normal, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(t.uv, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(t.farbe, 3)); g.userData.stuecke = t.stuecke; return [stoff, g]; }); },
+    fertig() { return Object.entries(teile).map(([stoff, t]) => { ordneStuecke(t); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(t.ort, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(t.normal, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(t.uv, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(t.farbe, 3)); g.userData.stuecke = t.stuecke; g.userData.stufen = t.stufen; return [stoff, g]; }); },
   };
   return b;
 }
@@ -4112,20 +4124,20 @@ const MODELLE = {
   handkarren(b) { b.kiste("brett", 15, 1.2, 9, 0, 4.6, 0, { farbe: "#b08a5e" }); for (const z of [-4.4, 4.4]) b.kiste("brett", 15, 3.6, .7, 0, 5.4, z, { farbe: "#a07a50" }); b.kiste("brett", .7, 3.6, 9, -7.3, 5.4, 0, { farbe: "#a07a50" }); for (const z of [-5.8, 5.8]) { b.rad(4.9, -1, 4.8, z); b.balken("bunt", [7, 5, z * .6], [17, 1.4, z * .6], .5, { farbe: "#7a5636" }); } b.kugel("stroh", 6, -1, 7.4, 0, { my: .6, mx: 1.15, mz: .7, farbe: "#ffe9b0" }); for (const [x, z] of [[4, 2], [5.4, -1.6], [3.4, -2.6]]) b.kugel("bunt", 1.7, x, 7, z, { farbe: "#d8772c", ecken: 8, ringe: 6 }); },
   heuhaufen(b) { b.kugel("stroh", 8, 0, 1, 0, { my: 1.05, farbe: "#ffe7a6", halb: true, ecken: 14 }); b.kugel("stroh", 6, 7, .6, 3, { my: .7, farbe: "#f3d68e", halb: true, ecken: 12 }); b.balken("bunt", [3, 0, 7.4], [-2.4, 14, 3], .4, { farbe: "#8a623a" }); },
   laterne(b) { b.balken("rinde", [0, -1, 0], [0, 17, 0], .7, { ecken: 6 }); b.balken("rinde", [0, 16, 0], [4.6, 16.6, 0], .4, { ecken: 5 }); b.kiste("licht", 2, 2.8, 2, 4.2, 12.2, 0, { farbe: "#ffd98a" }); b.kiste("bunt", 2.7, .6, 2.7, 4.2, 15, 0, { farbe: "#2c2723" }); b.kiste("bunt", 2.5, .5, 2.5, 4.2, 11.7, 0, { farbe: "#2c2723" }); },
-  beet(b) { const w = wuerfel(12); b.kiste("bunt", 17, 1.3, 8, 0, 0, 0, { farbe: "#4a3220" }); for (const z of [-4.4, 4.4]) b.kiste("brett", 18.4, 2, .8, 0, 0, z, { farbe: "#a88259" }); for (const x of [-8.8, 8.8]) b.kiste("brett", .8, 2, 9.4, x, 0, 0, { farbe: "#a88259" }); for (let i = 0; i < 14; i++) b.kugel("bunt", .5 + w() * .4, -7.5 + w() * 15, 1.3, -3.5 + w() * 7, { my: .5, ecken: 5, ringe: 4, farbe: w() < .5 ? "#3c2818" : "#5b402a" });
-    const blatt = (x, y, z, l, br, a, auf, farbe) => b.kugel("bunt", 1, x + Math.sin(a) * l * .55, y, z + Math.cos(a) * l * .55, { mx: br, my: .14, mz: l * .62, rx: -auf, ry: a, ecken: 6, ringe: 4, farbe });
+  beet(b) { const w = wuerfel(12); b.kiste("bunt", 17, 1.3, 8, 0, 0, 0, { farbe: "#4a3220" }); for (const z of [-4.4, 4.4]) b.kiste("brett", 18.4, 2, .8, 0, 0, z, { farbe: "#a88259" }); for (const x of [-8.8, 8.8]) b.kiste("brett", .8, 2, 9.4, x, 0, 0, { farbe: "#a88259" }); for (let i = 0; i < 14; i++) b.kugel("bunt", .5 + w() * .4, -7.5 + w() * 15, 1.3, -3.5 + w() * 7, { my: .5, ecken: 5, ringe: 3, farbe: w() < .5 ? "#3c2818" : "#5b402a" });
+    const blatt = (x, y, z, l, br, a, auf, farbe) => b.kugel("bunt", 1, x + Math.sin(a) * l * .55, y, z + Math.cos(a) * l * .55, { mx: br, my: .14, mz: l * .62, rx: -auf, ry: a, ecken: 4, ringe: 3, farbe });
     for (let i = 0; i < 4; i++) { const x = -6.6 + i * 4.4, a0 = w() * 6; for (let k = 0; k < 7; k++) blatt(x, 2.1, -2.7, 1.75, .85, a0 + k * .9, .35, k % 2 ? "#5d8f58" : "#4c7d4e"); for (let k = 0; k < 5; k++) blatt(x, 2.6, -2.7, 1.1, .7, a0 + .4 + k * 1.26, .8, "#8cb673"); b.kugel("bunt", .85, x, 2.5, -2.7, { my: .9, ecken: 7, ringe: 5, farbe: "#a9c98a" }); }   // Kohl
     for (let i = 0; i < 6; i++) { const x = -7 + i * 2.8, a0 = w() * 6; for (let k = 0; k < 7; k++) blatt(x, 2.3 + k % 2 * .5, 0, 1.5, .16, a0 + k * .9, 1.05, k % 2 ? "#5c9a3c" : "#77b04b"); b.kugel("bunt", .42, x, 1.45, 0, { ecken: 6, ringe: 4, farbe: "#d9762c" }); }   // Möhren
     for (let i = 0; i < 4; i++) { const x = -6.3 + i * 4.2; b.balken("bunt", [x, 1, 2.8], [x + w() * .4, 8.4, 2.8], .17, { farbe: "#8a6a43" }); for (let k = 0; k < 11; k++) blatt(x, 2 + k * .52, 2.8, .95, .42, k * 2.4, .1, k % 3 ? "#4f8a37" : "#6ba548"); for (let k = 0; k < 3; k++) b.kugel("bunt", .42, x + Math.sin(k * 2 + i) * .8, 3 + k * 1.5, 2.8 + Math.cos(k * 2 + i) * .8, { ecken: 6, ringe: 4, farbe: "#cf3f2e" }); }   // Beeren am Stab
   },
   bank(b) { b.kiste("brett", 13, 1, 4, 0, 4, 0, { farbe: "#b48c5e" }); for (const x of [-5, 5]) b.kiste("brett", 1.4, 4, 3.6, x, 0, 0, { farbe: "#8a6440" }); b.kiste("brett", 13, 3, .8, 0, 6, -2, { rx: -.12, farbe: "#b48c5e" }); b.rolle("bunt", 1.1, .9, 1.8, 3, 5, 0, { farbe: "#a9683e", ecken: 8 }); },
   huhn(b) {   // Körper aus geschichteten Federn, damit es nicht wie ein Ei aussieht
-    const K = "#d9c7a6", B = "#b98d57", D = "#6e4a2c", o = { ecken: 9, ringe: 7 };
+    const K = "#d9c7a6", B = "#b98d57", D = "#6e4a2c", o = { ecken: 8, ringe: 5 };
     b.kugel("bunt", 1.55, 0, 2.5, -.1, { mz: 1.42, my: .92, farbe: K, ...o }); b.kugel("bunt", 1.25, 0, 2.55, 1.15, { my: 1.02, farbe: "#e6d8ba", ...o }); b.balken("bunt", [0, 2.9, 1.5], [0, 4.5, 2.25], .72, { farbe: "#dcb87c", ecken: 8 });
     b.kugel("bunt", .66, 0, 4.7, 2.35, { mz: 1.15, farbe: "#e2c48e", ecken: 8, ringe: 6 }); for (let i = 0; i < 3; i++) b.kugel("bunt", .3 - Math.abs(i - 1) * .04, 0, 5.35 - Math.abs(i - 1) * .1, 1.95 + i * .4, { mx: .4, my: 1.25, farbe: "#b8281c", ecken: 5, ringe: 4 }); b.kugel("bunt", .24, 0, 4.15, 2.95, { mx: .5, my: 1.4, farbe: "#b8281c", ecken: 5, ringe: 4 });
     b.rolle("bunt", .02, .24, .75, 0, 4.62, 3.3, { rx: 1.7, mitte: true, farbe: "#d9962e", ecken: 5 }); for (const x of [-.52, .52]) b.kugel("bunt", .11, x, 4.85, 2.6, { farbe: "#1a1410", ecken: 5, ringe: 4 });
-    for (const x of [-1, 1]) { b.kugel("bunt", 1, x * 1.32, 2.7, -.25, { mx: .34, my: .78, mz: 1.45, rx: .18, farbe: B, ecken: 8, ringe: 6 }); b.kugel("bunt", 1, x * 1.38, 2.55, -1, { mx: .28, my: .5, mz: 1.15, rx: .3, farbe: D, ecken: 7, ringe: 5 }); b.kiste("bunt", .2, 1.5, .2, x * .55, 0, .1, { farbe: "#c98a2e" }); b.kiste("bunt", .75, .14, .85, x * .55, 0, .35, { farbe: "#c98a2e" }); }
-    for (let i = 0; i < 5; i++) b.kugel("bunt", 1, (i - 2) * .22, 3.7 + (i % 2) * .3, -2.15 - (i % 2) * .15, { mx: .16, my: 1.15, mz: .5, rx: -.62 - Math.abs(i - 2) * .1, rz: -(i - 2) * .16, farbe: i % 2 ? D : B, ecken: 6, ringe: 5 });
+    for (const x of [-1, 1]) { b.kugel("bunt", 1, x * 1.32, 2.7, -.25, { mx: .34, my: .78, mz: 1.45, rx: .18, farbe: B, ecken: 6, ringe: 4 }); b.kugel("bunt", 1, x * 1.38, 2.55, -1, { mx: .28, my: .5, mz: 1.15, rx: .3, farbe: D, ecken: 6, ringe: 4 }); b.kiste("bunt", .2, 1.5, .2, x * .55, 0, .1, { farbe: "#c98a2e" }); b.kiste("bunt", .75, .14, .85, x * .55, 0, .35, { farbe: "#c98a2e" }); }
+    for (let i = 0; i < 5; i++) b.kugel("bunt", 1, (i - 2) * .22, 3.7 + (i % 2) * .3, -2.15 - (i % 2) * .15, { mx: .16, my: 1.15, mz: .5, rx: -.62 - Math.abs(i - 2) * .1, rz: -(i - 2) * .16, farbe: i % 2 ? D : B, ecken: 5, ringe: 4 });
   },
   ente(b, erpel = 1) {
     const o = { ecken: 10, ringe: 7 }, K = erpel ? "#c9c4b8" : "#a98660", D = erpel ? "#4a3a30" : "#7a5a3c";
@@ -5028,10 +5040,14 @@ function wasserAusschnitt() {
   l = Math.max(0, l / schirm.b); re = Math.min(1, re / schirm.b); o = Math.max(0, o / schirm.h); u = Math.min(1, u / schirm.h); return re > l && u > o ? [l, o, re - l, u - o] : null;
 }
 const OHNE_SPIEGEL = /^(blume|farn|fleck|stein|pilz|beere|schilf|weizen|laubblatt|falter|schein|bodenglanz|kies|baustoff|leiter|stumpf|totholz|huhn|beet)/;   // zu klein, um sich sichtbar zu spiegeln
+// Häuser weit weg vom Wasser spiegeln sich nie. Sie werden zuletzt aufgestellt und in der Spiegelung übersprungen. Hohes wie Türme und Burgen bleibt immer drin.
+const NUR_AM_WASSER = /^(haus|muehle|lager|steinlager|eisenlager|kaserne|stall|schmiede|markt|werkstatt|zentrum|mauer|tor|feld)(_|$)/, uferHaus = new WeakMap();
+function amWasser(g) { let n = uferHaus.get(g); if (!n || n.x !== g.x || n.y !== g.y || n.seen !== spiel.seen) { const f = flussBei(g.x, g.y), rand = 120 + (GROESSE[g.typ] || 20); uferHaus.set(g, n = { x: g.x, y: g.y, seen: spiel.seen, nass: !!imSeeWasser(g, rand) || !!f && f.d < f.halb + rand }); } return n.nass; }
+function merkeNasse() { for (const n in SCHAR) if (NUR_AM_WASSER.test(n)) for (const t of SCHAR[n]) { t.nass = t.m.count; if (t.k) t.k.nass = t.k.m.count; } }
 function maleSpiegel() {   // malt die Welt einmal kopfüber, damit sie sich im See spiegeln kann
   const { maler, szene, kamera, spiegelKamera: k, wasser } = welt3d, u = wasser.uniforms;
   u.nebel.value.set(szene.fog.near, szene.fog.far); u.glanz.value = Math.min(1, Math.max(0, 620 / sicht.weite - .4));
-  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.land !== "winter"; if (an && u.spiegelAn.value && bildNr % 2) return; const teil = an && wasserAusschnitt(); if (!teil) { u.spiegelAn.value = 0; return; } u.spiegelAn.value = 1;
+  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.land !== "winter"; if (an && u.spiegelAn.value && bildNr % 3) return; const teil = an && wasserAusschnitt(); if (!teil) { u.spiegelAn.value = 0; return; } u.spiegelAn.value = 1;
   _ebene ||= new THREE.Plane(); _schnitt ||= new THREE.Vector4(); _q4 ||= new THREE.Vector4();
   // Kamera unter die Wasserfläche klappen
   const e = kamera.matrixWorld.elements, h = 2 * WASSERHOEHE; k.position.set(e[12], h - e[13], e[14]); k.up.set(e[4], -e[5], e[6]); k.lookAt(e[12] - e[8], h - e[13] + e[9], e[14] - e[10]);
@@ -5042,7 +5058,8 @@ function maleSpiegel() {   // malt die Welt einmal kopfüber, damit sie sich im 
   const p = k.projectionMatrix.elements; _q4.set((Math.sign(_schnitt.x) + p[8]) / p[0], (Math.sign(_schnitt.y) + p[9]) / p[5], -1, (1 + p[10]) / p[14]); _schnitt.multiplyScalar(2 / _schnitt.dot(_q4)); p[2] = _schnitt.x; p[6] = _schnitt.y; p[10] = _schnitt.z + 1; p[14] = _schnitt.w;
   const weg = [...welt3d.gewaesser, ...welt3d.rasen.filter(m => m.visible)], bild = welt3d.spiegel; for (const n in SCHAR) if (OHNE_SPIEGEL.test(n)) for (const t of SCHAR[n]) if (t.m.visible) weg.push(t.m); for (const m of weg) m.visible = false;
   bild.scissorTest = true; bild.scissor.set(Math.floor(teil[0] * bild.width), Math.floor(teil[1] * bild.height), Math.ceil(teil[2] * bild.width) + 1, Math.ceil(teil[3] * bild.height) + 1);
-  maler.shadowMap.autoUpdate = false; maler.setRenderTarget(bild); maler.clear(); maler.render(szene, k); bild.scissorTest = false; maler.setRenderTarget(null); maler.shadowMap.autoUpdate = true;
+  const vorher = kleinteile, zurueck = []; zeigeKleinteile(1); if (grundNeigung() + sicht.kippen > .5) for (const n in SCHAR) if (NUR_AM_WASSER.test(n)) for (const t of SCHAR[n]) for (const e of t.k ? [t, t.k] : [t]) if (e.m.count > e.nass) { zurueck.push(e.m, e.m.count); e.m.count = e.nass; }
+   maler.shadowMap.autoUpdate = false; maler.setRenderTarget(bild); maler.clear(); maler.render(szene, k); zeigeKleinteile(vorher); for (let i = 0; i < zurueck.length; i += 2) zurueck[i].count = zurueck[i + 1]; bild.scissorTest = false; maler.setRenderTarget(null); maler.shadowMap.autoUpdate = true;
   for (const m of weg) m.visible = true;
 }
 
@@ -5068,9 +5085,10 @@ vec3 Q=ort(vUv+o)-P;float q=dot(Q,Q),e=max(1.-q/(R*R),0.);sum+=e*e*e*max(dot(Q,N
 gl_FragColor=vec4(vec3(clamp(1.-sum/float(PROBEN)*1.35,0.,1.)),1.);}`, { PROBEN: proben });
   welt3d.filter = { bild, tief, a: ziel(THREE.WebGLRenderTarget, ohne), b: ziel(THREE.WebGLRenderTarget, ohne), c: ziel(THREE.WebGLRenderTarget, ohne), eckA: ziel(THREE.WebGLRenderTarget, ohne), eckB: ziel(THREE.WebGLRenderTarget, ohne), kamera: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), flaeche: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)),
     ecken: [ecken(8), ecken(16)],
-    glatt: stoff({ ecke: { value: null }, bild: { value: null }, schritt: v2() }, "uniform sampler2D ecke;uniform sampler2D bild;uniform vec2 schritt;varying vec2 vUv;void main(){float z=texture2D(bild,vUv).a,s=texture2D(ecke,vUv).r*1.2,g=1.2;for(int i=1;i<4;i++){float f=float(i);for(int k=0;k<2;k++){vec2 u=vUv+schritt*(k==0?f:-f);float w=max(0.,1.-abs(texture2D(bild,u).a-z)/(z*.012+1.5));s+=texture2D(ecke,u).r*w;g+=w;}}gl_FragColor=vec4(vec3(s/g),1.);}"),
+    // Jeder Durchgang kostet auf dem Handy viel, auch ein kleiner. Darum glätten und verwischen diese Regeln in beide Richtungen zugleich.
+    glatt: stoff({ ecke: { value: null }, bild: { value: null }, schritt: v2() }, "uniform sampler2D ecke;uniform sampler2D bild;uniform vec2 schritt;varying vec2 vUv;void main(){float z=texture2D(bild,vUv).a,s=texture2D(ecke,vUv).r,g=1.;for(int i=0;i<16;i++){float f=float(i)+.5,r=sqrt(f/16.)*3.3,w=f*2.39996;vec2 u=vUv+vec2(cos(w),sin(w))*r*schritt;float k=max(0.,1.-abs(texture2D(bild,u).a-z)/(z*.012+1.5));s+=texture2D(ecke,u).r*k;g+=k;}gl_FragColor=vec4(vec3(s/g),1.);}"),
     hell: stoff({ bild: { value: null }, pixel: v2() }, "uniform sampler2D bild;uniform vec2 pixel;varying vec2 vUv;void main(){vec3 f=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i==0||i==2?-1.:1.,i<2?-1.:1.)*pixel;f+=min(texture2D(bild,vUv+o).rgb,vec3(1.6))*.25;}float h=max(f.r,max(f.g,f.b));gl_FragColor=vec4(f*smoothstep(.82,1.04,h),1.);}"),
-    weich: stoff({ bild: { value: null }, schritt: v2() }, "uniform sampler2D bild;uniform vec2 schritt;varying vec2 vUv;void main(){vec3 f=texture2D(bild,vUv).rgb*.2270;f+=(texture2D(bild,vUv+schritt*1.385).rgb+texture2D(bild,vUv-schritt*1.385).rgb)*.3162;f+=(texture2D(bild,vUv+schritt*3.231).rgb+texture2D(bild,vUv-schritt*3.231).rgb)*.0703;gl_FragColor=vec4(f,1.);}"),
+    weich: stoff({ bild: { value: null }, schritt: v2() }, "uniform sampler2D bild;uniform vec2 schritt;varying vec2 vUv;void main(){vec3 f=texture2D(bild,vUv).rgb;float g=1.;for(int i=0;i<PROBEN;i++){float k=(float(i)+.5)/float(PROBEN),w=float(i)*2.39996,m=exp(-k*2.);f+=texture2D(bild,vUv+vec2(cos(w),sin(w))*sqrt(k)*schritt).rgb*m;g+=m;}gl_FragColor=vec4(f/g,1.);}", { PROBEN: 24 }),
     ende: stoff({ bild: { value: null }, schein: { value: null }, ecke: { value: null }, eckeAn: { value: 0 }, glaetten: { value: 1 }, leuchten: { value: STIMMUNG.leuchten }, rand: { value: STIMMUNG.rand }, unscharf: { value: null }, linse: { value: 0 }, mitte: { value: 400 }, pixel: v2(), feld: v2(), lage: { value: new THREE.Matrix4() }, dunst: { value: new THREE.Color() }, dunstig: { value: 0 }, strahl: { value: 0 }, sonne: { value: new THREE.Vector3(-.7, .7, 0) }, uhr: luft.uhr, rauschen: luft.rauschen }, `uniform sampler2D bild;uniform sampler2D schein;uniform sampler2D ecke;uniform sampler2D unscharf;uniform sampler2D rauschen;uniform float eckeAn;uniform float glaetten;uniform float leuchten;uniform float rand;uniform float linse;uniform float mitte;uniform vec2 pixel;uniform vec2 feld;uniform mat4 lage;uniform vec3 dunst;uniform float dunstig;uniform float strahl;uniform vec3 sonne;uniform float uhr;varying vec2 vUv;
 float hl(vec3 c){return dot(min(c,vec3(1.)),vec3(.299,.587,.114));}
 float hb(vec2 u){return hl(texture2D(bild,u).rgb);}
@@ -5159,20 +5177,20 @@ function maleBild() {
   if (!f || welt3d.qualitaet < .5 || probe?.direkt) return maler.render(szene, kamera);
   const durch = (stoff, ziel) => { f.flaeche.material = stoff; maler.setRenderTarget(ziel); maler.render(f.flaeche, f.kamera); }, wisch = (bild, x, y, ziel) => { f.weich.uniforms.bild.value = bild; f.weich.uniforms.schritt.value.set(x, y); durch(f.weich, ziel); };
   const raum = f.tief && grafikStufe > 0 && welt3d.qualitaet > .7 && !probe?.raum; luft.tiefeAn.value = raum ? 1 : 0;
-  const neu = schattenDran() && !probe?.schatten; maler.shadowMap.autoUpdate = neu; maler.setRenderTarget(f.bild); f.bild.ohneTiefe = true; f.bild.depthBuffer = !f.bild.isWebGLMultisampleRenderTarget;   // die Entfernung steht schon im vierten Farbwert
+  const neu = schattenDran() && !probe?.schatten; maler.shadowMap.autoUpdate = neu; zeigeKleinteile(sicht.weite > 420 ? 0 : -1); maler.setRenderTarget(f.bild); f.bild.ohneTiefe = true; f.bild.depthBuffer = !f.bild.isWebGLMultisampleRenderTarget;   // die Entfernung steht schon im vierten Farbwert
   maler.render(szene, kamera); f.bild.depthBuffer = true; luft.tiefeAn.value = 0; maler.shadowMap.autoUpdate = false;
   const k = sicht.weite, u = f.ende.uniforms, s = welt3d.sonnenrichtung, c = Math.cos(sicht.dreh), si = Math.sin(sicht.dreh), x = s.x * c - s.z * si, l = Math.hypot(x, .8), th = Math.tan(kamera.fov * Math.PI / 360);
-  u.eckeAn.value = raum ? 1 : 0; u.glaetten.value = probe?.kanten || f.bild.isWebGLMultisampleRenderTarget ? 0 : 1; u.feld.value.set(th * kamera.aspect, th); u.pixel.value.set(1 / f.bild.width, 1 / f.bild.height); u.lage.value.copy(kamera.matrixWorld); u.mitte.value = kamera.position.distanceTo(_p.set(sicht.x, 0, sicht.y)); u.dunst.value.copy(szene.fog.color); u.dunstig.value = Math.max(wetter[2], morgendunst(), wetter[1] * .5);
-  u.linse.value = raum ? Math.max(.12, Math.min(.85, 1.05 - k / 520)) : 0; u.sonne.value.set(x / l, .8 / l, 0); u.strahl.value = Math.max(0, .75 - s.y) * .34 * Math.max(0, Math.min(1, (grundNeigung() + sicht.kippen - .35) * 3)) * (1 - (welt3d.nacht || 0)) * (1 - wetter[0]); u.unscharf.value = f.c.texture; u.ecke.value = f.eckA.texture;
+  u.eckeAn.value = raum ? 1 : 0; u.glaetten.value = f.bild.isWebGLMultisampleRenderTarget ? 0 : 1; u.feld.value.set(th * kamera.aspect, th); u.pixel.value.set(1 / f.bild.width, 1 / f.bild.height); u.lage.value.copy(kamera.matrixWorld); u.mitte.value = kamera.position.distanceTo(_p.set(sicht.x, 0, sicht.y)); u.dunst.value.copy(szene.fog.color); u.dunstig.value = Math.max(wetter[2], morgendunst(), wetter[1] * .5);
+  u.linse.value = raum ? Math.max(.12, Math.min(.85, 1.05 - k / 520)) : 0; u.sonne.value.set(x / l, .8 / l, 0); u.strahl.value = Math.max(0, .75 - s.y) * .34 * Math.max(0, Math.min(1, (grundNeigung() + sicht.kippen - .35) * 3)) * (1 - (welt3d.nacht || 0)) * (1 - wetter[0]); u.unscharf.value = f.c.texture; u.ecke.value = f.eckB.texture;
   if (raum) {
     const e = f.ecken[grafikStufe > 1 ? 1 : 0]; e.uniforms.bild.value = f.bild.texture; e.uniforms.feld.value.copy(u.feld.value); e.uniforms.pixel.value.set(1 / f.eckA.width, 1 / f.eckA.height); durch(e, f.eckA);
-    const g = f.glatt.uniforms; g.bild.value = f.bild.texture; g.ecke.value = f.eckA.texture; g.schritt.value.set(1 / f.eckA.width, 0); durch(f.glatt, f.eckB); g.ecke.value = f.eckB.texture; g.schritt.value.set(0, 1 / f.eckA.height); durch(f.glatt, f.eckA);
-    wisch(f.bild.texture, 1 / f.c.width, 0, f.b); wisch(f.b.texture, 0, 1 / f.c.height, f.c);
+    const g = f.glatt.uniforms; g.bild.value = f.bild.texture; g.ecke.value = f.eckA.texture; g.schritt.value.set(1 / f.eckA.width, 1 / f.eckA.height); durch(f.glatt, f.eckB);
+    wisch(f.bild.texture, 2.9 / f.c.width, 2.9 / f.c.height, f.c);
   }
   if (!probe?.schein) {
   f.hell.uniforms.bild.value = f.bild.texture; f.hell.uniforms.pixel.value.set(1 / f.bild.width, 1 / f.bild.height); durch(f.hell, f.a);
-  for (const weit of [1, 2.2]) { wisch(f.a.texture, weit / f.a.width, 0, f.b); wisch(f.b.texture, 0, weit / f.a.height, f.a); } }
-  u.bild.value = f.bild.texture; u.schein.value = f.a.texture; durch(f.ende, null); maler.shadowMap.autoUpdate = true;
+  wisch(f.a.texture, 7 / f.a.width, 7 / f.a.height, f.b); }
+  u.bild.value = f.bild.texture; u.schein.value = f.b.texture; durch(f.ende, null); maler.shadowMap.autoUpdate = true;
 }
 // Früh am Tag liegt Nebel in den Senken
 function morgendunst() { if (spiel.lehrgang !== null || spiel.kulisse) return .12; const t = (spiel.zeit / TAG_LANG + .08) % 1, d = Math.min(Math.abs(t - .97), 1 - Math.abs(t - .97)); return .10 + .7 * Math.max(0, 1 - d / .16) * (1 - .4 * (welt3d.nacht || 0)); }
@@ -6348,7 +6366,7 @@ function zeichneWelt() {
     if (FEUERKRAFT[spiel.bauen]) stelleAuf("welle", lage(vorschau.x, h + 2, vorschau.y, 0, reichweite(spiel.bauen, DU)));   // so weit schießt er
   }
   const treff = !spiel.ende && spiel.seiten[DU].sammel; if (treff) { const h = hoehe(treff.x, treff.y); stelleFahne(treff.x, h, treff.y, TEAM.tuch[DU], .95); stelleAuf("welle", lage(treff.x, h + 1.4, treff.y, 0, 15)); }
-  for (const g of haeuser) { gemerkt = g.z ? g : null; stelleGebaeude(g); } gemerkt = null; stelleDorfleben(haeuser); stelleEinstuerze(); stelleLuft(); spiel.leute.forEach(p => { if (p.drin || !sieht(p)) letzterOrt.delete(p.id); else stellePerson(p); }); stelleTote();
+  for (const nass of [true, false]) { for (const g of haeuser) if (amWasser(g) === nass) { gemerkt = g.z ? g : null; stelleGebaeude(g); } if (nass) merkeNasse(); } gemerkt = null; stelleDorfleben(haeuser); stelleEinstuerze(); stelleLuft(); spiel.leute.forEach(p => { if (p.drin || !sieht(p)) letzterOrt.delete(p.id); else stellePerson(p); }); stelleTote();
   for (const p of spiel.pfeile) { if (!siehtOrt(p)) continue; const t = 1 - Math.min(1, p.rest / p.weit), hh = (n = t) => p.h0 * (1 - n) + 11 * n + Math.sin(n * Math.PI) * p.weit * (p.art === "schrot" ? 0 : p.art === "kugel" ? .13 : .09), h = hh(), n = hh(Math.min(1, t + .04)); _m.compose(_p.set(p.x, hoehe(p.x, p.y) + h, p.y), _q.setFromEuler(_e.set(-Math.atan2(n - h, p.weit * .04), Math.PI / 2 - p.richtung, 0, "YXZ")), _s.set(1, 1, 1)); stelleAuf(p.art === "speer" || p.art === "bolzen" ? "speer" : p.art === "kugel" ? "kugel" : "pfeil", _m); }
   stelleHelden(); stelleFeier(); stelleEffekte(); stelleTeilchen(Math.min(.05, bildDauer)); stelleVoegel(); stelleZier(); stelleSeeRand(); stelleFluss(); stelleBerge();
   fuelleSzene(); rechneLicht(); const weg = versteckeFuerProbe(); for (let i = probe?.mal || 1; i--;) maleBild(); for (const m of weg) m.visible = true;
@@ -6377,7 +6395,7 @@ function richte3dEin() {
 
 // Kleine Bilder für Titel und Anleitung: dieselben Modelle, einmal fotografiert
 function maleBilder() {
-  const { maler, szene, kamera, sonne } = welt3d, merke = { ...sicht }, groesse = { ...schirm };
+  zeigeKleinteile(-1); const { maler, szene, kamera, sonne } = welt3d, merke = { ...sicht }, groesse = { ...schirm };
   baueBoden(); const schnee = luft.schnee.value; luft.schnee.value = 0; luft.sichtAn.value = 0; luft.wolken.value = 0; welt3d.himmel.visible = false; welt3d.rasen.forEach(m => { m.visible = false; }); welt3d.boden.visible = false; for (const m of [...welt3d.gewaesser, ...welt3d.huegel]) m.visible = false; const grund = szene.background, fern = [szene.fog.near, szene.fog.far]; szene.fog.near = 1e6; szene.fog.far = 2e6;   // Nebel nur wegrücken: ohne Nebel müsste die Grafik alle Stoffe doppelt vorbereiten
   const foto = (blatt, breite, hoch, hintergrund, weit, hMitte, neigung, aufstellen) => {
     blatt.width = breite * 2; blatt.height = hoch * 2; schirm.b = breite; schirm.h = hoch; leereSzene(); szene.background = null; maler.setClearColor(0, 0);
@@ -6546,7 +6564,7 @@ function zeichne() {
   if (zielDreh !== null) { const d = zielDreh - sicht.dreh; sicht.dreh += d * Math.min(1, bildDauer * 7); if (Math.abs(d) < .004) { sicht.dreh = zielDreh; zielDreh = null; } }
   bewegeFlug(Math.min(.05, bildDauer)); bewegeAnflug();
   schiebeAmRand(Math.min(.05, bildDauer));
-  zeichneWelt(); if (probe?.schrift) return;
+  zeichneWelt();
   const scharf = karte.width / schirm.b, gross = Math.max(.75, Math.min(1.9, 360 / sicht.weite));
   stift.setTransform(scharf, 0, 0, scharf, 0, 0); stift.clearRect(0, 0, schirm.b, schirm.h);
   const drin = p => p.da && p.x > -30 && p.x < schirm.b + 30 && p.y > -20 && p.y < schirm.h + 20;
@@ -6885,31 +6903,32 @@ function messeTempo(jetzt) {
 }
 // --- Leistungstest: Schaltet kurz nacheinander Teile der Grafik ab und misst, was sie kosten. Danach ist alles wie vorher ---
 const tempoVerlauf = { runde: null, seit: 0, bilder: 0, rechnen: 0, werte: [] };
+// Immer dieselbe Rechenaufgabe: Dauert sie länger als am Anfang, hat das Handy seinen Takt gesenkt
+let _taktRest = 0; function taktProbe() { const a = performance.now(); let x = _taktRest || 1.1; for (let i = 0; i < 3600000; i++) x = x * 1.0000001 + (i & 7) * .001; _taktRest = x % 3; return performance.now() - a; }
 function merkeVerlauf(jetzt, dauer) {   // alle 10 Sekunden: Bilder pro Sekunde und Rechenzeit je Bild seit Rundenbeginn
   const v = tempoVerlauf; if (v.runde !== spiel) Object.assign(v, { runde: spiel, seit: 0, werte: [], gesamt: 0 }); if (probe) { probe.rechnen += dauer; v.seit = 0; return; }
   if (!$("wahl").hidden || document.hidden || bildDauer > 1.5) { v.seit = 0; return; } if (!v.seit) { v.seit = jetzt; v.bilder = v.rechnen = 0; return; } v.bilder++; v.rechnen += dauer; if (jetzt - v.seit < 10000) return;
-  v.werte.push([Math.round(spiel.zeit), v.bilder * 1000 / (jetzt - v.seit), v.rechnen / v.bilder, welt3d.maler.info.render.triangles]); if (v.werte.length > 720) v.werte.splice(0, 360); v.seit = 0;
+  v.werte.push([Math.round(spiel.zeit), v.bilder * 1000 / (jetzt - v.seit), v.rechnen / v.bilder, tempoAn ? taktProbe() : 0]); if (v.werte.length > 720) v.werte.splice(0, 360); v.seit = 0;
 }
-// Erst Pause und Dauerlauf: Wie lange hält das Handy durch? Danach malt es jedes Bild dreimal, damit Unterschiede auch bei 60 Bildern sichtbar sind.
+// Erst Pause und Dauerlauf: Wie lange hält das Handy durch? Dann dasselbe mit nur jedem zweiten Bild. Danach malt es jedes Bild dreimal, damit Unterschiede auch bei 60 Bildern sichtbar sind.
 // Vor und nach jedem Versuch läuft „alles an“ als Maßstab, sonst täuscht die Reihenfolge: Das Handy wird unter Last mit der Zeit langsamer.
-const PROBEN = [["pause", { nichts: true }], ["dauer"], ["warm"], ["mass"], ...[["pixel", { pixel: .7 }], ["alt", { alt: true }], ["kanten", { kanten: true }], ["raum", { raum: true }], ["schein", { schein: true }], ["direkt", { direkt: true }], ["gras", { weg: /^(farn|busch|blume|schilf)/, gras: true }], ["baeume", { weg: /stamm|krone|tannejung|baumbild/ }],
-  ["haeuser", { weg: /^(zentrum|burg|wunder|muehle|lager|kaserne|turm|haus|steinlager|eisenlager|stall|schmiede|markt|werkstatt|mauer|tor|feld|hafen|weizen)/ }], ["schatten", { schatten: true }], ["spiegel", { spiegel: true }], ["schrift", { schrift: true }]].flatMap(x => [x, ["mass"]])], PROBE_MAL = 3;
+const PROBEN = [["pause", { nichts: true }], ["dauer"], ["pause", { nichts: true }], ["halb", { halb: true }], ["warm"], ["mass"], ...[["pixel", { pixel: .7 }], ["raum", { raum: true }], ["schein", { schein: true }], ["direkt", { direkt: true }], ["gras", { weg: /^(farn|busch|blume|schilf)/, gras: true }], ["baeume", { weg: /stamm|krone|tannejung|baumbild/ }],
+  ["haeuser", { weg: /^(zentrum|burg|wunder|muehle|lager|kaserne|turm|haus|steinlager|eisenlager|stall|schmiede|markt|werkstatt|mauer|tor|feld|hafen|weizen)/ }], ["schatten", { schatten: true }], ["spiegel", { spiegel: true }]].flatMap(x => [x, ["mass"]])], PROBE_MAL = 3;
 function starteProbe() {
-  if (probe || !$("wahl").hidden || netz?.laeuft) return; const ergebnis = []; let nr = -1, seit = 0, ab = 0, bilder = 0; const alt = welt3d.qualitaet, eigen = welt3d.filter?.bild;
-  const zurueck = () => { welt3d.qualitaet = alt; const f = welt3d.filter; if (f && f.bild !== eigen) { f.bild.dispose(); f.bild = eigen; } setzeGroesse(); karte.style.visibility = ""; };
+  if (probe || !$("wahl").hidden || netz?.laeuft) return; const ergebnis = []; let nr = -1, seit = 0, ab = 0, bilder = 0, fenster = 0, art = ""; const alt = welt3d.qualitaet;
+  const zurueck = () => { if (welt3d.qualitaet === alt) return; welt3d.qualitaet = alt; setzeGroesse(); };
   const weiter = jetzt => {
     nr++; if (nr > 0) zurueck(); if (nr >= PROBEN.length) { probe = null; schattenVergessen(); zeigeProbe(ergebnis); return; }
-    const o = PROBEN[nr][1] || {}, f = welt3d.filter; probe.mal = nr > 1 ? PROBE_MAL : 1; for (const k of ["nichts", "schatten", "spiegel", "raum", "schein", "kanten", "schrift", "direkt", "weg", "gras"]) probe[k] = o[k]; seit = jetzt; ab = 0;
-    if (o.pixel) { welt3d.qualitaet = alt * o.pixel + .0001; if (welt3d.qualitaet <= .7) welt3d.qualitaet = .701; setzeGroesse(); } if (o.alt && f) {   // zum Vergleich die frühere Kantenglättung mit doppeltem Speicher
-      f.bild = new THREE.WebGLMultisampleRenderTarget(eigen.width, eigen.height, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, type: eigen.texture.type }); f.bild.texture.encoding = THREE.sRGBEncoding; f.bild.samples = 2; }
-    if (o.schrift) karte.style.visibility = "hidden";
+    const [name, o = {}] = PROBEN[nr]; probe.mal = nr > PROBEN.findIndex(x => x[0] === "halb") ? PROBE_MAL : 1; for (const k of ["nichts", "halb", "schatten", "spiegel", "raum", "schein", "direkt", "weg", "gras"]) probe[k] = o[k]; seit = jetzt; ab = fenster = 0; art = name;
+    if (o.pixel) { welt3d.qualitaet = alt * o.pixel + .0001; if (welt3d.qualitaet <= .7) welt3d.qualitaet = .701; setzeGroesse(); }
     $("tempo").textContent = T().probeLaeuft(nr + 1, PROBEN.length);
   };
   probe = { rechnen: 0, jetzt(jetzt) {
-    if (nr < 0) return weiter(jetzt); if (!ab) { if (jetzt - seit > (nr ? nr > 1 ? 350 : 0 : 2500)) { ab = jetzt; bilder = 0; probe.rechnen = 0; } return; } bilder++;
-    if (!nr) return weiter(jetzt); if (jetzt - ab < (nr > 2 ? 900 : nr > 1 ? 12000 : 2000) || bilder < 4) return;
-    ergebnis.push([PROBEN[nr][0], (jetzt - ab) / bilder / probe.mal, probe.rechnen / bilder / probe.mal]);
-    if (nr === 1 && ergebnis.length < 7) { ab = jetzt; bilder = 0; probe.rechnen = 0; } else weiter(jetzt); } };
+    if (nr < 0) return weiter(jetzt); if (art === "pause") { if (jetzt - seit > 4000) weiter(jetzt); return; } const lang = art === "dauer" || art === "halb"; probe.aussetzen = probe.halb && !probe.aussetzen;
+    if (!ab) { if (jetzt - seit > (lang ? 0 : 350)) { ab = jetzt; bilder = 0; probe.rechnen = 0; } return; } if (!probe.aussetzen) bilder++;
+    if (jetzt - ab < (lang ? 3000 : art === "warm" ? 8000 : 900) || bilder < 4) return;
+    ergebnis.push([art, (jetzt - ab) / bilder / probe.mal, probe.rechnen / bilder / probe.mal, lang ? taktProbe() : 0]);
+    if (lang && ++fenster < (art === "dauer" ? 9 : 8)) { ab = performance.now(); bilder = 0; probe.rechnen = 0; } else weiter(jetzt); } };
 }
 function versteckeFuerProbe() {   // gibt zurück, was danach wieder sichtbar sein muss
   const weg = []; if (probe?.weg) for (const n in SCHAR) if (probe.weg.test(n)) for (const t of SCHAR[n]) if (t.m.visible) weg.push(t.m); if (probe?.gras) for (const m of welt3d.rasen) if (m.visible) weg.push(m); for (const m of weg) m.visible = false; return weg;
@@ -6917,8 +6936,8 @@ function versteckeFuerProbe() {   // gibt zurück, was danach wieder sichtbar se
 function zeigeProbe(liste) {
   const t = T(), i = welt3d.maler.info, g = welt3d.maler.getDrawingBufferSize(new THREE.Vector2()), v = tempoVerlauf.werte, z = x => x.toFixed(1), jede = Math.max(1, Math.ceil((v.length - 6) / 14));
   const text = [t.probeTitel, `Holzdorf ${FASSUNG} · ${GRAFIKNAMEN[grafikStufe]} · ${g.x}×${g.y} · ${schirm.b}×${schirm.h}@${window.devicePixelRatio}`, `${alsUhr(Math.floor(spiel.zeit))} · ${spiel.leute.length} / ${spiel.gebaeude.length} · ${Math.round(sicht.weite)} · ${i.memory.geometries}/${i.memory.textures}/${i.programs.length}`, "", t.probeKopf,
-    liste.filter(x => x[0] === "dauer").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}`).join("  "), "", t.probeSpart,
-    ...liste.flatMap(([n, ms, js], i) => { if (n === "dauer" || n === "warm" || n === "mass") return []; const m = (liste[i - 1][1] + liste[i + 1][1]) / 2; return [`${String(Math.round(100 - ms / m * 100)).padStart(3)} %  ${z(ms).padStart(5)}  ${z(m).padStart(5)}  ${z(js).padStart(4)}  ${t.probeName[n]}`]; }), "", t.probeVerlauf, v.filter((_, k) => k < 6 || (k - 6) % jede === 0 || k === v.length - 1).map(w => `${alsUhr(w[0])} ${w[1].toFixed(0)}/${z(w[2])}`).join("  ")].join("\n");
+    liste.filter(x => x[0] === "dauer").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  "), "", t.probeHalb, liste.filter(x => x[0] === "halb").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  "), "", t.probeSpart,
+    ...liste.flatMap(([n, ms, js], i) => { if (["dauer", "halb", "warm", "mass"].includes(n)) return []; const m = (liste[i - 1][1] + liste[i + 1][1]) / 2; return [`${String(Math.round(100 - ms / m * 100)).padStart(3)} %  ${z(ms).padStart(5)}  ${z(m).padStart(5)}  ${z(js).padStart(4)}  ${t.probeName[n]}`]; }), "", t.probeVerlauf, v.filter((_, k) => k < 6 || (k - 6) % jede === 0 || k === v.length - 1).map(w => `${alsUhr(w[0])} ${w[1].toFixed(0)}/${z(w[2])}/${w[3].toFixed(0)}`).join("  ")].join("\n");
   $("probeText").textContent = text; $("probe").hidden = false; tempoMass.zeit = tempoMass.tief = 0; tempoMass.ruhe = 2; $("tempo").textContent = t.probeTippen; $("probeKopieren").textContent = t.probeKopieren; $("probeZu").textContent = t.probeZu;
 }
 $("tempo").addEventListener("click", starteProbe); $("probeZu").addEventListener("click", () => { $("probe").hidden = true; });
@@ -6954,7 +6973,7 @@ function schleife(jetzt) {
   }
   if (spiel.ende && !warEnde || jetzt - gespeichert > 5000) { gespeichert = jetzt; if (netz) merkeRaum(); else speichere(); merkeSicht(); }
   warEnde = !!spiel.ende;
-  mitZwischenbild(zeichne); merkeVerlauf(jetzt, performance.now() - anfang); messeTempo(jetzt);
+  if (!probe?.aussetzen) mitZwischenbild(zeichne); merkeVerlauf(jetzt, performance.now() - anfang); messeTempo(jetzt);
   requestAnimationFrame(schleife);
 }
 

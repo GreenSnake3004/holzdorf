@@ -328,7 +328,7 @@ const auftakt = stand => document.getElementById("auftakt")?.style.setProperty("
     <button id="mitFreunden"><span data-t="mitFreunden"></span><small data-t="mitFreundenInfo"></small></button>
     <button id="tutorial"><span data-t="tutorial"></span><small data-t="tutorialInfo"></small></button>
     <button id="aufgeben" class="leise" hidden></button>
-    <div id="mehr"><button id="zurAnleitung" data-t="anleitung">Anleitung</button><button id="zurSprache" data-t="sprache">Sprache</button><button id="zuErfolgen" data-t="erfolge"></button><button id="ton">Ton: an</button><button id="musik">Musik: an</button><button id="grafik"></button><button id="lagerbau"></button><button id="tempoKnopf"></button></div>
+    <div id="mehr"><button id="zurAnleitung" data-t="anleitung">Anleitung</button><button id="zurSprache" data-t="sprache">Sprache</button><button id="zuErfolgen" data-t="erfolge"></button><button id="ton">Ton: an</button><button id="musik">Musik: an</button><button id="grafik"></button><button id="gleichmass"></button><button id="lagerbau"></button><button id="tempoKnopf"></button></div>
   </section>
   <section id="seiteStufe" hidden>
     <h2 data-t="neueRunde">Neue Runde</h2>
@@ -562,7 +562,7 @@ const TEXTE = {
   de: {
     probeTippen: "Antippen: Leistungstest", probeLaeuft: (n, von) => `Leistungstest ${n} von ${von}\nBitte nichts antippen`, probeTitel: "LEISTUNGSTEST", probeKopf: "Dauerlauf nach Pause, je 3 Sekunden: Bilder/Rechnen/Takt", probeHalb: "Dasselbe mit höchstens 30 Bildern:", probeSpart: "Spart  ms  statt  Rechnen", probeVerlauf: "Verlauf: Zeit Bilder/Rechnen/Takt", probeKopieren: "Text kopieren", probeKopiert: "Kopiert", probeZu: "Schließen",
     probeName: { alles: "alles an", nichts: "gar nichts malen", pixel: "halb so viele Pixel", alt: "mit alter Kantenglättung", schein: "ohne Lichtschein", kanten: "ohne Kantenglättung", schatten: "ohne neue Schatten", spiegel: "ohne Spiegelung", raum: "ohne Eckenschatten, Unschärfe", direkt: "ohne alle Bildeffekte", gras: "ohne Gras", baeume: "ohne Bäume", haeuser: "ohne Gebäude", leute: "ohne Leute", effekte: "ohne Rauch, Feuer, Lichtschein", schrift: "ohne Balken und Schrift" },
-    grafik: ["Grafik: flüssig", "Grafik: schön", "Grafik: sehr schön"], tempoAn: "Bilder pro Sekunde: an", tempoAus: "Bilder pro Sekunde: aus", tempo: (n, tief) => `${n} Bilder/s\ntiefster Wert ${tief}`,
+    grafik: ["Grafik: flüssig", "Grafik: schön", "Grafik: sehr schön"], gleichmassAn: "Bewegung: gleichmäßig 30", gleichmassAus: "Bewegung: bis zu 60", tempoAn: "Bilder pro Sekunde: an", tempoAus: "Bilder pro Sekunde: aus", tempo: (n, tief) => `${n} Bilder/s\ntiefster Wert ${tief}`,
     zentrumWegDu: "Ein Dorfzentrum ist verloren! Dein zweites steht noch. Alle sehen jetzt, wo es ist.", zentrumWegVon: wer => `${wer} hat ein Dorfzentrum verloren. Das zweite siehst du jetzt auf der Karte.`,
     frageExtra: "Extras", extraText: "Ereignisse: Räuber, Frost, reiche Ernte und Wildherden. Sieg durch Kreise: Wer alle Steinkreise 5 Minuten hält, gewinnt. Flüsse und Berge: Über den Fluss geht es nur auf Brücken, durch die Berge nur auf Pässen.", extraEreignisse: "Ereignisse", extraKreise: "Sieg durch Kreise", extraGelaende: "Flüsse und Berge", an: "an", aus: "aus",
     ereignis: { ernte: "Reiche Ernte! Nahrung kommt 90 Sekunden lang viel schneller herein.", frost: "Frost! Nahrung kommt 75 Sekunden lang langsamer herein.", raeuber: "Räuber überfallen alle Dörfer! Schick deine Kämpfer oder bring deine Bewohner in Sicherheit.", herde: "Eine große Wildherde zieht durch die Mitte der Karte." }, ereignisUhr: { ernte: "Reiche Ernte: noch", frost: "Frost: noch" },
@@ -701,7 +701,7 @@ const TEXTE = {
   pl: {
     probeTippen: "Dotknij: test wydajności", probeLaeuft: (n, von) => `Test wydajności ${n} z ${von}\nNic nie dotykaj`, probeTitel: "TEST WYDAJNOŚCI", probeKopf: "Ciągła praca po przerwie, co 3 sekundy: klatki/obliczenia/takt", probeHalb: "To samo przy najwyżej 30 klatkach:", probeSpart: "Zysk  ms  zamiast  obliczenia", probeVerlauf: "Przebieg: czas klatki/obliczenia/takt", probeKopieren: "Kopiuj tekst", probeKopiert: "Skopiowano", probeZu: "Zamknij",
     probeName: { alles: "wszystko", nichts: "bez rysowania", pixel: "połowa pikseli", alt: "ze starym wygładzaniem", schein: "bez poświaty", kanten: "bez wygładzania", schatten: "bez nowych cieni", spiegel: "bez odbić", raum: "bez cieni w kątach i rozmycia", direkt: "bez efektów obrazu", gras: "bez trawy", baeume: "bez drzew", haeuser: "bez budynków", leute: "bez ludzi", effekte: "bez dymu, ognia i blasku", schrift: "bez pasków i napisów" },
-    grafik: ["Grafika: płynna", "Grafika: ładna", "Grafika: bardzo ładna"], tempoAn: "Klatki na sekundę: wł.", tempoAus: "Klatki na sekundę: wył.", tempo: (n, tief) => `${n} klatek/s\nnajmniej ${tief}`,
+    grafik: ["Grafika: płynna", "Grafika: ładna", "Grafika: bardzo ładna"], gleichmassAn: "Ruch: równe 30", gleichmassAus: "Ruch: do 60", tempoAn: "Klatki na sekundę: wł.", tempoAus: "Klatki na sekundę: wył.", tempo: (n, tief) => `${n} klatek/s\nnajmniej ${tief}`,
     zentrumWegDu: "Straciłeś centrum wioski! Drugie jeszcze stoi. Teraz wszyscy widzą, gdzie jest.", zentrumWegVon: wer => `${wer} traci centrum wioski. Drugie widzisz teraz na mapie.`,
     frageExtra: "Dodatki", extraText: "Zdarzenia: bandyci, mróz, obfite zbiory i stada zwierząt. Wygrana kręgami: kto utrzyma wszystkie kamienne kręgi przez 5 minut, wygrywa. Rzeki i góry: przez rzekę przejdziesz tylko mostem, przez góry tylko przełęczą.", extraEreignisse: "Zdarzenia", extraKreise: "Wygrana kręgami", extraGelaende: "Rzeki i góry", an: "wł.", aus: "wył.",
     ereignis: { ernte: "Obfite zbiory! Przez 90 sekund żywność przybywa dużo szybciej.", frost: "Mróz! Przez 75 sekund żywność przybywa wolniej.", raeuber: "Bandyci napadają na wszystkie wioski! Wyślij wojowników albo ukryj mieszkańców.", herde: "Wielkie stado zwierząt idzie przez środek mapy." }, ereignisUhr: { ernte: "Obfite zbiory: jeszcze", frost: "Mróz: jeszcze" },
@@ -5047,7 +5047,7 @@ function merkeNasse() { for (const n in SCHAR) if (NUR_AM_WASSER.test(n)) for (c
 function maleSpiegel() {   // malt die Welt einmal kopfüber, damit sie sich im See spiegeln kann
   const { maler, szene, kamera, spiegelKamera: k, wasser } = welt3d, u = wasser.uniforms;
   u.nebel.value.set(szene.fog.near, szene.fog.far); u.glanz.value = Math.min(1, Math.max(0, 620 / sicht.weite - .4));
-  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.land !== "winter"; if (an && u.spiegelAn.value && bildNr % 3) return; const teil = an && wasserAusschnitt(); if (!teil) { u.spiegelAn.value = 0; return; } u.spiegelAn.value = 1;
+  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.land !== "winter"; if (an && u.spiegelAn.value && bildNr % (gleichmass ? 2 : 3)) return; const teil = an && wasserAusschnitt(); if (!teil) { u.spiegelAn.value = 0; return; } u.spiegelAn.value = 1;
   _ebene ||= new THREE.Plane(); _schnitt ||= new THREE.Vector4(); _q4 ||= new THREE.Vector4();
   // Kamera unter die Wasserfläche klappen
   const e = kamera.matrixWorld.elements, h = 2 * WASSERHOEHE; k.position.set(e[12], h - e[13], e[14]); k.up.set(e[4], -e[5], e[6]); k.lookAt(e[12] - e[8], h - e[13] + e[9], e[14] - e[10]);
@@ -5169,7 +5169,7 @@ function teileSchatten(maler) {
   };
 }
 function schattenDran() {
-  bildNr++; return !welt3d.sonne.shadow.map || !schattenFest || schattenFest.neu || bildNr % 2 === 0;
+  bildNr++; return !welt3d.sonne.shadow.map || !schattenFest || schattenFest.neu || gleichmass || bildNr % 2 === 0;
 }
 function maleBild() {
   const { maler, szene, kamera, filter: f } = welt3d;
@@ -6892,8 +6892,11 @@ function stelleGrafik() {
 }
 $("grafik").addEventListener("click", () => { grafikStufe = (grafikStufe + 2) % 3; try { localStorage.setItem("holzdorf-grafikstufe", GRAFIKNAMEN[grafikStufe]); } catch {} stelleGrafik(); zeigeTonknopf(); });
 function zeigeTonknopf() {
-  $("grafik").textContent = T().grafik[grafikStufe]; $("lagerbau").textContent = lagerbauAn ? T().lagerbauAn : T().lagerbauAus; $("tempoKnopf").textContent = tempoAn ? T().tempoAn : T().tempoAus; $("tempo").hidden = !tempoAn;
+  $("grafik").textContent = T().grafik[grafikStufe]; $("gleichmass").textContent = gleichmass ? T().gleichmassAn : T().gleichmassAus; $("lagerbau").textContent = lagerbauAn ? T().lagerbauAn : T().lagerbauAus; $("tempoKnopf").textContent = tempoAn ? T().tempoAn : T().tempoAus; $("tempo").hidden = !tempoAn;
   $("musik").textContent = musikAn ? T().musikAn : T().musikAus; $("ton").textContent = tonAn ? T().tonAn : T().tonAus; $("ton").setAttribute("aria-pressed", String(tonAn)); }
+// Gleichmäßig 30 Bilder pro Sekunde: halb so viel Arbeit, damit das Handy sein Tempo auf Dauer hält. Nur der Spieler stellt das um.
+let gleichmass = true; try { gleichmass = localStorage.getItem("holzdorf-gleichmass") !== "aus"; } catch {}
+$("gleichmass").addEventListener("click", () => { gleichmass = !gleichmass; tempoMass.tief = tempoMass.zeit = 0; tempoMass.ruhe = 2; try { localStorage.setItem("holzdorf-gleichmass", gleichmass ? "an" : "aus"); } catch {} zeigeTonknopf(); });
 // Kleine Anzeige, wie flüssig das Spiel läuft
 let tempoAn = false; try { tempoAn = localStorage.getItem("holzdorf-tempo") === "an"; } catch {}
 const tempoMass = { zeit: 0, bilder: 0, tief: 0, ruhe: 2 };
@@ -6979,6 +6982,7 @@ function einBild(jetzt) {
 // Ein Fehler in einem Bild darf nie das ganze Spiel anhalten: Es geht mit dem nächsten Bild weiter. Der Fehler wird trotzdem gemeldet, damit Tests ihn sehen. Klappt lange gar nichts, kommt eine Meldung.
 let stoerfaelle = 0;
 function schleife(jetzt) {
+  if (gleichmass && !probe && jetzt - letzteZeit < 28 && jetzt >= letzteZeit) return requestAnimationFrame(schleife);   // dieses Bild auslassen
   let weiter = true;
   try { weiter = einBild(jetzt) !== false; stoerfaelle = Math.max(0, stoerfaelle - 1); }
   catch (f) { letzteZeit = jetzt; if (++stoerfaelle < 4) setTimeout(() => { throw f; }); if (stoerfaelle === 150) { try { if (!netz) speichere(); } catch {} meldeStoerung("laufFehler"); } }

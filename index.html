@@ -647,7 +647,7 @@ const TEXTE = {
       schluss: "Geschafft! Du gewinnst, wenn du im vierten Zeitalter ein Weltwunder baust und es 5 Minuten steht oder alle feindlichen Dorfzentren zerstört sind. Fang am besten mit „Leicht“ und 1 Gegner an.",
     },
     versteckt: "Versteckt", verstecktHinweis: n => `${n} ${n === 1 ? "Bewohner bringt" : "Bewohner bringen"} sich in Sicherheit. Vertreibe die Angreifer.`, herausgerufen: "Alle kommen heraus.",
-    freie: "Freie wählen", schubLeute: "Ausbilden", schubBauen: "Bauen", grafikZurueck: "Dem Gerät fehlte kurz Grafikspeicher. Deine Runde läuft weiter. Passiert das öfter, stell die Grafik im Menü niedriger.", kein3d: "Dieses Gerät kann die 3D-Grafik leider nicht anzeigen.", ladeFehler: "Das Spiel wurde nicht vollständig geladen. Prüfe deine Internetverbindung und lade die Seite neu.", startFehler: "Das Spiel konnte nicht starten. Schließ andere Tabs und lade die Seite neu.", grafikWeg: "Dein Gerät hat die Grafik angehalten, wahrscheinlich war der Speicher voll. Deine Runde ist gespeichert.", neuLaden: "Neu laden", einfacherLaden: "Mit einfacherer Grafik laden",
+    freie: "Freie wählen", schubLeute: "Ausbilden", schubBauen: "Bauen", grafikZurueck: "Dem Gerät fehlte kurz Grafikspeicher. Deine Runde läuft weiter. Passiert das öfter, stell die Grafik im Menü niedriger.", kein3d: "Dieses Gerät kann die 3D-Grafik leider nicht anzeigen.", ladeFehler: "Das Spiel wurde nicht vollständig geladen. Prüfe deine Internetverbindung und lade die Seite neu.", startFehler: "Das Spiel konnte nicht starten. Schließ andere Tabs und lade die Seite neu.", laufFehler: "Das Spiel ist hängen geblieben. Lade die Seite neu, deine gespeicherte Runde bleibt erhalten.", grafikWeg: "Dein Gerät hat die Grafik angehalten, wahrscheinlich war der Speicher voll. Deine Runde ist gespeichert.", neuLaden: "Neu laden", einfacherLaden: "Mit einfacherer Grafik laden",
     lagerbau: was => `Der Weg war zu weit: Bewohner bauen selbst (${was}).`, lagerbauAn: "Lager selbst bauen: an", lagerbauAus: "Lager selbst bauen: aus", aufgeben: "Aufgeben", aufgebenSicher: "Wirklich aufgeben? Noch einmal tippen", pechAufgabe: t => `Du hast nach ${t} Minuten aufgegeben.`, siegAufgabe: "Die Gegner haben aufgegeben!",
     heilen: "Bewohner reparieren die Schäden.", schonDa: n => `${n} vorhanden`,
     repariert: "Wird repariert. 10 Leben kosten 1 Holz.", kaputt: "Ein Gebäude ist beschädigt. Schick Bewohner hin, um es zu reparieren.",
@@ -786,7 +786,7 @@ const TEXTE = {
       schluss: "Udało się! Wygrywasz, gdy w czwartej epoce zbudujesz cud świata i przetrwa on 5 minut albo gdy zniszczysz wszystkie wrogie centra wiosek. Najlepiej zacznij od poziomu „Łatwy” i 1 wroga.",
     },
     versteckt: "Ukryci", verstecktHinweis: n => `Osadnicy w ukryciu: ${n}. Przepędź napastników.`, herausgerufen: "Wszyscy wychodzą.",
-    freie: "Wybierz wolnych", schubLeute: "Szkolenie", schubBauen: "Budowa", grafikZurueck: "Urządzeniu na chwilę zabrakło pamięci graficznej. Gra toczy się dalej. Jeśli to się powtarza, obniż grafikę w menu.", kein3d: "To urządzenie nie obsługuje grafiki 3D.", ladeFehler: "Gra nie została wczytana w całości. Sprawdź połączenie z internetem i odśwież stronę.", startFehler: "Nie udało się uruchomić gry. Zamknij inne karty i odśwież stronę.", grafikWeg: "Urządzenie zatrzymało grafikę, prawdopodobnie zabrakło pamięci. Twoja gra jest zapisana.", neuLaden: "Odśwież", einfacherLaden: "Wczytaj z prostszą grafiką",
+    freie: "Wybierz wolnych", schubLeute: "Szkolenie", schubBauen: "Budowa", grafikZurueck: "Urządzeniu na chwilę zabrakło pamięci graficznej. Gra toczy się dalej. Jeśli to się powtarza, obniż grafikę w menu.", kein3d: "To urządzenie nie obsługuje grafiki 3D.", ladeFehler: "Gra nie została wczytana w całości. Sprawdź połączenie z internetem i odśwież stronę.", startFehler: "Nie udało się uruchomić gry. Zamknij inne karty i odśwież stronę.", laufFehler: "Gra się zacięła. Odśwież stronę, zapisana runda pozostanie.", grafikWeg: "Urządzenie zatrzymało grafikę, prawdopodobnie zabrakło pamięci. Twoja gra jest zapisana.", neuLaden: "Odśwież", einfacherLaden: "Wczytaj z prostszą grafiką",
     lagerbau: was => `Droga była za długa: osadnicy budują sami (${was}).`, lagerbauAn: "Składy budują sami: wł.", lagerbauAus: "Składy budują sami: wył.", aufgeben: "Poddaj się", aufgebenSicher: "Na pewno? Dotknij jeszcze raz", pechAufgabe: t => `Poddałeś się po ${t} min.`, siegAufgabe: "Przeciwnicy się poddali!",
     heilen: "Osadnicy naprawiają szkody.", schonDa: n => `Masz: ${n}`,
     repariert: "Trwa naprawa. 10 punktów życia kosztuje 1 drewno.", kaputt: "Budynek jest uszkodzony. Wyślij osadników, aby go naprawili.",
@@ -872,7 +872,7 @@ let ORT = [{ x: 440, y: 1360 }];               // Wo die Dorfzentren stehen
 const gegner = (a, b) => a !== b && spiel.seiten[a].team !== spiel.seiten[b].team;
 const istFeind = d => d.seite !== undefined && gegner(d.seite, DU);
 const gewonnen = () => !!spiel.ende && !spiel.ende.verloren && !gegner(spiel.ende.sieger, DU);
-const GROESSE = { wunder: 54, burg: 46, zentrum: 38, muehle: 24, lager: 21, steinlager: 21, eisenlager: 21, kaserne: 28, stall: 28, schmiede: 22, markt: 26, werkstatt: 28, hafen: 25, haus: 18, feld: 20, turm: 17, mauer: 8, tor: 16, bewohner: 6, soldat: 6, bogen: 6, lanze: 6, buechse: 6, reiter: 9, ramme: 14, kanone: 10, waldlaeufer: 6, axtmann: 6, reitschuetze: 9, heldwald: 6, heldberg: 6.5, heldsteppe: 9, heiler: 6, karren: 12, fischer: 9, kriegsboot: 15, reh: 7, hirsch: 8, wolf: 6, raeuber: 6 };
+const GROESSE = { wunder: 54, burg: 46, zentrum: 38, muehle: 24, lager: 21, steinlager: 21, eisenlager: 21, kaserne: 28, stall: 28, schmiede: 22, markt: 26, werkstatt: 28, hafen: 25, haus: 18, feld: 20, turm: 17, mauer: 8, tor: 16, bewohner: 6, soldat: 6, bogen: 6, lanze: 6, buechse: 6, reiter: 9, ramme: 14, kanone: 10, schleuder: 10, geschuetz: 10, waldlaeufer: 6, axtmann: 6, reitschuetze: 9, heldwald: 6, heldberg: 6.5, heldsteppe: 9, heiler: 6, karren: 12, fischer: 9, kriegsboot: 15, reh: 7, hirsch: 8, wolf: 6, raeuber: 6 };   // jede Einheit und jedes Gebäude braucht hier einen Eintrag, sonst rechnet greifeAn() mit ungültigen Orten
 
 // Abstände vom Dorfzentrum. Der Gegner bekommt alles gespiegelt, damit es fair ist.
 const BAEUME = [[-140,-150],[-98,-167],[-120,-113],[120,-155],[148,-117],[104,-109],[-146,0],[-128,40],[146,10],[132,53],[-135,160],[-92,179],[-102,135],[110,167],[146,145],[0,187],
@@ -2475,7 +2475,7 @@ function bewegeFlug(sekunden) {
   zeige({ x: sicht.x + (flug.x - sicht.x) * t, y: sicht.y + (flug.y - sicht.y) * t }); sicht.weite += (flug.weite - sicht.weite) * t;
   if (Math.hypot(flug.x - sicht.x, flug.y - sicht.y) < 1.5) flug = null;
 }
-function zeige(ort) { sicht.x = Math.max(0, Math.min(BREITE, ort.x)); sicht.y = Math.max(0, Math.min(HOEHE, ort.y)); }
+function zeige(ort) { if (!Number.isFinite(ort.x + ort.y)) return; sicht.x = Math.max(0, Math.min(BREITE, ort.x)); sicht.y = Math.max(0, Math.min(HOEHE, ort.y)); }
 // Ändert den Zoom so, dass die Stelle unter den Fingern stehen bleibt
 function zoome(weite, px = schirm.b / 2, py = schirm.h / 2) {
   const vorher = aufBoden(px, py);
@@ -6818,6 +6818,7 @@ function klang(name, ort) {
     seite = Math.max(-.8, Math.min(.8, dx / 260));
     if (laut < .03) return;
   }
+  if (!Number.isFinite(laut + seite)) return;
   zuletzt[name] = jetzt;
   const g = audio.createGain(); g.gain.value = laut;
   if (audio.createStereoPanner) { const p = audio.createStereoPanner(); p.pan.value = seite; g.connect(p).connect(ausgang); } else g.connect(ausgang);
@@ -6955,8 +6956,8 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) audio
 
 // ===== 10. SPIELSCHLEIFE: Läuft etwa 60-mal pro Sekunde =====
 let letzteZeit = 0, warEnde = false;
-function schleife(jetzt) {
-  if (welt3d.maler.getContext().isContextLost()) return grafikVerloren();   // ohne Grafik nicht weitermalen
+function einBild(jetzt) {
+  if (welt3d.maler.getContext().isContextLost()) { grafikVerloren(); return false; }   // ohne Grafik nicht weitermalen
   const anfang = performance.now(); if (probe) probe.jetzt(jetzt);
   if (netz?.laeuft) netzLauf((jetzt - letzteZeit) / 1000); else if (($("wahl").hidden && !probe || spiel.kulisse && spiel.zeit < (FESTZEIT ? 750 : 200)) && !spiel.netz) schritt(Math.min((jetzt - letzteZeit) / 1000, 0.1));
   bildDauer = (jetzt - letzteZeit) / 1000;
@@ -6974,7 +6975,14 @@ function schleife(jetzt) {
   if (spiel.ende && !warEnde || jetzt - gespeichert > 5000) { gespeichert = jetzt; if (netz) merkeRaum(); else speichere(); merkeSicht(); }
   warEnde = !!spiel.ende;
   if (!probe?.aussetzen) mitZwischenbild(zeichne); merkeVerlauf(jetzt, performance.now() - anfang); messeTempo(jetzt);
-  requestAnimationFrame(schleife);
+}
+// Ein Fehler in einem Bild darf nie das ganze Spiel anhalten: Es geht mit dem nächsten Bild weiter. Der Fehler wird trotzdem gemeldet, damit Tests ihn sehen. Klappt lange gar nichts, kommt eine Meldung.
+let stoerfaelle = 0;
+function schleife(jetzt) {
+  let weiter = true;
+  try { weiter = einBild(jetzt) !== false; stoerfaelle = Math.max(0, stoerfaelle - 1); }
+  catch (f) { letzteZeit = jetzt; if (++stoerfaelle < 4) setTimeout(() => { throw f; }); if (stoerfaelle === 150) { try { if (!netz) speichere(); } catch {} meldeStoerung("laufFehler"); } }
+  if (weiter) requestAnimationFrame(schleife);
 }
 
 // Spielbild an den Bildschirm anpassen
@@ -6992,8 +7000,14 @@ function speichere() {
   if (!spiel || spiel.netz || spiel.lehrgang !== null || !rundeOffen || !spiel.laeuft) return;
   try { if (spiel.ende) localStorage.removeItem(SPEICHER); else localStorage.setItem(SPEICHER, JSON.stringify(spiel, (name, wert) => name === "wurf" || name === "weg" ? undefined : wert)); } catch {}
 }
+// Repariert Runden aus einer fehlerhaften Fassung, in der Leute ihren Ort verloren haben: Sie stehen danach wieder beim Dorfzentrum.
+function heileStand(s) {
+  const gut = o => !!o && Number.isFinite(o.x) && Number.isFinite(o.y); let nr = 0;
+  for (const p of s.leute) { if (gut(p)) { if (p.ort && !gut(p.ort)) p.ort = null; continue; } const h = s.gebaeude.find(g => g.seite === p.seite && g.typ === "zentrum" && gut(g)) || s.gebaeude.find(g => g.seite === p.seite && gut(g)) || s.gebaeude.find(gut), w = nr++ * 2.4; p.x = h.x + cos(w) * 62; p.y = h.y + sin(w) * 62; p.ort = p.befehl = p.trupp = null; }
+  s.tiere = s.tiere.filter(gut); s.pfeile = s.pfeile.filter(gut); s.trupps = s.trupps.filter(t => gut(t) && (!t.ziel || gut(t.ziel))); return s;
+}
 function ladeSpielstand() {
-  try { const s = JSON.parse(localStorage.getItem(SPEICHER)); return s && s.version === SPIELSTAND && KARTEN[s.karte] && STUFEN[s.stufe] && !s.ende && ["seiten", "quellen", "gebaeude", "leute", "seen", "fluss", "berge", "orte", "pfeile", "tiere", "schaetze", "kreise", "posten", "trupps", "verlauf"].every(k => Array.isArray(s[k])) ? s : null; } catch { return null; }
+  try { const s = JSON.parse(localStorage.getItem(SPEICHER)); return s && s.version === SPIELSTAND && KARTEN[s.karte] && STUFEN[s.stufe] && !s.ende && ["seiten", "quellen", "gebaeude", "leute", "seen", "fluss", "berge", "orte", "pfeile", "tiere", "schaetze", "kreise", "posten", "trupps", "verlauf"].every(k => Array.isArray(s[k])) ? heileStand(s) : null; } catch { return null; }
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) speichere(); });
 window.addEventListener("pagehide", speichere);
@@ -7001,7 +7015,7 @@ window.addEventListener("pagehide", speichere);
 // ===== 11. MIT FREUNDEN: Mehrere Geräte spielen dieselbe Runde =====
 // Einer ist der Gastgeber. Jedes Gerät rechnet die ganze Runde mit, übertragen werden nur die Befehle.
 // Der Gastgeber sagt an, welcher Befehl in welchem Takt gilt. Weicht ein Gerät ab, bekommt es den ganzen Stand neu.
-const FASSUNG = 15;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
+const FASSUNG = 16;                       // erhöhen, wenn alte und neue Seiten nicht mehr zusammen spielen können
 const TAKT = .05;                        // So viele Sekunden dauert ein Rechenschritt
 const WARTEN_AUF = 60;                   // So lange wartet die Runde auf jemanden, der weg ist. Dann übernimmt der Computer.
 const SEITE_IM_NETZ = "https://greensnake3004.github.io/holzdorf/";

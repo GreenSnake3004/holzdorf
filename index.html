@@ -560,7 +560,7 @@ const EREIGNIS = { ab: 300, alle: 200, dazu: 120, ernte: { dauer: 90, mal: 1.6 }
 // Neue Sprache? Einen Block kopieren und übersetzen.
 const TEXTE = {
   de: {
-    probeTippen: "Antippen: Leistungstest", probeLaeuft: (n, von) => `Leistungstest ${n} von ${von}\nBitte nichts antippen`, probeTitel: "LEISTUNGSTEST", probeKopf: "Dauerlauf nach Pause, je 3 Sekunden: Bilder/Rechnen/Takt", probeHalb: "Dasselbe mit höchstens 30 Bildern:", probeSpart: "Spart  ms  statt  Rechnen", probeVerlauf: "Verlauf: Zeit Bilder/Rechnen/Takt", probeKopieren: "Text kopieren", probeKopiert: "Kopiert", probeZu: "Schließen",
+    probeTippen: "Antippen: Leistungstest", probeLaeuft: (n, von) => `Leistungstest ${n} von ${von}\nBitte nichts antippen`, probeTitel: "LEISTUNGSTEST", probeKopf: "Dauerlauf nach Pause, je 3 Sekunden: Bilder/Rechnen/Takt", probeHalb: "Dasselbe mit höchstens 30 Bildern:", probeErhol: "Takt nach kurzer Pause:", probeLeicht: "Ganz einfaches Bild, höchstens 30:", probeSpart: "Spart  ms  statt  Rechnen", probeVerlauf: "Verlauf: Zeit Bilder/Rechnen/Takt", probeKopieren: "Text kopieren", probeKopiert: "Kopiert", probeZu: "Schließen",
     probeName: { alles: "alles an", nichts: "gar nichts malen", pixel: "halb so viele Pixel", alt: "mit alter Kantenglättung", schein: "ohne Lichtschein", kanten: "ohne Kantenglättung", schatten: "ohne neue Schatten", spiegel: "ohne Spiegelung", raum: "ohne Eckenschatten, Unschärfe", direkt: "ohne alle Bildeffekte", gras: "ohne Gras", baeume: "ohne Bäume", haeuser: "ohne Gebäude", leute: "ohne Leute", effekte: "ohne Rauch, Feuer, Lichtschein", schrift: "ohne Balken und Schrift", fein: "mit alten, feineren Netzen" },
     grafik: ["Grafik: flüssig", "Grafik: schön", "Grafik: sehr schön"], gleichmassAn: "Bewegung: gleichmäßig 30", gleichmassAus: "Bewegung: bis zu 60", tempoAn: "Bilder pro Sekunde: an", tempoAus: "Bilder pro Sekunde: aus", tempo: (n, tief) => `${n} Bilder/s\ntiefster Wert ${tief}`,
     zentrumWegDu: "Ein Dorfzentrum ist verloren! Dein zweites steht noch. Alle sehen jetzt, wo es ist.", zentrumWegVon: wer => `${wer} hat ein Dorfzentrum verloren. Das zweite siehst du jetzt auf der Karte.`,
@@ -699,7 +699,7 @@ const TEXTE = {
       ["Sicht", "Schwarz: Dort war noch niemand von dir. Grau: Du kennst die Gegend, siehst aber nicht, was dort gerade passiert. Farbig: Deine Leute oder Gebäude sind in der Nähe. Ein fertiges Weltwunder sehen alle."]],
   },
   pl: {
-    probeTippen: "Dotknij: test wydajności", probeLaeuft: (n, von) => `Test wydajności ${n} z ${von}\nNic nie dotykaj`, probeTitel: "TEST WYDAJNOŚCI", probeKopf: "Ciągła praca po przerwie, co 3 sekundy: klatki/obliczenia/takt", probeHalb: "To samo przy najwyżej 30 klatkach:", probeSpart: "Zysk  ms  zamiast  obliczenia", probeVerlauf: "Przebieg: czas klatki/obliczenia/takt", probeKopieren: "Kopiuj tekst", probeKopiert: "Skopiowano", probeZu: "Zamknij",
+    probeTippen: "Dotknij: test wydajności", probeLaeuft: (n, von) => `Test wydajności ${n} z ${von}\nNic nie dotykaj`, probeTitel: "TEST WYDAJNOŚCI", probeKopf: "Ciągła praca po przerwie, co 3 sekundy: klatki/obliczenia/takt", probeHalb: "To samo przy najwyżej 30 klatkach:", probeErhol: "Takt po krótkiej przerwie:", probeLeicht: "Bardzo prosty obraz, najwyżej 30:", probeSpart: "Zysk  ms  zamiast  obliczenia", probeVerlauf: "Przebieg: czas klatki/obliczenia/takt", probeKopieren: "Kopiuj tekst", probeKopiert: "Skopiowano", probeZu: "Zamknij",
     probeName: { alles: "wszystko", nichts: "bez rysowania", pixel: "połowa pikseli", alt: "ze starym wygładzaniem", schein: "bez poświaty", kanten: "bez wygładzania", schatten: "bez nowych cieni", spiegel: "bez odbić", raum: "bez cieni w kątach i rozmycia", direkt: "bez efektów obrazu", gras: "bez trawy", baeume: "bez drzew", haeuser: "bez budynków", leute: "bez ludzi", effekte: "bez dymu, ognia i blasku", schrift: "bez pasków i napisów", fein: "ze starymi, dokładniejszymi siatkami" },
     grafik: ["Grafika: płynna", "Grafika: ładna", "Grafika: bardzo ładna"], gleichmassAn: "Ruch: równe 30", gleichmassAus: "Ruch: do 60", tempoAn: "Klatki na sekundę: wł.", tempoAus: "Klatki na sekundę: wył.", tempo: (n, tief) => `${n} klatek/s\nnajmniej ${tief}`,
     zentrumWegDu: "Straciłeś centrum wioski! Drugie jeszcze stoi. Teraz wszyscy widzą, gdzie jest.", zentrumWegVon: wer => `${wer} traci centrum wioski. Drugie widzisz teraz na mapie.`,
@@ -3516,8 +3516,8 @@ let kleinteile = -1;
 function zeigeKleinteile(stufe) { if (stufe === kleinteile && stufe < 0) return; kleinteile = stufe; for (const n in SCHAR) for (const t of SCHAR[n]) { const g = t.m.geometry, s = g.userData.stufen; if (s) g.setDrawRange(0, stufe < 0 ? Infinity : s[stufe]); } }
 // --- Einfachere Netze für alles, was klein im Bild ist ---
 // Ecken, die näher beieinander liegen als etwa ein Bildpunkt, fallen zusammen. Das sieht gleich aus und spart weit mehr als die Hälfte der Dreiecke.
-// Stufe 0: mittlere Entfernung, 1: weit weg, 2: Schatten und Spiegelung, die ohnehin gröber sind.
-const WEITSICHT = 420, GROB = [.6, 1.3, 1.7], GROB_NIE = /^(farn|busch|blume|schilf|weizen|laubblatt|falter|geist|pilz|beere|pfeil|speer|w_|figur_w_|rand|teamring|ring|welle|rauch|flamme|funke|schein|bodenglanz|glanz|fleck|wolke|baumbild|bauplatz|stange|brettchen)/;
+// Stufe 0: mittlere Entfernung, 1 und 2: weiter weg, 3: Schatten und Spiegelung, die ohnehin gröber sind.
+const WEITSICHT = 420, GROB = [.6, .9, 1.3, 1.7], GROB_NIE = /^(farn|busch|blume|schilf|weizen|laubblatt|falter|geist|pilz|beere|pfeil|speer|w_|figur_w_|rand|teamring|ring|welle|rauch|flamme|funke|schein|bodenglanz|glanz|fleck|wolke|baumbild|bauplatz|stange|brettchen)/;
 let grobBis = 0;
 function vergroebere(g, Z) {
   const P = g.attributes.position, n = P.count, ix = g.index, zahl = ix ? ix.count : n, figur = !!g.attributes.knochen, K = figur ? Z * 15000 / FIGUR_GROSS : Z, orte = new Map(), fach = new Map(), ort = new Int32Array(n), nr = new Int32Array(n), N = g.attributes.normal, C = g.attributes.color, kn = g.attributes.knochen, erste = [], reihe = [];
@@ -3534,7 +3534,7 @@ function vergroebere(g, Z) {
 }
 function grobVon(name, t, stufe) {
   const g = t.m.geometry; if (t.grob === undefined) { const m = t.m.material; t.grob = GROB_NIE.test(name) || KRONEN.includes(name.replace("krone", "").replace("_fein", "")) || m.alphaTest > 0 || m.transparent || g.attributes.position.count > 65535 || (g.index ? g.index.count : g.attributes.position.count) < 180 ? null : []; }
-  if (!t.grob) return null; if (g.attributes.knochen) { if (!stufe) return null; stufe = 2; }
+  if (!t.grob) return null; if (g.attributes.knochen) { if (stufe < 2) return null; stufe = 3; }
   let n = t.grob[stufe]; if (n === undefined) { if (performance.now() > grobBis) return null; n = t.grob[stufe] = vergroebere(g, GROB[stufe]); }
   if (n && g.attributes.lichtfeld !== n.attributes.lichtfeld) n.setAttribute("lichtfeld", g.attributes.lichtfeld); return n;
 }
@@ -4789,7 +4789,14 @@ function wetterBei(zeit) {   // Antwort: [bedeckt, Niederschlag, Nebel] von 0 bi
   const n = zeit / block | 0, t = Math.min(1, (zeit / block - n) * 6), a = art(n - 1), b = art(n); return a.map((w, i) => w + (b[i] - w) * t);
 }
 let wetter = [0, 0, 0];
+// Das Tageslicht wandert so langsam, dass sechsmal je Sekunde reicht. Sonst müsste jede Oberfläche in jedem Bild sieben Farben neu bekommen.
+let stimmungStand = null;
+function stimmungFaellig() {
+  const s = stimmungStand, bl = welt3d.blitz || 0, t = performance.now(); if (s && s.spiel === spiel && s.blitz === bl && !abendrot && s.rot === abendrot && Math.abs(spiel.zeit - s.zeit) < .6 && t - s.uhr < 160) return false;
+  stimmungStand = { spiel, blitz: bl, rot: abendrot, zeit: spiel.zeit, uhr: t }; return true;
+}
 function stelleStimmung(neutral = false) {
+  if (neutral) stimmungStand = null;
   const F = tageslicht ||= TAGESZEITEN.map(z => z.map((w, i) => typeof w === "string" ? i === 7 || i === 8 || i === 9 ? new THREE.Color(w) : linear(w) : Array.isArray(w) ? new THREE.Vector3(...w) : w));
   let t = neutral || spiel.lehrgang !== null ? .45 : (spiel.zeit / TAG_LANG + .08) % 1; if (abendrot > 0 && !neutral) t = (t + ((.628 - t + 1) % 1) * (abendrot * abendrot * (3 - 2 * abendrot))) % 1; let i = F.length - 1; while (F[i][0] > t) i--; const a = F[i], b = F[(i + 1) % F.length], ende = i + 1 < F.length ? b[0] : 1; let k = (t - a[0]) / (ende - a[0]); k = k * k * (3 - 2 * k);
   wetter = neutral || spiel.lehrgang !== null ? [0, 0, 0] : spiel.ereignis?.was === "frost" ? [.6, .8 * Math.min(1, (spiel.ereignis.bis - spiel.zeit) / 6, (EREIGNIS.frost.dauer + spiel.zeit - spiel.ereignis.bis) / 6), .15] : wetterBei(spiel.zeit).map(w => w * (1 - abendrot)); const [wolkig, , dunstig] = wetter, zahl = n => a[n] + (b[n] - a[n]) * k, { sonne, himmelslicht: h, szene, himmel, wasser, stoffe } = welt3d, grau = stelleStimmung.grau ||= new THREE.Color("#a9b0b8"), hell = Math.min(1, zahl(2) / 1.9);
@@ -4964,7 +4971,8 @@ gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(wolkeDunkel*.22,wolkeHell*.62,smoothst
 };
 
 // --- Gras: steht fest auf der Karte und verschwindet auf Wegen und unter Häusern ---
-const RASENFELD = 300;
+const RASENFELD = 300, GRAS_FERN = 340;
+let grasStand = null;   // für welchen Blick das Gras gerade zusammengestellt ist
 // Wo wächst was? Weiche Flecken: hohes goldenes Gras, trockener Boden mit Steinen, dunkler Klee und Blumenwiesen. Nur Anzeige.
 const weich = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 function fleckenwerk(nr, gross) {
@@ -4986,8 +4994,9 @@ function malWiesenkarte() {
 function formHuelle(g, reihe = g.index) { const n = new THREE.BufferGeometry(); for (const a in g.attributes) n.setAttribute(a, g.attributes[a]); n.setIndex(reihe); n.boundingSphere = g.boundingSphere; return n; }
 const BLUMENTOENE = ["#d8281e", "#ffffff", "#5b6cf0", "#ffd21f", "#c65bd6", "#ff8fb4"];
 function saeeGras() {
-  for (const m of welt3d.rasen || []) { welt3d.szene.remove(m); m.dispose(); m.form.nah.dispose(); m.form.weit.dispose(); m.form.fern?.dispose(); }
-  welt3d.rasen = []; welt3d.falter = []; malWiesenkarte();
+  for (const m of welt3d.rasen || []) { welt3d.szene.remove(m); m.dispose(); }
+  for (const a of welt3d.grasarten || []) for (const k in a.form) a.form[k].dispose();
+  welt3d.rasen = []; welt3d.falter = []; malWiesenkarte(); const arten = welt3d.grasarten = [], felder = welt3d.grasfelder = []; grasStand = null;
   const w = wuerfel(63), c = new THREE.Color(), zellen = Math.ceil(BREITE / RASENFELD), dunkel = linear("#8f9f70"), hell = linear("#e8d8a8"), satt = linear("#b9c094"), stroh = linear("#ffffff"), ocker = linear("#d9b777"), toene = BLUMENTOENE.map(linear), winter = spiel.land === "winter", F = welt3d.wiesenformen;
   const flecken = (x, y) => .5 + .27 * Math.sin(x / 71 + 1) * Math.cos(y / 59) + .23 * Math.sin((x + y) / 37 + 2) * Math.cos((x - y) / 83);
   for (let a = -1; a <= zellen; a++) for (let b = -1; b <= zellen; b++) {   // auch auf den Hügeln rund um die Karte
@@ -5002,16 +5011,20 @@ function saeeGras() {
       else if (g > .5 && g < .5 + k.klee * .2) ort("klee", .7 + ton * .6, 1, c.copy(satt).lerp(stroh, ton * .5).clone());
       else if (w() < (.36 + Math.max(0, f - .45) * 1.35) * (1 - k.trocken * .7) * (1 - k.gold * .55)) ort(i & 1 ? "rasen1" : "rasen0", .42 + f * .42 + ton * .26, .8 + ton * .5, c.copy(dunkel).lerp(satt, f).lerp(hell, ton * ton * .7).clone());
     }
-    const lege = (orte, form, stoff, bunt = true) => { if (!orte.length) return;
-      const eigen = { nah: formHuelle(form.nah), weit: formHuelle(form.weit), fern: form.fern && formHuelle(form.fern) }, m = new THREE.InstancedMesh(eigen.weit, welt3d.stoffe[stoff], orte.length); m.form = eigen; m.nurNah = form === F.stiel; m.frustumCulled = false; m.receiveShadow = true;
-      orte.forEach(([x, y, dreh, gross, hoch, farbe], i) => { m.setMatrixAt(i, lage(x, hoehe(x, y) - .3, y, dreh, gross, hoch)); if (bunt) m.setColorAt(i, farbe); });
-      m.mitte = { x: (a + .5) * RASENFELD, y: (b + .5) * RASENFELD }; welt3d.szene.add(m); welt3d.rasen.push(m); };
+    const teile = [0, 1, 2, 3].map(i => ({ mitte: { x: (a + .25 + i % 2 * .5) * RASENFELD, y: (b + .25 + (i >> 1) * .5) * RASENFELD }, h: 0, mengen: [] })); for (const f of teile) { f.h = hoehe(f.mitte.x, f.mitte.y); felder.push(f); } let art = 0;
+    const lege = (orte, form, stoff, bunt = true) => {
+      const nr = art++; arten[nr] ||= { stoff, bunt, form: Object.fromEntries(Object.entries(form).filter(([, g]) => g).map(([k, g]) => [k, formHuelle(g)])), nurNah: form === F.stiel, netze: {} };
+      for (let i = 0; i < 4; i++) {   // ein Viertelfeld: Lagen und Farben liegen fertig bereit
+        const meine = orte.filter(([x, y]) => (x / RASENFELD - a >= .5 ? 1 : 0) + (y / RASENFELD - b >= .5 ? 2 : 0) === i), n = meine.length; if (!n) continue; const lagen = new Float32Array(n * 16), farben = bunt ? new Float32Array(n * 3) : null;
+        meine.forEach(([x, y, dreh, gross, hoch, farbe], k) => { lage(x, hoehe(x, y) - .3, y, dreh, gross, hoch).toArray(lagen, k * 16); if (bunt) farbe.toArray(farben, k * 3); }); teile[i].mengen[nr] = { n, lagen, farben };
+      } };
     lege(menge.rasen0, welt3d.grasform[0], "rasen"); lege(menge.rasen1, welt3d.grasform[1], "rasen"); lege(menge.hoch, F.hoch, "aehre"); lege(menge.blume, F.kopf, "wildblume"); lege(menge.blume, F.stiel, "kraut", false); lege(menge.klee, F.klee, "kraut"); lege(menge.kies, F.kies, "kies");
   }
+  arten.forEach((a, i) => { a.nr = i; }); felder.forEach((f, i) => { f.nr = i; });
 }
 function feldBekannt(m) {   // war in diesem Rasenfeld schon jemand? Einmal bekannt, immer bekannt
   if (!luft.sichtAn.value || m.kennt === spiel) return true; if (m.pruefe > uhrzeit && m.pruefe < uhrzeit + 1) return false; m.pruefe = uhrzeit + .4;
-  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) if (warSchonDa({ x: Math.max(2, Math.min(BREITE - 2, m.mitte.x + i * RASENFELD / 6)), y: Math.max(2, Math.min(HOEHE - 2, m.mitte.y + j * RASENFELD / 6)) })) { m.kennt = spiel; return true; }
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) if (warSchonDa({ x: Math.max(2, Math.min(BREITE - 2, m.mitte.x + i * RASENFELD / 12)), y: Math.max(2, Math.min(HOEHE - 2, m.mitte.y + j * RASENFELD / 12)) })) { m.kennt = spiel; return true; }
   return false;
 }
 function zeigeGras() {
@@ -5019,11 +5032,25 @@ function zeigeGras() {
   // Feine Halme nur dort, wo man sie sieht: nah an der Kamera. Unter den Wolken und jenseits der Sichtweite wächst nichts.
   const k = welt3d.kamera.position, an = sicht.weite < 720 && welt3d.qualitaet > .5, fein = grafikStufe && sicht.weite < (grafikStufe > 1 ? 260 : 210), weitest = luft.rasenWeit.value + RASENFELD * .72;
   let nahBis = 1e9; if (fein) nahBis = Math.hypot(sicht.x - k.x, sicht.y - k.z) + (grafikStufe > 1 ? 120 : 40);
-  for (const m of welt3d.rasen) {
-    const x = m.mitte.x, y = m.mitte.y, d = Math.hypot(x - k.x, y - k.z);
-    if (!(m.visible = an && !(m.nurNah && sicht.weite > WEITSICHT) && d < weitest && imBild(x, y, hoehe(x, y), RASENFELD * .78) && feldBekannt(m))) continue;
-    m.geometry = fein && d < nahBis + (m.material === welt3d.stoffe.aehre ? 190 : 0) ? m.form.nah : sicht.weite > WEITSICHT && m.form.fern || m.form.weit; m.count = Math.ceil(m.instanceMatrix.count * (grafikStufe ? 1 : .5) * Math.max(.5, Math.min(1, 1.6 - d / 900)));   // weiter hinten wächst weniger
+  // Alles Gras einer Art liegt in einem Stück. Es wird nur neu zusammengestellt, wenn man weit genug geschoben, gedreht oder gezoomt hat.
+  const fern = sicht.weite > GRAS_FERN, rand = sicht.weite * .16, g = grasStand, t = performance.now();
+  if (!g || g.an !== an || g.fein !== fein || g.fern !== fern || g.stufe !== grafikStufe || Math.hypot(sicht.x - g.x, sicht.y - g.y) > rand * .8 || Math.abs(sicht.weite / g.weite - 1) > .03 || Math.abs(sicht.dreh - g.dreh) + Math.abs(sicht.kippen - g.kippen) > .025 || !(t - g.seit < 500)) {
+    grasStand = { an, fein, fern, stufe: grafikStufe, x: sicht.x, y: sicht.y, weite: sicht.weite, dreh: sicht.dreh, kippen: sicht.kippen, seit: t }; const da = [];
+    if (an) for (const f of welt3d.grasfelder) { const { x, y } = f.mitte, d = Math.hypot(x - k.x, y - k.z); if (d < weitest + rand && imBild(x, y, f.h, RASENFELD * .4 + rand) && feldBekannt(f)) da.push([f, d, Math.ceil((grafikStufe ? 1 : .5) * Math.max(.5, Math.min(1, 1.6 - d / 900)) * 10) / 10]); }   // weiter hinten wächst weniger
+    for (const a of welt3d.grasarten) for (const nah of [true, false]) {
+      const bis = nahBis + (a.stoff === "aehre" ? 190 : 0), liste = a.nurNah && fern ? [] : da.filter(([f, d]) => f.mengen[a.nr] && (fein && d < bis) === nah); let summe = 0, zeichen = ""; for (const [f, , teil] of liste) { summe += f.mengen[a.nr].n; zeichen += f.nr + ":" + teil + " "; }
+      let m = a.netze[nah]; if (m?.zeichen === zeichen || !m && !summe) continue;
+      if (!m || m.voll < summe) {
+        if (m) { welt3d.szene.remove(m); m.dispose(); welt3d.rasen.splice(welt3d.rasen.indexOf(m), 1); }
+        const voll = Math.ceil(summe * 1.4) + 50; m = a.netze[nah] = new THREE.InstancedMesh(a.form.weit, welt3d.stoffe[a.stoff], voll); m.voll = voll; if (a.bunt) m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(voll * 3), 3);
+        m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.receiveShadow = true; welt3d.szene.add(m); welt3d.rasen.push(m);
+      }
+      m.zeichen = zeichen; m.nah = nah; m.art = a; let n = 0;
+      for (const [f, , teil] of liste) { const e = f.mengen[a.nr], z = Math.ceil(e.n * teil); m.instanceMatrix.array.set(z === e.n ? e.lagen : e.lagen.subarray(0, z * 16), n * 16); if (a.bunt) m.instanceColor.array.set(z === e.n ? e.farben : e.farben.subarray(0, z * 3), n * 3); n += z; }
+      m.count = n; if (n) for (const b of [m.instanceMatrix, m.instanceColor]) if (b) { b.updateRange.offset = 0; b.updateRange.count = n * b.itemSize; b.needsUpdate = true; }
+    }
   }
+  for (const m of welt3d.rasen) { const f = m.art.form; m.visible = an && m.count > 0; m.geometry = m.nah ? f.nah : fern && f.fern || f.weit; }
 }
 
 // --- Wasser: spiegelt die Welt, wird zur Mitte tiefer und schäumt am Ufer ---
@@ -5076,7 +5103,7 @@ function merkeNasse() { for (const n in SCHAR) if (NUR_AM_WASSER.test(n)) for (c
 function maleSpiegel() {   // malt die Welt einmal kopfüber, damit sie sich im See spiegeln kann
   const { maler, szene, kamera, spiegelKamera: k, wasser } = welt3d, u = wasser.uniforms;
   u.nebel.value.set(szene.fog.near, szene.fog.far); u.glanz.value = Math.min(1, Math.max(0, 620 / sicht.weite - .4));
-  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.land !== "winter"; if (an && u.spiegelAn.value && bildNr % 3) return; const teil = an && wasserAusschnitt(); if (!teil) { u.spiegelAn.value = 0; return; } u.spiegelAn.value = 1;
+  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.land !== "winter"; if (an && u.spiegelAn.value && !spiegelDran()) return; const teil = an && wasserAusschnitt(); if (!teil) { u.spiegelAn.value = 0; return; } u.spiegelAn.value = 1;
   _ebene ||= new THREE.Plane(); _schnitt ||= new THREE.Vector4(); _q4 ||= new THREE.Vector4();
   // Kamera unter die Wasserfläche klappen
   const e = kamera.matrixWorld.elements, h = 2 * WASSERHOEHE; k.position.set(e[12], h - e[13], e[14]); k.up.set(e[4], -e[5], e[6]); k.lookAt(e[12] - e[8], h - e[13] + e[9], e[14] - e[10]);
@@ -5087,8 +5114,8 @@ function maleSpiegel() {   // malt die Welt einmal kopfüber, damit sie sich im 
   const p = k.projectionMatrix.elements; _q4.set((Math.sign(_schnitt.x) + p[8]) / p[0], (Math.sign(_schnitt.y) + p[9]) / p[5], -1, (1 + p[10]) / p[14]); _schnitt.multiplyScalar(2 / _schnitt.dot(_q4)); p[2] = _schnitt.x; p[6] = _schnitt.y; p[10] = _schnitt.z + 1; p[14] = _schnitt.w;
   const weg = [...welt3d.gewaesser, ...welt3d.rasen.filter(m => m.visible)], bild = welt3d.spiegel; for (const n in SCHAR) if (OHNE_SPIEGEL.test(n)) for (const t of SCHAR[n]) if (t.m.visible) weg.push(t.m); for (const m of weg) m.visible = false;
   bild.scissorTest = true; bild.scissor.set(Math.floor(teil[0] * bild.width), Math.floor(teil[1] * bild.height), Math.ceil(teil[2] * bild.width) + 1, Math.ceil(teil[3] * bild.height) + 1);
-  const vorher = kleinteile, zurueck = []; zeigeKleinteile(1); if (grundNeigung() + sicht.kippen > .5) for (const n in SCHAR) if (NUR_AM_WASSER.test(n)) for (const t of SCHAR[n]) for (const e of t.k ? [t, t.k] : [t]) if (e.m.count > e.nass) { zurueck.push(e.m, e.m.count); e.m.count = e.nass; }
-   maler.shadowMap.autoUpdate = false; const netze = tauscheNetze(2); maler.setRenderTarget(bild); maler.clear(); maler.render(szene, k); tauscheZurueck(netze); zeigeKleinteile(vorher); for (let i = 0; i < zurueck.length; i += 2) zurueck[i].count = zurueck[i + 1]; bild.scissorTest = false; maler.setRenderTarget(null); maler.shadowMap.autoUpdate = true;
+  const vorher = kleinteile, zurueck = []; zeigeKleinteile(1); if (grundNeigung() + sicht.kippen > .5) for (const n in SCHAR) if (NUR_AM_WASSER.test(n)) for (const t of SCHAR[n]) for (const e of t.k ? [t, t.k] : [t]) if (e.m.count > e.nass) { if (e.nass) { zurueck.push(e.m, e.m.count); e.m.count = e.nass; } else if (e.m.visible) { e.m.visible = false; weg.push(e.m); } }
+  spiegelNr = bildNr; maler.shadowMap.autoUpdate = false; const netze = tauscheNetze(3); maler.setRenderTarget(bild); maler.clear(); maler.render(szene, k); tauscheZurueck(netze); zeigeKleinteile(vorher); for (let i = 0; i < zurueck.length; i += 2) zurueck[i].count = zurueck[i + 1]; bild.scissorTest = false; maler.setRenderTarget(null); maler.shadowMap.autoUpdate = true;
   for (const m of weg) m.visible = true;
 }
 
@@ -5113,9 +5140,9 @@ for(int i=0;i<PROBEN;i++){float f=float(i),k=(f+.6)/float(PROBEN),R=mod(f,2.)<.5
 vec3 Q=ort(vUv+o)-P;float q=dot(Q,Q),e=max(1.-q/(R*R),0.);sum+=e*e*e*max(dot(Q,N)-.25-z*.0012,0.)*R/(q+1.5);}
 gl_FragColor=vec4(vec3(clamp(1.-sum/float(PROBEN)*1.35,0.,1.)),1.);}`, { PROBEN: proben });
   welt3d.filter = { bild, tief, a: ziel(THREE.WebGLRenderTarget, ohne), b: ziel(THREE.WebGLRenderTarget, ohne), c: ziel(THREE.WebGLRenderTarget, ohne), eckA: ziel(THREE.WebGLRenderTarget, ohne), eckB: ziel(THREE.WebGLRenderTarget, ohne), kamera: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), flaeche: new THREE.Mesh(new THREE.PlaneGeometry(2, 2)),
-    ecken: [ecken(8), ecken(16)],
+    ecken: [ecken(8), ecken(11)],
     // Jeder Durchgang kostet auf dem Handy viel, auch ein kleiner. Darum glätten und verwischen diese Regeln in beide Richtungen zugleich.
-    glatt: stoff({ ecke: { value: null }, bild: { value: null }, schritt: v2() }, "uniform sampler2D ecke;uniform sampler2D bild;uniform vec2 schritt;varying vec2 vUv;void main(){float z=texture2D(bild,vUv).a,s=texture2D(ecke,vUv).r,g=1.;for(int i=0;i<16;i++){float f=float(i)+.5,r=sqrt(f/16.)*3.3,w=f*2.39996;vec2 u=vUv+vec2(cos(w),sin(w))*r*schritt;float k=max(0.,1.-abs(texture2D(bild,u).a-z)/(z*.012+1.5));s+=texture2D(ecke,u).r*k;g+=k;}gl_FragColor=vec4(vec3(s/g),1.);}"),
+    glatt: stoff({ ecke: { value: null }, bild: { value: null }, schritt: v2() }, "uniform sampler2D ecke;uniform sampler2D bild;uniform vec2 schritt;varying vec2 vUv;void main(){float z=texture2D(bild,vUv).a,s=texture2D(ecke,vUv).r,g=1.;for(int i=0;i<11;i++){float f=float(i)+.5,r=sqrt(f/11.)*3.3,w=f*2.39996;vec2 u=vUv+vec2(cos(w),sin(w))*r*schritt;float k=max(0.,1.-abs(texture2D(bild,u).a-z)/(z*.012+1.5));s+=texture2D(ecke,u).r*k;g+=k;}gl_FragColor=vec4(vec3(s/g),1.);}"),
     hell: stoff({ bild: { value: null }, pixel: v2() }, "uniform sampler2D bild;uniform vec2 pixel;varying vec2 vUv;void main(){vec3 f=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i==0||i==2?-1.:1.,i<2?-1.:1.)*pixel;f+=min(texture2D(bild,vUv+o).rgb,vec3(1.6))*.25;}float h=max(f.r,max(f.g,f.b));gl_FragColor=vec4(f*smoothstep(.82,1.04,h),1.);}"),
     weich: stoff({ bild: { value: null }, schritt: v2() }, "uniform sampler2D bild;uniform vec2 schritt;varying vec2 vUv;void main(){vec3 f=texture2D(bild,vUv).rgb;float g=1.;for(int i=0;i<PROBEN;i++){float k=(float(i)+.5)/float(PROBEN),w=float(i)*2.39996,m=exp(-k*2.);f+=texture2D(bild,vUv+vec2(cos(w),sin(w))*sqrt(k)*schritt).rgb*m;g+=m;}gl_FragColor=vec4(f/g,1.);}", { PROBEN: 24 }),
     ende: stoff({ bild: { value: null }, schein: { value: null }, ecke: { value: null }, eckeAn: { value: 0 }, glaetten: { value: 1 }, leuchten: { value: STIMMUNG.leuchten }, rand: { value: STIMMUNG.rand }, unscharf: { value: null }, linse: { value: 0 }, mitte: { value: 400 }, pixel: v2(), feld: v2(), lage: { value: new THREE.Matrix4() }, dunst: { value: new THREE.Color() }, dunstig: { value: 0 }, strahl: { value: 0 }, sonne: { value: new THREE.Vector3(-.7, .7, 0) }, uhr: luft.uhr, rauschen: luft.rauschen }, `uniform sampler2D bild;uniform sampler2D schein;uniform sampler2D ecke;uniform sampler2D unscharf;uniform sampler2D rauschen;uniform float eckeAn;uniform float glaetten;uniform float leuchten;uniform float rand;uniform float linse;uniform float mitte;uniform vec2 pixel;uniform vec2 feld;uniform mat4 lage;uniform vec3 dunst;uniform float dunstig;uniform float strahl;uniform vec3 sonne;uniform float uhr;varying vec2 vUv;
@@ -5180,7 +5207,13 @@ function baueSchattenBlatt() {
 }
 // Tiefe und Rohbild, die danach niemand mehr braucht, soll die Grafik gar nicht erst in den Speicher schreiben
 function sparsameZiele(maler) {
-  const gl = maler.getContext(), setze = maler.setRenderTarget; if (!gl.invalidateFramebuffer) return;
+  const gl = maler.getContext(), setze = maler.setRenderTarget;
+  // Jeder Befehl an die Grafik kostet auf dem Handy Zeit. Was schon genauso eingestellt ist, wird darum nicht noch einmal geschickt.
+  for (const n of ["uniform1iv", "uniform3fv", "uniformMatrix4fv"]) { const o = gl[n], m = n === "uniformMatrix4fv"; gl[n] = function (ort, a, b) {
+    if (!ort) return; const w = m ? b : a, l = w.length; let alt = ort.zuletzt; if (alt && alt.length === l) { let i = 0; while (i < l && alt[i] === w[i]) i++; if (i === l) return; for (; i < l; i++) alt[i] = w[i]; } else ort.zuletzt = Array.from(w);
+    return m ? o.call(gl, ort, a, b) : o.call(gl, ort, a); }; }
+  { const o = gl.activeTexture; let soll = gl.TEXTURE0, ist = soll; gl.activeTexture = n => { soll = n; }; for (const n of ["bindTexture", "texImage2D", "texSubImage2D", "texStorage2D", "texParameteri", "texParameterf", "generateMipmap", "copyTexImage2D", "copyTexSubImage2D", "compressedTexImage2D", "compressedTexSubImage2D"]) { const f = gl[n]; if (f) gl[n] = function () { if (soll !== ist) o.call(gl, ist = soll); return f.apply(gl, arguments); }; } }
+  if (!gl.invalidateFramebuffer) return;
   maler.setRenderTarget = function (ziel, ...rest) {
     const alt = maler.getRenderTarget(); if (alt && alt !== ziel && alt.ohneTiefe) gl.invalidateFramebuffer(gl.FRAMEBUFFER, alt.isWebGLMultisampleRenderTarget ? [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT] : [gl.DEPTH_ATTACHMENT]);
     return setze.call(this, ziel, ...rest);
@@ -5196,11 +5229,14 @@ function teileSchatten(maler) {
     maler.clear = () => { maler.clear = leeren; const v = schattenBlatt ||= baueSchattenBlatt(); v.flaeche.material.uniforms.bild.value = schattenVorrat.texture; maler.render(v.flaeche, v.kamera); };
     try { malen.call(karte, lichter, szene, kamera); } finally { maler.clear = leeren; zurueck(); s.map.ohneTiefe = true; }
   };
-  karte.render = function (lichter, szene, kamera) { if (!karte.autoUpdate || szene !== welt3d.szene || !maltWelt) return alles(lichter, szene, kamera); const netze = tauscheNetze(sicht.weite > WEITSICHT ? 2 : sicht.weite > 200 ? 1 : 0); try { return alles(lichter, szene, kamera); } finally { tauscheZurueck(netze); } };
+  karte.render = function (lichter, szene, kamera) { if (!karte.autoUpdate || szene !== welt3d.szene || !maltWelt) return alles(lichter, szene, kamera); const netze = tauscheNetze(sicht.weite > WEITSICHT ? 3 : sicht.weite > 200 ? 2 : 0); try { return alles(lichter, szene, kamera); } finally { tauscheZurueck(netze); } };
 }
+// Spiegelung und Schatten nie im selben Bild, sonst stockt jedes sechste. Malt sich der große Schattenvorrat neu, wartet die Spiegelung ein Bild.
+let spiegelNr = 0;
+function spiegelDran() { if (bildNr - spiegelNr < 4 && bildNr >= spiegelNr || bildNr % 2 || schattenFest?.neu && bildNr - spiegelNr < 8) return false; return true; }
 let maltWelt = false;   // nur beim eigentlichen Bild, nicht bei Knopfbildern und Fotos
 function schattenDran() {
-  bildNr++; return !welt3d.sonne.shadow.map || !schattenFest || schattenFest.neu || bildNr % 2 === 0;
+  bildNr++; return !welt3d.sonne.shadow.map || !schattenFest || schattenFest.neu || bildNr % 2 === 1;
 }
 function maleBild() {
   const { maler, szene, kamera, filter: f } = welt3d;
@@ -5208,7 +5244,7 @@ function maleBild() {
   if (!f || welt3d.qualitaet < .5 || probe?.direkt) return maler.render(szene, kamera);
   const durch = (stoff, ziel) => { f.flaeche.material = stoff; maler.setRenderTarget(ziel); maler.render(f.flaeche, f.kamera); }, wisch = (bild, x, y, ziel) => { f.weich.uniforms.bild.value = bild; f.weich.uniforms.schritt.value.set(x, y); durch(f.weich, ziel); };
   const raum = f.tief && grafikStufe > 0 && welt3d.qualitaet > .7 && !probe?.raum; luft.tiefeAn.value = raum ? 1 : 0;
-  const neu = schattenDran() && !probe?.schatten; maler.shadowMap.autoUpdate = neu; zeigeKleinteile(sicht.weite > WEITSICHT ? 0 : -1); const netze = tauscheNetze(probe?.fein ? null : sicht.weite > WEITSICHT ? 1 : sicht.weite > 200 ? 0 : null); maltWelt = !probe?.fein; maler.setRenderTarget(f.bild); f.bild.ohneTiefe = true; f.bild.depthBuffer = !f.bild.isWebGLMultisampleRenderTarget;   // die Entfernung steht schon im vierten Farbwert
+  const neu = schattenDran() && !probe?.schatten; maler.shadowMap.autoUpdate = neu; zeigeKleinteile(sicht.weite > WEITSICHT ? 0 : -1); const netze = tauscheNetze(probe?.fein ? null : sicht.weite > 480 ? 2 : sicht.weite > 330 ? 1 : sicht.weite > 200 ? 0 : null); maltWelt = !probe?.fein; maler.setRenderTarget(f.bild); f.bild.ohneTiefe = true; f.bild.depthBuffer = !f.bild.isWebGLMultisampleRenderTarget;   // die Entfernung steht schon im vierten Farbwert
   try { maler.render(szene, kamera); } finally { maltWelt = false; tauscheZurueck(netze); } f.bild.depthBuffer = true; luft.tiefeAn.value = 0; maler.shadowMap.autoUpdate = false;
   const k = sicht.weite, u = f.ende.uniforms, s = welt3d.sonnenrichtung, c = Math.cos(sicht.dreh), si = Math.sin(sicht.dreh), x = s.x * c - s.z * si, l = Math.hypot(x, .8), th = Math.tan(kamera.fov * Math.PI / 360);
   u.eckeAn.value = raum ? 1 : 0; u.glaetten.value = f.bild.isWebGLMultisampleRenderTarget ? 0 : 1; u.feld.value.set(th * kamera.aspect, th); u.pixel.value.set(1 / f.bild.width, 1 / f.bild.height); u.lage.value.copy(kamera.matrixWorld); u.mitte.value = kamera.position.distanceTo(_p.set(sicht.x, 0, sicht.y)); u.dunst.value.copy(szene.fog.color); u.dunstig.value = Math.max(wetter[2], morgendunst(), wetter[1] * .5);
@@ -5420,7 +5456,7 @@ shadow=sA.y*(sA.x*texture2DCompare(shadowMap,sM-sT,sZ)+sB.x*texture2DCompare(sha
   Object.assign(welt3d.stoffe, { wolke: new THREE.MeshBasicMaterial({ map: tex.wolke, transparent: true, opacity: .5, depthWrite: false, toneMapped: false, fog: false }), schein: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xff7d28, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7, fog: false }), funke: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xffb04a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }) });
   welt3d.wiesenformen = { hoch: { nah: aehren(4, 15, true), weit: aehren(4, 8, false) }, kopf: { nah: blumenkoepfe(6), weit: blumenkoepfe(6, true) }, stiel: { nah: blumenstiele(6), weit: halme(6, 4, 4, 6, .45, false) }, klee: { nah: kleeblatt(3, 20), weit: kleeblatt(3, 6) }, kies: { nah: kieselgruppe(2, 1), weit: kieselgruppe(2, 0) } }; for (const f of Object.values(welt3d.wiesenformen)) { f.nah = verschmelze(f.nah); f.weit = verschmelze(f.weit); } { const F = welt3d.wiesenformen; F.hoch.fern = aehren(4, 5, false); F.klee.fern = kleeblatt(3, 4); F.kies.fern = vergroebere(F.kies.weit, .55); F.kopf.fern = vergroebere(F.kopf.weit, .5); }   // fern: aus der Übersicht, wo ein Halm schmaler ist als ein Bildpunkt
   welt3d.stoffe.aehre.color.setRGB(.60, .42, .13); welt3d.stoffe.kraut.color.setRGB(.17, .36, .08); welt3d.stoffe.wildblume.color.setRGB(.95, .95, .95);
-  welt3d.grasform = [1, 2].map(n => ({ nah: verschmelze(halme(n, 34, 7.5, 6.6, .3, true)), weit: halme(n, 15, 7.5, 6.4, .6, false), fern: halme(n, 8, 7.5, 6.4, 1.05, false) }));
+  welt3d.grasform = [1, 2].map(n => ({ nah: verschmelze(halme(n, 34, 7.5, 6.6, .3, true)), weit: halme(n, 15, 7.5, 6.4, .6, false), fern: halme(n, 10, 7.5, 6.4, .92, false) }));
   tex.wiese.repeat.set(1, 1); tex.wiese.anisotropy = 8;
   welt3d.tex = tex;
 
@@ -5474,7 +5510,7 @@ shadow=sA.y*(sA.x*texture2DCompare(shadowMap,sM-sT,sZ)+sB.x*texture2DCompare(sha
   lege("tannenkrone_fein", [["tanne", feinlaub(B.tanne.baeume[0], 74, 70, 620, .46)]], 160); lege("tannejung_fein", [["tanne", feinlaub(B.tanne.baeume[1], 62, 60, 520, .46)]], 120);
   lege("farn", [["wedel", farnwedel()]], 700, false);
 lege("busch", [["eiche", fotobusch(window.BAEUME.eiche.baeume[0], 34, 11, 12, 11)]], 420);
-  lege("blume", [["bluete", blumenkoepfe(3)], ["stiel", blumenstiele(3)]], 500, false); { const b = baukasten(); schilfhalme(b, 8); lege("schilfbueschel", [["halm", b.fertig()[0][1]], ["stiel", halme(9, 26, 5, 17, .42, true)]], 500, false); } lege("weizenreihe", [["korn", aehren(11, 19, true, 4.3, 10.5)]], 2400, false);
+  lege("blume", [["bluete", blumenkoepfe(3)], ["stiel", blumenstiele(3)]], 500, false); { const b = baukasten(); schilfhalme(b, 8); lege("schilfbueschel", [["halm", b.fertig()[0][1]], ["stiel", halme(9, 26, 5, 17, .42, true)]], 500, false); } lege("weizenreihe", [["korn", aehren(11, 19, true, 4.3, 10.5)]], 2400, false); { const e = aehren(11, 19, false, 4.3, 10.5); SCHAR.weizenreihe[0].grob = [e, e, e, e]; const h = halme(9, 26, 5, 17, .42, false); SCHAR.schilfbueschel[1].grob = [h, h, h, h]; }
   const flach = (stoff) => { const g = new THREE.PlaneGeometry(1, 1); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); return [[stoff, g]]; };
   { const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(12).fill(1), 3)); lege("fleck", [["fleck", g]], 520, false); const g2 = g.clone(); lege("schein", [["schein", g2]], 260, false); lege("bodenglanz", [["glanz", g.clone()]], 40, false); }
   lege("rauch", flach("rauch"), 1000, false); lege("flamme", flach("flamme"), 360, false); lege("wolke", flach("wolke"), 150, false); lege("funke", flach("funke"), 640, false); lege("glanz", flach("glanz"), 700, false);
@@ -6383,7 +6419,7 @@ function stelleSeeRand() {
 function zeichneWelt() {
   schaueUm(); maleNebel(Math.min(.1, bildDauer)); const haeuser = bekannteHaeuser();
   if (welt3d.seen !== spiel.seen) baueBoden();
-  _grau ||= new THREE.Color(); stelleStimmung(); stelleKamera(); planeSchatten(); welt3d.baumbilder = baumbilderAn() && !!SCHAR.baumbild; stelleNiederschlag(); leereSzene(); wind.value = uhrzeit;
+  _grau ||= new THREE.Color(); if (stimmungFaellig()) stelleStimmung(); stelleKamera(); planeSchatten(); welt3d.baumbilder = baumbilderAn() && !!SCHAR.baumbild; stelleNiederschlag(); leereSzene(); wind.value = uhrzeit;
   luft.uhr.value = uhrzeit; nutzeBoden(Math.min(.1, bildDauer), false, haeuser); zeigeGras();
   merkeVerdeckte();
   spiel.quellen.forEach((q, i) => { if (!q.feld && (q = bekannteQuelle(q, i))) stelleQuelle(q, i); });
@@ -6974,21 +7010,25 @@ function merkeVerlauf(jetzt, dauer) {   // alle 10 Sekunden: Bilder pro Sekunde 
 }
 // Erst Pause und Dauerlauf: Wie lange hält das Handy durch? Dann dasselbe mit nur jedem zweiten Bild. Danach malt es jedes Bild dreimal, damit Unterschiede auch bei 60 Bildern sichtbar sind.
 // Vor und nach jedem Versuch läuft „alles an“ als Maßstab, sonst täuscht die Reihenfolge: Das Handy wird unter Last mit der Zeit langsamer.
-const PROBEN = [["pause", { nichts: true }], ["dauer"], ["pause", { nichts: true }], ["halb", { halb: true }], ["warm"], ["mass"], ...[["pixel", { pixel: .7 }], ["raum", { raum: true }], ["schein", { schein: true }], ["direkt", { direkt: true }], ["gras", { weg: /^(farn|busch|blume|schilf)/, gras: true }], ["baeume", { weg: /stamm|krone|tannejung|baumbild/ }],
-  ["haeuser", { weg: /^(zentrum|burg|wunder|muehle|lager|kaserne|turm|haus|steinlager|eisenlager|stall|schmiede|markt|werkstatt|mauer|tor|feld|hafen|weizen)/ }], ["schrift", { schrift: true }], ["fein", { fein: true }], ["spiegel", { spiegel: true }]].flatMap(x => [x, ["mass"]])], PROBE_MAL = 3;
+const PROBEN = [["pause", { nichts: true }], ["dauer"], ["pause", { nichts: true }], ["halb", { halb: true }],
+  // Wie lange muss sich das Gerät erholen, bis es wieder schnell rechnet? Und bremst es sich auch bei einem ganz einfachen Bild?
+  ...[500, 1000, 2000].flatMap(ms => [["erhol", { nichts: true, ms }], ["nachwarm"]]), ["pause", { nichts: true }], ["leicht", { halb: true, pixel: .7, direkt: true, gras: true, weg: /./ }],
+  ["warm"], ["mass"], ...[["pixel", { pixel: .7 }], ["raum", { raum: true }], ["direkt", { direkt: true }], ["gras", { weg: /^(farn|busch|blume|schilf)/, gras: true }], ["baeume", { weg: /stamm|krone|tannejung|baumbild/ }],
+  ["haeuser", { weg: /^(zentrum|burg|wunder|muehle|lager|kaserne|turm|haus|steinlager|eisenlager|stall|schmiede|markt|werkstatt|mauer|tor|feld|hafen|weizen)/ }], ["leute", { weg: /^(figur_|w_)/ }], ["spiegel", { spiegel: true }]].flatMap(x => [x, ["mass"]])], PROBE_MAL = 3;
 function starteProbe() {
   if (probe || !$("wahl").hidden || netz?.laeuft) return; const ergebnis = []; let nr = -1, seit = 0, ab = 0, bilder = 0, fenster = 0, art = ""; const alt = welt3d.qualitaet;
   const zurueck = () => { if (welt3d.qualitaet === alt) return; welt3d.qualitaet = alt; setzeGroesse(); };
   const weiter = jetzt => {
     nr++; if (nr > 0) zurueck(); if (nr >= PROBEN.length) { probe = null; schattenVergessen(); zeigeProbe(ergebnis); return; }
-    const [name, o = {}] = PROBEN[nr]; probe.mal = nr > PROBEN.findIndex(x => x[0] === "halb") ? PROBE_MAL : 1; for (const k of ["nichts", "halb", "schatten", "spiegel", "raum", "schein", "direkt", "weg", "gras", "schrift", "fein"]) probe[k] = o[k]; seit = jetzt; ab = fenster = 0; art = name;
+    const [name, o = {}] = PROBEN[nr]; probe.mal = nr > PROBEN.findIndex(x => x[0] === "leicht") ? PROBE_MAL : 1; for (const k of ["nichts", "halb", "schatten", "spiegel", "raum", "schein", "direkt", "weg", "gras", "schrift", "fein"]) probe[k] = o[k]; seit = jetzt; ab = fenster = 0; art = name;
     if (o.pixel) { welt3d.qualitaet = alt * o.pixel + .0001; if (welt3d.qualitaet <= .7) welt3d.qualitaet = .701; setzeGroesse(); }
     $("tempo").textContent = T().probeLaeuft(nr + 1, PROBEN.length);
   };
   probe = { rechnen: 0, jetzt(jetzt) {
-    if (nr < 0) return weiter(jetzt); if (art === "pause") { if (jetzt - seit > 4000) weiter(jetzt); return; } const lang = art === "dauer" || art === "halb"; probe.aussetzen = probe.halb && !probe.aussetzen;
+    if (nr < 0) return weiter(jetzt); if (art === "pause") { if (jetzt - seit > 4000) weiter(jetzt); return; } const lang = art === "dauer" || art === "halb" || art === "leicht";
+    if (art === "erhol") { const ms = PROBEN[nr][1].ms; if (jetzt - seit < ms) return; ergebnis.push([art, ms, 0, taktProbe()]); return weiter(performance.now()); } probe.aussetzen = probe.halb && !probe.aussetzen;
     if (!ab) { if (jetzt - seit > (lang ? 0 : 350)) { ab = jetzt; bilder = 0; probe.rechnen = 0; } return; } if (!probe.aussetzen) bilder++;
-    if (jetzt - ab < (lang ? 3000 : art === "warm" ? 8000 : 900) || bilder < 4) return;
+    if (jetzt - ab < (lang || art === "nachwarm" ? 3000 : art === "warm" ? 8000 : 900) || bilder < 4) return;
     ergebnis.push([art, (jetzt - ab) / bilder / probe.mal, probe.rechnen / bilder / probe.mal, lang ? taktProbe() : 0]);
     if (lang && ++fenster < (art === "dauer" ? 9 : 8)) { ab = performance.now(); bilder = 0; probe.rechnen = 0; } else weiter(jetzt); } };
 }
@@ -6998,8 +7038,9 @@ function versteckeFuerProbe() {   // gibt zurück, was danach wieder sichtbar se
 function zeigeProbe(liste) {
   const t = T(), i = welt3d.maler.info, g = welt3d.maler.getDrawingBufferSize(new THREE.Vector2()), v = tempoVerlauf.werte, z = x => x.toFixed(1), jede = Math.max(1, Math.ceil((v.length - 6) / 14));
   const text = [t.probeTitel, `Holzdorf ${FASSUNG} · ${GRAFIKNAMEN[grafikStufe]} · ${g.x}×${g.y} · ${schirm.b}×${schirm.h}@${window.devicePixelRatio}`, `${alsUhr(Math.floor(spiel.zeit))} · ${spiel.leute.length} / ${spiel.gebaeude.length} · ${Math.round(sicht.weite)} · ${i.memory.geometries}/${i.memory.textures}/${i.programs.length}`, "", t.probeKopf,
-    liste.filter(x => x[0] === "dauer").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  "), "", t.probeHalb, liste.filter(x => x[0] === "halb").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  "), "", t.probeSpart,
-    ...liste.flatMap(([n, ms, js], i) => { if (["dauer", "halb", "warm", "mass"].includes(n)) return []; const m = (liste[i - 1][1] + liste[i + 1][1]) / 2; return [`${String(Math.round(100 - ms / m * 100)).padStart(3)} %  ${z(ms).padStart(5)}  ${z(m).padStart(5)}  ${z(js).padStart(4)}  ${t.probeName[n]}`]; }), "", t.probeVerlauf, v.filter((_, k) => k < 6 || (k - 6) % jede === 0 || k === v.length - 1).map(w => `${alsUhr(w[0])} ${w[1].toFixed(0)}/${z(w[2])}/${w[3].toFixed(0)}`).join("  ")].join("\n");
+    liste.filter(x => x[0] === "dauer").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  "), "", t.probeHalb, liste.filter(x => x[0] === "halb").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  "), "",
+    t.probeErhol + " " + liste.filter(x => x[0] === "erhol").map(x => `${x[1] / 1000}s ${x[3].toFixed(0)}`).join("  "), "", t.probeLeicht, liste.filter(x => x[0] === "leicht").map(x => `${(1000 / x[1]).toFixed(0)}/${z(x[2])}/${x[3].toFixed(0)}`).join("  "), "", t.probeSpart,
+    ...liste.flatMap(([n, ms, js], i) => { if (["dauer", "halb", "leicht", "erhol", "nachwarm", "warm", "mass"].includes(n)) return []; const m = (liste[i - 1][1] + liste[i + 1][1]) / 2; return [`${String(Math.round(100 - ms / m * 100)).padStart(3)} %  ${z(ms).padStart(5)}  ${z(m).padStart(5)}  ${z(js).padStart(4)}  ${t.probeName[n]}`]; }), "", t.probeVerlauf, v.filter((_, k) => k < 6 || (k - 6) % jede === 0 || k === v.length - 1).map(w => `${alsUhr(w[0])} ${w[1].toFixed(0)}/${z(w[2])}/${w[3].toFixed(0)}`).join("  ")].join("\n");
   $("probeText").textContent = text; $("probe").hidden = false; tempoMass.zeit = tempoMass.tief = 0; tempoMass.ruhe = 2; $("tempo").textContent = t.probeTippen; $("probeKopieren").textContent = t.probeKopieren; $("probeZu").textContent = t.probeZu;
 }
 $("tempo").addEventListener("click", starteProbe); $("probeZu").addEventListener("click", () => { $("probe").hidden = true; });

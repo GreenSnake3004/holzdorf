@@ -561,7 +561,7 @@ const EREIGNIS = { ab: 300, alle: 200, dazu: 120, ernte: { dauer: 90, mal: 1.6 }
 const TEXTE = {
   de: {
     probeTippen: "Antippen: Leistungstest", probeLaeuft: (n, von) => `Leistungstest ${n} von ${von}\nBitte nichts antippen`, probeTitel: "LEISTUNGSTEST", probeKopf: "Dauerlauf nach Pause, je 3 Sekunden: Bilder/Rechnen/Takt", probeHalb: "Dasselbe mit höchstens 30 Bildern:", probeSpart: "Spart  ms  statt  Rechnen", probeVerlauf: "Verlauf: Zeit Bilder/Rechnen/Takt", probeKopieren: "Text kopieren", probeKopiert: "Kopiert", probeZu: "Schließen",
-    probeName: { alles: "alles an", nichts: "gar nichts malen", pixel: "halb so viele Pixel", alt: "mit alter Kantenglättung", schein: "ohne Lichtschein", kanten: "ohne Kantenglättung", schatten: "ohne neue Schatten", spiegel: "ohne Spiegelung", raum: "ohne Eckenschatten, Unschärfe", direkt: "ohne alle Bildeffekte", gras: "ohne Gras", baeume: "ohne Bäume", haeuser: "ohne Gebäude", leute: "ohne Leute", effekte: "ohne Rauch, Feuer, Lichtschein", schrift: "ohne Balken und Schrift" },
+    probeName: { alles: "alles an", nichts: "gar nichts malen", pixel: "halb so viele Pixel", alt: "mit alter Kantenglättung", schein: "ohne Lichtschein", kanten: "ohne Kantenglättung", schatten: "ohne neue Schatten", spiegel: "ohne Spiegelung", raum: "ohne Eckenschatten, Unschärfe", direkt: "ohne alle Bildeffekte", gras: "ohne Gras", baeume: "ohne Bäume", haeuser: "ohne Gebäude", leute: "ohne Leute", effekte: "ohne Rauch, Feuer, Lichtschein", schrift: "ohne Balken und Schrift", fein: "mit alten, feineren Netzen" },
     grafik: ["Grafik: flüssig", "Grafik: schön", "Grafik: sehr schön"], gleichmassAn: "Bewegung: gleichmäßig 30", gleichmassAus: "Bewegung: bis zu 60", tempoAn: "Bilder pro Sekunde: an", tempoAus: "Bilder pro Sekunde: aus", tempo: (n, tief) => `${n} Bilder/s\ntiefster Wert ${tief}`,
     zentrumWegDu: "Ein Dorfzentrum ist verloren! Dein zweites steht noch. Alle sehen jetzt, wo es ist.", zentrumWegVon: wer => `${wer} hat ein Dorfzentrum verloren. Das zweite siehst du jetzt auf der Karte.`,
     frageExtra: "Extras", extraText: "Ereignisse: Räuber, Frost, reiche Ernte und Wildherden. Sieg durch Kreise: Wer alle Steinkreise 5 Minuten hält, gewinnt. Flüsse und Berge: Über den Fluss geht es nur auf Brücken, durch die Berge nur auf Pässen.", extraEreignisse: "Ereignisse", extraKreise: "Sieg durch Kreise", extraGelaende: "Flüsse und Berge", an: "an", aus: "aus",
@@ -700,7 +700,7 @@ const TEXTE = {
   },
   pl: {
     probeTippen: "Dotknij: test wydajności", probeLaeuft: (n, von) => `Test wydajności ${n} z ${von}\nNic nie dotykaj`, probeTitel: "TEST WYDAJNOŚCI", probeKopf: "Ciągła praca po przerwie, co 3 sekundy: klatki/obliczenia/takt", probeHalb: "To samo przy najwyżej 30 klatkach:", probeSpart: "Zysk  ms  zamiast  obliczenia", probeVerlauf: "Przebieg: czas klatki/obliczenia/takt", probeKopieren: "Kopiuj tekst", probeKopiert: "Skopiowano", probeZu: "Zamknij",
-    probeName: { alles: "wszystko", nichts: "bez rysowania", pixel: "połowa pikseli", alt: "ze starym wygładzaniem", schein: "bez poświaty", kanten: "bez wygładzania", schatten: "bez nowych cieni", spiegel: "bez odbić", raum: "bez cieni w kątach i rozmycia", direkt: "bez efektów obrazu", gras: "bez trawy", baeume: "bez drzew", haeuser: "bez budynków", leute: "bez ludzi", effekte: "bez dymu, ognia i blasku", schrift: "bez pasków i napisów" },
+    probeName: { alles: "wszystko", nichts: "bez rysowania", pixel: "połowa pikseli", alt: "ze starym wygładzaniem", schein: "bez poświaty", kanten: "bez wygładzania", schatten: "bez nowych cieni", spiegel: "bez odbić", raum: "bez cieni w kątach i rozmycia", direkt: "bez efektów obrazu", gras: "bez trawy", baeume: "bez drzew", haeuser: "bez budynków", leute: "bez ludzi", effekte: "bez dymu, ognia i blasku", schrift: "bez pasków i napisów", fein: "ze starymi, dokładniejszymi siatkami" },
     grafik: ["Grafika: płynna", "Grafika: ładna", "Grafika: bardzo ładna"], gleichmassAn: "Ruch: równe 30", gleichmassAus: "Ruch: do 60", tempoAn: "Klatki na sekundę: wł.", tempoAus: "Klatki na sekundę: wył.", tempo: (n, tief) => `${n} klatek/s\nnajmniej ${tief}`,
     zentrumWegDu: "Straciłeś centrum wioski! Drugie jeszcze stoi. Teraz wszyscy widzą, gdzie jest.", zentrumWegVon: wer => `${wer} traci centrum wioski. Drugie widzisz teraz na mapie.`,
     frageExtra: "Dodatki", extraText: "Zdarzenia: bandyci, mróz, obfite zbiory i stada zwierząt. Wygrana kręgami: kto utrzyma wszystkie kamienne kręgi przez 5 minut, wygrywa. Rzeki i góry: przez rzekę przejdziesz tylko mostem, przez góry tylko przełęczą.", extraEreignisse: "Zdarzenia", extraKreise: "Wygrana kręgami", extraGelaende: "Rzeki i góry", an: "wł.", aus: "wył.",
@@ -3514,6 +3514,33 @@ function ordneStuecke(t) {
 let kleinteile = -1;
 // stufe -1: alles, 0: ohne winzige Teile, 1: nur das, was in der Spiegelung auffällt
 function zeigeKleinteile(stufe) { if (stufe === kleinteile && stufe < 0) return; kleinteile = stufe; for (const n in SCHAR) for (const t of SCHAR[n]) { const g = t.m.geometry, s = g.userData.stufen; if (s) g.setDrawRange(0, stufe < 0 ? Infinity : s[stufe]); } }
+// --- Einfachere Netze für alles, was klein im Bild ist ---
+// Ecken, die näher beieinander liegen als etwa ein Bildpunkt, fallen zusammen. Das sieht gleich aus und spart weit mehr als die Hälfte der Dreiecke.
+// Stufe 0: mittlere Entfernung, 1: weit weg, 2: Schatten und Spiegelung, die ohnehin gröber sind.
+const WEITSICHT = 420, GROB = [.6, 1.3, 1.7], GROB_NIE = /^(farn|busch|blume|schilf|weizen|laubblatt|falter|geist|pilz|beere|pfeil|speer|w_|figur_w_|rand|teamring|ring|welle|rauch|flamme|funke|schein|bodenglanz|glanz|fleck|wolke|baumbild|bauplatz|stange|brettchen)/;
+let grobBis = 0;
+function vergroebere(g, Z) {
+  const P = g.attributes.position, n = P.count, ix = g.index, zahl = ix ? ix.count : n, figur = !!g.attributes.knochen, K = figur ? Z * 15000 / FIGUR_GROSS : Z, orte = new Map(), fach = new Map(), ort = new Int32Array(n), nr = new Int32Array(n), N = g.attributes.normal, C = g.attributes.color, kn = g.attributes.knochen, erste = [], reihe = [];
+  for (let i = 0; i < n; i++) {
+    const k = ((Math.round(P.getX(i) / K) + 512) * 1024 + Math.round(P.getY(i) / K) + 512) * 1024 + Math.round(P.getZ(i) / K) + 512; let o = orte.get(k); if (o === undefined) orte.set(k, o = orte.size); ort[i] = o;
+    const f = figur ? kn.getX(i) : (Math.round(N.getX(i) * 1.4) + 1) * 9 + (Math.round(N.getY(i) * 1.4) + 1) * 3 + Math.round(N.getZ(i) * 1.4) + 1 + (C ? (Math.min(3, Math.round(C.getX(i) * 3)) * 16 + Math.min(3, Math.round(C.getY(i) * 3)) * 4 + Math.min(3, Math.round(C.getZ(i) * 3))) * 27 : 0), s = o * 2048 + f; let e = fach.get(s); if (e === undefined) { fach.set(s, e = erste.length); erste.push(i); } nr[i] = e;
+  }
+  for (let i = 0; i < zahl; i += 3) { const a = ix ? ix.getX(i) : i, b = ix ? ix.getX(i + 1) : i + 1, c = ix ? ix.getX(i + 2) : i + 2; if (ort[a] !== ort[b] && ort[b] !== ort[c] && ort[a] !== ort[c]) reihe.push(nr[a], nr[b], nr[c]); }
+  if (reihe.length > zahl * .88 || reihe.length < 24) return null;
+  if (figur) { for (let i = 0; i < reihe.length; i++) reihe[i] = erste[reihe[i]]; return formHuelle(g, new THREE.BufferAttribute(new Uint16Array(reihe), 1)); }
+  const mitte = new Float32Array(orte.size * 3), mal = new Uint32Array(orte.size); for (let i = 0; i < n; i++) { const o = ort[i]; mal[o]++; mitte[o * 3] += P.getX(i); mitte[o * 3 + 1] += P.getY(i); mitte[o * 3 + 2] += P.getZ(i); }
+  const neu = new THREE.BufferGeometry(); for (const name in g.attributes) { const a = g.attributes[name]; if (a.isInstancedBufferAttribute) { neu.setAttribute(name, a); continue; } const k = a.itemSize, w = new Float32Array(erste.length * k); erste.forEach((v, e) => { for (let j = 0; j < k; j++) w[e * k + j] = name === "position" ? mitte[ort[v] * 3 + j] / mal[ort[v]] : a.array[v * k + j]; }); neu.setAttribute(name, new THREE.BufferAttribute(w, k)); }
+  neu.setIndex(new THREE.BufferAttribute(new Uint16Array(reihe), 1)); neu.boundingSphere = g.boundingSphere; return neu;
+}
+function grobVon(name, t, stufe) {
+  const g = t.m.geometry; if (t.grob === undefined) { const m = t.m.material; t.grob = GROB_NIE.test(name) || KRONEN.includes(name.replace("krone", "").replace("_fein", "")) || m.alphaTest > 0 || m.transparent || g.attributes.position.count > 65535 || (g.index ? g.index.count : g.attributes.position.count) < 180 ? null : []; }
+  if (!t.grob) return null; if (g.attributes.knochen) { if (!stufe) return null; stufe = 2; }
+  let n = t.grob[stufe]; if (n === undefined) { if (performance.now() > grobBis) return null; n = t.grob[stufe] = vergroebere(g, GROB[stufe]); }
+  if (n && g.attributes.lichtfeld !== n.attributes.lichtfeld) n.setAttribute("lichtfeld", g.attributes.lichtfeld); return n;
+}
+// Tauscht die Netze aus und gibt zurück, wie es vorher war. Bis ein einfaches Netz fertig ist, bleibt das genaue stehen.
+function tauscheNetze(stufe) { const alt = []; if (stufe === null) return alt; for (const n in SCHAR) for (const t of SCHAR[n]) if (t.m.visible) { const fein = t.fein || t.m.geometry, jetzt = t.m.geometry; t.m.geometry = fein; const g = grobVon(n, t, stufe); t.m.geometry = jetzt; if (g && g !== jetzt) { if (!t.fein) t.fein = fein; alt.push(t, jetzt); t.m.geometry = g; } } return alt; }
+function tauscheZurueck(alt) { for (let i = 0; i < alt.length; i += 2) { const t = alt[i]; t.m.geometry = alt[i + 1]; if (t.m.geometry === t.fein) t.fein = null; } }
 function baukasten() {
   const teile = {}, m = new THREE.Matrix4(), n = new THREE.Matrix3(), v = new THREE.Vector3(), lage = new THREE.Euler(), q = new THREE.Quaternion();
   function nimm(stoff, geo, x, y, z, { rx = 0, ry = 0, rz = 0, farbe = WEISS, mx = 1, my = 1, mz = 1 } = {}) {
@@ -4955,9 +4982,11 @@ function malWiesenkarte() {
   const N = 384, d = new Uint8Array(N * N * 4); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = wuchs((i + .5) / N * BREITE, (j + .5) / N * HOEHE), z = (j * N + i) * 4; d[z] = k.gold * 255; d[z + 1] = k.trocken * 255; d[z + 2] = k.klee * 255; d[z + 3] = 255; }
   luft.wiesenkarte.value?.dispose(); const t = luft.wiesenkarte.value = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.needsUpdate = true;
 }
+// Gleiche Form, eigene Hülle: Teilen sich viele Felder eine Form, muss die Grafik bei jedem Feld alle Zeiger neu setzen.
+function formHuelle(g, reihe = g.index) { const n = new THREE.BufferGeometry(); for (const a in g.attributes) n.setAttribute(a, g.attributes[a]); n.setIndex(reihe); n.boundingSphere = g.boundingSphere; return n; }
 const BLUMENTOENE = ["#d8281e", "#ffffff", "#5b6cf0", "#ffd21f", "#c65bd6", "#ff8fb4"];
 function saeeGras() {
-  for (const m of welt3d.rasen || []) { welt3d.szene.remove(m); m.dispose(); }
+  for (const m of welt3d.rasen || []) { welt3d.szene.remove(m); m.dispose(); m.form.nah.dispose(); m.form.weit.dispose(); m.form.fern?.dispose(); }
   welt3d.rasen = []; welt3d.falter = []; malWiesenkarte();
   const w = wuerfel(63), c = new THREE.Color(), zellen = Math.ceil(BREITE / RASENFELD), dunkel = linear("#8f9f70"), hell = linear("#e8d8a8"), satt = linear("#b9c094"), stroh = linear("#ffffff"), ocker = linear("#d9b777"), toene = BLUMENTOENE.map(linear), winter = spiel.land === "winter", F = welt3d.wiesenformen;
   const flecken = (x, y) => .5 + .27 * Math.sin(x / 71 + 1) * Math.cos(y / 59) + .23 * Math.sin((x + y) / 37 + 2) * Math.cos((x - y) / 83);
@@ -4974,7 +5003,7 @@ function saeeGras() {
       else if (w() < (.36 + Math.max(0, f - .45) * 1.35) * (1 - k.trocken * .7) * (1 - k.gold * .55)) ort(i & 1 ? "rasen1" : "rasen0", .42 + f * .42 + ton * .26, .8 + ton * .5, c.copy(dunkel).lerp(satt, f).lerp(hell, ton * ton * .7).clone());
     }
     const lege = (orte, form, stoff, bunt = true) => { if (!orte.length) return;
-      const m = new THREE.InstancedMesh(form.weit, welt3d.stoffe[stoff], orte.length); m.form = form; m.frustumCulled = false; m.receiveShadow = true;
+      const eigen = { nah: formHuelle(form.nah), weit: formHuelle(form.weit), fern: form.fern && formHuelle(form.fern) }, m = new THREE.InstancedMesh(eigen.weit, welt3d.stoffe[stoff], orte.length); m.form = eigen; m.nurNah = form === F.stiel; m.frustumCulled = false; m.receiveShadow = true;
       orte.forEach(([x, y, dreh, gross, hoch, farbe], i) => { m.setMatrixAt(i, lage(x, hoehe(x, y) - .3, y, dreh, gross, hoch)); if (bunt) m.setColorAt(i, farbe); });
       m.mitte = { x: (a + .5) * RASENFELD, y: (b + .5) * RASENFELD }; welt3d.szene.add(m); welt3d.rasen.push(m); };
     lege(menge.rasen0, welt3d.grasform[0], "rasen"); lege(menge.rasen1, welt3d.grasform[1], "rasen"); lege(menge.hoch, F.hoch, "aehre"); lege(menge.blume, F.kopf, "wildblume"); lege(menge.blume, F.stiel, "kraut", false); lege(menge.klee, F.klee, "kraut"); lege(menge.kies, F.kies, "kies");
@@ -4992,8 +5021,8 @@ function zeigeGras() {
   let nahBis = 1e9; if (fein) nahBis = Math.hypot(sicht.x - k.x, sicht.y - k.z) + (grafikStufe > 1 ? 120 : 40);
   for (const m of welt3d.rasen) {
     const x = m.mitte.x, y = m.mitte.y, d = Math.hypot(x - k.x, y - k.z);
-    if (!(m.visible = an && d < weitest && imBild(x, y, hoehe(x, y), RASENFELD * .78) && feldBekannt(m))) continue;
-    m.geometry = fein && d < nahBis + (m.material === welt3d.stoffe.aehre ? 190 : 0) ? m.form.nah : m.form.weit; m.count = Math.ceil(m.instanceMatrix.count * (grafikStufe ? 1 : .5) * Math.max(.5, Math.min(1, 1.6 - d / 900)));   // weiter hinten wächst weniger
+    if (!(m.visible = an && !(m.nurNah && sicht.weite > WEITSICHT) && d < weitest && imBild(x, y, hoehe(x, y), RASENFELD * .78) && feldBekannt(m))) continue;
+    m.geometry = fein && d < nahBis + (m.material === welt3d.stoffe.aehre ? 190 : 0) ? m.form.nah : sicht.weite > WEITSICHT && m.form.fern || m.form.weit; m.count = Math.ceil(m.instanceMatrix.count * (grafikStufe ? 1 : .5) * Math.max(.5, Math.min(1, 1.6 - d / 900)));   // weiter hinten wächst weniger
   }
 }
 
@@ -5047,7 +5076,7 @@ function merkeNasse() { for (const n in SCHAR) if (NUR_AM_WASSER.test(n)) for (c
 function maleSpiegel() {   // malt die Welt einmal kopfüber, damit sie sich im See spiegeln kann
   const { maler, szene, kamera, spiegelKamera: k, wasser } = welt3d, u = wasser.uniforms;
   u.nebel.value.set(szene.fog.near, szene.fog.far); u.glanz.value = Math.min(1, Math.max(0, 620 / sicht.weite - .4));
-  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.land !== "winter"; if (an && u.spiegelAn.value && bildNr % (gleichmass ? 2 : 3)) return; const teil = an && wasserAusschnitt(); if (!teil) { u.spiegelAn.value = 0; return; } u.spiegelAn.value = 1;
+  const an = welt3d.qualitaet > .7 && sicht.weite < 900 && spiel.land !== "winter"; if (an && u.spiegelAn.value && bildNr % 3) return; const teil = an && wasserAusschnitt(); if (!teil) { u.spiegelAn.value = 0; return; } u.spiegelAn.value = 1;
   _ebene ||= new THREE.Plane(); _schnitt ||= new THREE.Vector4(); _q4 ||= new THREE.Vector4();
   // Kamera unter die Wasserfläche klappen
   const e = kamera.matrixWorld.elements, h = 2 * WASSERHOEHE; k.position.set(e[12], h - e[13], e[14]); k.up.set(e[4], -e[5], e[6]); k.lookAt(e[12] - e[8], h - e[13] + e[9], e[14] - e[10]);
@@ -5059,7 +5088,7 @@ function maleSpiegel() {   // malt die Welt einmal kopfüber, damit sie sich im 
   const weg = [...welt3d.gewaesser, ...welt3d.rasen.filter(m => m.visible)], bild = welt3d.spiegel; for (const n in SCHAR) if (OHNE_SPIEGEL.test(n)) for (const t of SCHAR[n]) if (t.m.visible) weg.push(t.m); for (const m of weg) m.visible = false;
   bild.scissorTest = true; bild.scissor.set(Math.floor(teil[0] * bild.width), Math.floor(teil[1] * bild.height), Math.ceil(teil[2] * bild.width) + 1, Math.ceil(teil[3] * bild.height) + 1);
   const vorher = kleinteile, zurueck = []; zeigeKleinteile(1); if (grundNeigung() + sicht.kippen > .5) for (const n in SCHAR) if (NUR_AM_WASSER.test(n)) for (const t of SCHAR[n]) for (const e of t.k ? [t, t.k] : [t]) if (e.m.count > e.nass) { zurueck.push(e.m, e.m.count); e.m.count = e.nass; }
-   maler.shadowMap.autoUpdate = false; maler.setRenderTarget(bild); maler.clear(); maler.render(szene, k); zeigeKleinteile(vorher); for (let i = 0; i < zurueck.length; i += 2) zurueck[i].count = zurueck[i + 1]; bild.scissorTest = false; maler.setRenderTarget(null); maler.shadowMap.autoUpdate = true;
+   maler.shadowMap.autoUpdate = false; const netze = tauscheNetze(2); maler.setRenderTarget(bild); maler.clear(); maler.render(szene, k); tauscheZurueck(netze); zeigeKleinteile(vorher); for (let i = 0; i < zurueck.length; i += 2) zurueck[i].count = zurueck[i + 1]; bild.scissorTest = false; maler.setRenderTarget(null); maler.shadowMap.autoUpdate = true;
   for (const m of weg) m.visible = true;
 }
 
@@ -5159,7 +5188,7 @@ function sparsameZiele(maler) {
 }
 function teileSchatten(maler) {
   const karte = maler.shadowMap, malen = karte.render, gl = maler.getContext(), nur = (szene, fest) => { const weg = []; for (const o of szene.children) if (o.castShadow && !!o.userData.fest !== fest) { o.castShadow = false; weg.push(o); } return () => { for (const o of weg) o.castShadow = true; }; };
-  karte.render = function (lichter, szene, kamera) {
+  const alles = karte.render = function (lichter, szene, kamera) {
     const f = schattenFest; if (!karte.autoUpdate || !f || szene !== welt3d.szene || welt3d.schattenEinfach) return malen.call(karte, lichter, szene, kamera);
     const s = welt3d.sonne.shadow, unser = s.map;
     if (f.neu || !schattenVorrat) { const zurueck = nur(szene, true), versteckt = baeumeZeigen(true); s.map = schattenVorrat; malen.call(karte, lichter, szene, kamera); if (versteckt) baeumeZeigen(false); schattenVorrat = s.map; schattenVorrat.ohneTiefe = true; s.map = unser; zurueck(); f.neu = false; }
@@ -5167,18 +5196,20 @@ function teileSchatten(maler) {
     maler.clear = () => { maler.clear = leeren; const v = schattenBlatt ||= baueSchattenBlatt(); v.flaeche.material.uniforms.bild.value = schattenVorrat.texture; maler.render(v.flaeche, v.kamera); };
     try { malen.call(karte, lichter, szene, kamera); } finally { maler.clear = leeren; zurueck(); s.map.ohneTiefe = true; }
   };
+  karte.render = function (lichter, szene, kamera) { if (!karte.autoUpdate || szene !== welt3d.szene || !maltWelt) return alles(lichter, szene, kamera); const netze = tauscheNetze(sicht.weite > WEITSICHT ? 2 : sicht.weite > 200 ? 1 : 0); try { return alles(lichter, szene, kamera); } finally { tauscheZurueck(netze); } };
 }
+let maltWelt = false;   // nur beim eigentlichen Bild, nicht bei Knopfbildern und Fotos
 function schattenDran() {
-  bildNr++; return !welt3d.sonne.shadow.map || !schattenFest || schattenFest.neu || gleichmass || bildNr % 2 === 0;
+  bildNr++; return !welt3d.sonne.shadow.map || !schattenFest || schattenFest.neu || bildNr % 2 === 0;
 }
 function maleBild() {
   const { maler, szene, kamera, filter: f } = welt3d;
-  if (probe?.nichts) return; maleBaumbilder(); if (probe?.spiegel) welt3d.wasser.uniforms.spiegelAn.value = 0; else maleSpiegel();
+  if (probe?.nichts) return; grobBis = performance.now() + 2; maleBaumbilder(); if (probe?.spiegel) welt3d.wasser.uniforms.spiegelAn.value = 0; else maleSpiegel();
   if (!f || welt3d.qualitaet < .5 || probe?.direkt) return maler.render(szene, kamera);
   const durch = (stoff, ziel) => { f.flaeche.material = stoff; maler.setRenderTarget(ziel); maler.render(f.flaeche, f.kamera); }, wisch = (bild, x, y, ziel) => { f.weich.uniforms.bild.value = bild; f.weich.uniforms.schritt.value.set(x, y); durch(f.weich, ziel); };
   const raum = f.tief && grafikStufe > 0 && welt3d.qualitaet > .7 && !probe?.raum; luft.tiefeAn.value = raum ? 1 : 0;
-  const neu = schattenDran() && !probe?.schatten; maler.shadowMap.autoUpdate = neu; zeigeKleinteile(sicht.weite > 420 ? 0 : -1); maler.setRenderTarget(f.bild); f.bild.ohneTiefe = true; f.bild.depthBuffer = !f.bild.isWebGLMultisampleRenderTarget;   // die Entfernung steht schon im vierten Farbwert
-  maler.render(szene, kamera); f.bild.depthBuffer = true; luft.tiefeAn.value = 0; maler.shadowMap.autoUpdate = false;
+  const neu = schattenDran() && !probe?.schatten; maler.shadowMap.autoUpdate = neu; zeigeKleinteile(sicht.weite > WEITSICHT ? 0 : -1); const netze = tauscheNetze(probe?.fein ? null : sicht.weite > WEITSICHT ? 1 : sicht.weite > 200 ? 0 : null); maltWelt = !probe?.fein; maler.setRenderTarget(f.bild); f.bild.ohneTiefe = true; f.bild.depthBuffer = !f.bild.isWebGLMultisampleRenderTarget;   // die Entfernung steht schon im vierten Farbwert
+  try { maler.render(szene, kamera); } finally { maltWelt = false; tauscheZurueck(netze); } f.bild.depthBuffer = true; luft.tiefeAn.value = 0; maler.shadowMap.autoUpdate = false;
   const k = sicht.weite, u = f.ende.uniforms, s = welt3d.sonnenrichtung, c = Math.cos(sicht.dreh), si = Math.sin(sicht.dreh), x = s.x * c - s.z * si, l = Math.hypot(x, .8), th = Math.tan(kamera.fov * Math.PI / 360);
   u.eckeAn.value = raum ? 1 : 0; u.glaetten.value = f.bild.isWebGLMultisampleRenderTarget ? 0 : 1; u.feld.value.set(th * kamera.aspect, th); u.pixel.value.set(1 / f.bild.width, 1 / f.bild.height); u.lage.value.copy(kamera.matrixWorld); u.mitte.value = kamera.position.distanceTo(_p.set(sicht.x, 0, sicht.y)); u.dunst.value.copy(szene.fog.color); u.dunstig.value = Math.max(wetter[2], morgendunst(), wetter[1] * .5);
   u.linse.value = raum ? Math.max(.12, Math.min(.85, 1.05 - k / 520)) : 0; u.sonne.value.set(x / l, .8 / l, 0); u.strahl.value = Math.max(0, .75 - s.y) * .34 * Math.max(0, Math.min(1, (grundNeigung() + sicht.kippen - .35) * 3)) * (1 - (welt3d.nacht || 0)) * (1 - wetter[0]); u.unscharf.value = f.c.texture; u.ecke.value = f.eckB.texture;
@@ -5387,9 +5418,9 @@ shadow=sA.y*(sA.x*texture2DCompare(shadowMap,sM-sT,sZ)+sB.x*texture2DCompare(sha
   if (FOTO.blatt_laub) { welt3d.stoffe.laub.color.setRGB(1.38, 1.72, 1.75); welt3d.stoffe.birke.color.setRGB(1.35, 1.6, 1.6); welt3d.stoffe.nadel.color.setRGB(1.35, 1.4, 1.5); } else welt3d.stoffe.laub.color.setRGB(1.12, 1.1, 1.05); welt3d.stoffe.rasen.color.setRGB(1.8, 1.8, 1.55); welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wedel.color.setRGB(.13, .27, .06);
   welt3d.stoffe.glanz = new THREE.MeshBasicMaterial({ map: tex.weich, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7 });
   Object.assign(welt3d.stoffe, { wolke: new THREE.MeshBasicMaterial({ map: tex.wolke, transparent: true, opacity: .5, depthWrite: false, toneMapped: false, fog: false }), schein: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xff7d28, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7, fog: false }), funke: new THREE.MeshBasicMaterial({ map: tex.weich, color: 0xffb04a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }) });
-  welt3d.wiesenformen = { hoch: { nah: aehren(4, 15, true), weit: aehren(4, 8, false) }, kopf: { nah: blumenkoepfe(6), weit: blumenkoepfe(6, true) }, stiel: { nah: blumenstiele(6), weit: halme(6, 4, 4, 6, .45, false) }, klee: { nah: kleeblatt(3, 20), weit: kleeblatt(3, 6) }, kies: { nah: kieselgruppe(2, 1), weit: kieselgruppe(2, 0) } }; for (const f of Object.values(welt3d.wiesenformen)) { f.nah = verschmelze(f.nah); f.weit = verschmelze(f.weit); }
+  welt3d.wiesenformen = { hoch: { nah: aehren(4, 15, true), weit: aehren(4, 8, false) }, kopf: { nah: blumenkoepfe(6), weit: blumenkoepfe(6, true) }, stiel: { nah: blumenstiele(6), weit: halme(6, 4, 4, 6, .45, false) }, klee: { nah: kleeblatt(3, 20), weit: kleeblatt(3, 6) }, kies: { nah: kieselgruppe(2, 1), weit: kieselgruppe(2, 0) } }; for (const f of Object.values(welt3d.wiesenformen)) { f.nah = verschmelze(f.nah); f.weit = verschmelze(f.weit); } { const F = welt3d.wiesenformen; F.hoch.fern = aehren(4, 5, false); F.klee.fern = kleeblatt(3, 4); F.kies.fern = vergroebere(F.kies.weit, .55); F.kopf.fern = vergroebere(F.kopf.weit, .5); }   // fern: aus der Übersicht, wo ein Halm schmaler ist als ein Bildpunkt
   welt3d.stoffe.aehre.color.setRGB(.60, .42, .13); welt3d.stoffe.kraut.color.setRGB(.17, .36, .08); welt3d.stoffe.wildblume.color.setRGB(.95, .95, .95);
-  welt3d.grasform = [1, 2].map(n => ({ nah: verschmelze(halme(n, 34, 7.5, 6.6, .3, true)), weit: halme(n, 15, 7.5, 6.4, .6, false) }));
+  welt3d.grasform = [1, 2].map(n => ({ nah: verschmelze(halme(n, 34, 7.5, 6.6, .3, true)), weit: halme(n, 15, 7.5, 6.4, .6, false), fern: halme(n, 8, 7.5, 6.4, 1.05, false) }));
   tex.wiese.repeat.set(1, 1); tex.wiese.anisotropy = 8;
   welt3d.tex = tex;
 
@@ -5532,7 +5563,13 @@ function lage(x, h, y, dreh = 0, gross = 1, hoch = gross, ziel = _m) { return zi
 
 // --- Gelände ---
 // Sanfte Hügel. An Seen und in den Dörfern ist es flach, außerhalb der Karte wird es bergig.
+// Fast alles auf der Karte steht still: Einmal gerechnete Höhen werden gemerkt (nur Anzeige, die Regeln kennen keine Höhe).
+const hoehenMerk = { x: new Float64Array(16384).fill(NaN), y: new Float64Array(16384), h: new Float64Array(16384), von: null };
 function hoehe(x, y) {
+  const m = hoehenMerk; if (m.von !== spiel.seen) { m.von = spiel.seen; m.x.fill(NaN); } const i = (Math.imul(x * 16 | 0, 73856093) ^ Math.imul(y * 16 | 0, 19349663)) >>> 7 & 16383;
+  if (m.x[i] === x && m.y[i] === y) return m.h[i]; m.x[i] = x; m.y[i] = y; return m.h[i] = rechneHoehe(x, y);
+}
+function rechneHoehe(x, y) {
   let h = 13 * Math.sin(x / 173 + 1.3) * Math.cos(y / 211) + 9 * Math.sin((x + y * .7) / 104) + 4.5 * Math.cos((x * .6 - y) / 61), f = 1;
   for (const s of spiel.seen) { const d = Math.hypot((x - s.x) / (s.r + 26), (y - s.y) / (s.r * SEE_Q + 26)); if (d < 1.6) f = Math.min(f, Math.max(0, (d - 1) / .6)); }
   for (const o of ORT) { const d = Math.hypot(x - o.x, y - o.y); if (d < 330) f = Math.min(f, Math.max(0, (d - 150) / 180)); }
@@ -5607,6 +5644,7 @@ function stelleFluss() {
 }
 function hoeheVon(d) { return d.h3 !== undefined && d.hx === d.x && d.hy === d.y ? d.h3 : (d.hx = d.x, d.hy = d.y, d.h3 = hoehe(d.x, d.y) + brueckenHoehe(d.x, d.y)); }
 function baueBoden() {
+  hoehenMerk.von = null;
   const { szene, stoffe } = welt3d;
   const winter = spiel.land === "winter", jahr = luft.jahr.value = jahrDa(); luft.schnee.value = winter ? 1 : 0; TEAM.laub = (JAHRESLAUB[jahr]?.laub || TOENE_LAUB).map(linear); TEAM.birke = linear(JAHRESLAUB[jahr]?.birke || (winter ? "#fff3c0" : "#eaffc4")); if (!winter && jahr < 2) for (const f of TEAM.laub) if (f.g > f.b * 1.02 || f.r === 1 && f.g === 1) { f.r *= 1.10; f.g *= 1.34; f.b *= 1.02; } if (winter) welt3d.stoffe.stiel.color.setRGB(.42, .34, .16); else welt3d.stoffe.stiel.color.setRGB(.16, .30, .07); welt3d.stoffe.wiese.color.copy(linear(winter ? "#e6e4ec" : ["#cde2bd", "#cfeeb6", "#dfd3a4"][jahr])); if (winter) welt3d.stoffe.rasen.color.setRGB(.42, .36, .26); else welt3d.stoffe.rasen.color.setRGB(...[[.235, .40, .10], [.25, .46, .10], [.37, .36, .10]][jahr]); if (welt3d.wasser) { welt3d.wasser.uniforms.flach.value.set(winter ? "#9db8bd" : "#6fa08c"); welt3d.wasser.uniforms.tief.value.set(winter ? "#203f4e" : "#103f4c"); }
   for (const m of [welt3d.boden, ...(welt3d.gewaesser || []), ...(welt3d.huegel || [])]) if (m) { szene.remove(m); m.geometry.dispose(); }
@@ -6351,7 +6389,7 @@ function zeichneWelt() {
   spiel.quellen.forEach((q, i) => { if (!q.feld && (q = bekannteQuelle(q, i))) stelleQuelle(q, i); });
   for (const r of RANDWALD) { if (!warSchonDa(r)) continue; const h = hoeheVon(r); if (imBild(r.x, r.y, h + 20, 60)) stelleBaum(r.x, r.y, h - 1, r.nr, 1.15, durchsicht(r.x, r.y, "rand" + r.nr));
     if (sicht.weite < 760 && welt3d.qualitaet > .5) for (let k = 0; k < 3; k++) {   // Büsche und Felsbrocken auf den Hügeln
-      const z = (r.nr * 7919 + k * 3571) % 997 / 997, a = r.nr * 2.4 + k * 2.1, d = 26 + z * 34, x = r.x + Math.cos(a) * d, y = r.y + Math.sin(a) * d; if (aufKarte(x, y, -8) || imWasser({ x, y }, 14) || !imBild(x, y, h, 30)) continue; const hh = hoehe(x, y);
+      const z = (r.nr * 7919 + k * 3571) % 997 / 997, a = r.nr * 2.4 + k * 2.1, d = 26 + z * 34, x = r.x + Math.cos(a) * d, y = r.y + Math.sin(a) * d; if (!imBild(x, y, h, 30)) continue; if (r.von !== spiel.seen) { r.von = spiel.seen; r.leer = []; } if (r.leer[k] ??= aufKarte(x, y, -8) || !!imWasser({ x, y }, 14)) continue; const hh = hoehe(x, y);
       if (z < .5) stelleAuf("busch", lage(x, hh - 1.5, y, z * 70, .55 + z * 1.1), TEAM.laub[r.nr % 5]); else for (let i = 0; i < 2; i++) stelleAuf("stein", lage(x + i * 7, hh - 1.6, y + i * 4, z * 40 + i * 2, (4 + (z - .5) * 13) / (1 + i * .8), 3 + z * 4)); } }
   spiel.kreise.forEach((k, i) => { if (warSchonDa(k)) stelleKreis(bekannterKreis(k, i)); }); spiel.posten.forEach(o => { if (warSchonDa(o)) stellePosten(o); }); spiel.schaetze.forEach(o => { if (warSchonDa(o)) stelleRuine(o); }); spiel.tiere.forEach(t => { if (siehtOrt(t)) stelleTier(t); });
   if (spiel.bauen === "mauer") {
@@ -6508,8 +6546,19 @@ $("lehrText").addEventListener("click", () => { if (zeigePfeil) fliege(zeigePfei
 
 // Was flach über dem 3D-Bild liegt: Lebensbalken, Rahmen, kleine Karte
 function zeichneUebersicht() {
-  const m = miniOrt(), k = kasten;
-  stift.save(); stift.translate(m.x, m.y);
+  const m = miniOrt(), scharf = karte.width / schirm.b, b = miniBlatt, breit = Math.ceil((BREITE * MINI + 8) * scharf), hoch = Math.ceil((HOEHE * MINI + 8) * scharf), t = performance.now();
+  if (b.c.width !== breit || b.c.height !== hoch || b.spiel !== spiel || b.jahr !== spiel.land || !(t - b.seit < 240)) {   // Punkte wandern langsam, viermal je Sekunde reicht
+    b.c.width = breit; b.c.height = hoch; b.spiel = spiel; b.jahr = spiel.land; b.seit = t; const alt = stift; stift = b.s; try { stift.setTransform(scharf, 0, 0, scharf, 4 * scharf, 4 * scharf); maleUebersicht(); } finally { stift = alt; }
+  }
+  stift.drawImage(b.c, m.x - 4, m.y - 4, breit / scharf, hoch / scharf); stift.save(); stift.translate(m.x, m.y); stift.beginPath(); stift.rect(0, 0, BREITE * MINI, HOEHE * MINI); stift.clip(); stift.scale(MINI, MINI);
+  // Der sichtbare Ausschnitt
+  const e = [[0, 0], [schirm.b, 0], [schirm.b, schirm.h], [0, schirm.h]].map(([x, y]) => aufBoden(x, y));
+  stift.strokeStyle = "#fff"; stift.lineWidth = 1.2 / MINI; stift.beginPath(); e.forEach(q => stift.lineTo(q.x, q.y)); stift.closePath(); stift.stroke();
+  stift.restore();
+}
+const miniBlatt = { c: document.createElement("canvas"), seit: -1e9 }; miniBlatt.s = miniBlatt.c.getContext("2d");
+function maleUebersicht() {
+  const k = kasten; stift.save();
   k("rgba(26,15,8,.9)", -4, -4, BREITE * MINI + 8, HOEHE * MINI + 8); k("#b98a3a", -3, -3, BREITE * MINI + 6, HOEHE * MINI + 6); k("#1a0f08", -1.5, -1.5, BREITE * MINI + 3, HOEHE * MINI + 3); const boden = spiel.land === "winter" ? "#c3cdd0" : ["#6d8a45", "#79a34e", "#97854a"][jahrDa()]; k(boden, 0, 0, BREITE * MINI, HOEHE * MINI);
   stift.beginPath(); stift.rect(0, 0, BREITE * MINI, HOEHE * MINI); stift.clip(); stift.scale(MINI, MINI);
   for (const [i, roh] of spiel.quellen.entries()) { if (roh.feld || roh.fisch) continue; const q = bekannteQuelle(roh, i); if (q && q.rest > 0) kreis(q.art === "holz" ? ["#2c5e2b", "#3a7a35", "#a8501f"][jahrDa()] : q.art === "stein" ? "#cfcac0" : q.art === "eisen" ? "#7fb4d8" : "#ff6d8d", q.x, q.y, q.art === "stein" || q.art === "eisen" ? 24 : 18); }
@@ -6524,9 +6573,6 @@ function zeichneUebersicht() {
   for (const o of auftragsOrte()) { const r = 58 + Math.sin(performance.now() / 260) * 16; stift.beginPath(); stift.arc(o.x, o.y, r, 0, 7); stift.strokeStyle = "#24150c"; stift.lineWidth = 34; stift.stroke(); stift.strokeStyle = "#ffd451"; stift.lineWidth = 20; stift.stroke(); kreis("#ffd451", o.x, o.y, 18); }
   for (const t of spiel.tiere) if (t.typ === "raeuber" && siehtOrt(t)) kreis("#120c0a", t.x, t.y, 34), kreis("#ff5a36", t.x, t.y, 22);
   for (const p of spiel.leute) if (!p.drin && sieht(p)) kreis(istKaempfer(p) ? "#fff" : FARBE[p.seite].hell, p.x, p.y, 34), kreis(FARBE[p.seite].hell, p.x, p.y, 23);
-  // Der sichtbare Ausschnitt
-  const e = [[0, 0], [schirm.b, 0], [schirm.b, schirm.h], [0, schirm.h]].map(([x, y]) => aufBoden(x, y));
-  stift.strokeStyle = "#fff"; stift.lineWidth = 1.2 / MINI; stift.beginPath(); e.forEach(q => stift.lineTo(q.x, q.y)); stift.closePath(); stift.stroke();
   stift.restore();
 }
 function stern(x, y, r) { for (const [f, g] of [["rgba(28,16,8,.85)", 1.45], ["#ffd66b", 1]]) form(f, Array.from({ length: 10 }, (_, i) => { const w = i * Math.PI / 5 - Math.PI / 2, d = r * g * (i % 2 ? .46 : 1); return [x + Math.cos(w) * d, y + Math.sin(w) * d]; })); }
@@ -6565,6 +6611,16 @@ function zeichne() {
   bewegeFlug(Math.min(.05, bildDauer)); bewegeAnflug();
   schiebeAmRand(Math.min(.05, bildDauer));
   zeichneWelt();
+  // Balken und Schrift: Steht das Bild still, reicht jedes zweite Mal. Die Leiste oben und die Knöpfe kommen zehnmal je Sekunde dran, nach einem Tipp sofort.
+  const wo = `${sicht.x} ${sicht.y} ${sicht.weite} ${sicht.dreh} ${sicht.kippen} ${karte.width} ${karte.height} ${menueAn}`;
+  if (wo !== schilder.wo || schilder.alt || rahmen || vorschau || zug || spiel.bauen || spiel !== schilder.spiel || performance.now() < schilder.wach) { zeichneSchilder(); schilder.alt = false; } else schilder.alt = true;
+  const jetzt = performance.now(); if (spiel !== schilder.spiel || jetzt < schilder.wach || !(jetzt - schilder.uhr < 95) || spiel.lehrgang !== null) { schilder.uhr = jetzt; zeichneAnzeige(); }
+  schilder.wo = wo; schilder.spiel = spiel;
+}
+const schilder = { wo: "", uhr: -1e9, wach: 0 };
+for (const n of ["pointerdown", "pointerup", "click", "keydown"]) window.addEventListener(n, () => { schilder.wach = performance.now() + 250; }, true);
+function zeichneSchilder() {
+  karte.style.display = probe?.schrift ? "none" : ""; if (probe?.schrift) return;
   const scharf = karte.width / schirm.b, gross = Math.max(.75, Math.min(1.9, 360 / sicht.weite));
   stift.setTransform(scharf, 0, 0, scharf, 0, 0); stift.clearRect(0, 0, schirm.b, schirm.h);
   const drin = p => p.da && p.x > -30 && p.x < schirm.b + 30 && p.y > -20 && p.y < schirm.h + 20;
@@ -6609,6 +6665,8 @@ function zeichne() {
   if (vorschau && spiel.bauen && !ziehOrt) { const p = hausGriff(); if (p.da) maleGriff(p, zug?.griff === "haus" ? 21 : 17); }
   if (rahmen) { const [a, b] = rahmen; kasten("rgba(255,255,255,.16)", a.x, a.y, b.x - a.x, b.y - a.y); stift.strokeStyle = "#fff"; stift.lineWidth = 2; stift.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y); }
   if (menueAn) zeichneUebersicht();
+}
+function zeichneAnzeige() {
   const ich = spiel.seiten[DU];
   setze($("holz"), String(ich.holz));
   setze($("nahrung"), String(ich.nahrung));
@@ -6917,13 +6975,13 @@ function merkeVerlauf(jetzt, dauer) {   // alle 10 Sekunden: Bilder pro Sekunde 
 // Erst Pause und Dauerlauf: Wie lange hält das Handy durch? Dann dasselbe mit nur jedem zweiten Bild. Danach malt es jedes Bild dreimal, damit Unterschiede auch bei 60 Bildern sichtbar sind.
 // Vor und nach jedem Versuch läuft „alles an“ als Maßstab, sonst täuscht die Reihenfolge: Das Handy wird unter Last mit der Zeit langsamer.
 const PROBEN = [["pause", { nichts: true }], ["dauer"], ["pause", { nichts: true }], ["halb", { halb: true }], ["warm"], ["mass"], ...[["pixel", { pixel: .7 }], ["raum", { raum: true }], ["schein", { schein: true }], ["direkt", { direkt: true }], ["gras", { weg: /^(farn|busch|blume|schilf)/, gras: true }], ["baeume", { weg: /stamm|krone|tannejung|baumbild/ }],
-  ["haeuser", { weg: /^(zentrum|burg|wunder|muehle|lager|kaserne|turm|haus|steinlager|eisenlager|stall|schmiede|markt|werkstatt|mauer|tor|feld|hafen|weizen)/ }], ["schatten", { schatten: true }], ["spiegel", { spiegel: true }]].flatMap(x => [x, ["mass"]])], PROBE_MAL = 3;
+  ["haeuser", { weg: /^(zentrum|burg|wunder|muehle|lager|kaserne|turm|haus|steinlager|eisenlager|stall|schmiede|markt|werkstatt|mauer|tor|feld|hafen|weizen)/ }], ["schrift", { schrift: true }], ["fein", { fein: true }], ["spiegel", { spiegel: true }]].flatMap(x => [x, ["mass"]])], PROBE_MAL = 3;
 function starteProbe() {
   if (probe || !$("wahl").hidden || netz?.laeuft) return; const ergebnis = []; let nr = -1, seit = 0, ab = 0, bilder = 0, fenster = 0, art = ""; const alt = welt3d.qualitaet;
   const zurueck = () => { if (welt3d.qualitaet === alt) return; welt3d.qualitaet = alt; setzeGroesse(); };
   const weiter = jetzt => {
     nr++; if (nr > 0) zurueck(); if (nr >= PROBEN.length) { probe = null; schattenVergessen(); zeigeProbe(ergebnis); return; }
-    const [name, o = {}] = PROBEN[nr]; probe.mal = nr > PROBEN.findIndex(x => x[0] === "halb") ? PROBE_MAL : 1; for (const k of ["nichts", "halb", "schatten", "spiegel", "raum", "schein", "direkt", "weg", "gras"]) probe[k] = o[k]; seit = jetzt; ab = fenster = 0; art = name;
+    const [name, o = {}] = PROBEN[nr]; probe.mal = nr > PROBEN.findIndex(x => x[0] === "halb") ? PROBE_MAL : 1; for (const k of ["nichts", "halb", "schatten", "spiegel", "raum", "schein", "direkt", "weg", "gras", "schrift", "fein"]) probe[k] = o[k]; seit = jetzt; ab = fenster = 0; art = name;
     if (o.pixel) { welt3d.qualitaet = alt * o.pixel + .0001; if (welt3d.qualitaet <= .7) welt3d.qualitaet = .701; setzeGroesse(); }
     $("tempo").textContent = T().probeLaeuft(nr + 1, PROBEN.length);
   };
